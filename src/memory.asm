@@ -1,0 +1,64 @@
+;#     # ####### #     # ####### ######  #     # 
+;##   ## #       ##   ## #     # #     #  #   #  
+;# # # # #       # # # # #     # #     #   # #   
+;#  #  # #####   #  #  # #     # ######     #    
+;#     # #       #     # #     # #   #      #    
+;#     # #       #     # #     # #    #     #    
+;#     # ####### #     # ####### #     #    # 
+
+
+
+	include		"constants.asm"
+	include		"structs.asm"
+
+
+    org     #c000
+mem_start:    
+
+;slotvar                 db  0
+GameTickFlag                db  0
+;NumberOfFramesPerLoop       db  0
+
+
+;InterruptTicks              db  0
+;TickCounter                 db  0
+
+
+ControlStatus               db  0	;1s2TRLDU
+GameStatus                  db	0
+SubStatus                   db	0
+
+
+PreviousControlStatus		db	0
+
+GameEngineStarted			db	0
+
+
+;----------------------
+
+vblank_flag					db	0
+ticks						db	0
+topleft_map_pivote			dw	0
+map_step_counter			ds  3			;[map_step_counter+0] is fixed point fractional bit
+									;[map_step_counter+1] lower byte integer bit
+									;[map_step_counter+2] higher byte integer bit
+current_offset				db	0	;0-7
+drawing_page				db	0
+displaying_page				db	0
+last_offset_buffer_0		db	0			;0 or 1
+last_offset_buffer_1		db	0			;0 or 1
+framePainted				db	0			;0 no , 1 yes
+
+current_cache_ptr			dw	0
+						;## 16
+cache0						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
+						;## 16
+cache1						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
+hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
+hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
+lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
+
+actors						ds ACTOR*10+1	;actors list + end token
+							db #ff	;TODO: remove ,... no hace falta
+
+mem_end:

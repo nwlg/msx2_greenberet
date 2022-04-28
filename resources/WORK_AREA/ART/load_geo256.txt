@@ -1,0 +1,24 @@
+Break in 90
+Ok
+list
+10 SCREEN 8,,,,,3
+20 COLOR ,,0
+30 VDP(9)=VDP(9)OR&H20
+60 BLOAD"geo    .si8",S
+70 SET PAGE 1,1
+80 BLOAD"geo    .sj8",S
+90 A$=INPUT$(1)
+1000 COLOR 15,1,1:SCREEN 8
+1010 BLOAD"geo.sc8",S
+1020 GOTO 1020
+Ok
+ÿ
+
+
+
+
+
+
+
+
+color  auto   goto   list   run

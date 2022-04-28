@@ -1,0 +1,191 @@
+;=================================================================
+;= VDP-Routines ==================================================
+;=================================================================
+;
+;
+;Set VDP port #98 to start writing from address AHL (17-bit)
+;
+SetVdp_Write: rlc     h
+              rla
+              rlc     h
+              rla
+              srl     h
+              srl     h
+              di
+              out     (#99),a       ;set bits 15-17
+              ld      a,14+128
+              out     (#99),a
+              ld      a,l           ;set bits 0-7
+              nop
+              out     (#99),a
+              ld      a,h           ;set bits 8-14
+              or      64            ; + write access
+              ei
+              out     (#99),a       
+              ret
+
+;VDP must previously be set up
+;hl		source
+;de		bytes block size		
+myldirvm:
+
+                ld      c,VDP_DATA
+myldirvm_lp:
+				ld		a,[hl]
+				out		[c],a
+                inc		hl
+                dec		de
+                ld		a,d
+                or		e
+                jp		nz,myldirvm_lp	
+
+                ret
+
+
+
+
+;
+;Set the VDP's palette to the palette HL points to
+;Changes: AF, BC, HL (=updated)
+;
+SetPalet:     xor     a             ;Set p#pointer to zero.
+              di
+              out     (#99),a
+              ld      a,16+128
+              ei
+              out     (#99),a
+              ld      c,#9A
+              DW      #A3ED,#A3ED,#A3ED,#A3ED   ;32x OUTI instruction
+              DW      #A3ED,#A3ED,#A3ED,#A3ED   ; (faster than OTIR)
+              DW      #A3ED,#A3ED,#A3ED,#A3ED
+              DW      #A3ED,#A3ED,#A3ED,#A3ED
+              DW      #A3ED,#A3ED,#A3ED,#A3ED
+              DW      #A3ED,#A3ED,#A3ED,#A3ED
+              DW      #A3ED,#A3ED,#A3ED,#A3ED
+              DW      #A3ED,#A3ED,#A3ED,#A3ED
+              ret
+
+
+
+
+
+WaitCopyToFinish:
+			ld	a,2
+			di
+			out	(#99),a		;select s#2
+			ld	a,15+128
+			out	(#99),a
+			in	a,(#99)
+			rra
+			ld 	a,0		;back to s#0, enable ints
+			out	(#99),a
+			ld	a,15+128
+			ei
+			out	(#99),a		;loop if vdp not ready (CE)
+			jp	c,WaitCopyToFinish
+			ret
+
+;hl - copy str
+DoCopyCurrentDrawingPage:
+DoCopy:
+		ld		a,[drawing_page]			;#00 or #01
+		push	de
+		push	hl
+
+		ld		de,7
+		add		hl,de						;dst Y high byte
+	
+		ld		[hl],a
+
+		pop		hl
+		pop		de
+
+;
+;Fast DoCopy, by Grauw
+;In:  HL = pointer to 15-byte VDP command data
+;Out: HL = updated
+;
+DoCopy_plain:		ld	a,32
+			di
+			out	(#99),a
+			ld	a,17+128
+			out	(#99),a
+			ld	c,#9B
+
+VDPready:
+			ld	a,2
+			di
+			out	(#99),a		;select s#2
+			ld	a,15+128
+			out	(#99),a
+			in	a,(#99)
+			rra
+			ld 	a,0		;back to s#0, enable ints
+			out	(#99),a
+			ld	a,15+128
+			ei
+			out	(#99),a		;loop if vdp not ready (CE)
+			jp	c,VDPready
+			
+			;di
+			;call	VDPready_wait
+			DW	#A3ED,#A3ED,#A3ED,#A3ED	  ;15x OUTI
+			DW	#A3ED,#A3ED,#A3ED,#A3ED	  ; (faster than OTIR)
+			DW	#A3ED,#A3ED,#A3ED,#A3ED
+			DW	#A3ED,#A3ED,#A3ED
+			;ei
+			ret
+
+
+
+DoCopy_plain_short:
+			ld	a,36
+			di
+			out	(#99),a
+			ld	a,17+128
+			out	(#99),a
+			ld	c,#9B
+
+VDPready_short:
+			ld	a,2
+			di
+			out	(#99),a		;select s#2
+			ld	a,15+128
+			out	(#99),a
+			in	a,(#99)
+			rra
+			ld 	a,0		;back to s#0, enable ints
+			out	(#99),a
+			ld	a,15+128
+			ei
+			out	(#99),a		;loop if vdp not ready (CE)
+			jp	c,VDPready_short
+			
+			;di
+			;call	VDPready_wait
+			DW	#A3ED,#A3ED,#A3ED,#A3ED	  ;13x OUTI
+			DW	#A3ED,#A3ED,#A3ED,#A3ED	  ; (faster than OTIR)
+			DW	#A3ED,#A3ED,#A3ED,#A3ED
+			DW	#A3ED
+			;ei
+			ret
+
+
+
+;Display page A in screen 5
+setpage:
+;            ld a,e
+            add a,a ;x32
+            add a,a
+            add a,a
+            add a,a
+            add a,a
+            add a,31
+            di
+            out (0x99),a
+            ld a,2+128
+            ei
+            out (0x99),a
+            ret
+
+
