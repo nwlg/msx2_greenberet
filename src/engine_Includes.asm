@@ -7,7 +7,9 @@
     include     "engine_LogicBeforeGameOver.asm"
     include     "engine_LogicGameOver.asm"
 
+    include     "actor.asm"
 
+    include     "logic/LogicProta.asm"
     include     "logic/LogicActorGuy0.asm"
-    include     "logic/LogicActorGuy1.asm"
+    
     

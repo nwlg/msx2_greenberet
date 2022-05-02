@@ -1,0 +1,317 @@
+;banners by figlet
+;figlet -w 160 -f banner text
+
+
+;#######                                #                     #                                      
+;#       #####    ##    ####  ######   # #   #      #        # #    ####  #####  ####  #####   ####  
+;#       #    #  #  #  #      #       #   #  #      #       #   #  #    #   #   #    # #    # #      
+;#####   #    # #    #  ####  #####  #     # #      #      #     # #        #   #    # #    #  ####  
+;#       #####  ######      # #      ####### #      #      ####### #        #   #    # #####       # 
+;#       #   #  #    # #    # #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
+;####### #    # #    #  ####  ###### #     # ###### ###### #     #  ####    #    ####  #    #  ####  
+EraseAllActors:
+			ld      hl, prota	
+			ld	    de, prota + 1
+			ld	    bc, (MAX_ACTORS * (ACTOR+1)) - 1
+			ld	    (hl), #00                        
+			ldir
+			ret
+
+
+
+
+
+;   #                  #######                            
+;  # #   #####  #####  #       #    # ###### #    # #   # 
+; #   #  #    # #    # #       ##   # #      ##  ##  # #  
+;#     # #    # #    # #####   # #  # #####  # ## #   #   
+;####### #    # #    # #       #  # # #      #    #   #   
+;#     # #    # #    # #       #   ## #      #    #   #   
+;#     # #####  #####  ####### #    # ###### #    #   #   
+
+
+;C -  Actor ID
+;B -  Parameter
+;HL - H=X,L=Y 2D location
+; return
+;   [new_actor_ptr] - ptr actor str
+AddEnemy:	
+		;search iy on actors for space
+		;free slot is that one which:
+		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
+
+		ld		iy,actors
+		ld		de,ACTOR
+.loop:
+		ld		a,(iy)
+        inc     a           ;#FF?
+		or      a
+        ret     z
+        dec     a           ;0? free?
+		jp		z,.check_bit7_ControlFlags   
+.next_slot:
+        add		iy,de
+        jp      .loop
+
+.check_bit7_ControlFlags:
+		;check if ControlFlagsb bit7 is 0		
+		bit		7,(iy+ACTOR.ControlFlags)
+		jr		nz,.next_slot		;got back, search another slot
+		;free slot found!
+
+; *************************************
+; Adds Actor in a fixed struc position
+; *************************************
+;C -  Actor ID
+;B -  Parameter
+;HL - H=X,L=Y 2D location
+;iy - ptr struct
+; return
+;   [new_actor_ptr] - ptr actor str
+AddFixedActor:
+
+.add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
+		push    ix      ;(****)
+
+		ld		[iy + ACTOR.Id],c
+		ld		[iy + ACTOR.Parameter],b
+		ld		[iy + ACTOR.X],h
+		ld		[iy + ACTOR.Y],l
+
+		ld		[new_actor_ptr],iy			;save return value
+		;xor		a
+		;ld		[iy + ACTOR.Moving],a								;default is not moving
+
+		ld		a,c
+		dec		a							;table start on index 1
+
+		;12*Val = 8*Val + 4*Val
+/*		ld		h,0
+		ld		l,a
+[2]		add		hl,hl		;4*Val
+		ld		d,h
+		ld		e,l			;de=4*Val
+		add		hl,hl		;hl=8*Val		
+		add		hl,de
+*/		
+		;;17xN = 16xN + N   INITIALSATION_ACTOR_BLOCK_SIZE
+		ld		h,0
+		ld		l,a			;N=a
+[4]		add		hl,hl		;x16
+		ld		d,0
+		ld		e,a
+		add		hl,de		;+N = 17xN
+		ld		de,ActorSetupInfoTable
+		add		hl,de		;hl source
+		
+		ld		de,ACTOR.Moving				;offset
+		push	iy							;((*))
+
+		add		iy,de
+		push	iy
+		pop		de			;de ready
+
+		ld		bc,INITIALSATION_ACTOR_BLOCK_SIZE ;17;15;14;12
+		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
+
+        ;init actor
+        ld      hl,InitEnemyByIdTable
+        ;ld      a,c
+		;A had ActorId - 1
+		inc		a
+		call	getPointerHL2A        
+        
+        pop     ix						;((*))
+
+        jp      (hl)
+
+
+
+
+
+
+EnemyRegularKill:
+
+        ret
+
+
+
+
+
+
+;   #     #####  ####### ####### ######     ### ######   #####  
+;  # #   #     #    #    #     # #     #     #  #     # #     # 
+; #   #  #          #    #     # #     #     #  #     # #       
+;#     # #          #    #     # ######      #  #     #  #####  
+;####### #          #    #     # #   #       #  #     #       # 
+;#     # #     #    #    #     # #    #      #  #     # #     # 
+;#     #  #####     #    ####### #     #    ### ######   ##### 
+
+PROTA_ID	                equ     1
+ENEMY_GUY0_ID               equ     2
+
+
+
+
+
+;Moving									byte	; 0 not moving
+;Life									byte
+;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
+;SpriteId								byte	;from 0 to N
+;update_logic_ptr						word
+;kill_logic_ptr							word
+;shot_collision_ptr						word
+;shape_info_ptr							word
+;update_scenes_ptr						word
+;usable_script_table_index				byte
+;backgroundCollisionListPtr				word	1byte=list size, nbytes=passable iso objects ids 
+
+ActorSetupInfoTable:
+;PROTA_ID
+	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
+	dw	LogicProta
+	dw	EnemyRegularKill
+	dw	#ffff							;main loop controls that
+	dw	#ffff							;main loop controls that
+	dw	UpdatePlayerScene
+	db	#ff								;usable_script_table_index
+	dw  #ffff
+
+;MOVING_TARGET_ID
+	db	1, 10, 01100000b, SCENE_GUY0_RIGHT_0
+	dw	LogicGuy0
+	dw	EnemyRegularKill
+	dw	#ffff
+	dw	#ffff
+	dw	UpdateGuy0Scene
+	db	#ff								;usable_script_table_index
+	dw  #ffff
+
+
+
+
+InitEnemyByIdTable:
+        dw      #ffff           	 	;empty  0
+		dw		InitProta	            ;PROTA_ID
+        dw      InitGuy0           	 	;ENEMY_GUY0_ID
+
+
+
+
+
+
+
+
+
+scenes_table:
+
+SPRITE_ID_BASE      equ     0
+;	assign SPRITE_ID_BASE	0
+SCENE_PLAYER_RIGHT_0		equ		SPRITE_ID_BASE+0
+SCENE_PLAYER_RIGHT_1		equ		SPRITE_ID_BASE+1
+SCENE_PLAYER_RIGHT_2		equ		SPRITE_ID_BASE+2
+SCENE_PLAYER_RIGHT_3		equ		SPRITE_ID_BASE+3
+SCENE_PLAYER_LEFT_0			equ		SPRITE_ID_BASE+4
+SCENE_PLAYER_LEFT_1			equ		SPRITE_ID_BASE+5
+SCENE_PLAYER_LEFT_2			equ		SPRITE_ID_BASE+6
+SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
+		dw	player_scene_right_0
+		dw	player_scene_right_1
+        dw  player_scene_right_2
+        dw  player_scene_right_3
+
+		dw	player_scene_left_0
+		dw	player_scene_left_1
+        dw  player_scene_left_2
+        dw  player_scene_left_3
+
+
+SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
+SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
+		dw	player_scene_slash_right_0
+		dw	player_scene_slash_left_0
+
+SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+10
+SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+11
+SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+12
+SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+13
+SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+14
+SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+15
+SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+16
+SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+17
+		dw	guy0_scene_right_0
+		dw	guy0_scene_right_1
+        dw  guy0_scene_right_2
+        dw  guy0_scene_right_3
+
+		dw	guy0_scene_left_0
+		dw	guy0_scene_left_1
+        dw  guy0_scene_left_2
+        dw  guy0_scene_left_3
+
+
+
+player_scene_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_right_2:
+	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_right_3:
+	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+
+player_scene_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_left_2:
+	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_left_3:
+	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+
+
+
+player_scene_slash_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+player_scene_slash_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+
+
+
+guy0_scene_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+guy0_scene_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+guy0_scene_right_2:
+	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+guy0_scene_right_3:
+	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+
+guy0_scene_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+guy0_scene_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+guy0_scene_left_2:
+	dw ISO_SPRITES_X_BASE_0 + 16*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+guy0_scene_left_3:
+	dw ISO_SPRITES_X_BASE_0 + 17*16,ISO_SPRITES_Y_BASE_0 + 0
+	db 16,24
+
+

@@ -17,22 +17,14 @@ mem_start:
 
 ;slotvar                 db  0
 GameTickFlag                db  0
-;NumberOfFramesPerLoop       db  0
-
-
-;InterruptTicks              db  0
-;TickCounter                 db  0
-
 
 ControlStatus               db  0	;1s2TRLDU
 GameStatus                  db	0
 SubStatus                   db	0
 
-
 PreviousControlStatus		db	0
 
 GameEngineStarted			db	0
-
 
 ;----------------------
 
@@ -58,7 +50,16 @@ hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
 
+prota						ds ACTOR
 actors						ds ACTOR*10+1	;actors list + end token
 							db #ff	;TODO: remove ,... no hace falta
+
+
+
+current_number_of_actors:	db	0
+TempData					dw	0
+TempData2					dw	0
+new_actor_ptr				dw	0
+
 
 mem_end:

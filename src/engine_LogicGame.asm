@@ -39,29 +39,32 @@ GameInit:
 
 GameNewRoom:
         di
-        ld	a,2
-        ld	[#7700],a
+        ld		a,2
+        ld		[#7700],a
 
         ;load tileset patterns and colors        
-        ld	a,1
-        ld	hl,#0000
+        ld		a,1
+        ld		hl,#0000
         call	SetVdp_Write
-        ld	hl,bitmap_tileset
-        ld	de,#2000
+        ld		hl,bitmap_tileset
+        ld		de,#2000
         call	myldirvm
         
-        ld	a,1
-        ld	hl,#8000
+		ld		a,3
+		ld		[#7700],a
+
+        ld		a,1
+        ld		hl,#8000
         call	SetVdp_Write
-        ld	hl,sprites
-        ld	de,32*128
+        ld		hl,sprites
+        ld		de,32*128
         call	myldirvm
 
-        ld	hl,bitmap_tileset_pal
+        ld		hl,bitmap_tileset_pal
         call	SetPalet
         
-        ld	a,1
-        ld	[#7700],a
+        ld		a,1
+        ld		[#7700],a
 
 	;RAM init stuff
 
@@ -106,13 +109,13 @@ GameNewRoom:
         
         inc	a
         ld	[displaying_page],a
-        ld	a,#FF
-        ld	(actors+(ACTOR*10)+1),a
+        ;ld	a,#FF
+        ;ld	(actors+(ACTOR*10)+1),a
         
-        ld	hl,character0
-        ld	de,actors
-        ld	bc,characters_init_end-character0
-        ldir		
+        ;ld	hl,character0
+        ;ld	de,actors
+        ;ld	bc,characters_init_end-character0
+        ;ldir		
         
         xor	a
         ;a already set
@@ -419,12 +422,14 @@ UpdateAllActors:
 
 
 EngineMoveActor:
+					ld      a, (ix+ACTOR.Id)
+					or		a
+					ret		z
                     ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
                     and     a
-                    ret     z                               ; Can't move
-                    ld      b, 2                            ; 2 iterations: Y and X
-                    push    ix                              ; Save pointer to actor
-.MoveActor2:
+                    jp      z,MoveActor2.update_flag_and_X            ; Can't move
+.common:
+MoveActor2:
                     ld      e, (ix+ACTOR.SpeedYdec)
                     ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
                     ld      l, (ix+ACTOR.Ydec)
@@ -432,13 +437,131 @@ EngineMoveActor:
                     add     hl, de
                     ld      (ix+ACTOR.Ydec), l
                     ld      (ix+ACTOR.Y), h                 ; Update X or Y
+					
+					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
+					jr		nz,1f
+					call	addSpeedXonWorldX
+.update_flag_and_X:					
+					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
+					jr		nz,1f
+					call	fromXWorldToXScreen
+					;if C -> out of viewport
+					;if h >0 -> out of viewport
+					jr		c,.outofviewport
+					ld		a,h
+					or		a
+					jr		nz,.outofviewport
+1:
+					set		7,(ix+ACTOR.VisualStatus)		;visible
+					;calling clipping strategy
+					ld		c,(ix+ACTOR.ClippingStrateyPtr+0)
+					ld		b,(ix+ACTOR.ClippingStrateyPtr+1)
+					push	bc
+					pop		iy
+					jp		(iy)
 
-                    inc     ix
-                    inc     ix                              ; Offset to X related variables
-                    djnz    .MoveActor2
+.outofviewport:
+					res		7,(ix+ACTOR.VisualStatus)		;not visible
+                    ret		
 
-                    pop     ix                              ; Restore pointer to actor
-                    ret
+
+
+
+
+
+addSpeedXonWorldX:
+				ld		l,(ix+ACTOR.XWorlddec)
+				ld		h,(ix+ACTOR.XWorld+0)
+				ld		c,(ix+ACTOR.SpeedXdec)
+				ld		b,(ix+ACTOR.SpeedX)
+				ld		e,b
+	;extend sign
+	;https://wikiti.brandonw.net/index.php?title=Z80_Routines:Math:Signed_Math
+	ld 		a, e
+	rlca		; move sign bit into carry flag
+	sbc 	a, a	; a is now 0 or 11111111, depending on the carry
+	ld 		d, a
+				add		hl,bc
+				ld		a,(ix+ACTOR.XWorld+1)
+				adc		d
+				;result AHL
+				ld		(ix+ACTOR.XWorld+1),a
+				ld		(ix+ACTOR.XWorld+0),h
+				ld		(ix+ACTOR.XWorlddec),l
+				ret
+
+
+
+
+;populates  (ix+ACTOR.X) or (ix+ACTOR.X)
+;based on scroll_current_X & ix+ACTOR/ACTOR.XWorld
+; ix - ACTOR or ACTOR str
+;return
+;       l - prota on screen x
+fromXWorldToXScreen:
+        ld      l,(ix+ACTOR.XWorld+0)
+        ld      h,(ix+ACTOR.XWorld+1)
+        ld      bc,(map_step_counter+1)
+        xor     a
+        sbc     hl,bc
+        ld      (ix+ACTOR.X),l               ;assing prota onscreen X
+        ret
+
+
+
+
+
+
+;---------------------------------------------------------------------------
+;
+; Check room boundaries
+; If an actor exits the room, it is dismissed
+;
+; In:
+;    IX = Pointer to actor
+;---------------------------------------------------------------------------
+ChkActorExitRoom:
+					ld      a, (ix+ACTOR.Id)
+					or		a
+					ret		z
+
+					bit		7,(ix+ACTOR.CollisionCfg)
+					ret		nz
+
+					bit		7,(ix+ACTOR.VisualStatus)
+					ret		nz
+					;so it's not visible
+					ld		hl,(prota+ACTOR.XWorld)
+					ld		d, (ix+ACTOR.XWorld+1)
+					ld		e, (ix+ACTOR.XWorld+0)
+					xor		a
+					sbc		hl,de
+					jr		nc,1f
+
+					;16 bits neg
+					;xor 	a
+					sub 	l
+					ld 		l,a
+					sbc 	a,a
+					sub		h
+					ld 		h,a
+
+1:
+					xor		a
+					ld		de, 128+32			;range			
+					sbc		hl, de
+					jp		nc,DismissActor
+
+					ret					
+
+
+
+
+DismissActor:
+					ret
+
+
+
 
 
 
@@ -547,7 +670,7 @@ lmmm_str_init:
 
 
 
-
+/*
 character0:
 			;	  St   Y     X	M				Sp
 			db 	1,0, 0,88+16, 0,64+8, 1, 0,0, 0,2, 	0, SCENE_CHANGE_COUNTER
@@ -600,3 +723,4 @@ character8:
                         db      0,0,0
 
 characters_init_end:			
+*/

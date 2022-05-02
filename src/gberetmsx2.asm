@@ -626,15 +626,15 @@ bitmap_tileset:
 		incbin	"../resources/tileset_greenberet_256x64.raw"
 bitmap_tileset_pal:
 		incbin	"../resources/dashboard.pal"
-sprites:
-		incbin	"../resources/test_sprites_256x32.raw"
+
         ds  #C000-$
 ;megarom page 2 END
 
 
 ;megarom page 3
         org #8000
-        db  0
+sprites:
+		incbin	"../resources/test_sprites_256x64.raw"
         ds  #C000-$
 ;megarom page 3 END
 

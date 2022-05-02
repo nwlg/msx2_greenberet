@@ -1,3 +1,11 @@
+InitGuy0:
+
+
+			ret
+
+
+
+
 ;ix - actor structure ptr
 LogicGuy0:					
 					ld		a,(ix+ACTOR.Status)
@@ -27,10 +35,13 @@ LogicGuy0:
 					
 .carryon:
 					;jp		UpdateGeneralGuySprite
+					ret
 
 
 
-UpdateGeneralGuySprite:
+
+
+UpdateGuy0Scene:
 					dec		(ix+ACTOR.Counter)
 					ret		nz
 					ld		(ix+ACTOR.Counter),SCENE_CHANGE_COUNTER
