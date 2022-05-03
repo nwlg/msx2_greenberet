@@ -32,13 +32,18 @@ EraseAllActors:
 
 ;C -  Actor ID
 ;B -  Parameter
-;HL - H=X,L=Y 2D location
+;DE - WorldX
+;H  - Y
 ; return
 ;   [new_actor_ptr] - ptr actor str
 AddEnemy:	
 		;search iy on actors for space
 		;free slot is that one which:
 		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
+
+		push		hl
+		push		de
+
 
 		ld		iy,actors
 		ld		de,ACTOR
@@ -59,12 +64,17 @@ AddEnemy:
 		jr		nz,.next_slot		;got back, search another slot
 		;free slot found!
 
+
+		pop		de
+		pop		hl
+
 ; *************************************
 ; Adds Actor in a fixed struc position
 ; *************************************
 ;C -  Actor ID
 ;B -  Parameter
-;HL - H=X,L=Y 2D location
+;DE - WorldX
+;H  - Y
 ;iy - ptr struct
 ; return
 ;   [new_actor_ptr] - ptr actor str
@@ -75,8 +85,9 @@ AddFixedActor:
 
 		ld		[iy + ACTOR.Id],c
 		ld		[iy + ACTOR.Parameter],b
-		ld		[iy + ACTOR.X],h
-		ld		[iy + ACTOR.Y],l
+		ld		[iy + ACTOR.XWorld+0],e
+		ld		[iy + ACTOR.XWorld+1],d
+		ld		[iy + ACTOR.Y],h
 
 		ld		[new_actor_ptr],iy			;save return value
 		;xor		a
@@ -173,7 +184,7 @@ ActorSetupInfoTable:
 	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
 	dw	LogicProta
 	dw	EnemyRegularKill
-	dw	#ffff							;main loop controls that
+	dw	EmptyClippingStrategy
 	dw	#ffff							;main loop controls that
 	dw	UpdatePlayerScene
 	db	#ff								;usable_script_table_index
@@ -183,7 +194,7 @@ ActorSetupInfoTable:
 	db	1, 10, 01100000b, SCENE_GUY0_RIGHT_0
 	dw	LogicGuy0
 	dw	EnemyRegularKill
-	dw	#ffff
+	dw	EmptyClippingStrategy
 	dw	#ffff
 	dw	UpdateGuy0Scene
 	db	#ff								;usable_script_table_index
@@ -255,65 +266,65 @@ SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+17
 
 player_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_right_1:
 	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_right_2:
 	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_right_3:
 	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 
 player_scene_left_0:
 	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_left_1:
 	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_left_2:
 	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_left_3:
 	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 
 
 
 player_scene_slash_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 player_scene_slash_left_0:
 	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 
 
 
 guy0_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 guy0_scene_right_1:
 	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 guy0_scene_right_2:
 	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 guy0_scene_right_3:
 	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 
 guy0_scene_left_0:
 	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 guy0_scene_left_1:
 	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 guy0_scene_left_2:
 	dw ISO_SPRITES_X_BASE_0 + 16*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 guy0_scene_left_3:
 	dw ISO_SPRITES_X_BASE_0 + 17*16,ISO_SPRITES_Y_BASE_0 + 0
-	db 16,24
+	dw 16,24
 
 

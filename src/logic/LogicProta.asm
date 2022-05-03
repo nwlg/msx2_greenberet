@@ -19,6 +19,8 @@ LogicProta:
 		jr.	        .stop
 
 .right
+        
+        ld              (ix+ACTOR.Moving),1
                 ;Set player speed
                 ld              de,PROTA_RIGHT_SPEED
                 call            SetActorSpeedX
@@ -71,6 +73,7 @@ LogicProta:
 */	    
 
 .left:
+                ld              (ix+ACTOR.Moving),1
                 ld              de,PROTA_LEFT_SPEED
                 jp              SetActorSpeedX
 

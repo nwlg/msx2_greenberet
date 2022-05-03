@@ -50,6 +50,9 @@ GameNewRoom:
         ld		de,#2000
         call	myldirvm
         
+        ld		hl,bitmap_tileset_pal
+        call	SetPalet
+
 		ld		a,3
 		ld		[#7700],a
 
@@ -60,8 +63,7 @@ GameNewRoom:
         ld		de,32*128
         call	myldirvm
 
-        ld		hl,bitmap_tileset_pal
-        call	SetPalet
+
         
         ld		a,1
         ld		[#7700],a
@@ -121,9 +123,9 @@ GameNewRoom:
 		ld		iy,prota
 		ld		c,PROTA_ID
 		ld		b,0		;parameter
-		ld		hl,#2020
+		ld		de,#0080
+		ld		h,88+16
 		call	AddFixedActor
-
 
         ei
         jp      nextSubStatus
@@ -338,15 +340,25 @@ flip_drawing_displaying_pages:
 
 
 
-
+;#     #                                      #                     #                                      
+;#     # #####  #####    ##   ##### ######   # #   #      #        # #    ####  #####  ####  #####   ####  
+;#     # #    # #    #  #  #    #   #       #   #  #      #       #   #  #    #   #   #    # #    # #      
+;#     # #    # #    # #    #   #   #####  #     # #      #      #     # #        #   #    # #    #  ####  
+;#     # #####  #    # ######   #   #      ####### #      #      ####### #        #   #    # #####       # 
+;#     # #      #    # #    #   #   #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
+; #####  #      #####  #    #   #   ###### #     # ###### ###### #     #  ####    #    ####  #    #  #### 
 UpdateAllActors:
-		ld		ix,actors
+		ld		ix,prota;actors
 .loop:
 		ld		a,(ix)
 		inc		a
 		ret		z			;#FF? -> end
 		dec		a			
 		jr		z,.next		;#00 -> not in use
+
+		;;;;;common tasks
+		inc     (ix+ACTOR.ANIM_CNT)
+
 
 		ld		hl,.backFromLogicUpdate
 		push	hl
@@ -379,14 +391,20 @@ UpdateAllActors:
 
 
 
-
+;#######                               #     #                         #                               
+;#       #    #  ####  # #    # ###### ##   ##  ####  #    # ######   # #    ####  #####  ####  #####  
+;#       ##   # #    # # ##   # #      # # # # #    # #    # #       #   #  #    #   #   #    # #    # 
+;#####   # #  # #      # # #  # #####  #  #  # #    # #    # #####  #     # #        #   #    # #    # 
+;#       #  # # #  ### # #  # # #      #     # #    # #    # #      ####### #        #   #    # #####  
+;#       #   ## #    # # #   ## #      #     # #    #  #  #  #      #     # #    #   #   #    # #   #  
+;####### #    #  ####  # #    # ###### #     #  ####    ##   ###### #     #  ####    #    ####  #    #
 EngineMoveActor:
 					ld      a, (ix+ACTOR.Id)
 					or		a
 					ret		z
                     ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
                     and     a
-                    jp      z,MoveActor2.update_flag_and_X            ; Can't move
+                    jp      z,MoveActor2.update_flag_and_X  ; Can't move
 .common:
 MoveActor2:
                     ld      e, (ix+ACTOR.SpeedYdec)
@@ -397,30 +415,30 @@ MoveActor2:
                     ld      (ix+ACTOR.Ydec), l
                     ld      (ix+ACTOR.Y), h                 ; Update X or Y
 					
-					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
-					jr		nz,1f
+					;bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
+					;jr		nz,1f
 					call	addSpeedXonWorldX
 .update_flag_and_X:					
-					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
-					jr		nz,1f
+;					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
+;					jr		nz,1f
 					call	fromXWorldToXScreen
 					;if C -> out of viewport
 					;if h >0 -> out of viewport
-					jr		c,.outofviewport
-					ld		a,h
-					or		a
-					jr		nz,.outofviewport
-1:
-					set		7,(ix+ACTOR.VisualStatus)		;visible
+;					jr		c,.outofviewport
+;					ld		a,h
+;					or		a
+;					jr		nz,.outofviewport
+;1:
+;					set		7,(ix+ACTOR.VisualStatus)		;visible
 					;calling clipping strategy
-					ld		c,(ix+ACTOR.ClippingStrateyPtr+0)
-					ld		b,(ix+ACTOR.ClippingStrateyPtr+1)
-					push	bc
-					pop		iy
-					jp		(iy)
+;					ld		c,(ix+ACTOR.ClippingStrateyPtr+0)
+;					ld		b,(ix+ACTOR.ClippingStrateyPtr+1)
+;					push	bc
+;					pop		iy
+;					jp		(iy)
 
-.outofviewport:
-					res		7,(ix+ACTOR.VisualStatus)		;not visible
+;.outofviewport:
+;					res		7,(ix+ACTOR.VisualStatus)		;not visible
                     ret		
 
 
@@ -525,6 +543,13 @@ DismissActor:
 
 
 
+;######                           #                               #######         #####                                     
+;#     #   ##   # #    # #####   # #    ####  #####  ####  #####  #     # #    # #     #  ####  #####  ###### ###### #    # 
+;#     #  #  #  # ##   #   #    #   #  #    #   #   #    # #    # #     # ##   # #       #    # #    # #      #      ##   # 
+;######  #    # # # #  #   #   #     # #        #   #    # #    # #     # # #  #  #####  #      #    # #####  #####  # #  # 
+;#       ###### # #  # #   #   ####### #        #   #    # #####  #     # #  # #       # #      #####  #      #      #  # # 
+;#       #    # # #   ##   #   #     # #    #   #   #    # #   #  #     # #   ## #     # #    # #   #  #      #      #   ## 
+;#       #    # # #    #   #   #     #  ####    #    ####  #    # ####### #    #  #####   ####  #    # ###### ###### #    #
 
 ;ix - actor structure ptr
 PaintActorOnScreen:
@@ -564,16 +589,7 @@ PaintActorOnScreen:
 					ld		[iy-1-16],a				
 					ld		[iy+0-32],a
 					ld		[iy+1-32],a
-					ld		[iy-1-32],a
-/*
-					ld		[iy+0+32],a
-					ld		[iy+1+32],a
-					ld		[iy-1+32],a
-					ld		[iy+0-32],a
-					ld		[iy+1-32],a
-					ld		[iy-1-32],a
-*/					
-					
+					ld		[iy-1-32],a				
 					
 					;;;;
 
@@ -581,14 +597,27 @@ PaintActorOnScreen:
 
 
 					ld		a,(ix+ACTOR.SpriteId)
-					;src y is always set
-
 					;src x
-					;a=0 to 15, a * 16 <256
-[4]					rlca			;x16
+					;src y 
+					ld		iyh,0
+					ld		iyl,a
+					add		iy,iy				;x2
+					ld		de,scenes_table
+					add		iy,de				;hl ptr to srcx/srcy,w/h table
+					
+					ld		l,(iy+0)			;
+					ld		h,(iy+1)
+					ld		de,lmmm_str+0
+					ld		bc,4
+					ldir						;79t/14s
+					;hl ready to read w/h
+					
+					;width /  height
+					ld		de,lmmm_str+8		;width start
+					ld		bc,4
+					ldir
+
 					ld		h,0
-					ld		l,a
-					ld		(lmmm_str+0),hl
 					;dst x
 					ld		a,(ix+ACTOR.X)
 					sub		8
@@ -606,6 +635,9 @@ PaintActorOnScreen:
 
 
 
+
+EmptyClippingStrategy:
+					ret
 
 
 
