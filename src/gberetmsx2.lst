@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.02 - 17:31:59]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.03 - 07:12:12]
 
 gberetmsx2.asm
 Errors: 0
@@ -149,52 +149,51 @@ Errors: 0
       45.  00:4000  (00:000F)           ACTOR.Life: equ 0000000Fh
       46.  00:4000  (00:0010)           ACTOR.ControlFlags: equ 00000010h
       47.  00:4000  (00:0011)           ACTOR.SpriteId: equ 00000011h
-      48.  00:4000  (00:0012)           ACTOR.update_logic_ptr: equ 00000012h
+      48.  00:4000  (00:0012)           ACTOR.LogicUpdatePtr: equ 00000012h
       49.  00:4000  (00:0014)           ACTOR.kill_logic_ptr: equ 00000014h
       50.  00:4000  (00:0016)           ACTOR.shot_collision_ptr: equ 00000016h
       51.  00:4000  (00:0018)           ACTOR.shape_info_ptr: equ 00000018h
-      52.  00:4000  (00:001A)           ACTOR.update_scenes_ptr: equ 0000001Ah
+      52.  00:4000  (00:001A)           ACTOR.UpdateScenesPtr: equ 0000001Ah
       53.  00:4000  (00:001C)           ACTOR.usable_script_table_index: equ 0000001Ch
       54.  00:4000  (00:001D)           ACTOR.backgroundCollisionListPtr: equ 0000001Dh
       55.  00:4000  (00:001F)           ACTOR.Counter: equ 0000001Fh
-      56.  00:4000  (00:0020)           ACTOR.LogicUpdatePtr: equ 00000020h
-      57.  00:4000  (00:0022)           ACTOR.ClippingStrateyPtr: equ 00000022h
-      58.  00:4000  (00:0024)           ACTOR.ANIM_CNT: equ 00000024h
-      59.  00:4000  (00:0025)           ACTOR.CollisionCfg: equ 00000025h
-      60.  00:4000  (00:0026)           ACTOR.Parameter: equ 00000026h
-      61.  00:4000  (00:0027)           ACTOR.enemy_direction: equ 00000027h
-      62.  00:4000  (00:0028)           ACTOR.firstSpriteId: equ 00000028h
-      63.  00:4000  (00:0029)           ACTOR: equ 00000029h
-      64.  00:4000  (00:C000)           mem_start: equ 0000C000h
-      65.  00:4000  (00:C000)           GameTickFlag: equ 0000C000h
-      66.  00:4000  (00:C001)           ControlStatus: equ 0000C001h
-      67.  00:4000  (00:C002)           GameStatus: equ 0000C002h
-      68.  00:4000  (00:C003)           SubStatus: equ 0000C003h
-      69.  00:4000  (00:C004)           PreviousControlStatus: equ 0000C004h
-      70.  00:4000  (00:C005)           GameEngineStarted: equ 0000C005h
-      71.  00:4000  (00:C006)           vblank_flag: equ 0000C006h
-      72.  00:4000  (00:C007)           ticks: equ 0000C007h
-      73.  00:4000  (00:C008)           topleft_map_pivote: equ 0000C008h
-      74.  00:4000  (00:C00A)           map_step_counter: equ 0000C00Ah
-      75.  00:4000  (00:C00D)           current_offset: equ 0000C00Dh
-      76.  00:4000  (00:C00E)           drawing_page: equ 0000C00Eh
-      77.  00:4000  (00:C00F)           displaying_page: equ 0000C00Fh
-      78.  00:4000  (00:C010)           last_offset_buffer_0: equ 0000C010h
-      79.  00:4000  (00:C011)           last_offset_buffer_1: equ 0000C011h
-      80.  00:4000  (00:C012)           framePainted: equ 0000C012h
-      81.  00:4000  (00:C013)           current_cache_ptr: equ 0000C013h
-      82.  00:4000  (00:C015)           cache0: equ 0000C015h
-      83.  00:4000  (00:C205)           cache1: equ 0000C205h
-      84.  00:4000  (00:C3F5)           hmmm_str: equ 0000C3F5h
-      85.  00:4000  (00:C404)           hmmm_small_str: equ 0000C404h
-      86.  00:4000  (00:C413)           lmmm_str: equ 0000C413h
-      87.  00:4000  (00:C422)           prota: equ 0000C422h
-      88.  00:4000  (00:C44B)           actors: equ 0000C44Bh
-      89.  00:4000  (00:C5E7)           current_number_of_actors: equ 0000C5E7h
-      90.  00:4000  (00:C5E8)           TempData: equ 0000C5E8h
-      91.  00:4000  (00:C5EA)           TempData2: equ 0000C5EAh
-      92.  00:4000  (00:C5EC)           new_actor_ptr: equ 0000C5ECh
-      93.  00:4000  (00:C5EE)           mem_end: equ 0000C5EEh
+      56.  00:4000  (00:0020)           ACTOR.ClippingStrateyPtr: equ 00000020h
+      57.  00:4000  (00:0022)           ACTOR.ANIM_CNT: equ 00000022h
+      58.  00:4000  (00:0023)           ACTOR.CollisionCfg: equ 00000023h
+      59.  00:4000  (00:0024)           ACTOR.Parameter: equ 00000024h
+      60.  00:4000  (00:0025)           ACTOR.enemy_direction: equ 00000025h
+      61.  00:4000  (00:0026)           ACTOR.firstSpriteId: equ 00000026h
+      62.  00:4000  (00:0027)           ACTOR: equ 00000027h
+      63.  00:4000  (00:C000)           mem_start: equ 0000C000h
+      64.  00:4000  (00:C000)           GameTickFlag: equ 0000C000h
+      65.  00:4000  (00:C001)           ControlStatus: equ 0000C001h
+      66.  00:4000  (00:C002)           GameStatus: equ 0000C002h
+      67.  00:4000  (00:C003)           SubStatus: equ 0000C003h
+      68.  00:4000  (00:C004)           PreviousControlStatus: equ 0000C004h
+      69.  00:4000  (00:C005)           GameEngineStarted: equ 0000C005h
+      70.  00:4000  (00:C006)           vblank_flag: equ 0000C006h
+      71.  00:4000  (00:C007)           ticks: equ 0000C007h
+      72.  00:4000  (00:C008)           topleft_map_pivote: equ 0000C008h
+      73.  00:4000  (00:C00A)           map_step_counter: equ 0000C00Ah
+      74.  00:4000  (00:C00D)           current_offset: equ 0000C00Dh
+      75.  00:4000  (00:C00E)           drawing_page: equ 0000C00Eh
+      76.  00:4000  (00:C00F)           displaying_page: equ 0000C00Fh
+      77.  00:4000  (00:C010)           last_offset_buffer_0: equ 0000C010h
+      78.  00:4000  (00:C011)           last_offset_buffer_1: equ 0000C011h
+      79.  00:4000  (00:C012)           framePainted: equ 0000C012h
+      80.  00:4000  (00:C013)           current_cache_ptr: equ 0000C013h
+      81.  00:4000  (00:C015)           cache0: equ 0000C015h
+      82.  00:4000  (00:C205)           cache1: equ 0000C205h
+      83.  00:4000  (00:C3F5)           hmmm_str: equ 0000C3F5h
+      84.  00:4000  (00:C404)           hmmm_small_str: equ 0000C404h
+      85.  00:4000  (00:C413)           lmmm_str: equ 0000C413h
+      86.  00:4000  (00:C422)           prota: equ 0000C422h
+      87.  00:4000  (00:C449)           actors: equ 0000C449h
+      88.  00:4000  (00:C5D1)           current_number_of_actors: equ 0000C5D1h
+      89.  00:4000  (00:C5D2)           TempData: equ 0000C5D2h
+      90.  00:4000  (00:C5D4)           TempData2: equ 0000C5D4h
+      91.  00:4000  (00:C5D6)           new_actor_ptr: equ 0000C5D6h
+      92.  00:4000  (00:C5D8)           mem_end: equ 0000C5D8h
        7   00:4000                      
        8   00:4000                      
        9   00:4000                          	org	#4000
@@ -508,7 +507,7 @@ Errors: 0
      310   00:4170  32 FF 77          >   ld (#77FF), A
      311   00:4173  21 06 80                    ld      hl,memory_initial_values
      312   00:4176  11 00 C0                    ld      de,mem_start
-     313   00:4179  01 EE 05                    ld      bc,mem_end - mem_start
+     313   00:4179  01 D8 05                    ld      bc,mem_end - mem_start
      314   00:417C  ED B0                       ldir    
      315   00:417E                      		SetASCII16Bank2 1
      315   00:417E                    > 
@@ -1029,8 +1028,8 @@ Errors: 0
       26:  00:439A  CB 44                       dw      LogicMenu
       27:  00:439C  CE 44                       dw      LogicStartChapter
       28:  00:439E  D1 44                       dw      LogicGame
-      29:  00:43A0  EA 47               		dw		LogicBeforeGameOver
-      30:  00:43A2  ED 47                       dw      LogicGameOver
+      29:  00:43A0  C7 47               		dw		LogicBeforeGameOver
+      30:  00:43A2  CA 47                       dw      LogicGameOver
       31:  00:43A4                      
       32:  00:43A4                      
       33:  00:43A4                      
@@ -1440,7 +1439,7 @@ Errors: 0
      431:  00:4486                      ;
      432:  00:4486                      ;----------------------------------------------------------------------------
      433:  00:4486                      Anim2FramesActor:                                           ; ...
-     434:  00:4486  DD 7E 24                                ld      a, (ix+ACTOR.ANIM_CNT)
+     434:  00:4486  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
      435:  00:4489  A0                                      and     b
      436:  00:448A  C0                                      ret     nz                              ; Do not animate in this iteration
      437:  00:448B                      
@@ -1476,7 +1475,7 @@ Errors: 0
      467:  00:4494                      ;
      468:  00:4494                      ;----------------------------------------------------------------------------
      469:  00:4494                      Anim4FramesActor:                                           ; ...
-     470:  00:4494  DD 7E 24                                ld      a, (ix+ACTOR.ANIM_CNT)
+     470:  00:4494  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
      471:  00:4497  A0                                      and     b
      472:  00:4498  C0                                      ret     nz                              ; Do not animate in this iteration
      473:  00:4499                      
@@ -1501,7 +1500,7 @@ Errors: 0
      492:  00:44A9                      ;
      493:  00:44A9                      ;----------------------------------------------------------------------------
      494:  00:44A9                      AnimNFramesActor:                                           ; ...
-     495:  00:44A9  DD 7E 24                                ld      a, (ix+ACTOR.ANIM_CNT)
+     495:  00:44A9  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
      496:  00:44AC  A0                                      and     b
      497:  00:44AD  C0                                      ret     nz                              ; Do not animate in this iteration
      498:  00:44AE                      
@@ -1519,9 +1518,9 @@ Errors: 0
      510:  00:44BC                      
      511:  00:44BC                      ; This is for 4 directions, 4 frames per direction actors
      512:  00:44BC                      SetFirstSpriteByDirection:
-     513:  00:44BC  DD 7E 27            					ld		a,(ix+ACTOR.enemy_direction)
+     513:  00:44BC  DD 7E 25            					ld		a,(ix+ACTOR.enemy_direction)
      514:  00:44BF  07 07               [2]					rlca
-     515:  00:44C1  DD 86 28            					add		(ix+ACTOR.firstSpriteId)
+     515:  00:44C1  DD 86 26            					add		(ix+ACTOR.firstSpriteId)
      516:  00:44C4  DD 77 11            					ld		(ix+ACTOR.SpriteId),a
      517:  00:44C7  C9                  					ret
        3.  00:44C8                          include     "engine_LogicOpening.asm"
@@ -1578,8 +1577,8 @@ Errors: 0
       13:  00:44D5                      
       14:  00:44D5  DD 44                       dw      GameInit
       15:  00:44D7  EF 44                       dw      GameNewRoom
-      16:  00:44D9  8A 45                       dw      GameMain
-      17:  00:44DB  08 46                       dw      GameNextStage
+      16:  00:44D9  98 45                       dw      GameMain
+      17:  00:44DB  DA 45                       dw      GameNextStage
       18:  00:44DD                      
       19:  00:44DD                      
       20:  00:44DD                      
@@ -1594,7 +1593,7 @@ Errors: 0
       29:  00:44E3                      
       30:  00:44E3                      
       31:  00:44E3                              ;Clean VRAM
-      32:  00:44E3  21 CA 47                    ld	hl,hmmv_clean_all		
+      32:  00:44E3  21 A7 47                    ld	hl,hmmv_clean_all		
       33:  00:44E6  CD 3F 43                    call	DoCopy_plain_short
       34:  00:44E9  CD D8 42                    call	WaitCopyToFinish
       35:  00:44EC                      
@@ -1611,7 +1610,7 @@ Errors: 0
       46:  00:44F5  3E 01                       ld		a,1
       47:  00:44F7  21 00 00                    ld		hl,#0000
       48:  00:44FA  CD 63 42                    call	SetVdp_Write
-      49:  00:44FD  21 F4 85                    ld		hl,bitmap_tileset
+      49:  00:44FD  21 DE 85                    ld		hl,bitmap_tileset
       50:  00:4500  11 00 20                    ld		de,#2000
       51:  00:4503  CD 7F 42                    call	myldirvm
       52:  00:4506                              
@@ -1625,7 +1624,7 @@ Errors: 0
       60:  00:4516  11 00 10                    ld		de,32*128
       61:  00:4519  CD 7F 42                    call	myldirvm
       62:  00:451C                      
-      63:  00:451C  21 F4 A5                    ld		hl,bitmap_tileset_pal
+      63:  00:451C  21 DE A5                    ld		hl,bitmap_tileset_pal
       64:  00:451F  CD 8C 42                    call	SetPalet
       65:  00:4522                              
       66:  00:4522  3E 01                       ld		a,1
@@ -1635,20 +1634,20 @@ Errors: 0
       70:  00:4527                      
       71:  00:4527                              ;screen 26x14, caches CACHE_COLUMNS x CACHE_ROWS
       72:  00:4527                              ; init caches to #ff (cache failure)
-      73:  00:4527  CD 55 46                    call	reset_cache_0
-      74:  00:452A  CD 69 46                    call	reset_cache_1
+      73:  00:4527  CD 27 46                    call	reset_cache_0
+      74:  00:452A  CD 3B 46                    call	reset_cache_1
       75:  00:452D                              
       76:  00:452D                              ;init copy structures
-      77:  00:452D  21 D5 47                    ld	hl,hmmm_str_init
+      77:  00:452D  21 B2 47                    ld	hl,hmmm_str_init
       78:  00:4530  11 FD C3                    ld	de,hmmm_str+8
       79:  00:4533  01 07 00                    ld	bc,7		
       80:  00:4536  ED B0                       ldir
-      81:  00:4538  21 DC 47                    ld	hl,hmmm_small_str_init
+      81:  00:4538  21 B9 47                    ld	hl,hmmm_small_str_init
       82:  00:453B  11 0C C4                    ld	de,hmmm_small_str+8
       83:  00:453E  01 07 00                    ld	bc,7		
       84:  00:4541  ED B0                       ldir
       85:  00:4543                      
-      86:  00:4543  21 E3 47                    ld	hl,lmmm_str_init
+      86:  00:4543  21 C0 47                    ld	hl,lmmm_str_init
       87:  00:4546  11 1B C4                    ld	de,lmmm_str+8
       88:  00:4549  01 07 00                    ld	bc,7		
       89:  00:454C  ED B0                       ldir		
@@ -1658,7 +1657,7 @@ Errors: 0
       93:  00:4554                              
       94:  00:4554                              
       95:  00:4554                              ;init vars
-      96:  00:4554  21 64 49                    ld	hl,map
+      96:  00:4554  21 A2 49                    ld	hl,map
       97:  00:4557  22 08 C0                    ld	[topleft_map_pivote],hl
       98:  00:455A  21 00 00                    ld	hl,0
       99:  00:455D  22 0A C0                    ld	[map_step_counter],hl
@@ -1674,1062 +1673,1095 @@ Errors: 0
      109:  00:4579                              
      110:  00:4579  3C                          inc	a
      111:  00:457A  32 0F C0                    ld	[displaying_page],a
-     112:  00:457D                              ;ld	a,#FF
-     113:  00:457D                              ;ld	(actors+(ACTOR*10)+1),a
-     114:  00:457D                              
-     115:  00:457D                              ;ld	hl,character0
-     116:  00:457D                              ;ld	de,actors
-     117:  00:457D                              ;ld	bc,characters_init_end-character0
-     118:  00:457D                              ;ldir		
-     119:  00:457D                              
-     120:  00:457D  AF                          xor	a
-     121:  00:457E                              ;a already set
-     122:  00:457E  CD 7D 43                    call	setpage
-     123:  00:4581                      
-     124:  00:4581  3E 01                       ld      a,1
-     125:  00:4583  32 05 C0                    ld      [GameEngineStarted],a
-     126:  00:4586  FB                          ei
-     127:  00:4587  C3 55 44                    jp      nextSubStatus
-     128:  00:458A                      
-     129:  00:458A                      
-     130:  00:458A                      
-     131:  00:458A                      
-     132:  00:458A                      
-     133:  00:458A                      
-     134:  00:458A                      
-     135:  00:458A                      
-     136:  00:458A                      
-     137:  00:458A                      GameMain:
-     138:  00:458A  F3                  		di
-     139:  00:458B  AF                  		xor 	a
-     140:  00:458C  FB                  		ei
-     141:  00:458D  32 06 C0            		ld 		(vblank_flag),a
-     142:  00:4590                      
-     143:  00:4590                      .loop:
-     144:  00:4590  3A 06 C0            		ld 		a,(vblank_flag)
-     145:  00:4593  B7                  		or		a
-     146:  00:4594  28 FA               		jr 		z, .loop
-     147:  00:4596                      
-     148:  00:4596  AF                  		xor 	a
-     149:  00:4597  32 06 C0            		ld 		(vblank_flag),a
-     150:  00:459A                      
-     151:  00:459A  3A 07 C0            		ld		a,[ticks]
-     152:  00:459D  FE 03               		cp		NUMBER_OF_TICKS_PER_FRAME
-     153:  00:459F  38 EF               		jr 		c, .loop
-     154:  00:45A1                      
-     155:  00:45A1  AF                  		xor 	a
-     156:  00:45A2  32 06 C0            		ld 		(vblank_flag),a
-     157:  00:45A5  32 07 C0            		ld 		(ticks),a
-     158:  00:45A8                      	
-     159:  00:45A8                      	
-     160:  00:45A8  3A 01 C0            		ld              a,[ControlStatus]       ;1s2TRLDU
-     161:  00:45AB  01 0E 00            		ld		bc,14
-     162:  00:45AE  CB 5F               		bit             3,a                     ;R?
-     163:  00:45B0  20 02               		jr		nz,.right
-     164:  00:45B2  18 30               		jr.		1f
-     165:  00:45B4                      
-     166:  00:45B4                      .right
-     167:  00:45B4                      	
-     168:  00:45B4  2A 0A C0            		ld		hl,[map_step_counter+0] ;takes [map_step_counter+0] and [map_step_counter+1] (fractional and lower integer byte)
-     169:  00:45B7  11 80 02            		ld		de,SCROLL_SPEED
-     170:  00:45BA  19                  		add		hl,de
-     171:  00:45BB  22 0A C0            		ld		[map_step_counter+0],hl
-     172:  00:45BE  3A 0C C0            		ld		a,[map_step_counter+2]	;higher integer byte
-     173:  00:45C1  CE 00               		adc		0						;add carry from previous add hl,de
-     174:  00:45C3  32 0C C0            		ld		[map_step_counter+2],a
-     175:  00:45C6                      		
-     176:  00:45C6  2A 0B C0            		ld		hl,[map_step_counter+1] 	;integer bit
-     177:  00:45C9                      		;/8
-     178:  00:45C9                      		  ; T-Cycles: 44
-     179:  00:45C9                      		  ; Bytes: 11
-     180:  00:45C9                      		  ; Trashed: A
-     181:  00:45C9  7D                  		  LD A, L
-     182:  00:45CA  CB 3C               		  SRL H
-     183:  00:45CC  1F                  		  RRA
-     184:  00:45CD  CB 3C               		  SRL H
-     185:  00:45CF  1F                  		  RRA
-     186:  00:45D0  CB 3C               		  SRL H
-     187:  00:45D2  1F                  		  RRA
-     188:  00:45D3  6F                  		  LD L, A
-     189:  00:45D4                      	
-     190:  00:45D4                      		;hl*2
-     191:  00:45D4  29                  		add		hl,hl	
-     192:  00:45D5  E5                  		push	hl
-     193:  00:45D6                      		;hl*4
-     194:  00:45D6  29                  		add		hl,hl
-     195:  00:45D7  E5                  		push	hl
-     196:  00:45D8                      		;hl*8
-     197:  00:45D8  29                  		add		hl,hl		;8
-     198:  00:45D9  D1                  		pop		de			;
-     199:  00:45DA  19                  		add		hl,de		;+*4
-     200:  00:45DB  D1                  		pop		de			;
-     201:  00:45DC  19                  		add		hl,de		;+*2
-     202:  00:45DD                      	
-     203:  00:45DD  11 64 49            		ld		de,map
-     204:  00:45E0  19                  		add		hl,de
-     205:  00:45E1  22 08 C0            		ld		[topleft_map_pivote],hl
-     206:  00:45E4                      
-     207:  00:45E4                      /*x*14 = x*8 + x*4 + x*2 
-     208:  00:45E4                    ~ 	    8      4     2
-     209:  00:45E4                    ~ 	    16     8     4 = 28
-     210:  00:45E4                    ~ 	    24    12     6 = 42  
-     211:  00:45E4                    ~ */	    
-     212:  00:45E4                      
-     213:  00:45E4                      
-     214:  00:45E4                      
-     215:  00:45E4                      .skipavancepivote:
-     216:  00:45E4                      	
-     217:  00:45E4                      1:
-     218:  00:45E4                      
-     219:  00:45E4                      		;select cache
-     220:  00:45E4  3A 0E C0            		ld	a,[drawing_page]
-     221:  00:45E7  B7                  		or	a
-     222:  00:45E8  20 05               		jr	nz,.page1
-     223:  00:45EA                      ;page0
-     224:  00:45EA  11 15 C0            		ld	de,cache0	
-     225:  00:45ED  18 03               		jr.	.cont0
-     226:  00:45EF                      .page1:
-     227:  00:45EF  11 05 C2            		ld	de,cache1
-     228:  00:45F2                      		
-     229:  00:45F2                      .cont0:
-     230:  00:45F2  ED 53 13 C0         		ld	[current_cache_ptr],de
-     231:  00:45F6                      		
-     232:  00:45F6  CD 09 46            		call	paint_offset_0
-     233:  00:45F9  CD 95 46            		call	UpdateAllActors
-     234:  00:45FC                      
-     235:  00:45FC  CD D8 42            		call	WaitCopyToFinish
-     236:  00:45FF  CD 87 46            		call	flip_drawing_displaying_pages
-     237:  00:4602  3E 01               		ld	a,1
-     238:  00:4604  32 12 C0            		ld	(framePainted),a
-     239:  00:4607  C9                                  ret
-     240:  00:4608                      
-     241:  00:4608                      
-     242:  00:4608                      
-     243:  00:4608                      
-     244:  00:4608                      
-     245:  00:4608                      
-     246:  00:4608                      
-     247:  00:4608                      GameNextStage:
-     248:  00:4608                      
-     249:  00:4608  C9                                  ret
-     250:  00:4609                      
-     251:  00:4609                      
-     252:  00:4609                      
-     253:  00:4609                      
-     254:  00:4609                      
-     255:  00:4609                      
-     256:  00:4609                      
-     257:  00:4609                      
-     258:  00:4609                      
-     259:  00:4609                      
-     260:  00:4609                      
-     261:  00:4609                      
-     262:  00:4609                      
-     263:  00:4609                      
-     264:  00:4609                      
-     265:  00:4609                      
-     266:  00:4609                      
-     267:  00:4609                      ;de - cache0 or cache1 ptr
-     268:  00:4609                      paint_offset_0: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
-     269:  00:4609  2A 08 C0            		ld		hl,[topleft_map_pivote]
-     270:  00:460C                      		;de		cache0 or cache1
-     271:  00:460C                      		
-     272:  00:460C                      		
-     273:  00:460C                      		;be aware Map is TRANSPOSED!
-     274:  00:460C                      		;init X loop
-     275:  00:460C  DD 21 08 00         		ld		ix,0+8										;+8;;;;;;;;;;;
-     276:  00:4610  06 1E               		ld		b,CACHE_COLUMNS-1			;x counter
-     277:  00:4612                      .loopX:
-     278:  00:4612  C5                  		push	bc						;save y counter			;(1)
-     279:  00:4613                      
-     280:  00:4613  DD 22 F9 C3         		ld		[hmmm_str+4],ix			;dst x is set for all y inner loop
-     281:  00:4617                      		;init Y loop
-     282:  00:4617  FD 21 10 00         		ld		iy,0+8+8
-     283:  00:461B  06 0E               		ld		b,CACHE_ROWS-2					;y counter				
-     284:  00:461D                      .loopY:
-     285:  00:461D  C5                  		push	bc							
-     286:  00:461E                      		
-     287:  00:461E  D5                  		push	de
-     288:  00:461F  E5                  		push	hl
-     289:  00:4620                      		
-     290:  00:4620                      		
-     291:  00:4620  1A                  		ld		a,[de]
-     292:  00:4621  BE                  		cp		[hl]				;cache hit?
-     293:  00:4622  28 1A               		jr.		z,.cache_hit		;true-> don't draw, don't update cache
-     294:  00:4624                      		;no cache hit
-     295:  00:4624  7E                  		ld		a,[hl]
-     296:  00:4625  12                  		ld		[de],a				;update cache
-     297:  00:4626                      		;draw 
-     298:  00:4626                      		;a contains tile Id
-     299:  00:4626  CD 7D 46            		call	getTileSrc			;hl ptr to tile srcx srcy location on VRAM
-     300:  00:4629  11 F5 C3            		ld		de,hmmm_str
-     301:  00:462C                      [4]		ldi								;srcx, srcy copied
-     301:  00:462C  ED A0 ED A0 ED A0 ED A0 
-     302:  00:4634                      
-     303:  00:4634                      		;ld		[hmmm_str+4],ix			;dst x
-     304:  00:4634  FD 22 FB C3         		ld		[hmmm_str+6],iy			;dst y 
-     305:  00:4638                      		
-     306:  00:4638  21 F5 C3            		ld		hl,hmmm_str
-     307:  00:463B  CD F1 42            		call	DoCopy
-     308:  00:463E                      
-     309:  00:463E                      
-     310:  00:463E                      
-     311:  00:463E                      .cache_hit:		
-     312:  00:463E                      ;next
-     313:  00:463E  11 08 00            		ld		de,8
-     314:  00:4641  FD 19               		add		iy,de
-     315:  00:4643                      
-     316:  00:4643  E1                  		pop		hl															;(3)
-     317:  00:4644  D1                  		pop		de
-     318:  00:4645                      
-     319:  00:4645  23                  		inc		hl						;next y in map (it's transposed)
-     320:  00:4646  13                  		inc		de						;next y in cache (it's transposed)
-     321:  00:4647                      		
-     322:  00:4647  C1                  		pop		bc						;b counter from 15 to 1 (15 times)  ;(2)
-     323:  00:4648  10 D3               		djnz	.loopY
-     324:  00:464A                      				
-     325:  00:464A  13                  		inc		de						;de finished with 15 but cache is x16 per column
-     326:  00:464B  13                  		inc		de						;advance 2 to start new column
-     327:  00:464C                      		
-     328:  00:464C  01 08 00            		ld		bc,8
-     329:  00:464F  DD 09               		add		ix,bc				
-     330:  00:4651                      
-     331:  00:4651  C1                  		pop		bc																
-     332:  00:4652  10 BE               		djnz	.loopX
-     333:  00:4654  C9                  		ret		
-     334:  00:4655                      
-     335:  00:4655                      
-     336:  00:4655                      
-     337:  00:4655                      
-     338:  00:4655                      reset_cache_0:
-     339:  00:4655  21 15 C0            		ld		hl,cache0
-     340:  00:4658  11 16 C0            		ld		de,cache0+1
-     341:  00:465B  36 FF               		ld		(hl),#ff
-     342:  00:465D  01 EF 01            		ld		bc,CACHE_ROWS*CACHE_COLUMNS-1
-     343:  00:4660  ED B0               		ldir
-     344:  00:4662  3A 0D C0            		ld		a,[current_offset]
-     345:  00:4665  32 10 C0            		ld		[last_offset_buffer_0],a
-     346:  00:4668  C9                  		ret
-     347:  00:4669                      
-     348:  00:4669                      
-     349:  00:4669                      reset_cache_1:
-     350:  00:4669  21 05 C2            		ld		hl,cache1
-     351:  00:466C  11 06 C2            		ld		de,cache1+1
-     352:  00:466F  36 FF               		ld		(hl),#ff
-     353:  00:4671  01 EF 01            		ld		bc,CACHE_ROWS*CACHE_COLUMNS-1
-     354:  00:4674  ED B0               		ldir
-     355:  00:4676  3A 0D C0            		ld		a,[current_offset]
-     356:  00:4679  32 11 C0            		ld		[last_offset_buffer_1],a
-     357:  00:467C  C9                  		ret
-     358:  00:467D                      
-     359:  00:467D                      
-     360:  00:467D                      
-     361:  00:467D                      
-     362:  00:467D                      
-     363:  00:467D                      ;a - super tile id
-     364:  00:467D                      ; return 
-     365:  00:467D                      ;	hl - ready pointing at the next four bytes with x and y source values 
-     366:  00:467D                      ; modifies af,hl,de
-     367:  00:467D                      getTileSrc:
-     368:  00:467D  26 00               		ld		h,0
-     369:  00:467F  6F                  		ld		l,a
-     370:  00:4680  29                  		add		hl,hl		;x2
-     371:  00:4681  29                  		add		hl,hl		;x4
-     372:  00:4682  11 64 57            		ld		de,tiles2copycoordsTable	
-     373:  00:4685  19                  		add		hl,de
-     374:  00:4686  C9                  		ret
-     375:  00:4687                      
-     376:  00:4687                      
-     377:  00:4687                      
-     378:  00:4687                      flip_drawing_displaying_pages:
-     379:  00:4687  3A 0E C0            	 ld	  	a,[drawing_page]
-     380:  00:468A  32 0F C0            	 ld		[displaying_page],a
-     381:  00:468D  5F                  	 ld		e,a
-     382:  00:468E  3C                  	 inc  	a
-     383:  00:468F  E6 01               	 and  	#01
-     384:  00:4691  32 0E C0            	 ld		[drawing_page],a
-     385:  00:4694                           ;;call	setpage
-     386:  00:4694  C9                  	 ret
-     387:  00:4695                      
-     388:  00:4695                      
-     389:  00:4695                      
-     390:  00:4695                      
-     391:  00:4695                      
-     392:  00:4695                      
-     393:  00:4695                      
-     394:  00:4695                      UpdateAllActors:
-     395:  00:4695  DD 21 4B C4         		ld		ix,actors
-     396:  00:4699                      .loop:
-     397:  00:4699  DD 7E 00            		ld		a,(ix)
-     398:  00:469C  3C                  		inc		a
-     399:  00:469D  C8                  		ret		z			;#FF? -> end
-     400:  00:469E  3D                  		dec		a			
-     401:  00:469F  28 11               		jr		z,.next		;#00 -> not in use
-     402:  00:46A1                      
-     403:  00:46A1  21 AC 46            		ld		hl,.backFromLogicUpdate
-     404:  00:46A4  E5                  		push	hl
-     405:  00:46A5                      		
-     406:  00:46A5  DD 6E 20            		ld		l,(ix+ACTOR.LogicUpdatePtr+0)
-     407:  00:46A8  DD 66 21            		ld		h,(ix+ACTOR.LogicUpdatePtr+1)
-     408:  00:46AB  E9                  		jp		(hl)
-     409:  00:46AC                      
-     410:  00:46AC                      .backFromLogicUpdate:
-     411:  00:46AC  CD B9 46            		call	EngineMoveActor
-     412:  00:46AF  CD 62 47            		call	PaintActorOnScreen
-     413:  00:46B2                      
-     414:  00:46B2                      .next:
-     415:  00:46B2  11 29 00            		ld		de,ACTOR
-     416:  00:46B5  DD 19               		add		ix,de
-     417:  00:46B7  18 E0               		jr.		.loop
-     418:  00:46B9                      
-     419:  00:46B9                      
-     420:  00:46B9                      
-     421:  00:46B9                      
-     422:  00:46B9                      
-     423:  00:46B9                      
-     424:  00:46B9                      EngineMoveActor:
-     425:  00:46B9  DD 7E 00            					ld      a, (ix+ACTOR.Id)
-     426:  00:46BC  B7                  					or		a
-     427:  00:46BD  C8                  					ret		z
-     428:  00:46BE  DD 7E 0E                                ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
-     429:  00:46C1  A7                                      and     a
-     430:  00:46C2  CA E1 46                                jp      z,MoveActor2.update_flag_and_X            ; Can't move
-     431:  00:46C5                      .common:
-     432:  00:46C5                      MoveActor2:
-     433:  00:46C5  DD 5E 06                                ld      e, (ix+ACTOR.SpeedYdec)
-     434:  00:46C8  DD 56 07                                ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
-     435:  00:46CB  DD 6E 02                                ld      l, (ix+ACTOR.Ydec)
-     436:  00:46CE  DD 66 03                                ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
-     437:  00:46D1  19                                      add     hl, de
-     438:  00:46D2  DD 75 02                                ld      (ix+ACTOR.Ydec), l
-     439:  00:46D5  DD 74 03                                ld      (ix+ACTOR.Y), h                 ; Update X or Y
-     440:  00:46D8                      					
-     441:  00:46D8  DD CB 0D 76         					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
-     442:  00:46DC  20 12               					jr		nz,1f
-     443:  00:46DE  CD 04 47            					call	addSpeedXonWorldX
-     444:  00:46E1                      .update_flag_and_X:					
-     445:  00:46E1  DD CB 0D 76         					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
-     446:  00:46E5  20 09               					jr		nz,1f
-     447:  00:46E7  CD 24 47            					call	fromXWorldToXScreen
-     448:  00:46EA                      					;if C -> out of viewport
-     449:  00:46EA                      					;if h >0 -> out of viewport
-     450:  00:46EA  38 13               					jr		c,.outofviewport
-     451:  00:46EC  7C                  					ld		a,h
-     452:  00:46ED  B7                  					or		a
-     453:  00:46EE  20 0F               					jr		nz,.outofviewport
-     454:  00:46F0                      1:
-     455:  00:46F0  DD CB 0D FE         					set		7,(ix+ACTOR.VisualStatus)		;visible
-     456:  00:46F4                      					;calling clipping strategy
-     457:  00:46F4  DD 4E 22            					ld		c,(ix+ACTOR.ClippingStrateyPtr+0)
-     458:  00:46F7  DD 46 23            					ld		b,(ix+ACTOR.ClippingStrateyPtr+1)
-     459:  00:46FA  C5                  					push	bc
-     460:  00:46FB  FD E1               					pop		iy
-     461:  00:46FD  FD E9               					jp		(iy)
-     462:  00:46FF                      
-     463:  00:46FF                      .outofviewport:
-     464:  00:46FF  DD CB 0D BE         					res		7,(ix+ACTOR.VisualStatus)		;not visible
-     465:  00:4703  C9                                      ret		
-     466:  00:4704                      
-     467:  00:4704                      
-     468:  00:4704                      
-     469:  00:4704                      
-     470:  00:4704                      
-     471:  00:4704                      
-     472:  00:4704                      addSpeedXonWorldX:
-     473:  00:4704  DD 6E 0A            				ld		l,(ix+ACTOR.XWorlddec)
-     474:  00:4707  DD 66 0B            				ld		h,(ix+ACTOR.XWorld+0)
-     475:  00:470A  DD 4E 08            				ld		c,(ix+ACTOR.SpeedXdec)
-     476:  00:470D  DD 46 09            				ld		b,(ix+ACTOR.SpeedX)
-     477:  00:4710  58                  				ld		e,b
-     478:  00:4711                      	;extend sign
-     479:  00:4711                      	;https://wikiti.brandonw.net/index.php?title=Z80_Routines:Math:Signed_Math
-     480:  00:4711  7B                  	ld 		a, e
-     481:  00:4712  07                  	rlca		; move sign bit into carry flag
-     482:  00:4713  9F                  	sbc 	a, a	; a is now 0 or 11111111, depending on the carry
-     483:  00:4714  57                  	ld 		d, a
-     484:  00:4715  09                  				add		hl,bc
-     485:  00:4716  DD 7E 0C            				ld		a,(ix+ACTOR.XWorld+1)
-     486:  00:4719  8A                  				adc		d
-     487:  00:471A                      				;result AHL
-     488:  00:471A  DD 77 0C            				ld		(ix+ACTOR.XWorld+1),a
-     489:  00:471D  DD 74 0B            				ld		(ix+ACTOR.XWorld+0),h
-     490:  00:4720  DD 75 0A            				ld		(ix+ACTOR.XWorlddec),l
-     491:  00:4723  C9                  				ret
-     492:  00:4724                      
-     493:  00:4724                      
-     494:  00:4724                      
-     495:  00:4724                      
-     496:  00:4724                      ;populates  (ix+ACTOR.X) or (ix+ACTOR.X)
-     497:  00:4724                      ;based on scroll_current_X & ix+ACTOR/ACTOR.XWorld
-     498:  00:4724                      ; ix - ACTOR or ACTOR str
-     499:  00:4724                      ;return
-     500:  00:4724                      ;       l - prota on screen x
-     501:  00:4724                      fromXWorldToXScreen:
-     502:  00:4724  DD 6E 0B                    ld      l,(ix+ACTOR.XWorld+0)
-     503:  00:4727  DD 66 0C                    ld      h,(ix+ACTOR.XWorld+1)
-     504:  00:472A  ED 4B 0B C0                 ld      bc,(map_step_counter+1)
-     505:  00:472E  AF                          xor     a
-     506:  00:472F  ED 42                       sbc     hl,bc
-     507:  00:4731  DD 75 05                    ld      (ix+ACTOR.X),l               ;assing prota onscreen X
-     508:  00:4734  C9                          ret
-     509:  00:4735                      
-     510:  00:4735                      
-     511:  00:4735                      
-     512:  00:4735                      
-     513:  00:4735                      
-     514:  00:4735                      
-     515:  00:4735                      ;---------------------------------------------------------------------------
-     516:  00:4735                      ;
-     517:  00:4735                      ; Check room boundaries
-     518:  00:4735                      ; If an actor exits the room, it is dismissed
-     519:  00:4735                      ;
-     520:  00:4735                      ; In:
-     521:  00:4735                      ;    IX = Pointer to actor
-     522:  00:4735                      ;---------------------------------------------------------------------------
-     523:  00:4735                      ChkActorExitRoom:
-     524:  00:4735  DD 7E 00            					ld      a, (ix+ACTOR.Id)
-     525:  00:4738  B7                  					or		a
-     526:  00:4739  C8                  					ret		z
-     527:  00:473A                      
-     528:  00:473A  DD CB 25 7E         					bit		7,(ix+ACTOR.CollisionCfg)
-     529:  00:473E  C0                  					ret		nz
-     530:  00:473F                      
-     531:  00:473F  DD CB 0D 7E         					bit		7,(ix+ACTOR.VisualStatus)
-     532:  00:4743  C0                  					ret		nz
-     533:  00:4744                      					;so it's not visible
-     534:  00:4744  2A 2D C4            					ld		hl,(prota+ACTOR.XWorld)
-     535:  00:4747  DD 56 0C            					ld		d, (ix+ACTOR.XWorld+1)
-     536:  00:474A  DD 5E 0B            					ld		e, (ix+ACTOR.XWorld+0)
-     537:  00:474D  AF                  					xor		a
-     538:  00:474E  ED 52               					sbc		hl,de
-     539:  00:4750  30 05               					jr		nc,1f
-     540:  00:4752                      
-     541:  00:4752                      					;16 bits neg
-     542:  00:4752                      					;xor 	a
-     543:  00:4752  95                  					sub 	l
-     544:  00:4753  6F                  					ld 		l,a
-     545:  00:4754  9F                  					sbc 	a,a
-     546:  00:4755  94                  					sub		h
-     547:  00:4756  67                  					ld 		h,a
-     548:  00:4757                      
-     549:  00:4757                      1:
-     550:  00:4757  AF                  					xor		a
-     551:  00:4758  11 A0 00            					ld		de, 128+32			;range			
-     552:  00:475B  ED 52               					sbc		hl, de
-     553:  00:475D  D2 61 47            					jp		nc,DismissActor
-     554:  00:4760                      
-     555:  00:4760  C9                  					ret					
-     556:  00:4761                      
-     557:  00:4761                      
-     558:  00:4761                      
-     559:  00:4761                      
-     560:  00:4761                      DismissActor:
-     561:  00:4761  C9                  					ret
-     562:  00:4762                      
-     563:  00:4762                      
-     564:  00:4762                      
-     565:  00:4762                      
-     566:  00:4762                      
-     567:  00:4762                      
-     568:  00:4762                      
-     569:  00:4762                      
-     570:  00:4762                      ;ix - actor structure ptr
-     571:  00:4762                      PaintActorOnScreen:
-     572:  00:4762                      
-     573:  00:4762                      					;;;;
-     574:  00:4762                      					;invalidate cache sprite related tiles
-     575:  00:4762                      					;cache is transposed 16x27
-     576:  00:4762                      					;16*x + y
-     577:  00:4762                      
-     578:  00:4762  DD 7E 05            					ld		a,(ix+ACTOR.X)
-     579:  00:4765  CB 3F CB 3F CB 3F   [3]					srl		a
-     580:  00:476B                      
-     581:  00:476B  26 00               					ld		h,0
-     582:  00:476D  6F                  					ld		l,a
-     583:  00:476E  29 29 29 29         [4]					add		hl,hl	;16*x
-     584:  00:4772                      
-     585:  00:4772                      					
-     586:  00:4772  DD 7E 03            					ld		a,(ix+ACTOR.Y)
-     587:  00:4775  D6 10               					sub		16				;screen offset
-     588:  00:4777  CB 3F CB 3F CB 3F   [3]					srl		a
-     589:  00:477D  4F                  					ld		c,a
-     590:  00:477E  06 00               					ld		b,0
-     591:  00:4780                      
-     592:  00:4780  09                  					add		hl,bc					
-     593:  00:4781  EB                  					ex		de,hl
-     594:  00:4782                      										
-     595:  00:4782  FD 2A 13 C0         					ld		iy,[current_cache_ptr]
-     596:  00:4786  FD 19               					add		iy,de
-     597:  00:4788  3E FF               					ld		a,#ff
-     598:  00:478A                      
-     599:  00:478A                      					;TODO: optimize
-     600:  00:478A  FD 77 00            					ld		[iy+0],a
-     601:  00:478D  FD 77 FF            					ld		[iy-1],a
-     602:  00:4790  FD 77 01            					ld		[iy+1],a
-     603:  00:4793  FD 77 F0            					ld		[iy+0-16],a
-     604:  00:4796  FD 77 F1            					ld		[iy+1-16],a
-     605:  00:4799  FD 77 EF            					ld		[iy-1-16],a				
-     606:  00:479C  FD 77 E0            					ld		[iy+0-32],a
-     607:  00:479F  FD 77 E1            					ld		[iy+1-32],a
-     608:  00:47A2  FD 77 DF            					ld		[iy-1-32],a
-     609:  00:47A5                      /*
-     610:  00:47A5                    ~ 					ld		[iy+0+32],a
-     611:  00:47A5                    ~ 					ld		[iy+1+32],a
-     612:  00:47A5                    ~ 					ld		[iy-1+32],a
-     613:  00:47A5                    ~ 					ld		[iy+0-32],a
-     614:  00:47A5                    ~ 					ld		[iy+1-32],a
-     615:  00:47A5                    ~ 					ld		[iy-1-32],a
-     616:  00:47A5                    ~ */					
-     617:  00:47A5                      					
-     618:  00:47A5                      					
-     619:  00:47A5                      					;;;;
-     620:  00:47A5                      
-     621:  00:47A5                      
-     622:  00:47A5                      
-     623:  00:47A5                      
-     624:  00:47A5  DD 7E 11            					ld		a,(ix+ACTOR.SpriteId)
-     625:  00:47A8                      					;src y is always set
-     626:  00:47A8                      
-     627:  00:47A8                      					;src x
-     628:  00:47A8                      					;a=0 to 15, a * 16 <256
-     629:  00:47A8  07 07 07 07         [4]					rlca			;x16
-     630:  00:47AC  26 00               					ld		h,0
-     631:  00:47AE  6F                  					ld		l,a
-     632:  00:47AF  22 13 C4            					ld		(lmmm_str+0),hl
-     633:  00:47B2                      					;dst x
-     634:  00:47B2  DD 7E 05            					ld		a,(ix+ACTOR.X)
-     635:  00:47B5  D6 08               					sub		8
-     636:  00:47B7  6F                  					ld		l,a		;h already 0						
-     637:  00:47B8  22 17 C4            					ld		(lmmm_str+4),hl				
-     638:  00:47BB                      					
-     639:  00:47BB                      					;dst y			;DoCopy will select the right VRAM page
-     640:  00:47BB  DD 7E 03            					ld		a,(ix+ACTOR.Y)
-     641:  00:47BE  D6 08               					sub		8
-     642:  00:47C0  6F                  					ld		l,a		;h already 0
-     643:  00:47C1  22 19 C4            					ld		(lmmm_str+6),hl				
-     644:  00:47C4                      
-     645:  00:47C4  21 13 C4            					ld		hl,lmmm_str
-     646:  00:47C7  C3 F1 42            					jp		DoCopyCurrentDrawingPage
-     647:  00:47CA                      
-     648:  00:47CA                      
-     649:  00:47CA                      
-     650:  00:47CA                      
-     651:  00:47CA                      
-     652:  00:47CA                      
-     653:  00:47CA                      hmmv_clean_all:				
-     654:  00:47CA  00 00 FF 00         			DW  0	,255                					;dx,dy
-     655:  00:47CE  00 01 00 04         			DW  256	,256*4 									;nx,ny
-     656:  00:47D2  11 00 C0            			DB  #11	,0	,#C0		
-     657:  00:47D5                      
-     658:  00:47D5                      
-     659:  00:47D5                      hmmm_str_init:	
-     660:  00:47D5  08 00 08 00         			DW	8,8							;nx,ny
-     661:  00:47D9  00 00 D0            			DB	0,0,#D0
-     662:  00:47DC                      hmmm_small_str_init:	
-     663:  00:47DC  04 00 08 00         			DW	4,8						;nx,ny
-     664:  00:47E0  00 00 D0            			DB	0,0,#D0
-     665:  00:47E3                      
-     666:  00:47E3                      lmmm_str_init:	
-     667:  00:47E3  10 00 18 00         			DW  16,16+8           								;nx,ny
-     668:  00:47E7  00 00 98            			DB  0,0,#98
-     669:  00:47EA                      
-     670:  00:47EA                      
-     671:  00:47EA                      
-     672:  00:47EA                      
-     673:  00:47EA                      /*
-     674:  00:47EA                    ~ character0:
-     675:  00:47EA                    ~ 			;	  St   Y     X	M				Sp
-     676:  00:47EA                    ~ 			db 	1,0, 0,88+16, 0,64+8, 1, 0,0, 0,2, 	0, SCENE_CHANGE_COUNTER
-     677:  00:47EA                    ~ 			dw	LogicGuy0
-     678:  00:47EA                    ~                         db      0,0,0
-     679:  00:47EA                    ~ ;characters_init_end:	
-     680:  00:47EA                    ~ character1:       
-     681:  00:47EA                    ~ 			db 	2,1, 0,88+16, 0,196+8, 1, 0,0, 10,-2, 12, SCENE_CHANGE_COUNTER
-     682:  00:47EA                    ~ 			dw	LogicGuy1
-     683:  00:47EA                    ~                         db      0,0,0
-     684:  00:47EA                    ~ 
-     685:  00:47EA                    ~ character2:
-     686:  00:47EA                    ~ 			;	  St   Y     X	M				Sp
-     687:  00:47EA                    ~ 			db 	2,0, 0,56+16, 0,8+8, 1, 0,0, 0,2, 	8, SCENE_CHANGE_COUNTER
-     688:  00:47EA                    ~ 			dw	LogicGuy1
-     689:  00:47EA                    ~                         db      0,0,0
-     690:  00:47EA                    ~ character3:       
-     691:  00:47EA                    ~ 			db 	1,1, 0,56+16, 0,196+8, 1, 0,0, 0,-2, 4, SCENE_CHANGE_COUNTER
-     692:  00:47EA                    ~ 			dw	LogicGuy0
-     693:  00:47EA                    ~                         db      0,0,0
-     694:  00:47EA                    ~ 
-     695:  00:47EA                    ~ 
-     696:  00:47EA                    ~ character4:
-     697:  00:47EA                    ~ 			;	  St   Y     X	M				Sp
-     698:  00:47EA                    ~ 			db 	2,0, 0,24+16, 0,32+8, 1, 0,0, 0,2, 	8, SCENE_CHANGE_COUNTER
-     699:  00:47EA                    ~ 			dw	LogicGuy1
-     700:  00:47EA                    ~                         db      0,0,0
-     701:  00:47EA                    ~ character5:       
-     702:  00:47EA                    ~ 			db 	1,1, 0,24+16, 0,164+8, 1, 0,0, 0,-2, 4, SCENE_CHANGE_COUNTER
-     703:  00:47EA                    ~ 			dw	LogicGuy0
-     704:  00:47EA                    ~                         db      0,0,0
-     705:  00:47EA                    ~ 
-     706:  00:47EA                    ~ 
-     707:  00:47EA                    ~ 
-     708:  00:47EA                    ~ character6:
-     709:  00:47EA                    ~ 			;	  St   Y     X	M				Sp
-     710:  00:47EA                    ~ 			db 	2,0, 0,88+16, 0,100+8, 1, 0,0, 30,2, 	8, SCENE_CHANGE_COUNTER
-     711:  00:47EA                    ~ 			dw	LogicGuy1
-     712:  00:47EA                    ~                         db      0,0,0
-     713:  00:47EA                    ~ 
-     714:  00:47EA                    ~ character7:       
-     715:  00:47EA                    ~ 			db 	1,1, 0,56+16, 0,180+8, 1, 0,0, 20,-2, 4, SCENE_CHANGE_COUNTER
-     716:  00:47EA                    ~ 			dw	LogicGuy0
-     717:  00:47EA                    ~                         db      0,0,0
-     718:  00:47EA                    ~ 
-     719:  00:47EA                    ~ 
-     720:  00:47EA                    ~ character8:       
-     721:  00:47EA                    ~ 			db 	2,0, 0,24+16, 0,128+8, 1, 0,0, 0,3, 8, SCENE_CHANGE_COUNTER
-     722:  00:47EA                    ~ 			dw	LogicGuy1
-     723:  00:47EA                    ~                         db      0,0,0
-     724:  00:47EA                    ~ 
-     725:  00:47EA                    ~ characters_init_end:			
-     726:  00:47EA                    ~ */
-       7.  00:47EA                          include     "engine_LogicBeforeGameOver.asm"
-       1:  00:47EA                      ;#                              ######                                      #####                       #######                      
-       2:  00:47EA                      ;#        ####   ####  #  ####  #     # ###### ######  ####  #####  ###### #     #   ##   #    # ###### #     # #    # ###### #####  
-       3:  00:47EA                      ;#       #    # #    # # #    # #     # #      #      #    # #    # #      #        #  #  ##  ## #      #     # #    # #      #    # 
-       4:  00:47EA                      ;#       #    # #      # #      ######  #####  #####  #    # #    # #####  #  #### #    # # ## # #####  #     # #    # #####  #    # 
-       5:  00:47EA                      ;#       #    # #  ### # #      #     # #      #      #    # #####  #      #     # ###### #    # #      #     # #    # #      #####  
-       6:  00:47EA                      ;#       #    # #    # # #    # #     # #      #      #    # #   #  #      #     # #    # #    # #      #     #  #  #  #      #   #  
-       7:  00:47EA                      ;#######  ####   ####  #  ####  ######  ###### #       ####  #    # ######  #####  #    # #    # ###### #######   ##   ###### #    #
-       8:  00:47EA                      
-       9:  00:47EA                      LogicBeforeGameOver:
-      10:  00:47EA                      
-      11:  00:47EA  C3 5A 44                        jp      nextStatus
-       8.  00:47ED                          include     "engine_LogicGameOver.asm"
-       1:  00:47ED                      ;#                               #####                       #######                      
-       2:  00:47ED                      ;#        ####   ####  #  ####  #     #   ##   #    # ###### #     # #    # ###### #####  
-       3:  00:47ED                      ;#       #    # #    # # #    # #        #  #  ##  ## #      #     # #    # #      #    # 
-       4:  00:47ED                      ;#       #    # #      # #      #  #### #    # # ## # #####  #     # #    # #####  #    # 
-       5:  00:47ED                      ;#       #    # #  ### # #      #     # ###### #    # #      #     # #    # #      #####  
-       6:  00:47ED                      ;#       #    # #    # # #    # #     # #    # #    # #      #     #  #  #  #      #   #  
-       7:  00:47ED                      ;#######  ####   ####  #  ####   #####  #    # #    # ###### #######   ##   ###### #    #
-       8:  00:47ED                      
-       9:  00:47ED                      LogicGameOver:
-      10:  00:47ED  AF                              xor     a
-      11:  00:47EE  32 02 C0                        ld      (GameStatus),a
-      12:  00:47F1  C9                              ret
-       9.  00:47F2                      
-      10.  00:47F2                          include     "actor.asm"
-       1:  00:47F2                      ;banners by figlet
-       2:  00:47F2                      ;figlet -w 160 -f banner text
-       3:  00:47F2                      
-       4:  00:47F2                      
-       5:  00:47F2                      ;#######                                #                     #                                      
-       6:  00:47F2                      ;#       #####    ##    ####  ######   # #   #      #        # #    ####  #####  ####  #####   ####  
-       7:  00:47F2                      ;#       #    #  #  #  #      #       #   #  #      #       #   #  #    #   #   #    # #    # #      
-       8:  00:47F2                      ;#####   #    # #    #  ####  #####  #     # #      #      #     # #        #   #    # #    #  ####  
-       9:  00:47F2                      ;#       #####  ######      # #      ####### #      #      ####### #        #   #    # #####       # 
-      10:  00:47F2                      ;#       #   #  #    # #    # #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
-      11:  00:47F2                      ;####### #    # #    #  ####  ###### #     # ###### ###### #     #  ####    #    ####  #    #  ####  
-      12:  00:47F2                      EraseAllActors:
-      13:  00:47F2  21 22 C4            			ld      hl, prota	
-      14:  00:47F5  11 23 C4            			ld	    de, prota + 1
-      15:  00:47F8  01 A3 01            			ld	    bc, (MAX_ACTORS * (ACTOR+1)) - 1
-      16:  00:47FB  36 00               			ld	    (hl), #00                        
-      17:  00:47FD  ED B0               			ldir
-      18:  00:47FF  C9                  			ret
-      19:  00:4800                      
-      20:  00:4800                      
-      21:  00:4800                      
-      22:  00:4800                      
-      23:  00:4800                      
-      24:  00:4800                      ;   #                  #######                            
-      25:  00:4800                      ;  # #   #####  #####  #       #    # ###### #    # #   # 
-      26:  00:4800                      ; #   #  #    # #    # #       ##   # #      ##  ##  # #  
-      27:  00:4800                      ;#     # #    # #    # #####   # #  # #####  # ## #   #   
-      28:  00:4800                      ;####### #    # #    # #       #  # # #      #    #   #   
-      29:  00:4800                      ;#     # #    # #    # #       #   ## #      #    #   #   
-      30:  00:4800                      ;#     # #####  #####  ####### #    # ###### #    #   #   
-      31:  00:4800                      
-      32:  00:4800                      
-      33:  00:4800                      ;C -  Actor ID
-      34:  00:4800                      ;B -  Parameter
-      35:  00:4800                      ;HL - H=X,L=Y 2D location
-      36:  00:4800                      ; return
-      37:  00:4800                      ;   [new_actor_ptr] - ptr actor str
-      38:  00:4800                      AddEnemy:	
-      39:  00:4800                      		;search iy on actors for space
-      40:  00:4800                      		;free slot is that one which:
-      41:  00:4800                      		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
-      42:  00:4800                      
-      43:  00:4800  FD 21 4B C4         		ld		iy,actors
-      44:  00:4804  11 29 00            		ld		de,ACTOR
-      45:  00:4807                      .loop:
-      46:  00:4807  FD 7E 00            		ld		a,(iy)
-      47:  00:480A  3C                          inc     a           ;#FF?
-      48:  00:480B  B7                  		or      a
-      49:  00:480C  C8                          ret     z
-      50:  00:480D  3D                          dec     a           ;0? free?
-      51:  00:480E  CA 16 48            		jp		z,.check_bit7_ControlFlags   
-      52:  00:4811                      .next_slot:
-      53:  00:4811  FD 19                       add		iy,de
-      54:  00:4813  C3 07 48                    jp      .loop
-      55:  00:4816                      
-      56:  00:4816                      .check_bit7_ControlFlags:
-      57:  00:4816                      		;check if ControlFlagsb bit7 is 0		
-      58:  00:4816  FD CB 10 7E         		bit		7,(iy+ACTOR.ControlFlags)
-      59:  00:481A  20 F5               		jr		nz,.next_slot		;got back, search another slot
-      60:  00:481C                      		;free slot found!
-      61:  00:481C                      
-      62:  00:481C                      ; *************************************
-      63:  00:481C                      ; Adds Actor in a fixed struc position
-      64:  00:481C                      ; *************************************
-      65:  00:481C                      ;C -  Actor ID
-      66:  00:481C                      ;B -  Parameter
-      67:  00:481C                      ;HL - H=X,L=Y 2D location
-      68:  00:481C                      ;iy - ptr struct
-      69:  00:481C                      ; return
-      70:  00:481C                      ;   [new_actor_ptr] - ptr actor str
-      71:  00:481C                      AddFixedActor:
-      72:  00:481C                      
-      73:  00:481C                      .add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
-      74:  00:481C  DD E5               		push    ix      ;(****)
-      75:  00:481E                      
-      76:  00:481E  FD 71 00            		ld		[iy + ACTOR.Id],c
-      77:  00:4821  FD 70 26            		ld		[iy + ACTOR.Parameter],b
-      78:  00:4824  FD 74 05            		ld		[iy + ACTOR.X],h
-      79:  00:4827  FD 75 03            		ld		[iy + ACTOR.Y],l
-      80:  00:482A                      
-      81:  00:482A  FD 22 EC C5         		ld		[new_actor_ptr],iy			;save return value
-      82:  00:482E                      		;xor		a
-      83:  00:482E                      		;ld		[iy + ACTOR.Moving],a								;default is not moving
-      84:  00:482E                      
-      85:  00:482E  79                  		ld		a,c
-      86:  00:482F  3D                  		dec		a							;table start on index 1
-      87:  00:4830                      
-      88:  00:4830                      		;12*Val = 8*Val + 4*Val
-      89:  00:4830                      /*		ld		h,0
-      90:  00:4830                    ~ 		ld		l,a
-      91:  00:4830                    ~ [2]		add		hl,hl		;4*Val
-      92:  00:4830                    ~ 		ld		d,h
-      93:  00:4830                    ~ 		ld		e,l			;de=4*Val
-      94:  00:4830                    ~ 		add		hl,hl		;hl=8*Val		
-      95:  00:4830                    ~ 		add		hl,de
-      96:  00:4830                    ~ */		
-      97:  00:4830                      		;;17xN = 16xN + N   INITIALSATION_ACTOR_BLOCK_SIZE
-      98:  00:4830  26 00               		ld		h,0
-      99:  00:4832  6F                  		ld		l,a			;N=a
-     100:  00:4833  29 29 29 29         [4]		add		hl,hl		;x16
-     101:  00:4837  16 00               		ld		d,0
-     102:  00:4839  5F                  		ld		e,a
-     103:  00:483A  19                  		add		hl,de		;+N = 17xN
-     104:  00:483B  11 59 48            		ld		de,ActorSetupInfoTable
-     105:  00:483E  19                  		add		hl,de		;hl source
-     106:  00:483F                      		
-     107:  00:483F  11 0E 00            		ld		de,ACTOR.Moving				;offset
-     108:  00:4842  FD E5               		push	iy							;((*))
-     109:  00:4844                      
-     110:  00:4844  FD 19               		add		iy,de
-     111:  00:4846  FD E5               		push	iy
-     112:  00:4848  D1                  		pop		de			;de ready
-     113:  00:4849                      
-     114:  00:4849  01 11 00            		ld		bc,INITIALSATION_ACTOR_BLOCK_SIZE ;17;15;14;12
-     115:  00:484C  ED B0               		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
-     116:  00:484E                      
-     117:  00:484E                              ;init actor
-     118:  00:484E  21 7B 48                    ld      hl,InitEnemyByIdTable
-     119:  00:4851                              ;ld      a,c
-     120:  00:4851                      		;A had ActorId - 1
-     121:  00:4851  3C                  		inc		a
-     122:  00:4852  CD 32 44            		call	getPointerHL2A        
-     123:  00:4855                              
-     124:  00:4855  DD E1                       pop     ix						;((*))
-     125:  00:4857                      
-     126:  00:4857  E9                          jp      (hl)
-     127:  00:4858                      
-     128:  00:4858                      
-     129:  00:4858                      
-     130:  00:4858                      
-     131:  00:4858                      
-     132:  00:4858                      
-     133:  00:4858                      EnemyRegularKill:
-     134:  00:4858                      
-     135:  00:4858  C9                          ret
-     136:  00:4859                      
-     137:  00:4859                      
-     138:  00:4859                      
-     139:  00:4859                      
-     140:  00:4859                      
-     141:  00:4859                      
-     142:  00:4859                      ;   #     #####  ####### ####### ######     ### ######   #####  
-     143:  00:4859                      ;  # #   #     #    #    #     # #     #     #  #     # #     # 
-     144:  00:4859                      ; #   #  #          #    #     # #     #     #  #     # #       
-     145:  00:4859                      ;#     # #          #    #     # ######      #  #     #  #####  
-     146:  00:4859                      ;####### #          #    #     # #   #       #  #     #       # 
-     147:  00:4859                      ;#     # #     #    #    #     # #    #      #  #     # #     # 
-     148:  00:4859                      ;#     #  #####     #    ####### #     #    ### ######   ##### 
-     149:  00:4859                      
-     150:  00:4859  (00:0001)           PROTA_ID	                equ     1
-     151:  00:4859  (00:0002)           ENEMY_GUY0_ID               equ     2
-     152:  00:4859                      
-     153:  00:4859                      
-     154:  00:4859                      
-     155:  00:4859                      
-     156:  00:4859                      
-     157:  00:4859                      ;Moving									byte	; 0 not moving
-     158:  00:4859                      ;Life									byte
-     159:  00:4859                      ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
-     160:  00:4859                      ;SpriteId								byte	;from 0 to N
-     161:  00:4859                      ;update_logic_ptr						word
-     162:  00:4859                      ;kill_logic_ptr							word
-     163:  00:4859                      ;shot_collision_ptr						word
-     164:  00:4859                      ;shape_info_ptr							word
-     165:  00:4859                      ;update_scenes_ptr						word
-     166:  00:4859                      ;usable_script_table_index				byte
-     167:  00:4859                      ;backgroundCollisionListPtr				word	1byte=list size, nbytes=passable iso objects ids 
-     168:  00:4859                      
-     169:  00:4859                      ActorSetupInfoTable:
-     170:  00:4859                      ;PROTA_ID
-     171:  00:4859  00 0A 08 00         	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
-     172:  00:485D  12 49               	dw	LogicProta
-     173:  00:485F  58 48               	dw	EnemyRegularKill
-     174:  00:4861  FF FF               	dw	#ffff							;main loop controls that
-     175:  00:4863  FF FF               	dw	#ffff							;main loop controls that
-     176:  00:4865  13 49               	dw	UpdatePlayerScene
-     177:  00:4867  FF                  	db	#ff								;usable_script_table_index
-     178:  00:4868  FF FF               	dw  #ffff
-     179:  00:486A                      
-     180:  00:486A                      ;MOVING_TARGET_ID
-     181:  00:486A  01 0A 60 0A         	db	1, 10, 01100000b, SCENE_GUY0_RIGHT_0
-     182:  00:486E  15 49               	dw	LogicGuy0
-     183:  00:4870  58 48               	dw	EnemyRegularKill
-     184:  00:4872  FF FF               	dw	#ffff
-     185:  00:4874  FF FF               	dw	#ffff
-     186:  00:4876  4C 49               	dw	UpdateGuy0Scene
-     187:  00:4878  FF                  	db	#ff								;usable_script_table_index
-     188:  00:4879  FF FF               	dw  #ffff
-     189:  00:487B                      
-     190:  00:487B                      
-     191:  00:487B                      
-     192:  00:487B                      
-     193:  00:487B                      InitEnemyByIdTable:
-     194:  00:487B  FF FF                       dw      #ffff           	 	;empty  0
-     195:  00:487D  11 49               		dw		InitProta	            ;PROTA_ID
-     196:  00:487F  14 49                       dw      InitGuy0           	 	;ENEMY_GUY0_ID
-     197:  00:4881                      
-     198:  00:4881                      
-     199:  00:4881                      
-     200:  00:4881                      
-     201:  00:4881                      
-     202:  00:4881                      
-     203:  00:4881                      
-     204:  00:4881                      
-     205:  00:4881                      
-     206:  00:4881                      scenes_table:
-     207:  00:4881                      
-     208:  00:4881  (00:0000)           SPRITE_ID_BASE      equ     0
-     209:  00:4881                      ;	assign SPRITE_ID_BASE	0
-     210:  00:4881  (00:0000)           SCENE_PLAYER_RIGHT_0		equ		SPRITE_ID_BASE+0
-     211:  00:4881  (00:0001)           SCENE_PLAYER_RIGHT_1		equ		SPRITE_ID_BASE+1
-     212:  00:4881  (00:0002)           SCENE_PLAYER_RIGHT_2		equ		SPRITE_ID_BASE+2
-     213:  00:4881  (00:0003)           SCENE_PLAYER_RIGHT_3		equ		SPRITE_ID_BASE+3
-     214:  00:4881  (00:0004)           SCENE_PLAYER_LEFT_0			equ		SPRITE_ID_BASE+4
-     215:  00:4881  (00:0005)           SCENE_PLAYER_LEFT_1			equ		SPRITE_ID_BASE+5
-     216:  00:4881  (00:0006)           SCENE_PLAYER_LEFT_2			equ		SPRITE_ID_BASE+6
-     217:  00:4881  (00:0007)           SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
-     218:  00:4881  A5 48               		dw	player_scene_right_0
-     219:  00:4883  AB 48               		dw	player_scene_right_1
-     220:  00:4885  B1 48                       dw  player_scene_right_2
-     221:  00:4887  B7 48                       dw  player_scene_right_3
-     222:  00:4889                      
-     223:  00:4889  BD 48               		dw	player_scene_left_0
-     224:  00:488B  C3 48               		dw	player_scene_left_1
-     225:  00:488D  C9 48                       dw  player_scene_left_2
-     226:  00:488F  CF 48                       dw  player_scene_left_3
-     227:  00:4891                      
-     228:  00:4891                      
-     229:  00:4891  (00:0008)           SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
-     230:  00:4891  (00:0009)           SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
-     231:  00:4891  D5 48               		dw	player_scene_slash_right_0
-     232:  00:4893  DB 48               		dw	player_scene_slash_left_0
-     233:  00:4895                      
-     234:  00:4895  (00:000A)           SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+10
-     235:  00:4895  (00:000B)           SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+11
-     236:  00:4895  (00:000C)           SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+12
-     237:  00:4895  (00:000D)           SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+13
-     238:  00:4895  (00:000E)           SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+14
-     239:  00:4895  (00:000F)           SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+15
-     240:  00:4895  (00:0010)           SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+16
-     241:  00:4895  (00:0011)           SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+17
-     242:  00:4895  E1 48               		dw	guy0_scene_right_0
-     243:  00:4897  E7 48               		dw	guy0_scene_right_1
-     244:  00:4899  ED 48                       dw  guy0_scene_right_2
-     245:  00:489B  F3 48                       dw  guy0_scene_right_3
-     246:  00:489D                      
-     247:  00:489D  F9 48               		dw	guy0_scene_left_0
-     248:  00:489F  FF 48               		dw	guy0_scene_left_1
-     249:  00:48A1  05 49                       dw  guy0_scene_left_2
-     250:  00:48A3  0B 49                       dw  guy0_scene_left_3
-     251:  00:48A5                      
-     252:  00:48A5                      
-     253:  00:48A5                      
-     254:  00:48A5                      player_scene_right_0:
-     255:  00:48A5  00 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 0
-     256:  00:48A9  10 18               	db 16,24
-     257:  00:48AB                      player_scene_right_1:
-     258:  00:48AB  10 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 0
-     259:  00:48AF  10 18               	db 16,24
-     260:  00:48B1                      player_scene_right_2:
-     261:  00:48B1  20 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 0
-     262:  00:48B5  10 18               	db 16,24
-     263:  00:48B7                      player_scene_right_3:
-     264:  00:48B7  30 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 0
-     265:  00:48BB  10 18               	db 16,24
-     266:  00:48BD                      
-     267:  00:48BD                      player_scene_left_0:
-     268:  00:48BD  40 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 0
-     269:  00:48C1  10 18               	db 16,24
-     270:  00:48C3                      player_scene_left_1:
-     271:  00:48C3  50 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 0
-     272:  00:48C7  10 18               	db 16,24
-     273:  00:48C9                      player_scene_left_2:
-     274:  00:48C9  60 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 0
-     275:  00:48CD  10 18               	db 16,24
-     276:  00:48CF                      player_scene_left_3:
-     277:  00:48CF  70 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 0
-     278:  00:48D3  10 18               	db 16,24
-     279:  00:48D5                      
-     280:  00:48D5                      
-     281:  00:48D5                      
-     282:  00:48D5                      player_scene_slash_right_0:
-     283:  00:48D5  80 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
-     284:  00:48D9  10 18               	db 16,24
-     285:  00:48DB                      player_scene_slash_left_0:
-     286:  00:48DB  90 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
-     287:  00:48DF  10 18               	db 16,24
-     288:  00:48E1                      
-     289:  00:48E1                      
-     290:  00:48E1                      
-     291:  00:48E1                      guy0_scene_right_0:
-     292:  00:48E1  A0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
-     293:  00:48E5  10 18               	db 16,24
-     294:  00:48E7                      guy0_scene_right_1:
-     295:  00:48E7  B0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
-     296:  00:48EB  10 18               	db 16,24
-     297:  00:48ED                      guy0_scene_right_2:
-     298:  00:48ED  C0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0
-     299:  00:48F1  10 18               	db 16,24
-     300:  00:48F3                      guy0_scene_right_3:
-     301:  00:48F3  D0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 0
-     302:  00:48F7  10 18               	db 16,24
-     303:  00:48F9                      
-     304:  00:48F9                      guy0_scene_left_0:
-     305:  00:48F9  E0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 0
-     306:  00:48FD  10 18               	db 16,24
-     307:  00:48FF                      guy0_scene_left_1:
-     308:  00:48FF  F0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0
-     309:  00:4903  10 18               	db 16,24
-     310:  00:4905                      guy0_scene_left_2:
-     311:  00:4905  00 01 00 03         	dw ISO_SPRITES_X_BASE_0 + 16*16,ISO_SPRITES_Y_BASE_0 + 0
-     312:  00:4909  10 18               	db 16,24
-     313:  00:490B                      guy0_scene_left_3:
-     314:  00:490B  10 01 00 03         	dw ISO_SPRITES_X_BASE_0 + 17*16,ISO_SPRITES_Y_BASE_0 + 0
-     315:  00:490F  10 18               	db 16,24
-     316:  00:4911                      
-     317:  00:4911                      
-      11.  00:4911                      
-      12.  00:4911                          include     "logic/LogicProta.asm"
-       1:  00:4911                      InitProta:
-       2:  00:4911                      
-       3:  00:4911                      
-       4:  00:4911  C9                          ret
-       5:  00:4912                      
-       6:  00:4912                      
-       7:  00:4912                      
-       8:  00:4912                      LogicProta:
-       9:  00:4912                      
-      10:  00:4912                      
-      11:  00:4912  C9                          ret
-      12:  00:4913                      
-      13:  00:4913                      
-      14:  00:4913                      
-      15:  00:4913                      UpdatePlayerScene:
-      16:  00:4913                      
-      17:  00:4913  C9                          ret
-      13.  00:4914                          include     "logic/LogicActorGuy0.asm"
-       1:  00:4914                      InitGuy0:
-       2:  00:4914                      
-       3:  00:4914                      
-       4:  00:4914  C9                  			ret
-       5:  00:4915                      
-       6:  00:4915                      
-       7:  00:4915                      
-       8:  00:4915                      
-       9:  00:4915                      ;ix - actor structure ptr
-      10:  00:4915                      LogicGuy0:					
-      11:  00:4915  DD 7E 01            					ld		a,(ix+ACTOR.Status)
-      12:  00:4918  CD 2C 44            					call	jumpIndex
-      13:  00:491B  1F 49               					dw		.moveright
-      14:  00:491D  36 49               					dw		.moveleft
-      15:  00:491F                      					
-      16:  00:491F                      .moveright:
-      17:  00:491F  DD 7E 05            					ld		a,(ix+ACTOR.X)
-      18:  00:4922  FE E7               					cp		255-24
-      19:  00:4924  38 25               					jr.		c,.carryon
-      20:  00:4926  11 00 FF            					ld		de,-#0100;-#0280
-      21:  00:4929  CD 79 44            					call	SetActorSpeedX
-      22:  00:492C  DD 36 11 04         					ld		(ix+ACTOR.SpriteId),4
-      23:  00:4930  DD 36 01 01         					ld		(ix+ACTOR.Status),1					
-      24:  00:4934  18 15               					jr.		.carryon
-      25:  00:4936                      							
-      26:  00:4936                      .moveleft:				
-      27:  00:4936  DD 7E 05            					ld		a,(ix+ACTOR.X)
-      28:  00:4939  FE 20               					cp		16+16
-      29:  00:493B  30 0E               					jr.		nc,.carryon
-      30:  00:493D  11 00 01            					ld		de,#0100;#0280
-      31:  00:4940  CD 79 44            					call	SetActorSpeedX										
-      32:  00:4943  DD 36 11 00         					ld		(ix+ACTOR.SpriteId),0
-      33:  00:4947  DD 36 01 00         					ld		(ix+ACTOR.Status),0
-      34:  00:494B                      					;jr.		.carryon
-      35:  00:494B                      					
-      36:  00:494B                      .carryon:
-      37:  00:494B                      					;jp		UpdateGeneralGuySprite
-      38:  00:494B  C9                  					ret
-      39:  00:494C                      
-      40:  00:494C                      
-      41:  00:494C                      
-      42:  00:494C                      
-      43:  00:494C                      
-      44:  00:494C                      UpdateGuy0Scene:
-      45:  00:494C  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      46:  00:494F  C0                  					ret		nz
-      47:  00:4950  DD 36 1F 03         					ld		(ix+ACTOR.Counter),SCENE_CHANGE_COUNTER
-      48:  00:4954  DD 7E 11            					ld		a,(ix+ACTOR.SpriteId)
-      49:  00:4957  4F                  					ld		c,a
-      50:  00:4958                      					
-      51:  00:4958  E6 FC               					and		11111100b
-      52:  00:495A  47                  					ld		b,a
-      53:  00:495B  0C                  					inc		c
-      54:  00:495C  79                  					ld		a,c
-      55:  00:495D  E6 03               					and		00000011b
-      56:  00:495F  B0                  					or		b
-      57:  00:4960  DD 77 11            					ld		(ix+ACTOR.SpriteId),a
-      58:  00:4963  C9                  					ret
-      14.  00:4964                          
-      15.  00:4964                          
-     595   00:4964                      
-     596   00:4964                      
-     597   00:4964                      
-     598   00:4964                      
-     599   00:4964                      
-     600   00:4964                      
-     601   00:4964                      
-     602   00:4964                      map:		
-     603   00:4964  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
-     604   00:5764                      tiles2copycoordsTable:
-     605   00:5764  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     606   00:5B64                      
-     607   00:5B64                      
-     608   00:5B64                      
-     609   00:5B64                      
-     610   00:5B64  00 (9372)                   ds  #8000-$
+     112:  00:457D                       
+     113:  00:457D                              
+     114:  00:457D  AF                          xor	a
+     115:  00:457E                              ;a already set
+     116:  00:457E  CD 7D 43                    call	setpage
+     117:  00:4581                      
+     118:  00:4581  3E 01                       ld      a,1
+     119:  00:4583  32 05 C0                    ld      [GameEngineStarted],a
+     120:  00:4586                      
+     121:  00:4586  FD 21 22 C4         		ld		iy,prota
+     122:  00:458A  0E 01               		ld		c,PROTA_ID
+     123:  00:458C  06 00               		ld		b,0		;parameter
+     124:  00:458E  21 20 20            		ld		hl,#2020
+     125:  00:4591  CD F9 47            		call	AddFixedActor
+     126:  00:4594                      
+     127:  00:4594                      
+     128:  00:4594  FB                          ei
+     129:  00:4595  C3 55 44                    jp      nextSubStatus
+     130:  00:4598                      
+     131:  00:4598                      
+     132:  00:4598                      
+     133:  00:4598                      
+     134:  00:4598                      
+     135:  00:4598                      
+     136:  00:4598                      
+     137:  00:4598                      
+     138:  00:4598                      
+     139:  00:4598                      GameMain:
+     140:  00:4598  F3                  		di
+     141:  00:4599  AF                  		xor 	a
+     142:  00:459A  FB                  		ei
+     143:  00:459B  32 06 C0            		ld 		(vblank_flag),a
+     144:  00:459E                      
+     145:  00:459E                      .loop:
+     146:  00:459E  3A 06 C0            		ld 		a,(vblank_flag)
+     147:  00:45A1  B7                  		or		a
+     148:  00:45A2  28 FA               		jr 		z, .loop
+     149:  00:45A4                      
+     150:  00:45A4  AF                  		xor 	a
+     151:  00:45A5  32 06 C0            		ld 		(vblank_flag),a
+     152:  00:45A8                      
+     153:  00:45A8  3A 07 C0            		ld		a,[ticks]
+     154:  00:45AB  FE 03               		cp		NUMBER_OF_TICKS_PER_FRAME
+     155:  00:45AD  38 EF               		jr 		c, .loop
+     156:  00:45AF                      
+     157:  00:45AF  AF                  		xor 	a
+     158:  00:45B0  32 06 C0            		ld 		(vblank_flag),a
+     159:  00:45B3  32 07 C0            		ld 		(ticks),a
+     160:  00:45B6                      	
+     161:  00:45B6                      	
+     162:  00:45B6                      
+     163:  00:45B6                      
+     164:  00:45B6                      
+     165:  00:45B6                      
+     166:  00:45B6                      
+     167:  00:45B6                      		;select cache
+     168:  00:45B6  3A 0E C0            		ld	a,[drawing_page]
+     169:  00:45B9  B7                  		or	a
+     170:  00:45BA  20 05               		jr	nz,.page1
+     171:  00:45BC                      ;page0
+     172:  00:45BC  11 15 C0            		ld	de,cache0	
+     173:  00:45BF  18 03               		jr.	.cont0
+     174:  00:45C1                      .page1:
+     175:  00:45C1  11 05 C2            		ld	de,cache1
+     176:  00:45C4                      		
+     177:  00:45C4                      .cont0:
+     178:  00:45C4  ED 53 13 C0         		ld	[current_cache_ptr],de
+     179:  00:45C8                      		
+     180:  00:45C8  CD DB 45            		call	PaintBackground
+     181:  00:45CB  CD 67 46            		call	UpdateAllActors
+     182:  00:45CE                      
+     183:  00:45CE  CD D8 42            		call	WaitCopyToFinish
+     184:  00:45D1  CD 59 46            		call	flip_drawing_displaying_pages
+     185:  00:45D4  3E 01               		ld	a,1
+     186:  00:45D6  32 12 C0            		ld	(framePainted),a
+     187:  00:45D9  C9                                  ret
+     188:  00:45DA                      
+     189:  00:45DA                      
+     190:  00:45DA                      
+     191:  00:45DA                      
+     192:  00:45DA                      
+     193:  00:45DA                      
+     194:  00:45DA                      
+     195:  00:45DA                      GameNextStage:
+     196:  00:45DA                      
+     197:  00:45DA  C9                                  ret
+     198:  00:45DB                      
+     199:  00:45DB                      
+     200:  00:45DB                      
+     201:  00:45DB                      
+     202:  00:45DB                      
+     203:  00:45DB                      
+     204:  00:45DB                      
+     205:  00:45DB                      
+     206:  00:45DB                      
+     207:  00:45DB                      
+     208:  00:45DB                      
+     209:  00:45DB                      
+     210:  00:45DB                      
+     211:  00:45DB                      
+     212:  00:45DB                      
+     213:  00:45DB                      
+     214:  00:45DB                      
+     215:  00:45DB                      ;de - cache0 or cache1 ptr
+     216:  00:45DB                      PaintBackground: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
+     217:  00:45DB  2A 08 C0            		ld		hl,[topleft_map_pivote]
+     218:  00:45DE                      		;de		cache0 or cache1
+     219:  00:45DE                      		
+     220:  00:45DE                      		
+     221:  00:45DE                      		;be aware Map is TRANSPOSED!
+     222:  00:45DE                      		;init X loop
+     223:  00:45DE  DD 21 08 00         		ld		ix,0+8										;+8;;;;;;;;;;;
+     224:  00:45E2  06 1E               		ld		b,CACHE_COLUMNS-1			;x counter
+     225:  00:45E4                      .loopX:
+     226:  00:45E4  C5                  		push	bc						;save y counter			;(1)
+     227:  00:45E5                      
+     228:  00:45E5  DD 22 F9 C3         		ld		[hmmm_str+4],ix			;dst x is set for all y inner loop
+     229:  00:45E9                      		;init Y loop
+     230:  00:45E9  FD 21 10 00         		ld		iy,0+8+8
+     231:  00:45ED  06 0E               		ld		b,CACHE_ROWS-2					;y counter				
+     232:  00:45EF                      .loopY:
+     233:  00:45EF  C5                  		push	bc							
+     234:  00:45F0                      		
+     235:  00:45F0  D5                  		push	de
+     236:  00:45F1  E5                  		push	hl
+     237:  00:45F2                      		
+     238:  00:45F2                      		
+     239:  00:45F2  1A                  		ld		a,[de]
+     240:  00:45F3  BE                  		cp		[hl]				;cache hit?
+     241:  00:45F4  28 1A               		jr.		z,.cache_hit		;true-> don't draw, don't update cache
+     242:  00:45F6                      		;no cache hit
+     243:  00:45F6  7E                  		ld		a,[hl]
+     244:  00:45F7  12                  		ld		[de],a				;update cache
+     245:  00:45F8                      		;draw 
+     246:  00:45F8                      		;a contains tile Id
+     247:  00:45F8  CD 4F 46            		call	getTileSrc			;hl ptr to tile srcx srcy location on VRAM
+     248:  00:45FB  11 F5 C3            		ld		de,hmmm_str
+     249:  00:45FE                      [4]		ldi								;srcx, srcy copied
+     249:  00:45FE  ED A0 ED A0 ED A0 ED A0 
+     250:  00:4606                      
+     251:  00:4606                      		;ld		[hmmm_str+4],ix			;dst x
+     252:  00:4606  FD 22 FB C3         		ld		[hmmm_str+6],iy			;dst y 
+     253:  00:460A                      		
+     254:  00:460A  21 F5 C3            		ld		hl,hmmm_str
+     255:  00:460D  CD F1 42            		call	DoCopy
+     256:  00:4610                      
+     257:  00:4610                      
+     258:  00:4610                      
+     259:  00:4610                      .cache_hit:		
+     260:  00:4610                      ;next
+     261:  00:4610  11 08 00            		ld		de,8
+     262:  00:4613  FD 19               		add		iy,de
+     263:  00:4615                      
+     264:  00:4615  E1                  		pop		hl															;(3)
+     265:  00:4616  D1                  		pop		de
+     266:  00:4617                      
+     267:  00:4617  23                  		inc		hl						;next y in map (it's transposed)
+     268:  00:4618  13                  		inc		de						;next y in cache (it's transposed)
+     269:  00:4619                      		
+     270:  00:4619  C1                  		pop		bc						;b counter from 15 to 1 (15 times)  ;(2)
+     271:  00:461A  10 D3               		djnz	.loopY
+     272:  00:461C                      				
+     273:  00:461C  13                  		inc		de						;de finished with 15 but cache is x16 per column
+     274:  00:461D  13                  		inc		de						;advance 2 to start new column
+     275:  00:461E                      		
+     276:  00:461E  01 08 00            		ld		bc,8
+     277:  00:4621  DD 09               		add		ix,bc				
+     278:  00:4623                      
+     279:  00:4623  C1                  		pop		bc																
+     280:  00:4624  10 BE               		djnz	.loopX
+     281:  00:4626  C9                  		ret		
+     282:  00:4627                      
+     283:  00:4627                      
+     284:  00:4627                      
+     285:  00:4627                      
+     286:  00:4627                      reset_cache_0:
+     287:  00:4627  21 15 C0            		ld		hl,cache0
+     288:  00:462A  11 16 C0            		ld		de,cache0+1
+     289:  00:462D  36 FF               		ld		(hl),#ff
+     290:  00:462F  01 EF 01            		ld		bc,CACHE_ROWS*CACHE_COLUMNS-1
+     291:  00:4632  ED B0               		ldir
+     292:  00:4634  3A 0D C0            		ld		a,[current_offset]
+     293:  00:4637  32 10 C0            		ld		[last_offset_buffer_0],a
+     294:  00:463A  C9                  		ret
+     295:  00:463B                      
+     296:  00:463B                      
+     297:  00:463B                      reset_cache_1:
+     298:  00:463B  21 05 C2            		ld		hl,cache1
+     299:  00:463E  11 06 C2            		ld		de,cache1+1
+     300:  00:4641  36 FF               		ld		(hl),#ff
+     301:  00:4643  01 EF 01            		ld		bc,CACHE_ROWS*CACHE_COLUMNS-1
+     302:  00:4646  ED B0               		ldir
+     303:  00:4648  3A 0D C0            		ld		a,[current_offset]
+     304:  00:464B  32 11 C0            		ld		[last_offset_buffer_1],a
+     305:  00:464E  C9                  		ret
+     306:  00:464F                      
+     307:  00:464F                      
+     308:  00:464F                      
+     309:  00:464F                      
+     310:  00:464F                      
+     311:  00:464F                      ;a - super tile id
+     312:  00:464F                      ; return 
+     313:  00:464F                      ;	hl - ready pointing at the next four bytes with x and y source values 
+     314:  00:464F                      ; modifies af,hl,de
+     315:  00:464F                      getTileSrc:
+     316:  00:464F  26 00               		ld		h,0
+     317:  00:4651  6F                  		ld		l,a
+     318:  00:4652  29                  		add		hl,hl		;x2
+     319:  00:4653  29                  		add		hl,hl		;x4
+     320:  00:4654  11 A2 57            		ld		de,tiles2copycoordsTable	
+     321:  00:4657  19                  		add		hl,de
+     322:  00:4658  C9                  		ret
+     323:  00:4659                      
+     324:  00:4659                      
+     325:  00:4659                      
+     326:  00:4659                      flip_drawing_displaying_pages:
+     327:  00:4659  3A 0E C0            	 ld	  	a,[drawing_page]
+     328:  00:465C  32 0F C0            	 ld		[displaying_page],a
+     329:  00:465F  5F                  	 ld		e,a
+     330:  00:4660  3C                  	 inc  	a
+     331:  00:4661  E6 01               	 and  	#01
+     332:  00:4663  32 0E C0            	 ld		[drawing_page],a
+     333:  00:4666                           ;;call	setpage
+     334:  00:4666  C9                  	 ret
+     335:  00:4667                      
+     336:  00:4667                      
+     337:  00:4667                      
+     338:  00:4667                      
+     339:  00:4667                      
+     340:  00:4667                      
+     341:  00:4667                      
+     342:  00:4667                      UpdateAllActors:
+     343:  00:4667  DD 21 49 C4         		ld		ix,actors
+     344:  00:466B                      .loop:
+     345:  00:466B  DD 7E 00            		ld		a,(ix)
+     346:  00:466E  3C                  		inc		a
+     347:  00:466F  C8                  		ret		z			;#FF? -> end
+     348:  00:4670  3D                  		dec		a			
+     349:  00:4671  28 1C               		jr		z,.next		;#00 -> not in use
+     350:  00:4673                      
+     351:  00:4673  21 7E 46            		ld		hl,.backFromLogicUpdate
+     352:  00:4676  E5                  		push	hl
+     353:  00:4677                      		
+     354:  00:4677  DD 6E 12            		ld		l,(ix+ACTOR.LogicUpdatePtr+0)
+     355:  00:467A  DD 66 13            		ld		h,(ix+ACTOR.LogicUpdatePtr+1)
+     356:  00:467D  E9                  		jp		(hl)
+     357:  00:467E                      
+     358:  00:467E                      .backFromLogicUpdate:
+     359:  00:467E  CD 96 46            		call	EngineMoveActor
+     360:  00:4681                      
+     361:  00:4681  21 8C 46            		ld		hl,.backFromUpdateScene
+     362:  00:4684  E5                  		push	hl
+     363:  00:4685                      		
+     364:  00:4685  DD 6E 1A            		ld		l,(ix+ACTOR.UpdateScenesPtr+0)
+     365:  00:4688  DD 66 1B            		ld		h,(ix+ACTOR.UpdateScenesPtr+1)
+     366:  00:468B  E9                  		jp		(hl)
+     367:  00:468C                      
+     368:  00:468C                      .backFromUpdateScene:
+     369:  00:468C                      
+     370:  00:468C                      
+     371:  00:468C  CD 3F 47            		call	PaintActorOnScreen
+     372:  00:468F                      
+     373:  00:468F                      .next:
+     374:  00:468F  11 27 00            		ld		de,ACTOR
+     375:  00:4692  DD 19               		add		ix,de
+     376:  00:4694  18 D5               		jr.		.loop
+     377:  00:4696                      
+     378:  00:4696                      
+     379:  00:4696                      
+     380:  00:4696                      
+     381:  00:4696                      
+     382:  00:4696                      
+     383:  00:4696                      EngineMoveActor:
+     384:  00:4696  DD 7E 00            					ld      a, (ix+ACTOR.Id)
+     385:  00:4699  B7                  					or		a
+     386:  00:469A  C8                  					ret		z
+     387:  00:469B  DD 7E 0E                                ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
+     388:  00:469E  A7                                      and     a
+     389:  00:469F  CA BE 46                                jp      z,MoveActor2.update_flag_and_X            ; Can't move
+     390:  00:46A2                      .common:
+     391:  00:46A2                      MoveActor2:
+     392:  00:46A2  DD 5E 06                                ld      e, (ix+ACTOR.SpeedYdec)
+     393:  00:46A5  DD 56 07                                ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
+     394:  00:46A8  DD 6E 02                                ld      l, (ix+ACTOR.Ydec)
+     395:  00:46AB  DD 66 03                                ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
+     396:  00:46AE  19                                      add     hl, de
+     397:  00:46AF  DD 75 02                                ld      (ix+ACTOR.Ydec), l
+     398:  00:46B2  DD 74 03                                ld      (ix+ACTOR.Y), h                 ; Update X or Y
+     399:  00:46B5                      					
+     400:  00:46B5  DD CB 0D 76         					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
+     401:  00:46B9  20 12               					jr		nz,1f
+     402:  00:46BB  CD E1 46            					call	addSpeedXonWorldX
+     403:  00:46BE                      .update_flag_and_X:					
+     404:  00:46BE  DD CB 0D 76         					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
+     405:  00:46C2  20 09               					jr		nz,1f
+     406:  00:46C4  CD 01 47            					call	fromXWorldToXScreen
+     407:  00:46C7                      					;if C -> out of viewport
+     408:  00:46C7                      					;if h >0 -> out of viewport
+     409:  00:46C7  38 13               					jr		c,.outofviewport
+     410:  00:46C9  7C                  					ld		a,h
+     411:  00:46CA  B7                  					or		a
+     412:  00:46CB  20 0F               					jr		nz,.outofviewport
+     413:  00:46CD                      1:
+     414:  00:46CD  DD CB 0D FE         					set		7,(ix+ACTOR.VisualStatus)		;visible
+     415:  00:46D1                      					;calling clipping strategy
+     416:  00:46D1  DD 4E 20            					ld		c,(ix+ACTOR.ClippingStrateyPtr+0)
+     417:  00:46D4  DD 46 21            					ld		b,(ix+ACTOR.ClippingStrateyPtr+1)
+     418:  00:46D7  C5                  					push	bc
+     419:  00:46D8  FD E1               					pop		iy
+     420:  00:46DA  FD E9               					jp		(iy)
+     421:  00:46DC                      
+     422:  00:46DC                      .outofviewport:
+     423:  00:46DC  DD CB 0D BE         					res		7,(ix+ACTOR.VisualStatus)		;not visible
+     424:  00:46E0  C9                                      ret		
+     425:  00:46E1                      
+     426:  00:46E1                      
+     427:  00:46E1                      
+     428:  00:46E1                      
+     429:  00:46E1                      
+     430:  00:46E1                      
+     431:  00:46E1                      addSpeedXonWorldX:
+     432:  00:46E1  DD 6E 0A            				ld		l,(ix+ACTOR.XWorlddec)
+     433:  00:46E4  DD 66 0B            				ld		h,(ix+ACTOR.XWorld+0)
+     434:  00:46E7  DD 4E 08            				ld		c,(ix+ACTOR.SpeedXdec)
+     435:  00:46EA  DD 46 09            				ld		b,(ix+ACTOR.SpeedX)
+     436:  00:46ED  58                  				ld		e,b
+     437:  00:46EE                      	;extend sign
+     438:  00:46EE                      	;https://wikiti.brandonw.net/index.php?title=Z80_Routines:Math:Signed_Math
+     439:  00:46EE  7B                  	ld 		a, e
+     440:  00:46EF  07                  	rlca		; move sign bit into carry flag
+     441:  00:46F0  9F                  	sbc 	a, a	; a is now 0 or 11111111, depending on the carry
+     442:  00:46F1  57                  	ld 		d, a
+     443:  00:46F2  09                  				add		hl,bc
+     444:  00:46F3  DD 7E 0C            				ld		a,(ix+ACTOR.XWorld+1)
+     445:  00:46F6  8A                  				adc		d
+     446:  00:46F7                      				;result AHL
+     447:  00:46F7  DD 77 0C            				ld		(ix+ACTOR.XWorld+1),a
+     448:  00:46FA  DD 74 0B            				ld		(ix+ACTOR.XWorld+0),h
+     449:  00:46FD  DD 75 0A            				ld		(ix+ACTOR.XWorlddec),l
+     450:  00:4700  C9                  				ret
+     451:  00:4701                      
+     452:  00:4701                      
+     453:  00:4701                      
+     454:  00:4701                      
+     455:  00:4701                      ;populates  (ix+ACTOR.X) or (ix+ACTOR.X)
+     456:  00:4701                      ;based on scroll_current_X & ix+ACTOR/ACTOR.XWorld
+     457:  00:4701                      ; ix - ACTOR or ACTOR str
+     458:  00:4701                      ;return
+     459:  00:4701                      ;       l - prota on screen x
+     460:  00:4701                      fromXWorldToXScreen:
+     461:  00:4701  DD 6E 0B                    ld      l,(ix+ACTOR.XWorld+0)
+     462:  00:4704  DD 66 0C                    ld      h,(ix+ACTOR.XWorld+1)
+     463:  00:4707  ED 4B 0B C0                 ld      bc,(map_step_counter+1)
+     464:  00:470B  AF                          xor     a
+     465:  00:470C  ED 42                       sbc     hl,bc
+     466:  00:470E  DD 75 05                    ld      (ix+ACTOR.X),l               ;assing prota onscreen X
+     467:  00:4711  C9                          ret
+     468:  00:4712                      
+     469:  00:4712                      
+     470:  00:4712                      
+     471:  00:4712                      
+     472:  00:4712                      
+     473:  00:4712                      
+     474:  00:4712                      ;---------------------------------------------------------------------------
+     475:  00:4712                      ;
+     476:  00:4712                      ; Check room boundaries
+     477:  00:4712                      ; If an actor exits the room, it is dismissed
+     478:  00:4712                      ;
+     479:  00:4712                      ; In:
+     480:  00:4712                      ;    IX = Pointer to actor
+     481:  00:4712                      ;---------------------------------------------------------------------------
+     482:  00:4712                      ChkActorExitRoom:
+     483:  00:4712  DD 7E 00            					ld      a, (ix+ACTOR.Id)
+     484:  00:4715  B7                  					or		a
+     485:  00:4716  C8                  					ret		z
+     486:  00:4717                      
+     487:  00:4717  DD CB 23 7E         					bit		7,(ix+ACTOR.CollisionCfg)
+     488:  00:471B  C0                  					ret		nz
+     489:  00:471C                      
+     490:  00:471C  DD CB 0D 7E         					bit		7,(ix+ACTOR.VisualStatus)
+     491:  00:4720  C0                  					ret		nz
+     492:  00:4721                      					;so it's not visible
+     493:  00:4721  2A 2D C4            					ld		hl,(prota+ACTOR.XWorld)
+     494:  00:4724  DD 56 0C            					ld		d, (ix+ACTOR.XWorld+1)
+     495:  00:4727  DD 5E 0B            					ld		e, (ix+ACTOR.XWorld+0)
+     496:  00:472A  AF                  					xor		a
+     497:  00:472B  ED 52               					sbc		hl,de
+     498:  00:472D  30 05               					jr		nc,1f
+     499:  00:472F                      
+     500:  00:472F                      					;16 bits neg
+     501:  00:472F                      					;xor 	a
+     502:  00:472F  95                  					sub 	l
+     503:  00:4730  6F                  					ld 		l,a
+     504:  00:4731  9F                  					sbc 	a,a
+     505:  00:4732  94                  					sub		h
+     506:  00:4733  67                  					ld 		h,a
+     507:  00:4734                      
+     508:  00:4734                      1:
+     509:  00:4734  AF                  					xor		a
+     510:  00:4735  11 A0 00            					ld		de, 128+32			;range			
+     511:  00:4738  ED 52               					sbc		hl, de
+     512:  00:473A  D2 3E 47            					jp		nc,DismissActor
+     513:  00:473D                      
+     514:  00:473D  C9                  					ret					
+     515:  00:473E                      
+     516:  00:473E                      
+     517:  00:473E                      
+     518:  00:473E                      
+     519:  00:473E                      DismissActor:
+     520:  00:473E  C9                  					ret
+     521:  00:473F                      
+     522:  00:473F                      
+     523:  00:473F                      
+     524:  00:473F                      
+     525:  00:473F                      
+     526:  00:473F                      
+     527:  00:473F                      
+     528:  00:473F                      
+     529:  00:473F                      ;ix - actor structure ptr
+     530:  00:473F                      PaintActorOnScreen:
+     531:  00:473F                      
+     532:  00:473F                      					;;;;
+     533:  00:473F                      					;invalidate cache sprite related tiles
+     534:  00:473F                      					;cache is transposed 16x27
+     535:  00:473F                      					;16*x + y
+     536:  00:473F                      
+     537:  00:473F  DD 7E 05            					ld		a,(ix+ACTOR.X)
+     538:  00:4742  CB 3F CB 3F CB 3F   [3]					srl		a
+     539:  00:4748                      
+     540:  00:4748  26 00               					ld		h,0
+     541:  00:474A  6F                  					ld		l,a
+     542:  00:474B  29 29 29 29         [4]					add		hl,hl	;16*x
+     543:  00:474F                      
+     544:  00:474F                      					
+     545:  00:474F  DD 7E 03            					ld		a,(ix+ACTOR.Y)
+     546:  00:4752  D6 10               					sub		16				;screen offset
+     547:  00:4754  CB 3F CB 3F CB 3F   [3]					srl		a
+     548:  00:475A  4F                  					ld		c,a
+     549:  00:475B  06 00               					ld		b,0
+     550:  00:475D                      
+     551:  00:475D  09                  					add		hl,bc					
+     552:  00:475E  EB                  					ex		de,hl
+     553:  00:475F                      										
+     554:  00:475F  FD 2A 13 C0         					ld		iy,[current_cache_ptr]
+     555:  00:4763  FD 19               					add		iy,de
+     556:  00:4765  3E FF               					ld		a,#ff
+     557:  00:4767                      
+     558:  00:4767                      					;TODO: optimize
+     559:  00:4767  FD 77 00            					ld		[iy+0],a
+     560:  00:476A  FD 77 FF            					ld		[iy-1],a
+     561:  00:476D  FD 77 01            					ld		[iy+1],a
+     562:  00:4770  FD 77 F0            					ld		[iy+0-16],a
+     563:  00:4773  FD 77 F1            					ld		[iy+1-16],a
+     564:  00:4776  FD 77 EF            					ld		[iy-1-16],a				
+     565:  00:4779  FD 77 E0            					ld		[iy+0-32],a
+     566:  00:477C  FD 77 E1            					ld		[iy+1-32],a
+     567:  00:477F  FD 77 DF            					ld		[iy-1-32],a
+     568:  00:4782                      /*
+     569:  00:4782                    ~ 					ld		[iy+0+32],a
+     570:  00:4782                    ~ 					ld		[iy+1+32],a
+     571:  00:4782                    ~ 					ld		[iy-1+32],a
+     572:  00:4782                    ~ 					ld		[iy+0-32],a
+     573:  00:4782                    ~ 					ld		[iy+1-32],a
+     574:  00:4782                    ~ 					ld		[iy-1-32],a
+     575:  00:4782                    ~ */					
+     576:  00:4782                      					
+     577:  00:4782                      					
+     578:  00:4782                      					;;;;
+     579:  00:4782                      
+     580:  00:4782                      
+     581:  00:4782                      
+     582:  00:4782                      
+     583:  00:4782  DD 7E 11            					ld		a,(ix+ACTOR.SpriteId)
+     584:  00:4785                      					;src y is always set
+     585:  00:4785                      
+     586:  00:4785                      					;src x
+     587:  00:4785                      					;a=0 to 15, a * 16 <256
+     588:  00:4785  07 07 07 07         [4]					rlca			;x16
+     589:  00:4789  26 00               					ld		h,0
+     590:  00:478B  6F                  					ld		l,a
+     591:  00:478C  22 13 C4            					ld		(lmmm_str+0),hl
+     592:  00:478F                      					;dst x
+     593:  00:478F  DD 7E 05            					ld		a,(ix+ACTOR.X)
+     594:  00:4792  D6 08               					sub		8
+     595:  00:4794  6F                  					ld		l,a		;h already 0						
+     596:  00:4795  22 17 C4            					ld		(lmmm_str+4),hl				
+     597:  00:4798                      					
+     598:  00:4798                      					;dst y			;DoCopy will select the right VRAM page
+     599:  00:4798  DD 7E 03            					ld		a,(ix+ACTOR.Y)
+     600:  00:479B  D6 08               					sub		8
+     601:  00:479D  6F                  					ld		l,a		;h already 0
+     602:  00:479E  22 19 C4            					ld		(lmmm_str+6),hl				
+     603:  00:47A1                      
+     604:  00:47A1  21 13 C4            					ld		hl,lmmm_str
+     605:  00:47A4  C3 F1 42            					jp		DoCopyCurrentDrawingPage
+     606:  00:47A7                      
+     607:  00:47A7                      
+     608:  00:47A7                      
+     609:  00:47A7                      
+     610:  00:47A7                      
+     611:  00:47A7                      
+     612:  00:47A7                      hmmv_clean_all:				
+     613:  00:47A7  00 00 FF 00         			DW  0	,255                					;dx,dy
+     614:  00:47AB  00 01 00 04         			DW  256	,256*4 									;nx,ny
+     615:  00:47AF  11 00 C0            			DB  #11	,0	,#C0		
+     616:  00:47B2                      
+     617:  00:47B2                      
+     618:  00:47B2                      hmmm_str_init:	
+     619:  00:47B2  08 00 08 00         			DW	8,8							;nx,ny
+     620:  00:47B6  00 00 D0            			DB	0,0,#D0
+     621:  00:47B9                      hmmm_small_str_init:	
+     622:  00:47B9  04 00 08 00         			DW	4,8						;nx,ny
+     623:  00:47BD  00 00 D0            			DB	0,0,#D0
+     624:  00:47C0                      
+     625:  00:47C0                      lmmm_str_init:	
+     626:  00:47C0  10 00 18 00         			DW  16,16+8           								;nx,ny
+     627:  00:47C4  00 00 98            			DB  0,0,#98
+     628:  00:47C7                      
+     629:  00:47C7                      
+     630:  00:47C7                      
+     631:  00:47C7                      
+     632:  00:47C7                      /*
+     633:  00:47C7                    ~ character0:
+     634:  00:47C7                    ~ 			;	  St   Y     X	M				Sp
+     635:  00:47C7                    ~ 			db 	1,0, 0,88+16, 0,64+8, 1, 0,0, 0,2, 	0, SCENE_CHANGE_COUNTER
+     636:  00:47C7                    ~ 			dw	LogicGuy0
+     637:  00:47C7                    ~                         db      0,0,0
+     638:  00:47C7                    ~ ;characters_init_end:	
+     639:  00:47C7                    ~ character1:       
+     640:  00:47C7                    ~ 			db 	2,1, 0,88+16, 0,196+8, 1, 0,0, 10,-2, 12, SCENE_CHANGE_COUNTER
+     641:  00:47C7                    ~ 			dw	LogicGuy1
+     642:  00:47C7                    ~                         db      0,0,0
+     643:  00:47C7                    ~ 
+     644:  00:47C7                    ~ character2:
+     645:  00:47C7                    ~ 			;	  St   Y     X	M				Sp
+     646:  00:47C7                    ~ 			db 	2,0, 0,56+16, 0,8+8, 1, 0,0, 0,2, 	8, SCENE_CHANGE_COUNTER
+     647:  00:47C7                    ~ 			dw	LogicGuy1
+     648:  00:47C7                    ~                         db      0,0,0
+     649:  00:47C7                    ~ character3:       
+     650:  00:47C7                    ~ 			db 	1,1, 0,56+16, 0,196+8, 1, 0,0, 0,-2, 4, SCENE_CHANGE_COUNTER
+     651:  00:47C7                    ~ 			dw	LogicGuy0
+     652:  00:47C7                    ~                         db      0,0,0
+     653:  00:47C7                    ~ 
+     654:  00:47C7                    ~ 
+     655:  00:47C7                    ~ character4:
+     656:  00:47C7                    ~ 			;	  St   Y     X	M				Sp
+     657:  00:47C7                    ~ 			db 	2,0, 0,24+16, 0,32+8, 1, 0,0, 0,2, 	8, SCENE_CHANGE_COUNTER
+     658:  00:47C7                    ~ 			dw	LogicGuy1
+     659:  00:47C7                    ~                         db      0,0,0
+     660:  00:47C7                    ~ character5:       
+     661:  00:47C7                    ~ 			db 	1,1, 0,24+16, 0,164+8, 1, 0,0, 0,-2, 4, SCENE_CHANGE_COUNTER
+     662:  00:47C7                    ~ 			dw	LogicGuy0
+     663:  00:47C7                    ~                         db      0,0,0
+     664:  00:47C7                    ~ 
+     665:  00:47C7                    ~ 
+     666:  00:47C7                    ~ 
+     667:  00:47C7                    ~ character6:
+     668:  00:47C7                    ~ 			;	  St   Y     X	M				Sp
+     669:  00:47C7                    ~ 			db 	2,0, 0,88+16, 0,100+8, 1, 0,0, 30,2, 	8, SCENE_CHANGE_COUNTER
+     670:  00:47C7                    ~ 			dw	LogicGuy1
+     671:  00:47C7                    ~                         db      0,0,0
+     672:  00:47C7                    ~ 
+     673:  00:47C7                    ~ character7:       
+     674:  00:47C7                    ~ 			db 	1,1, 0,56+16, 0,180+8, 1, 0,0, 20,-2, 4, SCENE_CHANGE_COUNTER
+     675:  00:47C7                    ~ 			dw	LogicGuy0
+     676:  00:47C7                    ~                         db      0,0,0
+     677:  00:47C7                    ~ 
+     678:  00:47C7                    ~ 
+     679:  00:47C7                    ~ character8:       
+     680:  00:47C7                    ~ 			db 	2,0, 0,24+16, 0,128+8, 1, 0,0, 0,3, 8, SCENE_CHANGE_COUNTER
+     681:  00:47C7                    ~ 			dw	LogicGuy1
+     682:  00:47C7                    ~                         db      0,0,0
+     683:  00:47C7                    ~ 
+     684:  00:47C7                    ~ characters_init_end:			
+     685:  00:47C7                    ~ */
+       7.  00:47C7                          include     "engine_LogicBeforeGameOver.asm"
+       1:  00:47C7                      ;#                              ######                                      #####                       #######                      
+       2:  00:47C7                      ;#        ####   ####  #  ####  #     # ###### ######  ####  #####  ###### #     #   ##   #    # ###### #     # #    # ###### #####  
+       3:  00:47C7                      ;#       #    # #    # # #    # #     # #      #      #    # #    # #      #        #  #  ##  ## #      #     # #    # #      #    # 
+       4:  00:47C7                      ;#       #    # #      # #      ######  #####  #####  #    # #    # #####  #  #### #    # # ## # #####  #     # #    # #####  #    # 
+       5:  00:47C7                      ;#       #    # #  ### # #      #     # #      #      #    # #####  #      #     # ###### #    # #      #     # #    # #      #####  
+       6:  00:47C7                      ;#       #    # #    # # #    # #     # #      #      #    # #   #  #      #     # #    # #    # #      #     #  #  #  #      #   #  
+       7:  00:47C7                      ;#######  ####   ####  #  ####  ######  ###### #       ####  #    # ######  #####  #    # #    # ###### #######   ##   ###### #    #
+       8:  00:47C7                      
+       9:  00:47C7                      LogicBeforeGameOver:
+      10:  00:47C7                      
+      11:  00:47C7  C3 5A 44                        jp      nextStatus
+       8.  00:47CA                          include     "engine_LogicGameOver.asm"
+       1:  00:47CA                      ;#                               #####                       #######                      
+       2:  00:47CA                      ;#        ####   ####  #  ####  #     #   ##   #    # ###### #     # #    # ###### #####  
+       3:  00:47CA                      ;#       #    # #    # # #    # #        #  #  ##  ## #      #     # #    # #      #    # 
+       4:  00:47CA                      ;#       #    # #      # #      #  #### #    # # ## # #####  #     # #    # #####  #    # 
+       5:  00:47CA                      ;#       #    # #  ### # #      #     # ###### #    # #      #     # #    # #      #####  
+       6:  00:47CA                      ;#       #    # #    # # #    # #     # #    # #    # #      #     #  #  #  #      #   #  
+       7:  00:47CA                      ;#######  ####   ####  #  ####   #####  #    # #    # ###### #######   ##   ###### #    #
+       8:  00:47CA                      
+       9:  00:47CA                      LogicGameOver:
+      10:  00:47CA  AF                              xor     a
+      11:  00:47CB  32 02 C0                        ld      (GameStatus),a
+      12:  00:47CE  C9                              ret
+       9.  00:47CF                      
+      10.  00:47CF                          include     "actor.asm"
+       1:  00:47CF                      ;banners by figlet
+       2:  00:47CF                      ;figlet -w 160 -f banner text
+       3:  00:47CF                      
+       4:  00:47CF                      
+       5:  00:47CF                      ;#######                                #                     #                                      
+       6:  00:47CF                      ;#       #####    ##    ####  ######   # #   #      #        # #    ####  #####  ####  #####   ####  
+       7:  00:47CF                      ;#       #    #  #  #  #      #       #   #  #      #       #   #  #    #   #   #    # #    # #      
+       8:  00:47CF                      ;#####   #    # #    #  ####  #####  #     # #      #      #     # #        #   #    # #    #  ####  
+       9:  00:47CF                      ;#       #####  ######      # #      ####### #      #      ####### #        #   #    # #####       # 
+      10:  00:47CF                      ;#       #   #  #    # #    # #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
+      11:  00:47CF                      ;####### #    # #    #  ####  ###### #     # ###### ###### #     #  ####    #    ####  #    #  ####  
+      12:  00:47CF                      EraseAllActors:
+      13:  00:47CF  21 22 C4            			ld      hl, prota	
+      14:  00:47D2  11 23 C4            			ld	    de, prota + 1
+      15:  00:47D5  01 8F 01            			ld	    bc, (MAX_ACTORS * (ACTOR+1)) - 1
+      16:  00:47D8  36 00               			ld	    (hl), #00                        
+      17:  00:47DA  ED B0               			ldir
+      18:  00:47DC  C9                  			ret
+      19:  00:47DD                      
+      20:  00:47DD                      
+      21:  00:47DD                      
+      22:  00:47DD                      
+      23:  00:47DD                      
+      24:  00:47DD                      ;   #                  #######                            
+      25:  00:47DD                      ;  # #   #####  #####  #       #    # ###### #    # #   # 
+      26:  00:47DD                      ; #   #  #    # #    # #       ##   # #      ##  ##  # #  
+      27:  00:47DD                      ;#     # #    # #    # #####   # #  # #####  # ## #   #   
+      28:  00:47DD                      ;####### #    # #    # #       #  # # #      #    #   #   
+      29:  00:47DD                      ;#     # #    # #    # #       #   ## #      #    #   #   
+      30:  00:47DD                      ;#     # #####  #####  ####### #    # ###### #    #   #   
+      31:  00:47DD                      
+      32:  00:47DD                      
+      33:  00:47DD                      ;C -  Actor ID
+      34:  00:47DD                      ;B -  Parameter
+      35:  00:47DD                      ;HL - H=X,L=Y 2D location
+      36:  00:47DD                      ; return
+      37:  00:47DD                      ;   [new_actor_ptr] - ptr actor str
+      38:  00:47DD                      AddEnemy:	
+      39:  00:47DD                      		;search iy on actors for space
+      40:  00:47DD                      		;free slot is that one which:
+      41:  00:47DD                      		; ACTOR.id==0 && ACTOR.ControlFlags bit7 is 0
+      42:  00:47DD                      
+      43:  00:47DD  FD 21 49 C4         		ld		iy,actors
+      44:  00:47E1  11 27 00            		ld		de,ACTOR
+      45:  00:47E4                      .loop:
+      46:  00:47E4  FD 7E 00            		ld		a,(iy)
+      47:  00:47E7  3C                          inc     a           ;#FF?
+      48:  00:47E8  B7                  		or      a
+      49:  00:47E9  C8                          ret     z
+      50:  00:47EA  3D                          dec     a           ;0? free?
+      51:  00:47EB  CA F3 47            		jp		z,.check_bit7_ControlFlags   
+      52:  00:47EE                      .next_slot:
+      53:  00:47EE  FD 19                       add		iy,de
+      54:  00:47F0  C3 E4 47                    jp      .loop
+      55:  00:47F3                      
+      56:  00:47F3                      .check_bit7_ControlFlags:
+      57:  00:47F3                      		;check if ControlFlagsb bit7 is 0		
+      58:  00:47F3  FD CB 10 7E         		bit		7,(iy+ACTOR.ControlFlags)
+      59:  00:47F7  20 F5               		jr		nz,.next_slot		;got back, search another slot
+      60:  00:47F9                      		;free slot found!
+      61:  00:47F9                      
+      62:  00:47F9                      ; *************************************
+      63:  00:47F9                      ; Adds Actor in a fixed struc position
+      64:  00:47F9                      ; *************************************
+      65:  00:47F9                      ;C -  Actor ID
+      66:  00:47F9                      ;B -  Parameter
+      67:  00:47F9                      ;HL - H=X,L=Y 2D location
+      68:  00:47F9                      ;iy - ptr struct
+      69:  00:47F9                      ; return
+      70:  00:47F9                      ;   [new_actor_ptr] - ptr actor str
+      71:  00:47F9                      AddFixedActor:
+      72:  00:47F9                      
+      73:  00:47F9                      .add_enemy1:		;leave this label, it's a way to create a new actor give already a free slot
+      74:  00:47F9  DD E5               		push    ix      ;(****)
+      75:  00:47FB                      
+      76:  00:47FB  FD 71 00            		ld		[iy + ACTOR.Id],c
+      77:  00:47FE  FD 70 24            		ld		[iy + ACTOR.Parameter],b
+      78:  00:4801  FD 74 05            		ld		[iy + ACTOR.X],h
+      79:  00:4804  FD 75 03            		ld		[iy + ACTOR.Y],l
+      80:  00:4807                      
+      81:  00:4807  FD 22 D6 C5         		ld		[new_actor_ptr],iy			;save return value
+      82:  00:480B                      		;xor		a
+      83:  00:480B                      		;ld		[iy + ACTOR.Moving],a								;default is not moving
+      84:  00:480B                      
+      85:  00:480B  79                  		ld		a,c
+      86:  00:480C  3D                  		dec		a							;table start on index 1
+      87:  00:480D                      
+      88:  00:480D                      		;12*Val = 8*Val + 4*Val
+      89:  00:480D                      /*		ld		h,0
+      90:  00:480D                    ~ 		ld		l,a
+      91:  00:480D                    ~ [2]		add		hl,hl		;4*Val
+      92:  00:480D                    ~ 		ld		d,h
+      93:  00:480D                    ~ 		ld		e,l			;de=4*Val
+      94:  00:480D                    ~ 		add		hl,hl		;hl=8*Val		
+      95:  00:480D                    ~ 		add		hl,de
+      96:  00:480D                    ~ */		
+      97:  00:480D                      		;;17xN = 16xN + N   INITIALSATION_ACTOR_BLOCK_SIZE
+      98:  00:480D  26 00               		ld		h,0
+      99:  00:480F  6F                  		ld		l,a			;N=a
+     100:  00:4810  29 29 29 29         [4]		add		hl,hl		;x16
+     101:  00:4814  16 00               		ld		d,0
+     102:  00:4816  5F                  		ld		e,a
+     103:  00:4817  19                  		add		hl,de		;+N = 17xN
+     104:  00:4818  11 38 48            		ld		de,ActorSetupInfoTable
+     105:  00:481B  19                  		add		hl,de		;hl source
+     106:  00:481C                      		
+     107:  00:481C  11 0E 00            		ld		de,ACTOR.Moving				;offset
+     108:  00:481F  FD E5               		push	iy							;((*))
+     109:  00:4821                      
+     110:  00:4821  FD 19               		add		iy,de
+     111:  00:4823  FD E5               		push	iy
+     112:  00:4825  D1                  		pop		de			;de ready
+     113:  00:4826                      
+     114:  00:4826  FD E1               		pop		iy							;((*))
+     115:  00:4828                      
+     116:  00:4828  01 11 00            		ld		bc,INITIALSATION_ACTOR_BLOCK_SIZE ;17;15;14;12
+     117:  00:482B  ED B0               		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
+     118:  00:482D                      
+     119:  00:482D                              ;init actor
+     120:  00:482D  21 5A 48                    ld      hl,InitEnemyByIdTable
+     121:  00:4830                              ;ld      a,c
+     122:  00:4830                      		;A had ActorId - 1
+     123:  00:4830  3C                  		inc		a
+     124:  00:4831  CD 32 44            		call	getPointerHL2A        
+     125:  00:4834                              
+     126:  00:4834  DD E1                       pop     ix						
+     127:  00:4836                      
+     128:  00:4836  E9                          jp      (hl)
+     129:  00:4837                      
+     130:  00:4837                      
+     131:  00:4837                      
+     132:  00:4837                      
+     133:  00:4837                      
+     134:  00:4837                      
+     135:  00:4837                      EnemyRegularKill:
+     136:  00:4837                      
+     137:  00:4837  C9                          ret
+     138:  00:4838                      
+     139:  00:4838                      
+     140:  00:4838                      
+     141:  00:4838                      
+     142:  00:4838                      
+     143:  00:4838                      
+     144:  00:4838                      ;   #     #####  ####### ####### ######     ### ######   #####  
+     145:  00:4838                      ;  # #   #     #    #    #     # #     #     #  #     # #     # 
+     146:  00:4838                      ; #   #  #          #    #     # #     #     #  #     # #       
+     147:  00:4838                      ;#     # #          #    #     # ######      #  #     #  #####  
+     148:  00:4838                      ;####### #          #    #     # #   #       #  #     #       # 
+     149:  00:4838                      ;#     # #     #    #    #     # #    #      #  #     # #     # 
+     150:  00:4838                      ;#     #  #####     #    ####### #     #    ### ######   ##### 
+     151:  00:4838                      
+     152:  00:4838  (00:0001)           PROTA_ID	                equ     1
+     153:  00:4838  (00:0002)           ENEMY_GUY0_ID               equ     2
+     154:  00:4838                      
+     155:  00:4838                      
+     156:  00:4838                      
+     157:  00:4838                      
+     158:  00:4838                      
+     159:  00:4838                      ;Moving									byte	; 0 not moving
+     160:  00:4838                      ;Life									byte
+     161:  00:4838                      ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
+     162:  00:4838                      ;SpriteId								byte	;from 0 to N
+     163:  00:4838                      ;update_logic_ptr						word
+     164:  00:4838                      ;kill_logic_ptr							word
+     165:  00:4838                      ;shot_collision_ptr						word
+     166:  00:4838                      ;shape_info_ptr							word
+     167:  00:4838                      ;update_scenes_ptr						word
+     168:  00:4838                      ;usable_script_table_index				byte
+     169:  00:4838                      ;backgroundCollisionListPtr				word	1byte=list size, nbytes=passable iso objects ids 
+     170:  00:4838                      
+     171:  00:4838                      ActorSetupInfoTable:
+     172:  00:4838                      ;PROTA_ID
+     173:  00:4838  00 0A 08 00         	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
+     174:  00:483C  F1 48               	dw	LogicProta
+     175:  00:483E  37 48               	dw	EnemyRegularKill
+     176:  00:4840  FF FF               	dw	#ffff							;main loop controls that
+     177:  00:4842  FF FF               	dw	#ffff							;main loop controls that
+     178:  00:4844  48 49               	dw	UpdatePlayerScene
+     179:  00:4846  FF                  	db	#ff								;usable_script_table_index
+     180:  00:4847  FF FF               	dw  #ffff
+     181:  00:4849                      
+     182:  00:4849                      ;MOVING_TARGET_ID
+     183:  00:4849  01 0A 60 0A         	db	1, 10, 01100000b, SCENE_GUY0_RIGHT_0
+     184:  00:484D  53 49               	dw	LogicGuy0
+     185:  00:484F  37 48               	dw	EnemyRegularKill
+     186:  00:4851  FF FF               	dw	#ffff
+     187:  00:4853  FF FF               	dw	#ffff
+     188:  00:4855  8A 49               	dw	UpdateGuy0Scene
+     189:  00:4857  FF                  	db	#ff								;usable_script_table_index
+     190:  00:4858  FF FF               	dw  #ffff
+     191:  00:485A                      
+     192:  00:485A                      
+     193:  00:485A                      
+     194:  00:485A                      
+     195:  00:485A                      InitEnemyByIdTable:
+     196:  00:485A  FF FF                       dw      #ffff           	 	;empty  0
+     197:  00:485C  F0 48               		dw		InitProta	            ;PROTA_ID
+     198:  00:485E  52 49                       dw      InitGuy0           	 	;ENEMY_GUY0_ID
+     199:  00:4860                      
+     200:  00:4860                      
+     201:  00:4860                      
+     202:  00:4860                      
+     203:  00:4860                      
+     204:  00:4860                      
+     205:  00:4860                      
+     206:  00:4860                      
+     207:  00:4860                      
+     208:  00:4860                      scenes_table:
+     209:  00:4860                      
+     210:  00:4860  (00:0000)           SPRITE_ID_BASE      equ     0
+     211:  00:4860                      ;	assign SPRITE_ID_BASE	0
+     212:  00:4860  (00:0000)           SCENE_PLAYER_RIGHT_0		equ		SPRITE_ID_BASE+0
+     213:  00:4860  (00:0001)           SCENE_PLAYER_RIGHT_1		equ		SPRITE_ID_BASE+1
+     214:  00:4860  (00:0002)           SCENE_PLAYER_RIGHT_2		equ		SPRITE_ID_BASE+2
+     215:  00:4860  (00:0003)           SCENE_PLAYER_RIGHT_3		equ		SPRITE_ID_BASE+3
+     216:  00:4860  (00:0004)           SCENE_PLAYER_LEFT_0			equ		SPRITE_ID_BASE+4
+     217:  00:4860  (00:0005)           SCENE_PLAYER_LEFT_1			equ		SPRITE_ID_BASE+5
+     218:  00:4860  (00:0006)           SCENE_PLAYER_LEFT_2			equ		SPRITE_ID_BASE+6
+     219:  00:4860  (00:0007)           SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
+     220:  00:4860  84 48               		dw	player_scene_right_0
+     221:  00:4862  8A 48               		dw	player_scene_right_1
+     222:  00:4864  90 48                       dw  player_scene_right_2
+     223:  00:4866  96 48                       dw  player_scene_right_3
+     224:  00:4868                      
+     225:  00:4868  9C 48               		dw	player_scene_left_0
+     226:  00:486A  A2 48               		dw	player_scene_left_1
+     227:  00:486C  A8 48                       dw  player_scene_left_2
+     228:  00:486E  AE 48                       dw  player_scene_left_3
+     229:  00:4870                      
+     230:  00:4870                      
+     231:  00:4870  (00:0008)           SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
+     232:  00:4870  (00:0009)           SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
+     233:  00:4870  B4 48               		dw	player_scene_slash_right_0
+     234:  00:4872  BA 48               		dw	player_scene_slash_left_0
+     235:  00:4874                      
+     236:  00:4874  (00:000A)           SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+10
+     237:  00:4874  (00:000B)           SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+11
+     238:  00:4874  (00:000C)           SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+12
+     239:  00:4874  (00:000D)           SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+13
+     240:  00:4874  (00:000E)           SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+14
+     241:  00:4874  (00:000F)           SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+15
+     242:  00:4874  (00:0010)           SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+16
+     243:  00:4874  (00:0011)           SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+17
+     244:  00:4874  C0 48               		dw	guy0_scene_right_0
+     245:  00:4876  C6 48               		dw	guy0_scene_right_1
+     246:  00:4878  CC 48                       dw  guy0_scene_right_2
+     247:  00:487A  D2 48                       dw  guy0_scene_right_3
+     248:  00:487C                      
+     249:  00:487C  D8 48               		dw	guy0_scene_left_0
+     250:  00:487E  DE 48               		dw	guy0_scene_left_1
+     251:  00:4880  E4 48                       dw  guy0_scene_left_2
+     252:  00:4882  EA 48                       dw  guy0_scene_left_3
+     253:  00:4884                      
+     254:  00:4884                      
+     255:  00:4884                      
+     256:  00:4884                      player_scene_right_0:
+     257:  00:4884  00 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 0
+     258:  00:4888  10 18               	db 16,24
+     259:  00:488A                      player_scene_right_1:
+     260:  00:488A  10 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 0
+     261:  00:488E  10 18               	db 16,24
+     262:  00:4890                      player_scene_right_2:
+     263:  00:4890  20 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 0
+     264:  00:4894  10 18               	db 16,24
+     265:  00:4896                      player_scene_right_3:
+     266:  00:4896  30 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 0
+     267:  00:489A  10 18               	db 16,24
+     268:  00:489C                      
+     269:  00:489C                      player_scene_left_0:
+     270:  00:489C  40 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 0
+     271:  00:48A0  10 18               	db 16,24
+     272:  00:48A2                      player_scene_left_1:
+     273:  00:48A2  50 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 0
+     274:  00:48A6  10 18               	db 16,24
+     275:  00:48A8                      player_scene_left_2:
+     276:  00:48A8  60 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 0
+     277:  00:48AC  10 18               	db 16,24
+     278:  00:48AE                      player_scene_left_3:
+     279:  00:48AE  70 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 0
+     280:  00:48B2  10 18               	db 16,24
+     281:  00:48B4                      
+     282:  00:48B4                      
+     283:  00:48B4                      
+     284:  00:48B4                      player_scene_slash_right_0:
+     285:  00:48B4  80 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
+     286:  00:48B8  10 18               	db 16,24
+     287:  00:48BA                      player_scene_slash_left_0:
+     288:  00:48BA  90 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
+     289:  00:48BE  10 18               	db 16,24
+     290:  00:48C0                      
+     291:  00:48C0                      
+     292:  00:48C0                      
+     293:  00:48C0                      guy0_scene_right_0:
+     294:  00:48C0  A0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
+     295:  00:48C4  10 18               	db 16,24
+     296:  00:48C6                      guy0_scene_right_1:
+     297:  00:48C6  B0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
+     298:  00:48CA  10 18               	db 16,24
+     299:  00:48CC                      guy0_scene_right_2:
+     300:  00:48CC  C0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0
+     301:  00:48D0  10 18               	db 16,24
+     302:  00:48D2                      guy0_scene_right_3:
+     303:  00:48D2  D0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 0
+     304:  00:48D6  10 18               	db 16,24
+     305:  00:48D8                      
+     306:  00:48D8                      guy0_scene_left_0:
+     307:  00:48D8  E0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 0
+     308:  00:48DC  10 18               	db 16,24
+     309:  00:48DE                      guy0_scene_left_1:
+     310:  00:48DE  F0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0
+     311:  00:48E2  10 18               	db 16,24
+     312:  00:48E4                      guy0_scene_left_2:
+     313:  00:48E4  00 01 00 03         	dw ISO_SPRITES_X_BASE_0 + 16*16,ISO_SPRITES_Y_BASE_0 + 0
+     314:  00:48E8  10 18               	db 16,24
+     315:  00:48EA                      guy0_scene_left_3:
+     316:  00:48EA  10 01 00 03         	dw ISO_SPRITES_X_BASE_0 + 17*16,ISO_SPRITES_Y_BASE_0 + 0
+     317:  00:48EE  10 18               	db 16,24
+     318:  00:48F0                      
+     319:  00:48F0                      
+      11.  00:48F0                      
+      12.  00:48F0                          include     "logic/LogicProta.asm"
+       1:  00:48F0  (00:0280)           PROTA_RIGHT_SPEED       equ     SCROLL_SPEED
+       2:  00:48F0  (00:FFFFFD80)       PROTA_LEFT_SPEED       equ     -SCROLL_SPEED
+       3:  00:48F0                      
+       4:  00:48F0                      
+       5:  00:48F0                      InitProta:
+       6:  00:48F0                      
+       7:  00:48F0                      
+       8:  00:48F0  C9                          ret
+       9:  00:48F1                      
+      10:  00:48F1                      
+      11:  00:48F1                      
+      12:  00:48F1                      LogicProta:
+      13:  00:48F1  3A 01 C0            		ld              a,[ControlStatus]       ;1s2TRLDU
+      14:  00:48F4  01 0E 00            		ld	        bc,14
+      15:  00:48F7  CB 5F               		bit             3,a                     ;R?
+      16:  00:48F9  20 06               		jr.	        nz,.right
+      17:  00:48FB  CB 57                               bit             2,a
+      18:  00:48FD  20 39                               jr.             nz,.left
+      19:  00:48FF  18 3D               		jr.	        .stop
+      20:  00:4901                      
+      21:  00:4901                      .right
+      22:  00:4901                                      ;Set player speed
+      23:  00:4901  11 80 02                            ld              de,PROTA_RIGHT_SPEED
+      24:  00:4904  CD 79 44                            call            SetActorSpeedX
+      25:  00:4907                      
+      26:  00:4907                      
+      27:  00:4907                      
+      28:  00:4907  2A 0A C0            		ld		hl,[map_step_counter+0] ;takes [map_step_counter+0] and [map_step_counter+1] (fractional and lower integer byte)
+      29:  00:490A  11 80 02            		ld		de,SCROLL_SPEED
+      30:  00:490D  19                  		add		hl,de
+      31:  00:490E  22 0A C0            		ld		[map_step_counter+0],hl
+      32:  00:4911  3A 0C C0            		ld		a,[map_step_counter+2]	;higher integer byte
+      33:  00:4914  CE 00               		adc		0						;add carry from previous add hl,de
+      34:  00:4916  32 0C C0            		ld		[map_step_counter+2],a
+      35:  00:4919                      		
+      36:  00:4919  2A 0B C0            		ld		hl,[map_step_counter+1] 	;integer bit
+      37:  00:491C                      		;/8
+      38:  00:491C                      		  ; T-Cycles: 44
+      39:  00:491C                      		  ; Bytes: 11
+      40:  00:491C                      		  ; Trashed: A
+      41:  00:491C  7D                  		  LD A, L
+      42:  00:491D  CB 3C               		  SRL H
+      43:  00:491F  1F                  		  RRA
+      44:  00:4920  CB 3C               		  SRL H
+      45:  00:4922  1F                  		  RRA
+      46:  00:4923  CB 3C               		  SRL H
+      47:  00:4925  1F                  		  RRA
+      48:  00:4926  6F                  		  LD L, A
+      49:  00:4927                      	
+      50:  00:4927                      		;hl*2
+      51:  00:4927  29                  		add		hl,hl	
+      52:  00:4928  E5                  		push	hl
+      53:  00:4929                      		;hl*4
+      54:  00:4929  29                  		add		hl,hl
+      55:  00:492A  E5                  		push	hl
+      56:  00:492B                      		;hl*8
+      57:  00:492B  29                  		add		hl,hl		;8
+      58:  00:492C  D1                  		pop		de			;
+      59:  00:492D  19                  		add		hl,de		;+*4
+      60:  00:492E  D1                  		pop		de			;
+      61:  00:492F  19                  		add		hl,de		;+*2
+      62:  00:4930                      	
+      63:  00:4930  11 A2 49            		ld		de,map
+      64:  00:4933  19                  		add		hl,de
+      65:  00:4934  22 08 C0            		ld		[topleft_map_pivote],hl
+      66:  00:4937  C9                                  ret
+      67:  00:4938                      /*x*14 = x*8 + x*4 + x*2 
+      68:  00:4938                    ~ 	    8      4     2
+      69:  00:4938                    ~ 	    16     8     4 = 28
+      70:  00:4938                    ~ 	    24    12     6 = 42  
+      71:  00:4938                    ~ */	    
+      72:  00:4938                      
+      73:  00:4938                      .left:
+      74:  00:4938  11 80 FD                            ld              de,PROTA_LEFT_SPEED
+      75:  00:493B  C3 79 44                            jp              SetActorSpeedX
+      76:  00:493E                      
+      77:  00:493E                      .stop:
+      78:  00:493E  DD 36 0E 00                         ld              (ix+ACTOR.Moving),0
+      79:  00:4942  11 00 00                            ld              de,00
+      80:  00:4945  C3 79 44                            jp              SetActorSpeedX
+      81:  00:4948                      
+      82:  00:4948                      
+      83:  00:4948                      UpdatePlayerScene:
+      84:  00:4948  DD 7E 0E                            ld              a,(ix+ACTOR.Moving)
+      85:  00:494B  B7                                  or              a
+      86:  00:494C  C8                                  ret             z
+      87:  00:494D                      
+      88:  00:494D  06 07                               ld              b,7
+      89:  00:494F  C3 94 44                            jp              Anim4FramesActor
+      13.  00:4952                          include     "logic/LogicActorGuy0.asm"
+       1:  00:4952                      InitGuy0:
+       2:  00:4952                      
+       3:  00:4952                      
+       4:  00:4952  C9                  			ret
+       5:  00:4953                      
+       6:  00:4953                      
+       7:  00:4953                      
+       8:  00:4953                      
+       9:  00:4953                      ;ix - actor structure ptr
+      10:  00:4953                      LogicGuy0:					
+      11:  00:4953  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      12:  00:4956  CD 2C 44            					call	jumpIndex
+      13:  00:4959  5D 49               					dw		.moveright
+      14:  00:495B  74 49               					dw		.moveleft
+      15:  00:495D                      					
+      16:  00:495D                      .moveright:
+      17:  00:495D  DD 7E 05            					ld		a,(ix+ACTOR.X)
+      18:  00:4960  FE E7               					cp		255-24
+      19:  00:4962  38 25               					jr.		c,.carryon
+      20:  00:4964  11 00 FF            					ld		de,-#0100;-#0280
+      21:  00:4967  CD 79 44            					call	SetActorSpeedX
+      22:  00:496A  DD 36 11 04         					ld		(ix+ACTOR.SpriteId),4
+      23:  00:496E  DD 36 01 01         					ld		(ix+ACTOR.Status),1					
+      24:  00:4972  18 15               					jr.		.carryon
+      25:  00:4974                      							
+      26:  00:4974                      .moveleft:				
+      27:  00:4974  DD 7E 05            					ld		a,(ix+ACTOR.X)
+      28:  00:4977  FE 20               					cp		16+16
+      29:  00:4979  30 0E               					jr.		nc,.carryon
+      30:  00:497B  11 00 01            					ld		de,#0100;#0280
+      31:  00:497E  CD 79 44            					call	SetActorSpeedX										
+      32:  00:4981  DD 36 11 00         					ld		(ix+ACTOR.SpriteId),0
+      33:  00:4985  DD 36 01 00         					ld		(ix+ACTOR.Status),0
+      34:  00:4989                      					;jr.		.carryon
+      35:  00:4989                      					
+      36:  00:4989                      .carryon:
+      37:  00:4989                      					;jp		UpdateGeneralGuySprite
+      38:  00:4989  C9                  					ret
+      39:  00:498A                      
+      40:  00:498A                      
+      41:  00:498A                      
+      42:  00:498A                      
+      43:  00:498A                      
+      44:  00:498A                      UpdateGuy0Scene:
+      45:  00:498A  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      46:  00:498D  C0                  					ret		nz
+      47:  00:498E  DD 36 1F 03         					ld		(ix+ACTOR.Counter),SCENE_CHANGE_COUNTER
+      48:  00:4992  DD 7E 11            					ld		a,(ix+ACTOR.SpriteId)
+      49:  00:4995  4F                  					ld		c,a
+      50:  00:4996                      					
+      51:  00:4996  E6 FC               					and		11111100b
+      52:  00:4998  47                  					ld		b,a
+      53:  00:4999  0C                  					inc		c
+      54:  00:499A  79                  					ld		a,c
+      55:  00:499B  E6 03               					and		00000011b
+      56:  00:499D  B0                  					or		b
+      57:  00:499E  DD 77 11            					ld		(ix+ACTOR.SpriteId),a
+      58:  00:49A1  C9                  					ret
+      14.  00:49A2                          
+      15.  00:49A2                          
+     595   00:49A2                      
+     596   00:49A2                      
+     597   00:49A2                      
+     598   00:49A2                      
+     599   00:49A2                      
+     600   00:49A2                      
+     601   00:49A2                      
+     602   00:49A2                      map:		
+     603   00:49A2  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
+     604   00:57A2                      tiles2copycoordsTable:
+     605   00:57A2  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     606   00:5BA2                      
+     607   00:5BA2                      
+     608   00:5BA2                      
+     609   00:5BA2                      
+     610   00:5BA2  00 (9310)                   ds  #8000-$
      611   00:8000                      ;megarom page 0	END
      612   00:8000                      
      613   00:8000                      ;megarom page 1
@@ -2742,14 +2774,14 @@ Errors: 0
      620   00:C000                              org #8000
      621   00:8000  50 41 47 45 20 32           db  "PAGE 2"
      622   00:8006                      memory_initial_values:
-     623   00:8006  (05EE)              	incbin		"memory.out"
-     624   00:85F4                      memory_initial_values_end:
-     625   00:85F4                      bitmap_tileset:
-     626   00:85F4  (2000)              		incbin	"../resources/tileset_greenberet_256x64.raw"
-     627   00:A5F4                      bitmap_tileset_pal:
-     628   00:A5F4  (0020)              		incbin	"../resources/dashboard.pal"
-     629   00:A614                      
-     630   00:A614  00 (6636)                   ds  #C000-$
+     623   00:8006  (05D8)              	incbin		"memory.out"
+     624   00:85DE                      memory_initial_values_end:
+     625   00:85DE                      bitmap_tileset:
+     626   00:85DE  (2000)              		incbin	"../resources/tileset_greenberet_256x64.raw"
+     627   00:A5DE                      bitmap_tileset_pal:
+     628   00:A5DE  (0020)              		incbin	"../resources/dashboard.pal"
+     629   00:A5FE                      
+     630   00:A5FE  00 (6658)                   ds  #C000-$
      631   00:C000                      ;megarom page 2 END
      632   00:C000                      
      633   00:C000                      
@@ -2816,22 +2848,21 @@ Errors: 0
 00:0000000F X ACTOR.Life
 00:00000010   ACTOR.ControlFlags
 00:00000011   ACTOR.SpriteId
-00:00000012 X ACTOR.update_logic_ptr
+00:00000012   ACTOR.LogicUpdatePtr
 00:00000014 X ACTOR.kill_logic_ptr
 00:00000016 X ACTOR.shot_collision_ptr
 00:00000018 X ACTOR.shape_info_ptr
-00:0000001A X ACTOR.update_scenes_ptr
+00:0000001A   ACTOR.UpdateScenesPtr
 00:0000001C X ACTOR.usable_script_table_index
 00:0000001D X ACTOR.backgroundCollisionListPtr
 00:0000001F   ACTOR.Counter
-00:00000020   ACTOR.LogicUpdatePtr
-00:00000022   ACTOR.ClippingStrateyPtr
-00:00000024   ACTOR.ANIM_CNT
-00:00000025   ACTOR.CollisionCfg
-00:00000026   ACTOR.Parameter
-00:00000027   ACTOR.enemy_direction
-00:00000028   ACTOR.firstSpriteId
-00:00000029   ACTOR
+00:00000020   ACTOR.ClippingStrateyPtr
+00:00000022   ACTOR.ANIM_CNT
+00:00000023   ACTOR.CollisionCfg
+00:00000024   ACTOR.Parameter
+00:00000025   ACTOR.enemy_direction
+00:00000026   ACTOR.firstSpriteId
+00:00000027   ACTOR
 00:0000C000   mem_start
 00:0000C000   GameTickFlag
 00:0000C001   ControlStatus
@@ -2856,12 +2887,12 @@ Errors: 0
 00:0000C404   hmmm_small_str
 00:0000C413   lmmm_str
 00:0000C422   prota
-00:0000C44B   actors
-00:0000C5E7 X current_number_of_actors
-00:0000C5E8 X TempData
-00:0000C5EA X TempData2
-00:0000C5EC   new_actor_ptr
-00:0000C5EE   mem_end
+00:0000C449   actors
+00:0000C5D1 X current_number_of_actors
+00:0000C5D2 X TempData
+00:0000C5D4 X TempData2
+00:0000C5D6   new_actor_ptr
+00:0000C5D8   mem_end
 00:00004000 X romheader
 00:00004010   figure_where_rom_is
 00:0000402F   figure_where_ram_is
@@ -2941,7 +2972,7 @@ Errors: 0
 00:00004479   SetActorSpeedX
 00:00004480 X SetActorSpeed
 00:00004486 X Anim2FramesActor
-00:00004494 X Anim4FramesActor
+00:00004494   Anim4FramesActor
 00:000044A9 X AnimNFramesActor
 00:000044B8   AnimNFramesActor.reset
 00:000044BC X SetFirstSpriteByDirection
@@ -2951,54 +2982,53 @@ Errors: 0
 00:000044D1   LogicGame
 00:000044DD   GameInit
 00:000044EF   GameNewRoom
-00:0000458A   GameMain
-00:00004590   GameMain.loop
-00:000045B4   GameMain.right
-00:000045E4 X GameMain.skipavancepivote
-00:000045EF   GameMain.page1
-00:000045F2   GameMain.cont0
-00:00004608   GameNextStage
-00:00004609   paint_offset_0
-00:00004612   paint_offset_0.loopX
-00:0000461D   paint_offset_0.loopY
-00:0000463E   paint_offset_0.cache_hit
-00:00004655   reset_cache_0
-00:00004669   reset_cache_1
-00:0000467D   getTileSrc
-00:00004687   flip_drawing_displaying_pages
-00:00004695   UpdateAllActors
-00:00004699   UpdateAllActors.loop
-00:000046AC   UpdateAllActors.backFromLogicUpdate
-00:000046B2   UpdateAllActors.next
-00:000046B9   EngineMoveActor
-00:000046C5 X EngineMoveActor.common
-00:000046C5 X MoveActor2
-00:000046E1   MoveActor2.update_flag_and_X
-00:000046FF   MoveActor2.outofviewport
-00:00004704   addSpeedXonWorldX
-00:00004724   fromXWorldToXScreen
-00:00004735 X ChkActorExitRoom
-00:00004761   DismissActor
-00:00004762   PaintActorOnScreen
-00:000047CA   hmmv_clean_all
-00:000047D5   hmmm_str_init
-00:000047DC   hmmm_small_str_init
-00:000047E3   lmmm_str_init
-00:000047EA   LogicBeforeGameOver
-00:000047ED   LogicGameOver
-00:000047F2 X EraseAllActors
-00:00004800 X AddEnemy
-00:00004807   AddEnemy.loop
-00:00004811   AddEnemy.next_slot
-00:00004816   AddEnemy.check_bit7_ControlFlags
-00:0000481C X AddFixedActor
-00:0000481C X AddFixedActor.add_enemy1
-00:00004858   EnemyRegularKill
-00:00000001 X PROTA_ID
+00:00004598   GameMain
+00:0000459E   GameMain.loop
+00:000045C1   GameMain.page1
+00:000045C4   GameMain.cont0
+00:000045DA   GameNextStage
+00:000045DB   PaintBackground
+00:000045E4   PaintBackground.loopX
+00:000045EF   PaintBackground.loopY
+00:00004610   PaintBackground.cache_hit
+00:00004627   reset_cache_0
+00:0000463B   reset_cache_1
+00:0000464F   getTileSrc
+00:00004659   flip_drawing_displaying_pages
+00:00004667   UpdateAllActors
+00:0000466B   UpdateAllActors.loop
+00:0000467E   UpdateAllActors.backFromLogicUpdate
+00:0000468C   UpdateAllActors.backFromUpdateScene
+00:0000468F   UpdateAllActors.next
+00:00004696   EngineMoveActor
+00:000046A2 X EngineMoveActor.common
+00:000046A2 X MoveActor2
+00:000046BE   MoveActor2.update_flag_and_X
+00:000046DC   MoveActor2.outofviewport
+00:000046E1   addSpeedXonWorldX
+00:00004701   fromXWorldToXScreen
+00:00004712 X ChkActorExitRoom
+00:0000473E   DismissActor
+00:0000473F   PaintActorOnScreen
+00:000047A7   hmmv_clean_all
+00:000047B2   hmmm_str_init
+00:000047B9   hmmm_small_str_init
+00:000047C0   lmmm_str_init
+00:000047C7   LogicBeforeGameOver
+00:000047CA   LogicGameOver
+00:000047CF X EraseAllActors
+00:000047DD X AddEnemy
+00:000047E4   AddEnemy.loop
+00:000047EE   AddEnemy.next_slot
+00:000047F3   AddEnemy.check_bit7_ControlFlags
+00:000047F9   AddFixedActor
+00:000047F9 X AddFixedActor.add_enemy1
+00:00004837   EnemyRegularKill
+00:00000001   PROTA_ID
 00:00000002 X ENEMY_GUY0_ID
-00:00004859   ActorSetupInfoTable
-00:0000487B   InitEnemyByIdTable
-00:00004881 X scenes_table
+00:00004838   ActorSetupInfoTable
+00:0000485A   InitEnemyByIdTable
+00:00004860 X scenes_table
 00:00000000   SPRITE_ID_BASE
 00:00000000   SCENE_PLAYER_RIGHT_0
 00:00000001 X SCENE_PLAYER_RIGHT_1
@@ -3018,39 +3048,44 @@ Errors: 0
 00:0000000F X SCENE_GUY0_LEFT_1
 00:00000010 X SCENE_GUY0_LEFT_2
 00:00000011 X SCENE_GUY0_LEFT_3
-00:000048A5   player_scene_right_0
-00:000048AB   player_scene_right_1
-00:000048B1   player_scene_right_2
-00:000048B7   player_scene_right_3
-00:000048BD   player_scene_left_0
-00:000048C3   player_scene_left_1
-00:000048C9   player_scene_left_2
-00:000048CF   player_scene_left_3
-00:000048D5   player_scene_slash_right_0
-00:000048DB   player_scene_slash_left_0
-00:000048E1   guy0_scene_right_0
-00:000048E7   guy0_scene_right_1
-00:000048ED   guy0_scene_right_2
-00:000048F3   guy0_scene_right_3
-00:000048F9   guy0_scene_left_0
-00:000048FF   guy0_scene_left_1
-00:00004905   guy0_scene_left_2
-00:0000490B   guy0_scene_left_3
-00:00004911   InitProta
-00:00004912   LogicProta
-00:00004913   UpdatePlayerScene
-00:00004914   InitGuy0
-00:00004915   LogicGuy0
-00:0000491F   LogicGuy0.moveright
-00:00004936   LogicGuy0.moveleft
-00:0000494B   LogicGuy0.carryon
-00:0000494C   UpdateGuy0Scene
-00:00004964   map
-00:00005764   tiles2copycoordsTable
+00:00004884   player_scene_right_0
+00:0000488A   player_scene_right_1
+00:00004890   player_scene_right_2
+00:00004896   player_scene_right_3
+00:0000489C   player_scene_left_0
+00:000048A2   player_scene_left_1
+00:000048A8   player_scene_left_2
+00:000048AE   player_scene_left_3
+00:000048B4   player_scene_slash_right_0
+00:000048BA   player_scene_slash_left_0
+00:000048C0   guy0_scene_right_0
+00:000048C6   guy0_scene_right_1
+00:000048CC   guy0_scene_right_2
+00:000048D2   guy0_scene_right_3
+00:000048D8   guy0_scene_left_0
+00:000048DE   guy0_scene_left_1
+00:000048E4   guy0_scene_left_2
+00:000048EA   guy0_scene_left_3
+00:00000280   PROTA_RIGHT_SPEED
+00:FFFFFD80   PROTA_LEFT_SPEED
+00:000048F0   InitProta
+00:000048F1   LogicProta
+00:00004901   LogicProta.right
+00:00004938   LogicProta.left
+00:0000493E   LogicProta.stop
+00:00004948   UpdatePlayerScene
+00:00004952   InitGuy0
+00:00004953   LogicGuy0
+00:0000495D   LogicGuy0.moveright
+00:00004974   LogicGuy0.moveleft
+00:00004989   LogicGuy0.carryon
+00:0000498A   UpdateGuy0Scene
+00:000049A2   map
+00:000057A2   tiles2copycoordsTable
 00:00008006   memory_initial_values
-00:000085F4 X memory_initial_values_end
-00:000085F4   bitmap_tileset
-00:0000A5F4   bitmap_tileset_pal
+00:000085DE X memory_initial_values_end
+00:000085DE   bitmap_tileset
+00:0000A5DE   bitmap_tileset_pal
 00:00008000   sprites
 
 

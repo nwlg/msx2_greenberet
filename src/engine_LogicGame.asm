@@ -109,13 +109,7 @@ GameNewRoom:
         
         inc	a
         ld	[displaying_page],a
-        ;ld	a,#FF
-        ;ld	(actors+(ACTOR*10)+1),a
-        
-        ;ld	hl,character0
-        ;ld	de,actors
-        ;ld	bc,characters_init_end-character0
-        ;ldir		
+ 
         
         xor	a
         ;a already set
@@ -123,6 +117,14 @@ GameNewRoom:
 
         ld      a,1
         ld      [GameEngineStarted],a
+
+		ld		iy,prota
+		ld		c,PROTA_ID
+		ld		b,0		;parameter
+		ld		hl,#2020
+		call	AddFixedActor
+
+
         ei
         jp      nextSubStatus
 
@@ -157,64 +159,10 @@ GameMain:
 		ld 		(ticks),a
 	
 	
-		ld              a,[ControlStatus]       ;1s2TRLDU
-		ld		bc,14
-		bit             3,a                     ;R?
-		jr		nz,.right
-		jr.		1f
-
-.right
-	
-		ld		hl,[map_step_counter+0] ;takes [map_step_counter+0] and [map_step_counter+1] (fractional and lower integer byte)
-		ld		de,SCROLL_SPEED
-		add		hl,de
-		ld		[map_step_counter+0],hl
-		ld		a,[map_step_counter+2]	;higher integer byte
-		adc		0						;add carry from previous add hl,de
-		ld		[map_step_counter+2],a
-		
-		ld		hl,[map_step_counter+1] 	;integer bit
-		;/8
-		  ; T-Cycles: 44
-		  ; Bytes: 11
-		  ; Trashed: A
-		  LD A, L
-		  SRL H
-		  RRA
-		  SRL H
-		  RRA
-		  SRL H
-		  RRA
-		  LD L, A
-	
-		;hl*2
-		add		hl,hl	
-		push	hl
-		;hl*4
-		add		hl,hl
-		push	hl
-		;hl*8
-		add		hl,hl		;8
-		pop		de			;
-		add		hl,de		;+*4
-		pop		de			;
-		add		hl,de		;+*2
-	
-		ld		de,map
-		add		hl,de
-		ld		[topleft_map_pivote],hl
-
-/*x*14 = x*8 + x*4 + x*2 
-	    8      4     2
-	    16     8     4 = 28
-	    24    12     6 = 42  
-*/	    
 
 
 
-.skipavancepivote:
-	
-1:
+
 
 		;select cache
 		ld	a,[drawing_page]
@@ -229,7 +177,7 @@ GameMain:
 .cont0:
 		ld	[current_cache_ptr],de
 		
-		call	paint_offset_0
+		call	PaintBackground
 		call	UpdateAllActors
 
 		call	WaitCopyToFinish
@@ -265,7 +213,7 @@ GameNextStage:
 
 
 ;de - cache0 or cache1 ptr
-paint_offset_0: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
+PaintBackground: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
 		ld		hl,[topleft_map_pivote]
 		;de		cache0 or cache1
 		
@@ -409,6 +357,17 @@ UpdateAllActors:
 
 .backFromLogicUpdate:
 		call	EngineMoveActor
+
+		ld		hl,.backFromUpdateScene
+		push	hl
+		
+		ld		l,(ix+ACTOR.UpdateScenesPtr+0)
+		ld		h,(ix+ACTOR.UpdateScenesPtr+1)
+		jp		(hl)
+
+.backFromUpdateScene:
+
+
 		call	PaintActorOnScreen
 
 .next:

@@ -36,11 +36,11 @@ ControlFlags							byte		;b7:killing this actor(0no,1yes), (if it's dying)
 													;b0 = ;;Animate on conversation on, 0 no 1 yes
 										;ControlFlags
 SpriteId								byte		;from 0 to N
-update_logic_ptr						word
+LogicUpdatePtr							word
 kill_logic_ptr							word
 shot_collision_ptr						word
 shape_info_ptr							word
-update_scenes_ptr						word
+UpdateScenesPtr							word
 usable_script_table_index				byte
 backgroundCollisionListPtr				word		;1byte=list size, nbytes=passable iso objects ids
 
@@ -53,7 +53,6 @@ backgroundCollisionListPtr				word		;1byte=list size, nbytes=passable iso object
 
 Counter				BYTE	
 		
-LogicUpdatePtr		WORD	
 ClippingStrateyPtr 	WORD
 
 ANIM_CNT			BYTE

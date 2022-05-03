@@ -111,6 +111,8 @@ AddFixedActor:
 		push	iy
 		pop		de			;de ready
 
+		pop		iy							;((*))
+
 		ld		bc,INITIALSATION_ACTOR_BLOCK_SIZE ;17;15;14;12
 		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
 
@@ -121,7 +123,7 @@ AddFixedActor:
 		inc		a
 		call	getPointerHL2A        
         
-        pop     ix						;((*))
+        pop     ix						
 
         jp      (hl)
 
