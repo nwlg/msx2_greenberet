@@ -512,34 +512,6 @@ isr:
 ;  # #   #       #    #     #     #  #     # #     # #               #    #  #          #    #    #  #     # #     # #       
 ;   #    ####### #     #    #    ###  #####  #     # #######         #     # #######    #    #     # #     #  #####  ####### 
 vertical_retrace:
-        /*
-		call  	UpdateVRAMVDPStuff
-
-        call	    UpdateSound
-        */
-
-/*
-        ld	    hl,InterruptTicks
-        inc	    (hl)
-
-		ld		hl,NumberOfFramesPerLoop
-		inc		(hl)
-
-        ld      hl, GameTickFlag        ; Si el bit0 esta a 1 no se ejecuta la  l�gica del juego
-		bit		0,(hl)
-        jr      nz, .skip              ; No ha terminado la iteraci�n anterior y se ha producido otra interrupci�n
-
-			ld		a,(NumberOfFramesPerLoop)
-			cp		VBLANKS_PER_LOOP
-			jr		c,.skip
-
-		xor		a
-		ld		(NumberOfFramesPerLoop),a
-
-        inc     (hl)
-        ei
-*/
-
         ld              a,[GameEngineStarted]
         or              a
         jr.             z,.end
@@ -551,7 +523,6 @@ vertical_retrace:
         inc		(hl)
 
 
-
         ld		a,(hl)
         cp		NUMBER_OF_TICKS_PER_FRAME
         jr 		c,.end
@@ -559,6 +530,7 @@ vertical_retrace:
         or		a
         jr		z,.end
 
+        call            dump_sprites_attribs_on_vram
 
         ld		a,[map_step_counter+1]
         and		00000111b
@@ -574,6 +546,7 @@ vertical_retrace:
 
 .end:
         
+
         ld      hl, GameTickFlag        ; Si el bit0 esta a 1 no se ejecuta la  l�gica del juego
 	bit	0,(hl)
         jr      nz, .skip              ; No ha terminado la iteraci�n anterior y se ha producido otra interrupci�n

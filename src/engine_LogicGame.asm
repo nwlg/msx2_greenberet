@@ -108,6 +108,7 @@ GameNewRoom:
         ld	[vblank_flag],a
         ld	[ticks],a
         ld	(framePainted),a
+		ld	[requests],a
         
         inc	a
         ld	[displaying_page],a
@@ -116,6 +117,7 @@ GameNewRoom:
         xor	a
         ;a already set
         call	setpage
+
 
         ld      a,1
         ld      [GameEngineStarted],a
@@ -128,10 +130,71 @@ GameNewRoom:
 		call	AddFixedActor
 
         ei
+
+		;enable hardware sprites
+		ld	a,8					;value
+		di
+		out	(#99),a
+		ld	A,8+128				;port
+		ei
+		out	(#99),a
+		;sprites 16x16
+		ld	a,#62					;value
+		di
+		out	(#99),a
+		ld	A,1+128				;port
+		ei
+		out	(#99),a
+
+/*
+
+ 1f800 - 20000	patterns  (R#6 0011 1111)
+ 1f600 - 1f728  attribs   (R#5 1110 1111   R#11 0000 0011)
+ 1f400 - 1f600	colors	
+*/
+		;setup default attrib table
+		call	setup_vdp_sprites_bit
+
+		ld		a,1
+		ld		hl,#f600
+		call	SetVdp_Write
+		ld		b,#d9
+		ld		de,#1f728-#1f600
+		call	VramFill
+
+		;setup sprite pattern
+		ld		a,1
+		ld		hl,#f800
+		call	SetVdp_Write
+		ld		b,#ff
+		ld		de,32
+		call	VramFill
+
+		;setup colors per plane
+		ld		a,1
+		ld		hl,#f400
+		call	SetVdp_Write		
+		ld		b,#81			;change to #8X to change left edges to X color
+		ld		de,16*7
+		call	VramFill
+		ld		b,#01			;change to #0X to change right edges to X color
+		ld		de,16*7
+		call	VramFill
+
+
+		ld		hl,sprites_initial_attribs		;rom
+		ld		de,sprites_attribs_buffer		;ram
+		ld		bc,14*4
+		ldir
+
+
+		call	dump_sprites_attribs_on_vram	;ram->vram
+
         jp      nextSubStatus
 
 
-
+sprites_initial_attribs:
+		incbin	"../resources/sprites_attribs_init.dat"
 
 
 
@@ -160,11 +223,13 @@ GameMain:
 		ld 		(vblank_flag),a
 		ld 		(ticks),a
 	
-	
 
 
-
-
+		ld		hl,requests
+		bit		0,(hl)
+		call	nz,UpdateScrollIfRequest
+		
+		call	update_sprites_offsets
 
 		;select cache
 		ld	a,[drawing_page]
@@ -205,6 +270,54 @@ GameNextStage:
 
 
 
+UpdateScrollIfRequest:
+		ld		hl,[map_step_counter+0] ;takes [map_step_counter+0] and [map_step_counter+1] (fractional and lower integer byte)
+		ld		de,SCROLL_SPEED
+		add		hl,de
+		ld		[map_step_counter+0],hl
+		ld		a,[map_step_counter+2]	;higher integer byte
+		adc		0						;add carry from previous add hl,de
+		ld		[map_step_counter+2],a
+		
+		ld		hl,[map_step_counter+1] 	;integer bit
+		;/8
+		  ; T-Cycles: 44
+		  ; Bytes: 11
+		  ; Trashed: A
+		  LD A, L
+		  SRL H
+		  RRA
+		  SRL H
+		  RRA
+		  SRL H
+		  RRA
+		  LD L, A
+	
+
+/*x*14 = x*8 + x*4 + x*2 
+	    8      4     2
+	    16     8     4 = 28
+	    24    12     6 = 42  
+*/	    
+
+		;hl*2
+		add		hl,hl	
+		push	hl
+		;hl*4
+		add		hl,hl
+		push	hl
+		;hl*8
+		add		hl,hl		;8
+		pop		de			;
+		add		hl,de		;+*4
+		pop		de			;
+		add		hl,de		;+*2
+	
+		ld		de,map
+		add		hl,de
+		ld		[topleft_map_pivote],hl
+
+                ret
 
 
 
@@ -479,6 +592,9 @@ fromXWorldToXScreen:
         ld      l,(ix+ACTOR.XWorld+0)
         ld      h,(ix+ACTOR.XWorld+1)
         ld      bc,(map_step_counter+1)
+		ld		a,c
+		and		11111000b
+		ld		c,a
         xor     a
         sbc     hl,bc
         ld      (ix+ACTOR.X),l               ;assing prota onscreen X
@@ -638,6 +754,42 @@ PaintActorOnScreen:
 
 EmptyClippingStrategy:
 					ret
+
+
+
+update_sprites_offsets:
+		ld		a,[map_step_counter+1]
+		and		#07
+		ld		c,a
+		ld		hl,sprites_attribs_buffer+1	;x attrib
+		ld		iy,sprites_initial_attribs+1;x attrib org
+		ld		de,4
+		ld		b,14
+.loop:
+		ld		a,(iy)
+		add		a,c
+		ld		(hl),a
+		add		hl,de
+		add		iy,de
+		djnz	.loop
+		ret
+
+
+dump_sprites_attribs_on_vram:	;ram->vram
+		ld		a,1
+		ld		hl,#f600
+		call	SetVdp_Write
+		ld		hl,sprites_attribs_buffer
+		ld		de,14*4
+		jp		myldirvm
+
+
+
+
+
+
+
+
 
 
 

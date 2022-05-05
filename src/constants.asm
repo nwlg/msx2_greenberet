@@ -48,10 +48,13 @@ CACHE_ROWS				    equ		16
 
 SCENE_CHANGE_COUNTER	    equ		3
 NUMBER_OF_TICKS_PER_FRAME	equ	    3;5;4
-SCROLL_SPEED			    equ		#0280
+SCROLL_SPEED			    equ		#0300;#0280
 
 
 INITIALSATION_ACTOR_BLOCK_SIZE  equ 17
 
 ISO_SPRITES_X_BASE_0        equ     0
 ISO_SPRITES_Y_BASE_0        equ     768
+
+RIGHT_DIRECTION             equ     0
+LEFT_DIRECTION              equ     1

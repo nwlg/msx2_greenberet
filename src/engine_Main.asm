@@ -462,7 +462,6 @@ Anim3FramesActor:                                           ; ...
 
 
 ; Alternate 4 in a row frames
-;   HL - H escena min   L escena max
 ;    B = Timer mask
 ;
 ;----------------------------------------------------------------------------
@@ -506,7 +505,7 @@ AnimNFramesActor:                                           ; ...
 					ret
 
 
-
+/*
 
 ; This is for 4 directions, 4 frames per direction actors
 SetFirstSpriteByDirection:
@@ -515,3 +514,4 @@ SetFirstSpriteByDirection:
 					add		(ix+ACTOR.firstSpriteId)
 					ld		(ix+ACTOR.SpriteId),a
 					ret
+*/

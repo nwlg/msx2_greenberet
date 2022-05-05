@@ -60,7 +60,7 @@ CollisionCfg		BYTE
 
 Parameter			BYTE
 
-enemy_direction 	BYTE
+Direction		 	BYTE	;0right1left
 firstSpriteId   	BYTE
 
 	ENDS

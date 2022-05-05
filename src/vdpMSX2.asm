@@ -42,6 +42,19 @@ myldirvm_lp:
                 ret
 
 
+;use first SetVdp_Write
+;b - filling value
+;de - size
+VramFill:
+				ld      c,VDP_DATA
+.loop:
+				out		[c],b
+                dec		de
+                ld		a,d
+                or		e
+                jp		nz,.loop	
+				ret
+
 
 
 ;
@@ -189,3 +202,37 @@ setpage:
             ret
 
 
+
+
+setup_vdp_sprites_bit:
+/*
+ 1f800 - 20000	patterns  (R#6 0011 1111)
+ 1f600 - 1f728  attribs   (R#5 1110 1111   R#11 0000 0011)
+ 1f400 - 1f600	colors	
+
+*/
+
+		;sprites base patterns address
+		ld	a,00111111b					;1f800 - 20000	patterns
+		di
+		out	(#99),a
+		ld	A,6+128
+		ei
+		out	(#99),a
+
+		;sprites base attribs address
+		ld	a,11101111b					;1f600 - 1f728 attribs
+		di
+		out	(#99),a						;low address
+		ld	A,5+128
+		ei
+		out	(#99),a
+
+
+		ld	a,00000011b					;high address
+		di
+		out	(#99),a
+		ld	A,11+128
+		ei
+		out	(#99),a
+		ret

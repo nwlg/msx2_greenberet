@@ -55,11 +55,11 @@ actors						ds ACTOR*10+1	;actors list + end token
 							db #ff	;TODO: remove ,... no hace falta
 
 
-
+requests					db	0	;bit0 ->1 scroll request
 current_number_of_actors:	db	0
 TempData					dw	0
 TempData2					dw	0
 new_actor_ptr				dw	0
 
-
+sprites_attribs_buffer		ds	14*4
 mem_end:
