@@ -182,11 +182,11 @@ ENEMY_GUY0_ID               equ     2
 ActorSetupInfoTable:
 ;PROTA_ID
 	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
-	dw	LogicProta
+	dw	LogicProta				;THIS PTR NOT IN USE
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
 	dw	#ffff							;main loop controls that
-	dw	UpdatePlayerScene
+	dw	UpdateProtaScene		;THIS PTR NOT IN USE
 	db	#ff								;usable_script_table_index
 	dw  #ffff
 

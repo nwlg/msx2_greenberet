@@ -224,12 +224,20 @@ GameMain:
 		ld 		(ticks),a
 	
 
+;;;update just prota
+		call	UpdateJustProtaBeforePaintingBackground		;pushes scroll too 
+		call	EngineMoveProta
+
+		call	DecideIfWeNeedScrollRequest
 
 		ld		hl,requests
 		bit		0,(hl)
-		call	nz,UpdateScrollIfRequest
-		
+		call	nz,UpdateScrollIfRequest	
 		call	update_sprites_offsets
+
+		ld		ix,prota
+		call	fromXWorldToXScreen
+
 
 		;select cache
 		ld	a,[drawing_page]
@@ -243,8 +251,12 @@ GameMain:
 		
 .cont0:
 		ld	[current_cache_ptr],de
-		
+		;paint background
 		call	PaintBackground
+		;paint prota
+		ld		ix,prota
+		call	PaintActorOnScreen
+		;update and paint the remaining actors
 		call	UpdateAllActors
 
 		call	WaitCopyToFinish
@@ -264,7 +276,51 @@ GameNextStage:
                 ret
 
 
+EngineMoveProta:
+                    ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
+                    and     a
+                    ret		z
+                    ld      e, (ix+ACTOR.SpeedYdec)
+                    ld      d, (ix+ACTOR.SpeedY)            ; DE = Speed X or Y
+                    ld      l, (ix+ACTOR.Ydec)
+                    ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
+                    add     hl, de
+                    ld      (ix+ACTOR.Ydec), l
+                    ld      (ix+ACTOR.Y), h                 ; Update X or Y
+					jp		addSpeedXonWorldX
 
+
+	
+
+
+
+
+
+
+
+UpdateJustProtaBeforePaintingBackground:
+		ld		ix,prota
+		inc     (ix+ACTOR.ANIM_CNT)
+		call	LogicProta
+		jp		UpdateProtaScene
+
+
+DecideIfWeNeedScrollRequest:
+		;prota.XWorld - (map_step_counter+128)
+		;		si C, no scroll
+		;		si NC scroll
+		ld		hl,[map_step_counter+1]
+		ld		de,128
+		add		hl,de
+		ex		de,hl
+		ld		hl,[prota+ACTOR.XWorld]
+		xor		a		;C flag unset
+		sbc		hl,de
+		rla		;carry's value put into bit 0
+		cpl		;other way round
+		and		#01
+		ld		[requests],a
+		ret	
 
 
 
@@ -461,7 +517,7 @@ flip_drawing_displaying_pages:
 ;#     # #      #    # #    #   #   #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
 ; #####  #      #####  #    #   #   ###### #     # ###### ###### #     #  ####    #    ####  #    #  #### 
 UpdateAllActors:
-		ld		ix,prota;actors
+		ld		ix,actors
 .loop:
 		ld		a,(ix)
 		inc		a

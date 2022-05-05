@@ -23,13 +23,7 @@ LogicProta:
                 ld              b,SCENE_PLAYER_RIGHT_0
                 call            CheckIfDirectionChangedAndUpdateSpriteId
 
-
-                ld              a,[prota+ACTOR.X]
-                cp              #84
                 ld              a,1
-                jr              c,.skip_push_scroll
-                ld              (requests),a                
-.skip_push_scroll:                
                 ld              (ix+ACTOR.Moving),a
                 ;Set player speed
                 ld              de,PROTA_RIGHT_SPEED
@@ -59,12 +53,12 @@ LogicProta:
 
 
 
-UpdatePlayerScene:
+UpdateProtaScene:
                 ld              a,(ix+ACTOR.Moving)
                 or              a
                 ret             z
 
-                ld              b,3
+                ld              b,1
                 jp              Anim4FramesActor
 
 
