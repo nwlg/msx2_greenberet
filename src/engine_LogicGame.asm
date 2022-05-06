@@ -60,7 +60,7 @@ GameNewRoom:
         ld		hl,#8000
         call	SetVdp_Write
         ld		hl,sprites
-        ld		de,32*128
+        ld		de,48*128
         call	myldirvm
 
 
@@ -125,9 +125,75 @@ GameNewRoom:
 		ld		iy,prota
 		ld		c,PROTA_ID
 		ld		b,0		;parameter
-		ld		de,#0080
+		ld		de,#0020
 		ld		h,88+16
 		call	AddFixedActor
+
+
+;
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0020
+		ld		h,88;+16
+		call	AddEnemy
+
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0030
+		ld		h,88+16
+		call	AddEnemy
+
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0040
+		ld		h,88;+16
+		call	AddEnemy
+;
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0050
+		ld		h,88+16
+		call	AddEnemy
+
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0060
+		ld		h,88;+16
+		call	AddEnemy
+
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0070
+		ld		h,88+16
+		call	AddEnemy
+;
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0080
+		ld		h,88;+16
+		call	AddEnemy
+
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#0090
+		ld		h,88+16
+		call	AddEnemy
+
+		ld		c,ENEMY_GUY0_ID
+		ld		b,0		;parameter
+		ld		de,#00a0
+		ld		h,88;+16
+		call	AddEnemy
+;
+
+
+
+
+
+
+
+
+
 
         ei
 

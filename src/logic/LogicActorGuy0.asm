@@ -1,7 +1,9 @@
 InitGuy0:
-
-
-			ret
+			ld		a,[ix+ACTOR.Parameter]
+			ld		[ix+ACTOR.Status],a
+			or		a
+			jr.		z,LogicGuy0.init_right
+			jr.		LogicGuy0.init_left
 
 
 
@@ -17,9 +19,10 @@ LogicGuy0:
 					ld		a,(ix+ACTOR.X)
 					cp		255-24
 					jr.		c,.carryon
+.init_left:
 					ld		de,-#0100;-#0280
 					call	SetActorSpeedX
-					ld		(ix+ACTOR.SpriteId),4
+					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
 					ld		(ix+ACTOR.Status),1					
 					jr.		.carryon
 							
@@ -27,9 +30,10 @@ LogicGuy0:
 					ld		a,(ix+ACTOR.X)
 					cp		16+16
 					jr.		nc,.carryon
+.init_right:					
 					ld		de,#0100;#0280
 					call	SetActorSpeedX										
-					ld		(ix+ACTOR.SpriteId),0
+					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
 					ld		(ix+ACTOR.Status),0
 					;jr.		.carryon
 					
@@ -40,7 +44,7 @@ LogicGuy0:
 
 
 
-
+/*
 UpdateGuy0Scene:
 					dec		(ix+ACTOR.Counter)
 					ret		nz
@@ -56,3 +60,4 @@ UpdateGuy0Scene:
 					or		b
 					ld		(ix+ACTOR.SpriteId),a
 					ret
+					*/

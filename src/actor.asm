@@ -133,14 +133,18 @@ AddFixedActor:
 		;A had ActorId - 1
 		inc		a
 		call	getPointerHL2A        
-        
-        pop     ix						
 
+
+		ld		de,.return
+		push	de
+		push	iy
+		pop		ix					;init actor can safely manipulate ix
         jp      (hl)
 
+.return:
 
-
-
+        pop     ix						
+		ret
 
 
 EnemyRegularKill:
@@ -196,7 +200,7 @@ ActorSetupInfoTable:
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
 	dw	#ffff
-	dw	UpdateGuy0Scene
+	dw	UpdateProtaScene;UpdateGuy0Scene
 	db	#ff								;usable_script_table_index
 	dw  #ffff
 
@@ -240,18 +244,24 @@ SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
 
 
 SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
-SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
-		dw	player_scene_slash_right_0
-		dw	player_scene_slash_left_0
+SCENE_PLAYER_SLASH_RIGHT_1			equ		SPRITE_ID_BASE+9
+SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+10
+SCENE_PLAYER_SLASH_LEFT_1			equ		SPRITE_ID_BASE+11
 
-SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+10
-SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+11
-SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+12
-SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+13
-SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+14
-SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+15
-SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+16
-SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+17
+		dw	player_scene_slash_right_0
+		dw	#ffff
+		dw	player_scene_slash_left_0
+		dw	#ffff
+
+
+SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+12
+SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+13
+SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+14
+SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+15
+SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+16
+SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+17
+SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+18
+SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+19
 		dw	guy0_scene_right_0
 		dw	guy0_scene_right_1
         dw  guy0_scene_right_2
@@ -302,29 +312,29 @@ player_scene_slash_left_0:
 
 
 guy0_scene_right_0:
-	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 guy0_scene_right_1:
-	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 guy0_scene_right_2:
-	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 guy0_scene_right_3:
-	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 
 guy0_scene_left_0:
-	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 guy0_scene_left_1:
-	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 guy0_scene_left_2:
-	dw ISO_SPRITES_X_BASE_0 + 16*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 guy0_scene_left_3:
-	dw ISO_SPRITES_X_BASE_0 + 17*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
 
 
