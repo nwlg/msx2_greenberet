@@ -97,9 +97,13 @@ GameNewRoom:
         ;init vars
         ld	hl,map
         ld	[topleft_map_pivote],hl
+		ld	hl,MapActors
+		ld	[actor_spawner_ptr],hl
         ld	hl,0
         ld	[map_step_counter],hl
-        xor	a
+        ld	[actor_spawner_next],hl		; 0 read first command
+		xor	a		
+		ld	[actor_spawner_stop],a
         ld	[map_step_counter+2],a
         ld	[last_offset_buffer_0],a
         ld	[last_offset_buffer_1],a
@@ -112,6 +116,7 @@ GameNewRoom:
         
         inc	a
         ld	[displaying_page],a
+		
  
         
         xor	a
@@ -125,67 +130,67 @@ GameNewRoom:
 		ld		iy,prota
 		ld		c,PROTA_ID
 		ld		b,0		;parameter
-		ld		de,#0020
-		ld		h,88+16
+		ld		de,#0014
+		ld		h,ON_SCREEN_Y_FLOOR
 		call	AddFixedActor
 
 
-;
+/*
 		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0020
-		ld		h,88;+16
+		ld		b,RIGHT_DIRECTION		;parameter
+		ld		de,#0012;#000c;#0020
+		ld		h,ON_SCREEN_Y_FLOOR_2
 		call	AddEnemy
 
 		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0030
-		ld		h,88+16
+		ld		b,LEFT_DIRECTION		;parameter
+		ld		de,#00e8;#00f4;#00f0
+		ld		h,ON_SCREEN_Y_FLOOR
 		call	AddEnemy
 
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
 		ld		de,#0040
-		ld		h,88;+16
+		ld		h,ON_SCREEN_Y_FLOOR-24
 		call	AddEnemy
 ;
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
-		ld		de,#0050
-		ld		h,88+16
+		ld		de,#0024
+		ld		h,ON_SCREEN_Y_FLOOR
 		call	AddEnemy
 
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
-		ld		de,#0060
-		ld		h,88;+16
+		ld		de,#0034
+		ld		h,ON_SCREEN_Y_FLOOR-24
 		call	AddEnemy
 
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
-		ld		de,#0070
-		ld		h,88+16
+		ld		de,#0044
+		ld		h,ON_SCREEN_Y_FLOOR
 		call	AddEnemy
 ;
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
-		ld		de,#0080
-		ld		h,88;+16
+		ld		de,#0028
+		ld		h,ON_SCREEN_Y_FLOOR-24
 		call	AddEnemy
 
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
-		ld		de,#0090
-		ld		h,88+16
+		ld		de,#0038
+		ld		h,ON_SCREEN_Y_FLOOR
 		call	AddEnemy
 
 		ld		c,ENEMY_GUY0_ID
 		ld		b,0		;parameter
-		ld		de,#00a0
-		ld		h,88;+16
+		ld		de,#0048
+		ld		h,ON_SCREEN_Y_FLOOR-24
 		call	AddEnemy
 ;
-
+*/
 
 
 
@@ -266,6 +271,13 @@ sprites_initial_attribs:
 
 
 
+; #####                       #     #                 
+;#     #   ##   #    # ###### ##   ##   ##   # #    # 
+;#        #  #  ##  ## #      # # # #  #  #  # ##   # 
+;#  #### #    # # ## # #####  #  #  # #    # # # #  # 
+;#     # ###### #    # #      #     # ###### # #  # # 
+;#     # #    # #    # #      #     # #    # # #   ## 
+; #####  #    # #    # ###### #     # #    # # #    #
 
 GameMain:
 		di
@@ -322,6 +334,11 @@ GameMain:
 		;paint prota
 		ld		ix,prota
 		call	PaintActorOnScreen
+
+
+
+		call	ActorSpawner
+
 		;update and paint the remaining actors
 		call	UpdateAllActors
 
@@ -448,6 +465,13 @@ UpdateScrollIfRequest:
 
 
 
+;######                        ######                                                                 
+;#     #   ##   # #    # ##### #     #   ##    ####  #    #  ####  #####   ####  #    # #    # #####  
+;#     #  #  #  # ##   #   #   #     #  #  #  #    # #   #  #    # #    # #    # #    # ##   # #    # 
+;######  #    # # # #  #   #   ######  #    # #      ####   #      #    # #    # #    # # #  # #    # 
+;#       ###### # #  # #   #   #     # ###### #      #  #   #  ### #####  #    # #    # #  # # #    # 
+;#       #    # # #   ##   #   #     # #    # #    # #   #  #    # #   #  #    # #    # #   ## #    # 
+;#       #    # # #    #   #   ######  #    #  ####  #    #  ####  #    #  ####   ####  #    # #####
 
 ;de - cache0 or cache1 ptr
 PaintBackground: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
@@ -614,6 +638,7 @@ UpdateAllActors:
 
 .backFromUpdateScene:
 
+		call	ChkActorExitRoom
 
 		call	PaintActorOnScreen
 
@@ -727,6 +752,17 @@ fromXWorldToXScreen:
 
 
 
+
+
+
+; #####                   #                               #######                ######                       
+;#     # #    # #    #   # #    ####  #####  ####  #####  #       #    # # ##### #     #  ####   ####  #    # 
+;#       #    # #   #   #   #  #    #   #   #    # #    # #        #  #  #   #   #     # #    # #    # ##  ## 
+;#       ###### ####   #     # #        #   #    # #    # #####     ##   #   #   ######  #    # #    # # ## # 
+;#       #    # #  #   ####### #        #   #    # #####  #         ##   #   #   #   #   #    # #    # #    # 
+;#     # #    # #   #  #     # #    #   #   #    # #   #  #        #  #  #   #   #    #  #    # #    # #    # 
+; #####  #    # #    # #     #  ####    #    ####  #    # ####### #    # #   #   #     #  ####   ####  #    # 
+
 ;---------------------------------------------------------------------------
 ;
 ; Check room boundaries
@@ -740,17 +776,19 @@ ChkActorExitRoom:
 					or		a
 					ret		z
 
-					bit		7,(ix+ACTOR.CollisionCfg)
-					ret		nz
+					;bit		7,(ix+ACTOR.CollisionCfg)
+					;ret		nz
 
-					bit		7,(ix+ACTOR.VisualStatus)
-					ret		nz
-					;so it's not visible
-					ld		hl,(prota+ACTOR.XWorld)
+					;bit		7,(ix+ACTOR.VisualStatus)
+					;ret		nz
+					
+					ld		hl,(map_step_counter+1)
+					ld		bc,128
+					add		hl,bc					;this is the center of the screen
 					ld		d, (ix+ACTOR.XWorld+1)
 					ld		e, (ix+ACTOR.XWorld+0)
 					xor		a
-					sbc		hl,de
+					sbc		hl,de					;this returns actor radio around the center of the screen
 					jr		nc,1f
 
 					;16 bits neg
@@ -763,18 +801,122 @@ ChkActorExitRoom:
 
 1:
 					xor		a
-					ld		de, 128+32			;range			
+					ld		de, ENEMY_RADIOUS_EXIT_SCREEN;116;120;128-8			;range			
 					sbc		hl, de
-					jp		nc,DismissActor
-
-					ret					
+					ret		c
 
 
-
-
+;######                                     #                               
+;#     # #  ####  #    # #  ####   ####    # #    ####  #####  ####  #####  
+;#     # # #      ##  ## # #      #       #   #  #    #   #   #    # #    # 
+;#     # #  ####  # ## # #  ####   ####  #     # #        #   #    # #    # 
+;#     # #      # #    # #      #      # ####### #        #   #    # #####  
+;#     # # #    # #    # # #    # #    # #     # #    #   #   #    # #   #  
+;######  #  ####  #    # #  ####   ####  #     #  ####    #    ####  #    #
 DismissActor:
+					ld		(ix+ACTOR.Id),0
 					ret
 
+
+
+
+
+
+;   #                                #####                                            
+;  # #    ####  #####  ####  #####  #     # #####    ##   #    # #    # ###### #####  
+; #   #  #    #   #   #    # #    # #       #    #  #  #  #    # ##   # #      #    # 
+;#     # #        #   #    # #    #  #####  #    # #    # #    # # #  # #####  #    # 
+;####### #        #   #    # #####        # #####  ###### # ## # #  # # #      #####  
+;#     # #    #   #   #    # #   #  #     # #      #    # ##  ## #   ## #      #   #  
+;#     #  ####    #    ####  #    #  #####  #      #    # #    # #    # ###### #    # 
+ActorSpawner:
+				ld		a,[actor_spawner_stop]
+				or		a
+				ret		nz
+
+				ld		de,[actor_spawner_next]
+				ld		hl,[map_step_counter+1]
+				xor		a
+				sbc		hl,de						;	[actor_spawner_next] ==[map_step_counter+1]
+													;or [actor_spawner_next] < [map_step_counter+1]
+				ret		c
+
+				call	.processCommand		
+				inc		de		
+				ld		[actor_spawner_ptr],de
+				jr		ActorSpawner
+		
+
+.processCommand:
+				ld		de,[actor_spawner_ptr]
+				ld		a,[de]
+				call	jumpIndex
+				;Beware of DE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+				dw      .delta
+				dw      .spawnactor
+				dw      .scrolloff
+				dw      .scrollon
+				dw      .playsong
+				dw      .end
+
+
+.delta:			;be careful with DE, it must finish pointing at last command/parameter
+				inc		de
+				ld		a,[de]
+				ld		hl,[actor_spawner_next]
+				call	ADD_HL_A
+				ld		[actor_spawner_next],hl
+				ret
+
+.spawnactor:	;		(5 bytes) 	#01-spawnactor, #ii actor id, #pp parameter, #xx xoffset from [map_step_counter+1], #yy Y coord
+				inc		de
+				ld		a,[de]	;id
+				ld		c,a
+				inc		de
+				ld		a,[de]	;parm
+				ld		b,a
+				inc		de
+
+				ld		hl,[map_step_counter+1]		
+				ld		a,[de]	;x offset
+				call	ADD_HL_A
+				ex		de,hl	;worldx set on DE, now HL is actor_spawner_ptr
+
+				inc		hl
+				push	hl
+				ld		h,[hl]	;y
+;C -  Actor ID
+;B -  Parameter
+;DE - WorldX
+;H  - Y
+				call	AddEnemy
+				pop		de
+				ret
+
+
+.scrolloff:
+.scrollon:
+.playsong:
+.end:
+				ld		a,1
+				ld		[actor_spawner_stop],a
+				ret
+
+
+
+
+MapActors:
+	;1 byte - 
+	;	commands parameters
+	;		(2 bytes)	#00 delta, #nn number of steps to read next command. 			
+	;		(5 bytes) 	#01-spawnactor, #ii actor id, #pp parameter, #xx xoffset from [map_step_counter+1], #yy Y coord
+	;		(1 byte)	#02-scroll off
+	;		(1 byte)	#03-scroll on	
+	;		(2 bytes)	#04-play music, #ii music id
+	;		(1 byte)	#05-end, stop reading this
+	db	#00,16,		#01,ENEMY_GUY0_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	db	#00,16,		#01,ENEMY_GUY0_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
+	db	#05
 
 
 
@@ -792,12 +934,20 @@ DismissActor:
 ;ix - actor structure ptr
 PaintActorOnScreen:
 
+					;actor could just be out of screen
+					ld      a, (ix+ACTOR.Id)
+					or		a
+					ret		z
+
 					;;;;
 					;invalidate cache sprite related tiles
 					;cache is transposed 16x27
 					;16*x + y
 
+
 					ld		a,(ix+ACTOR.X)
+					cp		#10
+					push	af						;(*)(if X is too left, careful with cache)
 [3]					srl		a
 
 					ld		h,0
@@ -816,21 +966,23 @@ PaintActorOnScreen:
 										
 					ld		iy,[current_cache_ptr]
 					add		iy,de
-					ld		a,#ff
 
 					;TODO: optimize
-					ld		[iy+0],a
-					ld		[iy-1],a
-					ld		[iy+1],a
-					ld		[iy+0-16],a
-					ld		[iy+1-16],a
-					ld		[iy-1-16],a				
-					ld		[iy+0-32],a
-					ld		[iy+1-32],a
-					ld		[iy-1-32],a				
+					ld		[iy+0],#ff
+					ld		[iy-1],#ff
+					ld		[iy+1],#ff
+					ld		[iy+0-16],#ff
+					ld		[iy+1-16],#ff
+					ld		[iy-1-16],#ff	
+					pop		af						;(*) if x too left					
+					jr		c,.skip
+
+					ld		[iy+0-32],#ff
+					ld		[iy+1-32],#ff
+					ld		[iy-1-32],#ff				
 					
 					;;;;
-
+.skip:
 
 
 

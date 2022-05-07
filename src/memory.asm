@@ -30,6 +30,9 @@ GameEngineStarted			db	0
 
 vblank_flag					db	0
 ticks						db	0
+actor_spawner_next			dw	0	;next map_step_counter
+actor_spawner_ptr			dw	0
+actor_spawner_stop			db	0	;0 false 1 true
 topleft_map_pivote			dw	0
 map_step_counter			ds  3			;[map_step_counter+0] is fixed point fractional bit
 									;[map_step_counter+1] lower byte integer bit
