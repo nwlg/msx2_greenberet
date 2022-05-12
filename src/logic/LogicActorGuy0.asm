@@ -8,7 +8,7 @@ InitGuy0:
 					ld		de,SCROLL_SPEED+#0040;#0280;#0100;
 					call	SetActorSpeedX										
 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
-					ret
+					ret	
 
 
 .init_left:
@@ -19,7 +19,40 @@ InitGuy0:
 
 
 LogicGuy0:
+					ld		a,[ix+ACTOR.Parameter]
+					or		a
+					jr		z,.right
+;.left:						
+					ld		de,-9
+					call	CheckActorStepOnTokenEnd
+					ret		nz
+					ld		[ix+ACTOR.Parameter],RIGHT_DIRECTION
+					jr. 	InitGuy0.init_right
+.right:
+					ld		de,8
+					call	CheckActorStepOnTokenEnd
+					ret		nz
+					ld		[ix+ACTOR.Parameter],LEFT_DIRECTION
+					jr. 	InitGuy0.init_left
+					
+
+;ix - ACTOR ptr
+;de - offset en pixels
+;	ret
+;		Z token found yes, NZ no found
+CheckActorStepOnTokenEnd:
+					ld		l,[ix+ACTOR.XWorld+0]
+					ld		h,[ix+ACTOR.XWorld+1]
+					add		hl,de
+					ld		a,[ix+ACTOR.Y]
+					add		8
+					ld		c,a
+					call	getMapIdAtWorldXY
+					cp		TOKEN_END
 					ret
+
+
+
 
 			/*
 			ld		[ix+ACTOR.Status],a

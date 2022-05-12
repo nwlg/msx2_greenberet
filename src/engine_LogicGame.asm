@@ -599,6 +599,66 @@ flip_drawing_displaying_pages:
 
 
 
+;hl-WorldX
+;c-Y
+getMapIdAtWorldXY:
+		;return [(WorldX/8)*14+(Y/8)+map]
+
+		;HL/8
+		;/8
+		  ; T-Cycles: 44
+		  ; Bytes: 11
+		  ; Trashed: A
+		LD A, L
+		SRL H
+		RRA
+		SRL H
+		RRA
+		SRL H
+		RRA
+		LD L, A
+
+[1]		dec		hl
+
+		;C/8
+[3]		srl		c
+
+[2]		dec		c
+
+		;hl*2
+		add		hl,hl	
+		push	hl
+		;hl*4
+		add		hl,hl
+		push	hl
+		;hl*8
+		add		hl,hl		;8
+		pop		de			;
+		add		hl,de		;+*4
+		pop		de			;
+		add		hl,de		;+*2
+		ld		b,0
+		;c has the right value
+		add		hl,bc
+		ld		bc,map
+		add		hl,bc
+		ld		a,[hl]
+		ret
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
 ;#     #                                      #                     #                                      
 ;#     # #####  #####    ##   ##### ######   # #   #      #        # #    ####  #####  ####  #####   ####  
 ;#     # #    # #    #  #  #    #   #       #   #  #      #       #   #  #    #   #   #    # #    # #      

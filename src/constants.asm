@@ -47,7 +47,7 @@ CACHE_COLUMNS			    equ		31;27
 CACHE_ROWS				    equ		16
 
 SCENE_CHANGE_COUNTER	    equ		3
-NUMBER_OF_TICKS_PER_FRAME	equ	    5;3;5;4
+NUMBER_OF_TICKS_PER_FRAME	equ	    6;3;5;4
 SCROLL_SPEED			    equ		#0300;#0280
 
 
@@ -64,3 +64,5 @@ ON_SCREEN_Y_FLOOR           equ     88+16
 ON_SCREEN_Y_FLOOR_2         equ     88+16-24-8
 ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
 ON_SCREEN_START_X_FROM_LEFT      equ     #00e8
+
+TOKEN_END                   equ     254
