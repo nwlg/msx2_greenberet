@@ -1,5 +1,6 @@
 InitGuy0:
 			ld		a,[ix+ACTOR.Parameter]
+			ld		[ix+ACTOR.Direction],a
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
@@ -19,20 +20,20 @@ InitGuy0:
 
 
 LogicGuy0:
-					ld		a,[ix+ACTOR.Parameter]
+					ld		a,[ix+ACTOR.Direction]
 					or		a
 					jr		z,.right
 ;.left:						
 					ld		de,-9
 					call	CheckActorStepOnTokenEnd
 					ret		nz
-					ld		[ix+ACTOR.Parameter],RIGHT_DIRECTION
+					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
 					jr. 	InitGuy0.init_right
 .right:
 					ld		de,8
 					call	CheckActorStepOnTokenEnd
 					ret		nz
-					ld		[ix+ACTOR.Parameter],LEFT_DIRECTION
+					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
 					jr. 	InitGuy0.init_left
 					
 

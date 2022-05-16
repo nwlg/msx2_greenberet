@@ -148,8 +148,76 @@ AddFixedActor:
 
 
 EnemyRegularKill:
+		;spawn skeleton
+		;C -  Actor ID
+		;B -  Parameter
+		;DE - WorldX
+		;H  - Y
+		; return
+		;   [new_actor_ptr] - ptr actor str
+		ld		c,ACTOR_DYING_ID
+		ld		b,(ix+ACTOR.Direction)
+		ld		e,(ix+ACTOR.XWorld+0)
+		ld		d,(ix+ACTOR.XWorld+1)
+		ld		h,(ix+ACTOR.Y)
+		call	AddEnemy
 
-        ret
+		jp		DismissActor
+
+
+
+
+
+
+
+;----------------------------------------------------------------------------
+;
+; Check if a actor on IX center is hit by actor on IY structe shape
+;
+; In:
+;   IX = Pointer to actor structure
+;   IY = Pointer to actor structure
+; Out:
+;	NC = no collision , C = collision
+;----------------------------------------------------------------------------
+ChkIXCenterHitByIYShape:
+					ld		l,(iy+ACTOR.ShapeInfoPtr+0)
+					ld		h,(iy+ACTOR.ShapeInfoPtr+1)
+					;out if #ffff, actually if just h==#ff
+					inc		h
+					ret		z			;out if h==#ff	and NC no collision
+					dec		h
+
+                    ld      a, (iy+ACTOR.Y)                 ; Actor iy Y
+                    add     a, (hl)                         ; Actor shape offsetY
+                    inc     hl
+                    sub     (ix+ACTOR.Y)              		; Actor ix Y
+                    jr      nc, .ChkIXCenterHitByIYShape2
+
+                    neg
+
+.ChkIXCenterHitByIYShape2: 
+                    cp      (hl)                            ; Detection area radious Y (NY / 2)
+                    ret     nc                              ; Different Y range
+															; C means collision, NC no collision
+
+                    inc     hl
+                    ld      a, (iy+ACTOR.X)                 ; Actor iy X
+                    add     a, (hl)                         ; Add shape/size offset X
+                    inc     hl
+                    sub     (ix+ACTOR.X)					; Actor ix X
+                    jr      nc, .ChkIXCenterHitByIYShape3
+
+                    neg
+
+.ChkIXCenterHitByIYShape3: 
+                    cp      (hl)                            ; Shape radious X
+                    ret										; C means collision, NC no collision
+
+
+
+
+
 
 
 
@@ -166,7 +234,7 @@ EnemyRegularKill:
 
 PROTA_ID	                equ     1
 ENEMY_GUY0_ID               equ     2
-
+ACTOR_DYING_ID				equ		3
 
 
 
@@ -194,15 +262,30 @@ ActorSetupInfoTable:
 	db	#ff								;usable_script_table_index
 	dw  #ffff
 
-;MOVING_TARGET_ID
-	db	1, 10, 01100000b, SCENE_GUY0_RIGHT_0
+;GUYENEMY_GUY0_ID
+	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
 	dw	LogicGuy0
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
-	dw	#ffff
+	dw	RegularEnemyShape
 	dw	UpdateProtaScene;UpdateGuy0Scene
 	db	#ff								;usable_script_table_index
 	dw  #ffff
+
+;ACTOR_DYING_ID
+	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
+	dw	LogicActorDying
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	UpdateDyingScene
+	db	#ff								;usable_script_table_index
+	dw  #ffff
+
+
+
+
+
 
 
 
@@ -211,11 +294,12 @@ InitEnemyByIdTable:
         dw      #ffff           	 	;empty  0
 		dw		InitProta	            ;PROTA_ID
         dw      InitGuy0           	 	;ENEMY_GUY0_ID
+		dw		InitActorDying			;ACTOR_DYING_ID
 
 
-
-
-
+;Collision shapes
+RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
+		db		0,8,0,12
 
 
 
@@ -244,14 +328,14 @@ SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
 
 
 SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
-SCENE_PLAYER_SLASH_RIGHT_1			equ		SPRITE_ID_BASE+9
-SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+10
-SCENE_PLAYER_SLASH_LEFT_1			equ		SPRITE_ID_BASE+11
+SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
+SCENE_ACTOR_DYING_RIGHT_0			equ		SPRITE_ID_BASE+10
+SCENE_ACTOR_DYING_LEFT_0			equ		SPRITE_ID_BASE+11
 
 		dw	player_scene_slash_right_0
-		dw	#ffff
 		dw	player_scene_slash_left_0
-		dw	#ffff
+		dw	actor_dying_right_0
+		dw	actor_dying_left_0
 
 
 SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+12
@@ -310,6 +394,12 @@ player_scene_slash_left_0:
 	dw 16,24
 
 
+actor_dying_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw 16,24
+actor_dying_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
+	dw 16,24
 
 guy0_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 1*24

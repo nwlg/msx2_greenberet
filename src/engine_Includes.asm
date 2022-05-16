@@ -11,5 +11,5 @@
 
     include     "logic/LogicProta.asm"
     include     "logic/LogicActorGuy0.asm"
-    
+    include     "logic/LogicActorDying.asm"
     

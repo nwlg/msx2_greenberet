@@ -1,4 +1,6 @@
 #!/bin/bash
+java -jar ../../tools/BMP16ToRaw.jar test_sprites.bmp
+cp test_sprites_256x64.raw ../
 java -jar ../../tools/BMP16ToRaw.jar tileset_greenberet.bmp_234_8x8Tileset.bmp
 cp tileset_greenberet_256x64.raw ../
 java -jar ../../tools/Csv2bin.jar untitled.csv untitled.dat

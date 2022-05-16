@@ -77,7 +77,7 @@ UpdateControls:
 		ld		a,d					;save previous_control_status CPL applied
 		cpl		
 		ld		(hl),a
-        ret
+	    ret
 
 
 

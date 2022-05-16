@@ -10,12 +10,31 @@ InitProta:
 
 
 LogicProta:
+                ld              hl,ProtaStabCounter
+                ld              a,(hl)
+                or              a
+                jr              z,.nostabbing
+                dec             (hl)
+                ret             nz
+                ld              a,[ix+ACTOR.Direction]       
+                or              a
+                jr.             z,.setrightscene
+;.setleftscene:
+                ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
+                ret
+.setrightscene:
+                ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0                
+                ret
+
+.nostabbing:
 		ld              a,[ControlStatus]       ;1s2TRLDU
-		;ld	        bc,14
+                bit             4,a
+                jr.             nz,.stab
 		bit             3,a                     ;R?
 		jr.	        nz,.right
                 bit             2,a
                 jr.             nz,.left
+
 		jr.	        .stop
 
 .right
@@ -41,6 +60,26 @@ LogicProta:
 
                 ld              de,PROTA_LEFT_SPEED
                 jp              SetActorSpeedX
+
+
+.stab:
+                ld              a,[ProtaStabCounter]
+                or              a
+                ret             nz
+                ld              a,PROTA_STAB_COUNTER_MAX
+                ld              [ProtaStabCounter],a  ;set stab counter 
+                xor             a
+                ld              (ix+ACTOR.Moving),a
+                ld              a,[ix+ACTOR.Direction]
+                or              a
+                jr              nz,.stableft
+;.stabright:
+                ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_RIGHT_0
+                ret
+.stableft:
+                ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_LEFT_0
+                ret
+
 
 .stop:
                 xor             a

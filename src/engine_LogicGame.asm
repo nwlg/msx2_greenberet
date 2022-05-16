@@ -103,6 +103,7 @@ GameNewRoom:
         ld	[map_step_counter],hl
         ld	[actor_spawner_next],hl		; 0 read first command
 		xor	a		
+		ld	[ProtaStabCounter],a
 		ld	[actor_spawner_stop],a
         ld	[map_step_counter+2],a
         ld	[last_offset_buffer_0],a
@@ -341,6 +342,7 @@ GameMain:
 
 		;update and paint the remaining actors
 		call	UpdateAllActors
+		call	CheckActorCollision
 
 		call	WaitCopyToFinish
 		call	flip_drawing_displaying_pages
@@ -678,7 +680,16 @@ UpdateAllActors:
 		;;;;;common tasks
 		inc     (ix+ACTOR.ANIM_CNT)
 
+		ld		a,(ix+ACTOR.Life)
+		or		a
+		jr		nz,.stillAlive
+		ld		hl,.next
+		push	hl			;skip logic because is going to be killed
+		ld		l,(ix+ACTOR.KillLogicPtr+0)
+		ld		h,(ix+ACTOR.KillLogicPtr+1)
+		jp		(hl)
 
+.stillAlive:
 		ld		hl,.backFromLogicUpdate
 		push	hl
 		
@@ -760,6 +771,90 @@ MoveActor2:
 ;.outofviewport:
 ;					res		7,(ix+ACTOR.VisualStatus)		;not visible
                     ret		
+
+
+
+
+CheckActorCollision:
+/* Strategy:
+	this is for single actor neither prota nor protashot
+	if actor collision with prota and actor is collidable(no skeleton)
+		if hit check if actor is actorshot (bit flag)
+			true: prota killed
+		else
+			if ProtaStubCounter>0 and actor direcction front of prota
+				actor killed
+			else
+				prota killed
+	if 	protashot is active and actor is not actorshot and actor is collidable(no skeleton)
+		check actor collision with protashot
+			if hit actor killed		 
+
+*/
+;					ld		a,(playerDying)
+;					or		a
+;					ret		nz
+
+					ld		iy,actors					
+					ld		ix,prota
+					
+.loop:
+					ld		a,(iy+ACTOR.Id)
+					inc		a							;#ff?
+					ret		z
+					dec		a							;0?
+					jr		z,.next
+					bit     6, (iy+ACTOR.ControlFlags) 	;bit6, check player collision with this actor
+					jr		z,.next
+					; In:
+					;   IX = Pointer to prota structure
+					;   IY = Pointer to enemy structure
+					call	ChkIXCenterHitByIYShape
+					; Out:
+					;	NC = no collision , C = collision
+					;;;;;;ahora si se mata al prota y al enemigo o no etc
+					jr		nc,.next
+					;so there is contact between actors
+					bit     5, (iy+ACTOR.ControlFlags) ;if shot
+					jr		nz,.killActorIX
+					ld		a,(ProtaStabCounter)			;stabbing?
+					or		a
+					jr		z,.killActorIX
+					;so it's stabbing...right direction?
+					call    ActorOppositeActor
+					dec		a	;1?
+					jr.		z,.killActorIY
+					;stabbing staring at wrong side ... prota dead
+.killActorIX:
+					ld		(ix+ACTOR.Life),0
+					ret
+.killActorIY:
+					ld		(iy+ACTOR.Life),0
+					ret
+.next:
+					ld		de,ACTOR
+					add		iy,de
+					jr		.loop
+
+
+
+
+;ix, iy - ptr ACTOR str
+;	return
+;		a==1 if ix direction is facing iy
+ActorOppositeActor:
+;             IX     IY
+;--------------+-----+--------
+;IX-IY  C   direction 0   OK   C+0  = 1 NC
+;	   NC   direction 1   OK   NC+1 = 1 NC				
+;											C+1  =0  C
+;											NC+0 =0  NC
+					ld		a,(ix+ACTOR.X)
+					cp		(iy+ACTOR.X)
+					ld		a,(ix+ACTOR.Direction)
+					adc		0				;C+Direction
+					ret
+
 
 
 
@@ -999,6 +1094,8 @@ PaintActorOnScreen:
 					or		a
 					ret		z
 
+					bit		4,(ix+ACTOR.ControlFlags)		;display sprite?
+					ret		nz
 					;;;;
 					;invalidate cache sprite related tiles
 					;cache is transposed 16x27

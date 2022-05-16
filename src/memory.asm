@@ -58,6 +58,7 @@ actors						ds ACTOR*10+1	;actors list + end token
 							db #ff	;TODO: remove ,... no hace falta
 
 
+ProtaStabCounter			db  0	;countdown ,0->no stabbing
 requests					db	0	;bit0 ->1 scroll request
 current_number_of_actors:	db	0
 TempData					dw	0
