@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.16 - 10:53:37]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.17 - 14:31:14]
 
 gberetmsx2.asm
 Errors: 0
@@ -1658,7 +1658,7 @@ Errors: 0
       60:  00:4534  21 00 80                    ld		hl,#8000
       61:  00:4537  CD 66 42                    call	SetVdp_Write
       62:  00:453A  21 00 80                    ld		hl,sprites
-      63:  00:453D  11 00 18                    ld		de,48*128
+      63:  00:453D  11 00 30                    ld		de,96*128
       64:  00:4540  CD 82 42                    call	myldirvm
       65:  00:4543                      
       66:  00:4543                      
@@ -3635,7 +3635,7 @@ Errors: 0
      598   00:8607                      bitmap_tileset:
      599   00:8607  (2000)              		incbin	"../resources/tileset_greenberet_256x64.raw"
      600   00:A607                      bitmap_tileset_pal:
-     601   00:A607  (0020)              		incbin	"../resources/dashboard.pal"
+     601   00:A607  (0020)              		incbin	"../resources/palette.pal"
      602   00:A627                      
      603   00:A627  00 (6617)                   ds  #C000-$
      604   00:C000                      ;megarom page 2 END
@@ -3644,8 +3644,8 @@ Errors: 0
      607   00:C000                      ;megarom page 3
      608   00:C000                              org #8000
      609   00:8000                      sprites:
-     610   00:8000  (2000)              		incbin	"../resources/test_sprites_256x64.raw"
-     611   00:A000  00 (8192)                   ds  #C000-$
+     610   00:8000  (3000)              		incbin	"../resources/test_sprites_256x96.raw"
+     611   00:B000  00 (4096)                   ds  #C000-$
      612   00:C000                      ;megarom page 3 END
      613   00:C000                      
      614   00:C000                      

@@ -598,7 +598,7 @@ memory_initial_values_end:
 bitmap_tileset:
 		incbin	"../resources/tileset_greenberet_256x64.raw"
 bitmap_tileset_pal:
-		incbin	"../resources/dashboard.pal"
+		incbin	"../resources/palette.pal"
 
         ds  #C000-$
 ;megarom page 2 END
@@ -607,7 +607,7 @@ bitmap_tileset_pal:
 ;megarom page 3
         org #8000
 sprites:
-		incbin	"../resources/test_sprites_256x64.raw"
+		incbin	"../resources/test_sprites_256x96.raw"
         ds  #C000-$
 ;megarom page 3 END
 

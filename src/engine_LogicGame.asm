@@ -60,7 +60,7 @@ GameNewRoom:
         ld		hl,#8000
         call	SetVdp_Write
         ld		hl,sprites
-        ld		de,48*128
+        ld		de,96*128
         call	myldirvm
 
 
