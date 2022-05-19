@@ -59,8 +59,8 @@ ACTOR.KillLogicPtr: equ 00000014h
 ACTOR.ClippingStrateyPtr: equ 00000016h
 ACTOR.ShapeInfoPtr: equ 00000018h
 ACTOR.UpdateScenesPtr: equ 0000001Ah
-ACTOR.usable_script_table_index: equ 0000001Ch
-ACTOR.backgroundCollisionListPtr: equ 0000001Dh
+ACTOR.RestoringBackgrounStrategyPtr: equ 0000001Ch
+ACTOR.foo: equ 0000001Eh
 ACTOR.Counter: equ 0000001Fh
 ACTOR.ANIM_CNT: equ 00000020h
 ACTOR.CollisionCfg: equ 00000021h

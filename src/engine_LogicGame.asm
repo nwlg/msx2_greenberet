@@ -1102,46 +1102,13 @@ PaintActorOnScreen:
 					;cache is transposed 16x27
 					;16*x + y
 
+					ld		hl,.comeBackFromRestoringBackgrounStrategy
+					push	hl
+					ld		l,(ix+ACTOR.RestoringBackgrounStrategyPtr+0)
+					ld		h,(ix+ACTOR.RestoringBackgrounStrategyPtr+1)
+					jp		(hl)
 
-					ld		a,(ix+ACTOR.X)
-					cp		#10
-					push	af						;(*)(if X is too left, careful with cache)
-[3]					srl		a
-
-					ld		h,0
-					ld		l,a
-[4]					add		hl,hl	;16*x
-
-					
-					ld		a,(ix+ACTOR.Y)
-					sub		16				;screen offset
-[3]					srl		a
-					ld		c,a
-					ld		b,0
-
-					add		hl,bc					
-					ex		de,hl
-										
-					ld		iy,[current_cache_ptr]
-					add		iy,de
-
-					;TODO: optimize
-					ld		[iy+0],#ff
-					ld		[iy-1],#ff
-					ld		[iy+1],#ff
-					ld		[iy+0-16],#ff
-					ld		[iy+1-16],#ff
-					ld		[iy-1-16],#ff	
-					pop		af						;(*) if x too left					
-					jr		c,.skip
-
-					ld		[iy+0-32],#ff
-					ld		[iy+1-32],#ff
-					ld		[iy-1-32],#ff				
-					
-					;;;;
-.skip:
-
+.comeBackFromRestoringBackgrounStrategy:
 
 
 					ld		a,(ix+ACTOR.SpriteId)

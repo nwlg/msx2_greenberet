@@ -63,7 +63,17 @@ LogicGunGuy:
 					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
 					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
 					;shoot
-					ret		
+;C -  Actor ID
+;B -  Parameter
+;DE - WorldX
+;H  - Y
+					ld		c,ENEMY_BULLET_ID
+					ld		b,[ix+ACTOR.Direction]
+					ld		e,[ix+ACTOR.XWorld+0]
+					ld		d,[ix+ACTOR.XWorld+1]
+					ld		h,[ix+ACTOR.Y] ;;;WARNING TODO it's not ok!!!
+					jp		AddEnemy
+							
 	
 .wait1:		
 					dec		(ix+ACTOR.Counter)

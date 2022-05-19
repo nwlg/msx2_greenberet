@@ -217,6 +217,101 @@ ChkIXCenterHitByIYShape:
 
 
 
+;#     #                                      #                                #####                                     
+;#     # #####  #####    ##   ##### ######   # #    ####  #####  ####  #####  #     #  ####  ###### #    # ######  ####  
+;#     # #    # #    #  #  #    #   #       #   #  #    #   #   #    # #    # #       #    # #      ##   # #      #      
+;#     # #    # #    # #    #   #   #####  #     # #        #   #    # #    #  #####  #      #####  # #  # #####   ####  
+;#     # #####  #    # ######   #   #      ####### #        #   #    # #####        # #      #      #  # # #           # 
+;#     # #      #    # #    #   #   #      #     # #    #   #   #    # #   #  #     # #    # #      #   ## #      #    # 
+; #####  #      #####  #    #   #   ###### #     #  ####    #    ####  #    #  #####   ####  ###### #    # ######  ####  
+NoSceneChange:
+					ret
+
+UpdateProtaScene:
+                ld              a,(ix+ACTOR.Moving)
+                or              a
+                ret             z
+
+                ld              b,1
+                jp              Anim4FramesActor
+
+
+
+
+;;;; Restoring Background Strategies
+;######                      ######                                             #####                                            
+;#     # ######  ####  ##### #     #  ####  #    #  ####  #####  #    # #####  #     # ##### #####  #####  ####  # ######  ####  
+;#     # #      #        #   #     # #    # #   #  #    # #    # ##   # #    # #         #   #    #   #   #    # # #      #      
+;######  #####   ####    #   ######  #      ####   #      #    # # #  # #    #  #####    #   #    #   #   #      # #####   ####  
+;#   #   #           #   #   #     # #      #  #   #  ### #####  #  # # #    #       #   #   #####    #   #  ### # #           # 
+;#    #  #      #    #   #   #     # #    # #   #  #    # #   #  #   ## #    # #     #   #   #   #    #   #    # # #      #    # 
+;#     # ######  ####    #   ######   ####  #    #  ####  #    # #    # #####   #####    #   #    #   #    ####  # ######  ####
+RestoringBackgrounStrategy2x3:
+					ld		a,(ix+ACTOR.X)
+					cp		#10
+					push	af						;(*)(if X is too left, careful with cache)
+[3]					srl		a
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x
+
+					
+					ld		a,(ix+ACTOR.Y)
+					sub		16				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0
+
+					add		hl,bc					
+					ex		de,hl
+										
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+
+					;TODO: optimize
+					ld		[iy+0],#ff
+					ld		[iy-1],#ff
+					ld		[iy+1],#ff
+					ld		[iy+0-16],#ff
+					ld		[iy+1-16],#ff
+					ld		[iy-1-16],#ff	
+					pop		af						;(*) if x too left					
+					ret		c
+
+					ld		[iy+0-32],#ff
+					ld		[iy+1-32],#ff
+					ld		[iy-1-32],#ff				
+					ret
+
+
+RestoringBackgrounStrategy1x1:
+					ld		a,(ix+ACTOR.X)
+[3]					srl		a
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x
+
+					
+					ld		a,(ix+ACTOR.Y)
+					sub		16				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0
+
+					add		hl,bc					
+					ex		de,hl
+										
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+
+					;TODO: optimize
+					ld		[iy+0],#ff
+					ld		[iy-1],#ff
+					ld		[iy+1],#ff	
+					ret
+
 
 
 
@@ -236,6 +331,7 @@ PROTA_ID	                equ     1
 ENEMY_GUY0_ID               equ     2
 ACTOR_DYING_ID				equ		3
 ENEMY_GUNGUY_ID				equ		4
+ENEMY_BULLET_ID				equ		5
 
 
 
@@ -248,8 +344,8 @@ ENEMY_GUNGUY_ID				equ		4
 ;shot_collision_ptr						word
 ;shape_info_ptr							word
 ;update_scenes_ptr						word
-;usable_script_table_index				byte
-;backgroundCollisionListPtr				word	1byte=list size, nbytes=passable iso objects ids 
+;RestoringBackgrounStrategyPtr			word
+;foo									byte
 
 ActorSetupInfoTable:
 ;PROTA_ID
@@ -259,8 +355,8 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	#ffff							;main loop controls that
 	dw	UpdateProtaScene		;THIS PTR NOT IN USE
-	db	#ff								;usable_script_table_index
-	dw  #ffff
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  #ff								;foo
 
 ;GUYENEMY_GUY0_ID
 	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
@@ -269,8 +365,8 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateProtaScene;UpdateGuy0Scene
-	db	#ff								;usable_script_table_index
-	dw  #ffff
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  #ff								;foo
 
 ;ACTOR_DYING_ID
 	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
@@ -279,8 +375,8 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	#ffff
 	dw	UpdateDyingScene
-	db	#ff								;usable_script_table_index
-	dw  #ffff
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  #ff								;foo
 
 ;ENEMY_GUNGUY_ID
 	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
@@ -289,8 +385,25 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateProtaScene
-	db	#ff								;usable_script_table_index
-	dw  #ffff
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  #ff								;foo
+
+
+;ENEMY_BULLET_ID
+	db	1, 10, 01100000b, SCENE_BULLET
+	dw	LogicBullet
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	BulletEnemyShape
+	dw	NoSceneChange
+	dw	RestoringBackgrounStrategy1x1	;RestoringBackgrounStrategyPtr
+	db  #ff
+
+
+
+
+
+
 
 
 
@@ -304,10 +417,13 @@ InitEnemyByIdTable:
         dw      InitGuy0           	 	;ENEMY_GUY0_ID
 		dw		InitActorDying			;ACTOR_DYING_ID
 		dw		InitGunGuy				;ENEMY_GUNGUY_ID
+		dw		InitBullet				;ENEMY_BULLET_ID
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,8,0,12
+BulletEnemyShape:
+		db		0,4,0,2
 
 
 
@@ -384,8 +500,8 @@ SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
         dw  gunguy_scene_left_2
         dw  gunguy_scene_left_3
 
-
-
+SCENE_BULLET					equ		SPRITE_ID_BASE+28
+		dw	bullet_scene_0
 
 
 
@@ -492,3 +608,6 @@ gunguy_scene_left_3:
 	dw 16,24
 
 
+bullet_scene_0:
+	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0*24
+	dw 8,3	;quite tiny

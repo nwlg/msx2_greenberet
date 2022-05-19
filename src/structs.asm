@@ -41,8 +41,8 @@ KillLogicPtr							word
 ClippingStrateyPtr 						word
 ShapeInfoPtr							word
 UpdateScenesPtr							word
-usable_script_table_index				byte
-backgroundCollisionListPtr				word		;1byte=list size, nbytes=passable iso objects ids
+RestoringBackgrounStrategyPtr			word
+foo										byte	
 
 ;------		INITIALSATION_ACTOR_BLOCK_SIZE bytes 
 

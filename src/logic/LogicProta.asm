@@ -91,17 +91,6 @@ LogicProta:
 
 
 
-
-UpdateProtaScene:
-                ld              a,(ix+ACTOR.Moving)
-                or              a
-                ret             z
-
-                ld              b,1
-                jp              Anim4FramesActor
-
-
-
 ; a - current direction, 0 for example
 ; b - new scene if needed SCENE_PLAYER_RIGHT_0 for example
 CheckIfDirectionChangedAndUpdateSpriteId:
