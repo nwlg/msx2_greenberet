@@ -235,7 +235,7 @@ ChkIXCenterHitByIYShape:
 PROTA_ID	                equ     1
 ENEMY_GUY0_ID               equ     2
 ACTOR_DYING_ID				equ		3
-
+ENEMY_GUNGUY_ID				equ		4
 
 
 
@@ -282,7 +282,15 @@ ActorSetupInfoTable:
 	db	#ff								;usable_script_table_index
 	dw  #ffff
 
-
+;ENEMY_GUNGUY_ID
+	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
+	dw	LogicGunGuy
+	dw	EnemyRegularKill
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	UpdateProtaScene
+	db	#ff								;usable_script_table_index
+	dw  #ffff
 
 
 
@@ -295,7 +303,7 @@ InitEnemyByIdTable:
 		dw		InitProta	            ;PROTA_ID
         dw      InitGuy0           	 	;ENEMY_GUY0_ID
 		dw		InitActorDying			;ACTOR_DYING_ID
-
+		dw		InitGunGuy				;ENEMY_GUNGUY_ID
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -355,6 +363,33 @@ SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+19
 		dw	guy0_scene_left_1
         dw  guy0_scene_left_2
         dw  guy0_scene_left_3
+
+
+
+SCENE_GUNGUY_RIGHT_0			equ		SPRITE_ID_BASE+20
+SCENE_GUNGUY_RIGHT_1			equ		SPRITE_ID_BASE+21
+SCENE_GUNGUY_RIGHT_2			equ		SPRITE_ID_BASE+22
+SCENE_GUNGUY_RIGHT_3			equ		SPRITE_ID_BASE+23
+SCENE_GUNGUY_LEFT_0				equ		SPRITE_ID_BASE+24
+SCENE_GUNGUY_LEFT_1				equ		SPRITE_ID_BASE+25
+SCENE_GUNGUY_LEFT_2				equ		SPRITE_ID_BASE+26
+SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
+		dw	gunguy_scene_right_0
+		dw	gunguy_scene_right_1
+        dw  gunguy_scene_right_2
+        dw  gunguy_scene_right_3
+
+		dw	gunguy_scene_left_0
+		dw	gunguy_scene_left_1
+        dw  gunguy_scene_left_2
+        dw  gunguy_scene_left_3
+
+
+
+
+
+
+
 
 
 
@@ -425,6 +460,35 @@ guy0_scene_left_2:
 	dw 16,24
 guy0_scene_left_3:
 	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+
+
+
+
+gunguy_scene_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+gunguy_scene_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+gunguy_scene_right_2:
+	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+gunguy_scene_right_3:
+	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+
+gunguy_scene_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+gunguy_scene_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+gunguy_scene_left_2:
+	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+gunguy_scene_left_3:
+	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 2*24
 	dw 16,24
 
 
