@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.19 - 13:22:50]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.20 - 20:54:36]
 
 gberetmsx2.asm
 Errors: 0
@@ -1693,7 +1693,7 @@ Errors: 0
       95:  00:4575                              
       96:  00:4575                              
       97:  00:4575                              ;init vars
-      98:  00:4575  21 BE 4E                    ld	hl,map
+      98:  00:4575  21 C8 4E                    ld	hl,map
       99:  00:4578  22 0D C0                    ld	[topleft_map_pivote],hl
      100:  00:457B  21 58 49            		ld	hl,MapActors
      101:  00:457E  22 0A C0            		ld	[actor_spawner_ptr],hl
@@ -1984,7 +1984,7 @@ Errors: 0
      386:  00:46E8                      UpdateJustProtaBeforePaintingBackground:
      387:  00:46E8  DD 21 27 C4         		ld		ix,prota
      388:  00:46EC  DD 34 20            		inc     (ix+ACTOR.ANIM_CNT)
-     389:  00:46EF  CD E9 4C            		call	LogicProta
+     389:  00:46EF  CD EE 4C            		call	LogicProta
      390:  00:46F2  C3 CC 4A            		jp		UpdateProtaScene
      391:  00:46F5                      
      392:  00:46F5                      
@@ -2052,7 +2052,7 @@ Errors: 0
      454:  00:4732  D1                  		pop		de			;
      455:  00:4733  19                  		add		hl,de		;+*2
      456:  00:4734                      	
-     457:  00:4734  11 BE 4E            		ld		de,map
+     457:  00:4734  11 C8 4E            		ld		de,map
      458:  00:4737  19                  		add		hl,de
      459:  00:4738  22 0D C0            		ld		[topleft_map_pivote],hl
      460:  00:473B                      
@@ -2179,7 +2179,7 @@ Errors: 0
      580:  00:47B2  6F                  		ld		l,a
      581:  00:47B3  29                  		add		hl,hl		;x2
      582:  00:47B4  29                  		add		hl,hl		;x4
-     583:  00:47B5  11 BE 5C            		ld		de,tiles2copycoordsTable	
+     583:  00:47B5  11 C8 5C            		ld		de,tiles2copycoordsTable	
      584:  00:47B8  19                  		add		hl,de
      585:  00:47B9  C9                  		ret
      586:  00:47BA                      
@@ -2241,7 +2241,7 @@ Errors: 0
      642:  00:47E5  06 00               		ld		b,0
      643:  00:47E7                      		;c has the right value
      644:  00:47E7  09                  		add		hl,bc
-     645:  00:47E8  01 BE 4E            		ld		bc,map
+     645:  00:47E8  01 C8 4E            		ld		bc,map
      646:  00:47EB  09                  		add		hl,bc
      647:  00:47EC  7E                  		ld		a,[hl]
      648:  00:47ED  C9                  		ret
@@ -2719,7 +2719,7 @@ Errors: 0
     1117:  00:4986  FD 26 00            					ld		iyh,0
     1118:  00:4989  FD 6F               					ld		iyl,a
     1119:  00:498B  FD 29               					add		iy,iy				;x2
-    1120:  00:498D  11 C2 4B            					ld		de,scenes_table
+    1120:  00:498D  11 C7 4B            					ld		de,scenes_table
     1121:  00:4990  FD 19               					add		iy,de				;hl ptr to srcx/srcy,w/h table
     1122:  00:4992                      					
     1123:  00:4992  FD 6E 00            					ld		l,(iy+0)			;
@@ -3009,7 +3009,7 @@ Errors: 0
      112:  00:4A65  16 00               		ld		d,0
      113:  00:4A67  5F                  		ld		e,a
      114:  00:4A68  19                  		add		hl,de		;+N = 17xN
-     115:  00:4A69  11 59 4B            		ld		de,ActorSetupInfoTable
+     115:  00:4A69  11 5E 4B            		ld		de,ActorSetupInfoTable
      116:  00:4A6C  19                  		add		hl,de		;hl source
      117:  00:4A6D                      		
      118:  00:4A6D  11 0E 00            		ld		de,ACTOR.Moving				;offset
@@ -3025,7 +3025,7 @@ Errors: 0
      128:  00:4A7C  ED B0               		ldir				;copies al initial values from ACTOR.Moving to ACTOR.shape_info_ptr
      129:  00:4A7E                      
      130:  00:4A7E                              ;init actor
-     131:  00:4A7E  21 AE 4B                    ld      hl,InitEnemyByIdTable
+     131:  00:4A7E  21 B3 4B                    ld      hl,InitEnemyByIdTable
      132:  00:4A81                              ;ld      a,c
      133:  00:4A81                      		;A had ActorId - 1
      134:  00:4A81  3C                  		inc		a
@@ -3184,719 +3184,736 @@ Errors: 0
      287:  00:4B26                      
      288:  00:4B26                      RestoringBackgrounStrategy1x1:
      289:  00:4B26  DD 7E 05            					ld		a,(ix+ACTOR.X)
-     290:  00:4B29  CB 3F CB 3F CB 3F   [3]					srl		a
-     291:  00:4B2F                      
-     292:  00:4B2F  26 00               					ld		h,0
-     293:  00:4B31  6F                  					ld		l,a
-     294:  00:4B32  29 29 29 29         [4]					add		hl,hl	;16*x
-     295:  00:4B36                      
-     296:  00:4B36                      					
-     297:  00:4B36  DD 7E 03            					ld		a,(ix+ACTOR.Y)
-     298:  00:4B39  D6 10               					sub		16				;screen offset
-     299:  00:4B3B  CB 3F CB 3F CB 3F   [3]					srl		a
-     300:  00:4B41  4F                  					ld		c,a
-     301:  00:4B42  06 00               					ld		b,0
-     302:  00:4B44                      
-     303:  00:4B44  09                  					add		hl,bc					
-     304:  00:4B45  EB                  					ex		de,hl
-     305:  00:4B46                      										
-     306:  00:4B46  FD 2A 18 C0         					ld		iy,[current_cache_ptr]
-     307:  00:4B4A  FD 19               					add		iy,de
-     308:  00:4B4C                      
-     309:  00:4B4C                      					;TODO: optimize
-     310:  00:4B4C  FD 36 00 FF         					ld		[iy+0],#ff
-     311:  00:4B50  FD 36 FF FF         					ld		[iy-1],#ff
-     312:  00:4B54  FD 36 01 FF         					ld		[iy+1],#ff	
-     313:  00:4B58  C9                  					ret
-     314:  00:4B59                      
-     315:  00:4B59                      
-     316:  00:4B59                      
-     317:  00:4B59                      
-     318:  00:4B59                      
-     319:  00:4B59                      
-     320:  00:4B59                      
-     321:  00:4B59                      
-     322:  00:4B59                      ;   #     #####  ####### ####### ######     ### ######   #####  
-     323:  00:4B59                      ;  # #   #     #    #    #     # #     #     #  #     # #     # 
-     324:  00:4B59                      ; #   #  #          #    #     # #     #     #  #     # #       
-     325:  00:4B59                      ;#     # #          #    #     # ######      #  #     #  #####  
-     326:  00:4B59                      ;####### #          #    #     # #   #       #  #     #       # 
-     327:  00:4B59                      ;#     # #     #    #    #     # #    #      #  #     # #     # 
-     328:  00:4B59                      ;#     #  #####     #    ####### #     #    ### ######   ##### 
-     329:  00:4B59                      
-     330:  00:4B59  (00:0001)           PROTA_ID	                equ     1
-     331:  00:4B59  (00:0002)           ENEMY_GUY0_ID               equ     2
-     332:  00:4B59  (00:0003)           ACTOR_DYING_ID				equ		3
-     333:  00:4B59  (00:0004)           ENEMY_GUNGUY_ID				equ		4
-     334:  00:4B59  (00:0005)           ENEMY_BULLET_ID				equ		5
-     335:  00:4B59                      
-     336:  00:4B59                      
-     337:  00:4B59                      
-     338:  00:4B59                      ;Moving									byte	; 0 not moving
-     339:  00:4B59                      ;Life									byte
-     340:  00:4B59                      ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
-     341:  00:4B59                      ;SpriteId								byte	;from 0 to N
-     342:  00:4B59                      ;update_logic_ptr						word
-     343:  00:4B59                      ;kill_logic_ptr							word
-     344:  00:4B59                      ;shot_collision_ptr						word
-     345:  00:4B59                      ;shape_info_ptr							word
-     346:  00:4B59                      ;update_scenes_ptr						word
-     347:  00:4B59                      ;RestoringBackgrounStrategyPtr			word
-     348:  00:4B59                      ;foo									byte
-     349:  00:4B59                      
-     350:  00:4B59                      ActorSetupInfoTable:
-     351:  00:4B59                      ;PROTA_ID
-     352:  00:4B59  00 0A 08 00         	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
-     353:  00:4B5D  E9 4C               	dw	LogicProta				;THIS PTR NOT IN USE
-     354:  00:4B5F  91 4A               	dw	EnemyRegularKill
-     355:  00:4B61  C2 49               	dw	EmptyClippingStrategy
-     356:  00:4B63  FF FF               	dw	#ffff							;main loop controls that
-     357:  00:4B65  CC 4A               	dw	UpdateProtaScene		;THIS PTR NOT IN USE
-     358:  00:4B67  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
-     359:  00:4B69  FF                  	db  #ff								;foo
-     360:  00:4B6A                      
-     361:  00:4B6A                      ;GUYENEMY_GUY0_ID
-     362:  00:4B6A  01 0A 40 0C         	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
-     363:  00:4B6E  97 4D               	dw	LogicGuy0
-     364:  00:4B70  91 4A               	dw	EnemyRegularKill
-     365:  00:4B72  C2 49               	dw	EmptyClippingStrategy
-     366:  00:4B74  BA 4B               	dw	RegularEnemyShape
-     367:  00:4B76  CC 4A               	dw	UpdateProtaScene;UpdateGuy0Scene
-     368:  00:4B78  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
-     369:  00:4B7A  FF                  	db  #ff								;foo
-     370:  00:4B7B                      
-     371:  00:4B7B                      ;ACTOR_DYING_ID
-     372:  00:4B7B  00 0A 00 0A         	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
-     373:  00:4B7F  DB 4D               	dw	LogicActorDying
-     374:  00:4B81  FC 48               	dw	DismissActor
-     375:  00:4B83  C2 49               	dw	EmptyClippingStrategy
-     376:  00:4B85  FF FF               	dw	#ffff
-     377:  00:4B87  E4 4D               	dw	UpdateDyingScene
-     378:  00:4B89  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
-     379:  00:4B8B  FF                  	db  #ff								;foo
-     380:  00:4B8C                      
-     381:  00:4B8C                      ;ENEMY_GUNGUY_ID
-     382:  00:4B8C  01 0A 40 14         	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
-     383:  00:4B90  1E 4E               	dw	LogicGunGuy
-     384:  00:4B92  91 4A               	dw	EnemyRegularKill
-     385:  00:4B94  C2 49               	dw	EmptyClippingStrategy
-     386:  00:4B96  BA 4B               	dw	RegularEnemyShape
-     387:  00:4B98  CC 4A               	dw	UpdateProtaScene
-     388:  00:4B9A  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
-     389:  00:4B9C  FF                  	db  #ff								;foo
-     390:  00:4B9D                      
-     391:  00:4B9D                      
-     392:  00:4B9D                      ;ENEMY_BULLET_ID
-     393:  00:4B9D  01 0A 60 1C         	db	1, 10, 01100000b, SCENE_BULLET
-     394:  00:4BA1  BD 4E               	dw	LogicBullet
-     395:  00:4BA3  FC 48               	dw	DismissActor
-     396:  00:4BA5  C2 49               	dw	EmptyClippingStrategy
-     397:  00:4BA7  BE 4B               	dw	BulletEnemyShape
-     398:  00:4BA9  CB 4A               	dw	NoSceneChange
-     399:  00:4BAB  26 4B               	dw	RestoringBackgrounStrategy1x1	;RestoringBackgrounStrategyPtr
-     400:  00:4BAD  FF                  	db  #ff
-     401:  00:4BAE                      
-     402:  00:4BAE                      
-     403:  00:4BAE                      
-     404:  00:4BAE                      
-     405:  00:4BAE                      
-     406:  00:4BAE                      
-     407:  00:4BAE                      
-     408:  00:4BAE                      
-     409:  00:4BAE                      
-     410:  00:4BAE                      
-     411:  00:4BAE                      
-     412:  00:4BAE                      
-     413:  00:4BAE                      
-     414:  00:4BAE                      InitEnemyByIdTable:
-     415:  00:4BAE  FF FF                       dw      #ffff           	 	;empty  0
-     416:  00:4BB0  E4 4C               		dw		InitProta	            ;PROTA_ID
-     417:  00:4BB2  74 4D                       dw      InitGuy0           	 	;ENEMY_GUY0_ID
-     418:  00:4BB4  CA 4D               		dw		InitActorDying			;ACTOR_DYING_ID
-     419:  00:4BB6  F4 4D               		dw		InitGunGuy				;ENEMY_GUNGUY_ID
-     420:  00:4BB8  A4 4E               		dw		InitBullet				;ENEMY_BULLET_ID
-     421:  00:4BBA                      
-     422:  00:4BBA                      ;Collision shapes
-     423:  00:4BBA                      RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
-     424:  00:4BBA  00 08 00 0C         		db		0,8,0,12
-     425:  00:4BBE                      BulletEnemyShape:
-     426:  00:4BBE  00 04 00 02         		db		0,4,0,2
-     427:  00:4BC2                      
-     428:  00:4BC2                      
-     429:  00:4BC2                      
-     430:  00:4BC2                      
-     431:  00:4BC2                      scenes_table:
-     432:  00:4BC2                      
-     433:  00:4BC2  (00:0000)           SPRITE_ID_BASE      equ     0
-     434:  00:4BC2                      ;	assign SPRITE_ID_BASE	0
-     435:  00:4BC2  (00:0000)           SCENE_PLAYER_RIGHT_0		equ		SPRITE_ID_BASE+0
-     436:  00:4BC2  (00:0001)           SCENE_PLAYER_RIGHT_1		equ		SPRITE_ID_BASE+1
-     437:  00:4BC2  (00:0002)           SCENE_PLAYER_RIGHT_2		equ		SPRITE_ID_BASE+2
-     438:  00:4BC2  (00:0003)           SCENE_PLAYER_RIGHT_3		equ		SPRITE_ID_BASE+3
-     439:  00:4BC2  (00:0004)           SCENE_PLAYER_LEFT_0			equ		SPRITE_ID_BASE+4
-     440:  00:4BC2  (00:0005)           SCENE_PLAYER_LEFT_1			equ		SPRITE_ID_BASE+5
-     441:  00:4BC2  (00:0006)           SCENE_PLAYER_LEFT_2			equ		SPRITE_ID_BASE+6
-     442:  00:4BC2  (00:0007)           SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
-     443:  00:4BC2  FC 4B               		dw	player_scene_right_0
-     444:  00:4BC4  04 4C               		dw	player_scene_right_1
-     445:  00:4BC6  0C 4C                       dw  player_scene_right_2
-     446:  00:4BC8  14 4C                       dw  player_scene_right_3
-     447:  00:4BCA                      
-     448:  00:4BCA  1C 4C               		dw	player_scene_left_0
-     449:  00:4BCC  24 4C               		dw	player_scene_left_1
-     450:  00:4BCE  2C 4C                       dw  player_scene_left_2
-     451:  00:4BD0  34 4C                       dw  player_scene_left_3
-     452:  00:4BD2                      
-     453:  00:4BD2                      
-     454:  00:4BD2  (00:0008)           SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
-     455:  00:4BD2  (00:0009)           SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
-     456:  00:4BD2  (00:000A)           SCENE_ACTOR_DYING_RIGHT_0			equ		SPRITE_ID_BASE+10
-     457:  00:4BD2  (00:000B)           SCENE_ACTOR_DYING_LEFT_0			equ		SPRITE_ID_BASE+11
-     458:  00:4BD2                      
-     459:  00:4BD2  3C 4C               		dw	player_scene_slash_right_0
-     460:  00:4BD4  44 4C               		dw	player_scene_slash_left_0
-     461:  00:4BD6  4C 4C               		dw	actor_dying_right_0
-     462:  00:4BD8  54 4C               		dw	actor_dying_left_0
-     463:  00:4BDA                      
-     464:  00:4BDA                      
-     465:  00:4BDA  (00:000C)           SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+12
-     466:  00:4BDA  (00:000D)           SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+13
-     467:  00:4BDA  (00:000E)           SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+14
-     468:  00:4BDA  (00:000F)           SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+15
-     469:  00:4BDA  (00:0010)           SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+16
-     470:  00:4BDA  (00:0011)           SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+17
-     471:  00:4BDA  (00:0012)           SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+18
-     472:  00:4BDA  (00:0013)           SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+19
-     473:  00:4BDA  5C 4C               		dw	guy0_scene_right_0
-     474:  00:4BDC  64 4C               		dw	guy0_scene_right_1
-     475:  00:4BDE  6C 4C                       dw  guy0_scene_right_2
-     476:  00:4BE0  74 4C                       dw  guy0_scene_right_3
-     477:  00:4BE2                      
-     478:  00:4BE2  7C 4C               		dw	guy0_scene_left_0
-     479:  00:4BE4  84 4C               		dw	guy0_scene_left_1
-     480:  00:4BE6  8C 4C                       dw  guy0_scene_left_2
-     481:  00:4BE8  94 4C                       dw  guy0_scene_left_3
-     482:  00:4BEA                      
-     483:  00:4BEA                      
-     484:  00:4BEA                      
-     485:  00:4BEA  (00:0014)           SCENE_GUNGUY_RIGHT_0			equ		SPRITE_ID_BASE+20
-     486:  00:4BEA  (00:0015)           SCENE_GUNGUY_RIGHT_1			equ		SPRITE_ID_BASE+21
-     487:  00:4BEA  (00:0016)           SCENE_GUNGUY_RIGHT_2			equ		SPRITE_ID_BASE+22
-     488:  00:4BEA  (00:0017)           SCENE_GUNGUY_RIGHT_3			equ		SPRITE_ID_BASE+23
-     489:  00:4BEA  (00:0018)           SCENE_GUNGUY_LEFT_0				equ		SPRITE_ID_BASE+24
-     490:  00:4BEA  (00:0019)           SCENE_GUNGUY_LEFT_1				equ		SPRITE_ID_BASE+25
-     491:  00:4BEA  (00:001A)           SCENE_GUNGUY_LEFT_2				equ		SPRITE_ID_BASE+26
-     492:  00:4BEA  (00:001B)           SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
-     493:  00:4BEA  9C 4C               		dw	gunguy_scene_right_0
-     494:  00:4BEC  A4 4C               		dw	gunguy_scene_right_1
-     495:  00:4BEE  AC 4C                       dw  gunguy_scene_right_2
-     496:  00:4BF0  B4 4C                       dw  gunguy_scene_right_3
-     497:  00:4BF2                      
-     498:  00:4BF2  BC 4C               		dw	gunguy_scene_left_0
-     499:  00:4BF4  C4 4C               		dw	gunguy_scene_left_1
-     500:  00:4BF6  CC 4C                       dw  gunguy_scene_left_2
-     501:  00:4BF8  D4 4C                       dw  gunguy_scene_left_3
-     502:  00:4BFA                      
-     503:  00:4BFA  (00:001C)           SCENE_BULLET					equ		SPRITE_ID_BASE+28
-     504:  00:4BFA  DC 4C               		dw	bullet_scene_0
-     505:  00:4BFC                      
-     506:  00:4BFC                      
-     507:  00:4BFC                      
-     508:  00:4BFC                      
-     509:  00:4BFC                      
-     510:  00:4BFC                      
-     511:  00:4BFC                      
-     512:  00:4BFC                      player_scene_right_0:
-     513:  00:4BFC  00 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 0
-     514:  00:4C00  10 00 18 00         	dw 16,24
-     515:  00:4C04                      player_scene_right_1:
-     516:  00:4C04  10 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 0
-     517:  00:4C08  10 00 18 00         	dw 16,24
-     518:  00:4C0C                      player_scene_right_2:
-     519:  00:4C0C  20 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 0
-     520:  00:4C10  10 00 18 00         	dw 16,24
-     521:  00:4C14                      player_scene_right_3:
-     522:  00:4C14  30 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 0
-     523:  00:4C18  10 00 18 00         	dw 16,24
-     524:  00:4C1C                      
-     525:  00:4C1C                      player_scene_left_0:
-     526:  00:4C1C  40 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 0
-     527:  00:4C20  10 00 18 00         	dw 16,24
-     528:  00:4C24                      player_scene_left_1:
-     529:  00:4C24  50 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 0
-     530:  00:4C28  10 00 18 00         	dw 16,24
-     531:  00:4C2C                      player_scene_left_2:
-     532:  00:4C2C  60 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 0
-     533:  00:4C30  10 00 18 00         	dw 16,24
-     534:  00:4C34                      player_scene_left_3:
-     535:  00:4C34  70 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 0
-     536:  00:4C38  10 00 18 00         	dw 16,24
-     537:  00:4C3C                      
-     538:  00:4C3C                      
-     539:  00:4C3C                      
-     540:  00:4C3C                      player_scene_slash_right_0:
-     541:  00:4C3C  80 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
-     542:  00:4C40  10 00 18 00         	dw 16,24
-     543:  00:4C44                      player_scene_slash_left_0:
-     544:  00:4C44  90 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
-     545:  00:4C48  10 00 18 00         	dw 16,24
-     546:  00:4C4C                      
-     547:  00:4C4C                      
-     548:  00:4C4C                      actor_dying_right_0:
-     549:  00:4C4C  A0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
-     550:  00:4C50  10 00 18 00         	dw 16,24
-     551:  00:4C54                      actor_dying_left_0:
-     552:  00:4C54  B0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
-     553:  00:4C58  10 00 18 00         	dw 16,24
-     554:  00:4C5C                      
-     555:  00:4C5C                      guy0_scene_right_0:
-     556:  00:4C5C  00 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     557:  00:4C60  10 00 18 00         	dw 16,24
-     558:  00:4C64                      guy0_scene_right_1:
-     559:  00:4C64  10 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     560:  00:4C68  10 00 18 00         	dw 16,24
-     561:  00:4C6C                      guy0_scene_right_2:
-     562:  00:4C6C  20 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     563:  00:4C70  10 00 18 00         	dw 16,24
-     564:  00:4C74                      guy0_scene_right_3:
-     565:  00:4C74  30 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     566:  00:4C78  10 00 18 00         	dw 16,24
-     567:  00:4C7C                      
-     568:  00:4C7C                      guy0_scene_left_0:
-     569:  00:4C7C  40 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     570:  00:4C80  10 00 18 00         	dw 16,24
-     571:  00:4C84                      guy0_scene_left_1:
-     572:  00:4C84  50 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     573:  00:4C88  10 00 18 00         	dw 16,24
-     574:  00:4C8C                      guy0_scene_left_2:
-     575:  00:4C8C  60 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     576:  00:4C90  10 00 18 00         	dw 16,24
-     577:  00:4C94                      guy0_scene_left_3:
-     578:  00:4C94  70 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 1*24
-     579:  00:4C98  10 00 18 00         	dw 16,24
-     580:  00:4C9C                      
-     581:  00:4C9C                      
-     582:  00:4C9C                      
-     583:  00:4C9C                      
-     584:  00:4C9C                      gunguy_scene_right_0:
-     585:  00:4C9C  00 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     586:  00:4CA0  10 00 18 00         	dw 16,24
-     587:  00:4CA4                      gunguy_scene_right_1:
-     588:  00:4CA4  10 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     589:  00:4CA8  10 00 18 00         	dw 16,24
-     590:  00:4CAC                      gunguy_scene_right_2:
-     591:  00:4CAC  20 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     592:  00:4CB0  10 00 18 00         	dw 16,24
-     593:  00:4CB4                      gunguy_scene_right_3:
-     594:  00:4CB4  30 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     595:  00:4CB8  10 00 18 00         	dw 16,24
-     596:  00:4CBC                      
-     597:  00:4CBC                      gunguy_scene_left_0:
-     598:  00:4CBC  40 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     599:  00:4CC0  10 00 18 00         	dw 16,24
-     600:  00:4CC4                      gunguy_scene_left_1:
-     601:  00:4CC4  50 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     602:  00:4CC8  10 00 18 00         	dw 16,24
-     603:  00:4CCC                      gunguy_scene_left_2:
-     604:  00:4CCC  60 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     605:  00:4CD0  10 00 18 00         	dw 16,24
-     606:  00:4CD4                      gunguy_scene_left_3:
-     607:  00:4CD4  70 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 2*24
-     608:  00:4CD8  10 00 18 00         	dw 16,24
-     609:  00:4CDC                      
-     610:  00:4CDC                      
-     611:  00:4CDC                      bullet_scene_0:
-     612:  00:4CDC  C0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0*24
-     613:  00:4CE0  08 00 03 00         	dw 8,3	;quite tiny
-      11.  00:4CE4                      
-      12.  00:4CE4                          include     "logic/LogicProta.asm"
-       1:  00:4CE4  (00:0300)           PROTA_RIGHT_SPEED       equ     SCROLL_SPEED
-       2:  00:4CE4  (00:FFFFFD00)       PROTA_LEFT_SPEED       equ     -SCROLL_SPEED
-       3:  00:4CE4                      
-       4:  00:4CE4                      
-       5:  00:4CE4                      InitProta:
-       6:  00:4CE4  DD 36 23 00                 ld              [ix+ACTOR.Direction],0
-       7:  00:4CE8                      
-       8:  00:4CE8  C9                          ret
-       9:  00:4CE9                      
-      10:  00:4CE9                      
-      11:  00:4CE9                      
-      12:  00:4CE9                      LogicProta:
-      13:  00:4CE9  21 C0 C5                            ld              hl,ProtaStabCounter
-      14:  00:4CEC  7E                                  ld              a,(hl)
-      15:  00:4CED  B7                                  or              a
-      16:  00:4CEE  28 12                               jr              z,.nostabbing
-      17:  00:4CF0  35                                  dec             (hl)
-      18:  00:4CF1  C0                                  ret             nz
-      19:  00:4CF2  DD 7E 23                            ld              a,[ix+ACTOR.Direction]       
-      20:  00:4CF5  B7                                  or              a
-      21:  00:4CF6  28 05                               jr.             z,.setrightscene
-      22:  00:4CF8                      ;.setleftscene:
-      23:  00:4CF8  DD 36 11 04                         ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
-      24:  00:4CFC  C9                                  ret
-      25:  00:4CFD                      .setrightscene:
-      26:  00:4CFD  DD 36 11 00                         ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0                
-      27:  00:4D01  C9                                  ret
-      28:  00:4D02                      
-      29:  00:4D02                      .nostabbing:
-      30:  00:4D02  3A 01 C0            		ld              a,[ControlStatus]       ;1s2TRLDU
-      31:  00:4D05  CB 67                               bit             4,a
-      32:  00:4D07  20 35                               jr.             nz,.stab
-      33:  00:4D09  CB 5F               		bit             3,a                     ;R?
-      34:  00:4D0B  20 06               		jr.	        nz,.right
-      35:  00:4D0D  CB 57                               bit             2,a
-      36:  00:4D0F  20 14                               jr.             nz,.left
-      37:  00:4D11                      
-      38:  00:4D11  18 49               		jr.	        .stop
-      39:  00:4D13                      
-      40:  00:4D13                      .right
-      41:  00:4D13  3E 00                               ld              a,RIGHT_DIRECTION
-      42:  00:4D15  06 00                               ld              b,SCENE_PLAYER_RIGHT_0
-      43:  00:4D17  CD 69 4D                            call            CheckIfDirectionChangedAndUpdateSpriteId
-      44:  00:4D1A                      
-      45:  00:4D1A  3E 01                               ld              a,1
-      46:  00:4D1C  DD 77 0E                            ld              (ix+ACTOR.Moving),a
-      47:  00:4D1F                                      ;Set player speed
-      48:  00:4D1F  11 00 03                            ld              de,PROTA_RIGHT_SPEED
-      49:  00:4D22  C3 A6 44                            jp              SetActorSpeedX
-      50:  00:4D25                      
-      51:  00:4D25                      .left:
-      52:  00:4D25  3E 01                               ld              a,LEFT_DIRECTION
-      53:  00:4D27  06 04                               ld              b,SCENE_PLAYER_LEFT_0
-      54:  00:4D29  CD 69 4D                            call            CheckIfDirectionChangedAndUpdateSpriteId
-      55:  00:4D2C                      
-      56:  00:4D2C  DD 36 23 01                         ld              [ix+ACTOR.Direction],1
-      57:  00:4D30  DD 36 0E 01                         ld              (ix+ACTOR.Moving),1
-      58:  00:4D34  AF                                  xor             a
-      59:  00:4D35  32 C1 C5                            ld              (requests),a
-      60:  00:4D38                      
-      61:  00:4D38  11 00 FD                            ld              de,PROTA_LEFT_SPEED
-      62:  00:4D3B  C3 A6 44                            jp              SetActorSpeedX
-      63:  00:4D3E                      
-      64:  00:4D3E                      
-      65:  00:4D3E                      .stab:
-      66:  00:4D3E  3A C0 C5                            ld              a,[ProtaStabCounter]
-      67:  00:4D41  B7                                  or              a
-      68:  00:4D42  C0                                  ret             nz
-      69:  00:4D43  3E 04                               ld              a,PROTA_STAB_COUNTER_MAX
-      70:  00:4D45  32 C0 C5                            ld              [ProtaStabCounter],a  ;set stab counter 
-      71:  00:4D48  AF                                  xor             a
-      72:  00:4D49  DD 77 0E                            ld              (ix+ACTOR.Moving),a
-      73:  00:4D4C  DD 7E 23                            ld              a,[ix+ACTOR.Direction]
-      74:  00:4D4F  B7                                  or              a
-      75:  00:4D50  20 05                               jr              nz,.stableft
-      76:  00:4D52                      ;.stabright:
-      77:  00:4D52  DD 36 11 08                         ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_RIGHT_0
-      78:  00:4D56  C9                                  ret
-      79:  00:4D57                      .stableft:
-      80:  00:4D57  DD 36 11 09                         ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_LEFT_0
-      81:  00:4D5B  C9                                  ret
-      82:  00:4D5C                      
-      83:  00:4D5C                      
-      84:  00:4D5C                      .stop:
-      85:  00:4D5C  AF                                  xor             a
-      86:  00:4D5D  DD 77 0E                            ld              (ix+ACTOR.Moving),a
-      87:  00:4D60  32 C1 C5                            ld              (requests),a
-      88:  00:4D63  11 00 00                            ld              de,00
-      89:  00:4D66  C3 A6 44                            jp              SetActorSpeedX
-      90:  00:4D69                      
-      91:  00:4D69                      
-      92:  00:4D69                      
-      93:  00:4D69                      
-      94:  00:4D69                      ; a - current direction, 0 for example
-      95:  00:4D69                      ; b - new scene if needed SCENE_PLAYER_RIGHT_0 for example
-      96:  00:4D69                      CheckIfDirectionChangedAndUpdateSpriteId:
-      97:  00:4D69  DD BE 23                            cp              [ix+ACTOR.Direction] ;old direction
-      98:  00:4D6C  C8                                  ret             z
-      99:  00:4D6D  DD 77 23                            ld              [ix+ACTOR.Direction],a
-     100:  00:4D70  DD 70 11                            ld              [ix+ACTOR.SpriteId],b
-     101:  00:4D73  C9                                  ret
-      13.  00:4D74                          include     "logic/LogicActorGuy0.asm"
-       1:  00:4D74                      InitGuy0:
-       2:  00:4D74  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-       3:  00:4D77  DD 77 23            			ld		[ix+ACTOR.Direction],a
-       4:  00:4D7A  CD 59 44            			call	jumpIndex
-       5:  00:4D7D  81 4D               			dw		.init_right
-       6:  00:4D7F  8C 4D               			dw		.init_left
-       7:  00:4D81                      
-       8:  00:4D81                      .init_right:					
-       9:  00:4D81  11 40 03            					ld		de,SCROLL_SPEED+#0040;#0280;#0100;
-      10:  00:4D84  CD A6 44            					call	SetActorSpeedX										
-      11:  00:4D87  DD 36 11 0C         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
-      12:  00:4D8B  C9                  					ret	
-      13:  00:4D8C                      
-      14:  00:4D8C                      
-      15:  00:4D8C                      .init_left:
-      16:  00:4D8C  11 C0 FC            					ld		de,-SCROLL_SPEED-#0040;-#0280;-#0100;
-      17:  00:4D8F  CD A6 44            					call	SetActorSpeedX
-      18:  00:4D92  DD 36 11 10         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
-      19:  00:4D96  C9                  					ret
-      20:  00:4D97                      
-      21:  00:4D97                      
-      22:  00:4D97                      LogicGuy0:
-      23:  00:4D97  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      24:  00:4D9A  B7                  					or		a
-      25:  00:4D9B  28 0D               					jr		z,.right
-      26:  00:4D9D                      ;.left:						
-      27:  00:4D9D  11 F7 FF            					ld		de,-9
-      28:  00:4DA0  CD B7 4D            					call	CheckActorStepOnTokenEnd
-      29:  00:4DA3  C0                  					ret		nz
-      30:  00:4DA4  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      31:  00:4DA8  18 D7               					jr. 	InitGuy0.init_right
-      32:  00:4DAA                      .right:
-      33:  00:4DAA  11 08 00            					ld		de,8
-      34:  00:4DAD  CD B7 4D            					call	CheckActorStepOnTokenEnd
-      35:  00:4DB0  C0                  					ret		nz
-      36:  00:4DB1  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-      37:  00:4DB5  18 D5               					jr. 	InitGuy0.init_left
-      38:  00:4DB7                      					
-      39:  00:4DB7                      
-      40:  00:4DB7                      ;ix - ACTOR ptr
-      41:  00:4DB7                      ;de - offset en pixels
-      42:  00:4DB7                      ;	ret
-      43:  00:4DB7                      ;		Z token found yes, NZ no found
-      44:  00:4DB7                      CheckActorStepOnTokenEnd:
-      45:  00:4DB7  DD 6E 0B            					ld		l,[ix+ACTOR.XWorld+0]
-      46:  00:4DBA  DD 66 0C            					ld		h,[ix+ACTOR.XWorld+1]
-      47:  00:4DBD  19                  					add		hl,de
-      48:  00:4DBE  DD 7E 03            					ld		a,[ix+ACTOR.Y]
-      49:  00:4DC1  C6 08               					add		8
-      50:  00:4DC3  4F                  					ld		c,a
-      51:  00:4DC4  CD C8 47            					call	getMapIdAtWorldXY
-      52:  00:4DC7  FE FE               					cp		TOKEN_END
-      53:  00:4DC9  C9                  					ret
-      54:  00:4DCA                      
-      55:  00:4DCA                      
-      56:  00:4DCA                      
-      57:  00:4DCA                      
-      58:  00:4DCA                      			/*
-      59:  00:4DCA                    ~ 			ld		[ix+ACTOR.Status],a
-      60:  00:4DCA                    ~ 			or		a
-      61:  00:4DCA                    ~ 			jr.		z,LogicGuy0.init_right
-      62:  00:4DCA                    ~ 			jr.		LogicGuy0.init_left
-      63:  00:4DCA                    ~ 			*/
-      64:  00:4DCA                      
-      65:  00:4DCA                      
-      66:  00:4DCA                      /*
-      67:  00:4DCA                    ~ ;ix - actor structure ptr
-      68:  00:4DCA                    ~ LogicGuy0:					
-      69:  00:4DCA                    ~ 					ld		a,(ix+ACTOR.Status)
-      70:  00:4DCA                    ~ 					call	jumpIndex
-      71:  00:4DCA                    ~ 					dw		.moveright
-      72:  00:4DCA                    ~ 					dw		.moveleft
-      73:  00:4DCA                    ~ 					
-      74:  00:4DCA                    ~ .moveright:
-      75:  00:4DCA                    ~ 					ld		a,(ix+ACTOR.X)
-      76:  00:4DCA                    ~ 					cp		255-24
-      77:  00:4DCA                    ~ 					jr.		c,.carryon
-      78:  00:4DCA                    ~ .init_left:
-      79:  00:4DCA                    ~ 					ld		de,-#0280;-#0100;
-      80:  00:4DCA                    ~ 					call	SetActorSpeedX
-      81:  00:4DCA                    ~ 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
-      82:  00:4DCA                    ~ 					ld		(ix+ACTOR.Status),1					
-      83:  00:4DCA                    ~ 					jr.		.carryon
-      84:  00:4DCA                    ~ 							
-      85:  00:4DCA                    ~ .moveleft:				
-      86:  00:4DCA                    ~ 					ld		a,(ix+ACTOR.X)
-      87:  00:4DCA                    ~ 					cp		16+16
-      88:  00:4DCA                    ~ 					jr.		nc,.carryon
-      89:  00:4DCA                    ~ .init_right:					
-      90:  00:4DCA                    ~ 					ld		de,#0280;#0100;
-      91:  00:4DCA                    ~ 					call	SetActorSpeedX										
-      92:  00:4DCA                    ~ 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
-      93:  00:4DCA                    ~ 					ld		(ix+ACTOR.Status),0
-      94:  00:4DCA                    ~ 					;jr.		.carryon
-      95:  00:4DCA                    ~ 					
-      96:  00:4DCA                    ~ .carryon:
-      97:  00:4DCA                    ~ 					ret
-      98:  00:4DCA                    ~ */
-      99:  00:4DCA                      
-     100:  00:4DCA                      
-     101:  00:4DCA                      
-     102:  00:4DCA                      
-      14.  00:4DCA                          include     "logic/LogicActorDying.asm"
-       1:  00:4DCA  (00:000F)           DYING_COUNTER_MAX       equ     15
-       2:  00:4DCA                      
-       3:  00:4DCA                      InitActorDying:
-       4:  00:4DCA  DD 7E 22                    ld		a,[ix+ACTOR.Parameter]
-       5:  00:4DCD  DD 77 23                    ld      [ix+ACTOR.Direction],a
-       6:  00:4DD0  06 0A                       ld      b,SCENE_ACTOR_DYING_RIGHT_0
-       7:  00:4DD2  80                          add     b
-       8:  00:4DD3  DD 77 11                    ld      [ix+ACTOR.SpriteId],a
-       9:  00:4DD6  DD 36 1F 0F                 ld      [ix+ACTOR.Counter],DYING_COUNTER_MAX
-      10:  00:4DDA  C9                          ret
-      11:  00:4DDB                      
-      12:  00:4DDB                      
-      13:  00:4DDB                      LogicActorDying:
-      14:  00:4DDB  DD 35 1F                    dec     (ix+ACTOR.Counter)
-      15:  00:4DDE  C0                          ret     nz
-      16:  00:4DDF  DD 36 0F 00                 ld      (ix+ACTOR.Life),0
-      17:  00:4DE3  C9                          ret
-      18:  00:4DE4                      
-      19:  00:4DE4                      
-      20:  00:4DE4                      UpdateDyingScene:
-      21:  00:4DE4  DD CB 1F 46                 bit     0,(ix+ACTOR.Counter)
-      22:  00:4DE8  28 05                       jr      z,1f 
-      23:  00:4DEA  DD CB 10 A6                 res     4,(ix+ACTOR.ControlFlags)
-      24:  00:4DEE  C9                          ret
-      25:  00:4DEF                      1:
-      26:  00:4DEF  DD CB 10 E6                 set     4,(ix+ACTOR.ControlFlags)
-      27:  00:4DF3  C9                          ret
-      15.  00:4DF4                          include     "logic/LogicActorGunGuy.asm"
-       1:  00:4DF4  (00:000A)           GUNGUY_WALKING_CYCLE_0_MAX_COUNTER		equ	10
-       2:  00:4DF4  (00:0014)           GUNGUY_WALKING_CYCLE_1_MAX_COUNTER		equ	20
-       3:  00:4DF4                      
-       4:  00:4DF4  (00:0005)           GUNGUY_WAIT_TIME						equ	5
-       5:  00:4DF4                      
-       6:  00:4DF4  (00:0000)           GUNGUY_STATUS_WALKING					equ	0
-       7:  00:4DF4  (00:0001)           GUNGUY_STATUS_WAITING_0					equ	1
-       8:  00:4DF4  (00:0002)           GUNGUY_STATUS_WAITING_1					equ	2
-       9:  00:4DF4                      
-      10:  00:4DF4                      
-      11:  00:4DF4                      
-      12:  00:4DF4                      InitGunGuy:
-      13:  00:4DF4  DD 36 01 00         			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-      14:  00:4DF8  CD 93 4E            			call	GunGuyAssignWalkingCycle
-      15:  00:4DFB  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-      16:  00:4DFE  DD 77 23            			ld		[ix+ACTOR.Direction],a
-      17:  00:4E01  CD 59 44            			call	jumpIndex
-      18:  00:4E04  08 4E               			dw		.init_right
-      19:  00:4E06  13 4E               			dw		.init_left
-      20:  00:4E08                      .init_right:					
-      21:  00:4E08  11 40 03                        ld		de,SCROLL_SPEED+#0040
-      22:  00:4E0B  CD A6 44                        call	SetActorSpeedX										
-      23:  00:4E0E  DD 36 11 14                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_RIGHT_0
-      24:  00:4E12  C9                              ret	
-      25:  00:4E13                      
-      26:  00:4E13                      
-      27:  00:4E13                      .init_left:
-      28:  00:4E13  11 C0 FC                        ld		de,-SCROLL_SPEED-#0040
-      29:  00:4E16  CD A6 44                        call	SetActorSpeedX
-      30:  00:4E19  DD 36 11 18                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_LEFT_0
-      31:  00:4E1D  C9                              ret
-      32:  00:4E1E                      
-      33:  00:4E1E                      
-      34:  00:4E1E                      ;TODO: common code with guy0
-      35:  00:4E1E                      LogicGunGuy:
-      36:  00:4E1E                      
-      37:  00:4E1E  DD 7E 01            					ld		a,(ix+ACTOR.Status)
-      38:  00:4E21  CD 59 44            					call	jumpIndex
-      39:  00:4E24  2A 4E               					dw		.walk
-      40:  00:4E26  48 4E               					dw		.wait0
-      41:  00:4E28  65 4E               					dw		.wait1
-      42:  00:4E2A                      .walk:
-      43:  00:4E2A  CD 73 4E            					call    .commonwalking
-      44:  00:4E2D                      					
-      45:  00:4E2D  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      46:  00:4E30  C0                  					ret     nz
-      47:  00:4E31                      					
-      48:  00:4E31                      					;ix already set
-      49:  00:4E31  FD 21 27 C4         					ld		iy,prota
-      50:  00:4E35  CD 98 48            					call	ActorOppositeActor
-      51:  00:4E38  B7                  					or		a		;0 keep walking, !0 get ready to shoot 
-      52:  00:4E39  CA 93 4E            					jp  	z,GunGuyAssignWalkingCycle				
-      53:  00:4E3C                      
-      54:  00:4E3C  DD 36 01 01         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
-      55:  00:4E40  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-      56:  00:4E44  DD 35 0E            					dec		(ix+ACTOR.Moving)
-      57:  00:4E47  C9                  					ret
-      58:  00:4E48                      
-      59:  00:4E48                      .wait0:
-      60:  00:4E48  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      61:  00:4E4B  C0                  					ret     nz
-      62:  00:4E4C                      
-      63:  00:4E4C  DD 36 01 02         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
-      64:  00:4E50  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-      65:  00:4E54                      					;shoot
-      66:  00:4E54                      ;C -  Actor ID
-      67:  00:4E54                      ;B -  Parameter
-      68:  00:4E54                      ;DE - WorldX
-      69:  00:4E54                      ;H  - Y
-      70:  00:4E54  0E 05               					ld		c,ENEMY_BULLET_ID
-      71:  00:4E56  DD 46 23            					ld		b,[ix+ACTOR.Direction]
-      72:  00:4E59  DD 5E 0B            					ld		e,[ix+ACTOR.XWorld+0]
-      73:  00:4E5C  DD 56 0C            					ld		d,[ix+ACTOR.XWorld+1]
-      74:  00:4E5F  DD 66 03            					ld		h,[ix+ACTOR.Y] ;;;WARNING TODO it's not ok!!!
-      75:  00:4E62  C3 27 4A            					jp		AddEnemy
-      76:  00:4E65                      							
-      77:  00:4E65                      	
-      78:  00:4E65                      .wait1:		
-      79:  00:4E65  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      80:  00:4E68  C0                  					ret     nz
-      81:  00:4E69                      					
-      82:  00:4E69  CD 93 4E            					call	GunGuyAssignWalkingCycle
-      83:  00:4E6C  DD 36 01 00         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-      84:  00:4E70  DD 34 0E            					inc		(ix+ACTOR.Moving)					
-      85:  00:4E73                      .commonwalking:
-      86:  00:4E73  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      87:  00:4E76  B7                  					or		a
-      88:  00:4E77  28 0D               					jr		z,.right
-      89:  00:4E79                      ;.left:						
-      90:  00:4E79  11 F7 FF            					ld		de,-9
-      91:  00:4E7C  CD B7 4D            					call	CheckActorStepOnTokenEnd
-      92:  00:4E7F  C0                  					ret		nz
-      93:  00:4E80  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      94:  00:4E84  18 82               					jr. 	InitGunGuy.init_right
-      95:  00:4E86                      .right:
-      96:  00:4E86  11 08 00            					ld		de,8
-      97:  00:4E89  CD B7 4D            					call	CheckActorStepOnTokenEnd
-      98:  00:4E8C  C0                  					ret		nz
-      99:  00:4E8D  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-     100:  00:4E91  18 80               					jr. 	InitGunGuy.init_left
-     101:  00:4E93                      
-     102:  00:4E93                      
-     103:  00:4E93                      
-     104:  00:4E93                      
-     105:  00:4E93                      
-     106:  00:4E93                      GunGuyAssignWalkingCycle:
-     107:  00:4E93  21 07 C0            				ld		hl,ticks
-     108:  00:4E96  CB 46               				bit		0,(hl)
-     109:  00:4E98  28 05               				jr		z,1f
-     110:  00:4E9A  DD 36 1F 14         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
-     111:  00:4E9E  C9                  				ret
-     112:  00:4E9F                      1:
-     113:  00:4E9F  DD 36 1F 0A         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_0_MAX_COUNTER				
-     114:  00:4EA3  C9                  				ret
-     115:  00:4EA4                      
-     116:  00:4EA4                      
-     117:  00:4EA4                      
-     118:  00:4EA4                      
-      16.  00:4EA4                          include     "logic/LogicActorBullet.asm"
-       1:  00:4EA4                      InitBullet:
-       2:  00:4EA4  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-       3:  00:4EA7  DD 77 23            			ld		[ix+ACTOR.Direction],a
-       4:  00:4EAA  CD 59 44            			call	jumpIndex
-       5:  00:4EAD  B1 4E               			dw		.init_right
-       6:  00:4EAF  B7 4E               			dw		.init_left
-       7:  00:4EB1                      
-       8:  00:4EB1                      .init_right:					
-       9:  00:4EB1  11 40 03                        ld		de,SCROLL_SPEED+#0040;#0280;#0100;
-      10:  00:4EB4  C3 A6 44                        jp  	SetActorSpeedX										
-      11:  00:4EB7                      
-      12:  00:4EB7                      
-      13:  00:4EB7                      .init_left:
-      14:  00:4EB7  11 C0 FC                        ld		de,-SCROLL_SPEED-#0040;-#0280;-#0100;
-      15:  00:4EBA  C3 A6 44                        jp	    SetActorSpeedX
-      16:  00:4EBD                      
-      17:  00:4EBD                      LogicBullet:
-      18:  00:4EBD  C9                              ret
-      17.  00:4EBE                          
-     568   00:4EBE                      
-     569   00:4EBE                      
-     570   00:4EBE                      
-     571   00:4EBE                      
-     572   00:4EBE                      
-     573   00:4EBE                      
-     574   00:4EBE                      
-     575   00:4EBE                      map:		
-     576   00:4EBE  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
-     577   00:5CBE                      tiles2copycoordsTable:
-     578   00:5CBE  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     579   00:60BE                      
-     580   00:60BE                      
-     581   00:60BE                      
-     582   00:60BE                      
-     583   00:60BE  00 (8002)                   ds  #8000-$
+     290:  00:4B29  FE 10               					cp		#10
+     291:  00:4B2B  F5                  					push	af						;(*)(if X is too left, careful with cache)
+     292:  00:4B2C  CB 3F CB 3F CB 3F   [3]					srl		a
+     293:  00:4B32                      
+     294:  00:4B32  26 00               					ld		h,0
+     295:  00:4B34  6F                  					ld		l,a
+     296:  00:4B35  29 29 29 29         [4]					add		hl,hl	;16*x
+     297:  00:4B39                      
+     298:  00:4B39                      					
+     299:  00:4B39  DD 7E 03            					ld		a,(ix+ACTOR.Y)
+     300:  00:4B3C  D6 10               					sub		16				;screen offset
+     301:  00:4B3E  CB 3F CB 3F CB 3F   [3]					srl		a
+     302:  00:4B44  4F                  					ld		c,a
+     303:  00:4B45  06 00               					ld		b,0
+     304:  00:4B47                      
+     305:  00:4B47  09                  					add		hl,bc					
+     306:  00:4B48  EB                  					ex		de,hl
+     307:  00:4B49                      										
+     308:  00:4B49  FD 2A 18 C0         					ld		iy,[current_cache_ptr]
+     309:  00:4B4D  FD 19               					add		iy,de
+     310:  00:4B4F                      					
+     311:  00:4B4F                      					;TODO: optimize
+     312:  00:4B4F                      					;ld		[iy+0],#ff
+     313:  00:4B4F                      					;ld		[iy-1],#ff
+     314:  00:4B4F  FD 36 01 FF         					ld		[iy+1],#ff	
+     315:  00:4B53                      					
+     316:  00:4B53                      					;ld		[iy+0-16],#ff
+     317:  00:4B53                      					;ld		[iy+1-16],#ff
+     318:  00:4B53  FD 36 EF FF         					ld		[iy-1-16],#ff		
+     319:  00:4B57                      
+     320:  00:4B57  F1                  					pop		af						;(*) if x too left					
+     321:  00:4B58  D8                  					ret		c
+     322:  00:4B59                      
+     323:  00:4B59                      					;ld		[iy+0-32],#ff
+     324:  00:4B59                      					;ld		[iy+1-32],#ff
+     325:  00:4B59  FD 36 DF FF         					ld		[iy-1-32],#ff				
+     326:  00:4B5D  C9                  					ret
+     327:  00:4B5E                      
+     328:  00:4B5E                      
+     329:  00:4B5E                      
+     330:  00:4B5E                      
+     331:  00:4B5E                      
+     332:  00:4B5E                      
+     333:  00:4B5E                      
+     334:  00:4B5E                      
+     335:  00:4B5E                      ;   #     #####  ####### ####### ######     ### ######   #####  
+     336:  00:4B5E                      ;  # #   #     #    #    #     # #     #     #  #     # #     # 
+     337:  00:4B5E                      ; #   #  #          #    #     # #     #     #  #     # #       
+     338:  00:4B5E                      ;#     # #          #    #     # ######      #  #     #  #####  
+     339:  00:4B5E                      ;####### #          #    #     # #   #       #  #     #       # 
+     340:  00:4B5E                      ;#     # #     #    #    #     # #    #      #  #     # #     # 
+     341:  00:4B5E                      ;#     #  #####     #    ####### #     #    ### ######   ##### 
+     342:  00:4B5E                      
+     343:  00:4B5E  (00:0001)           PROTA_ID	                equ     1
+     344:  00:4B5E  (00:0002)           ENEMY_GUY0_ID               equ     2
+     345:  00:4B5E  (00:0003)           ACTOR_DYING_ID				equ		3
+     346:  00:4B5E  (00:0004)           ENEMY_GUNGUY_ID				equ		4
+     347:  00:4B5E  (00:0005)           ENEMY_BULLET_ID				equ		5
+     348:  00:4B5E                      
+     349:  00:4B5E                      
+     350:  00:4B5E                      
+     351:  00:4B5E                      ;Moving									byte	; 0 not moving
+     352:  00:4B5E                      ;Life									byte
+     353:  00:4B5E                      ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
+     354:  00:4B5E                      ;SpriteId								byte	;from 0 to N
+     355:  00:4B5E                      ;update_logic_ptr						word
+     356:  00:4B5E                      ;kill_logic_ptr							word
+     357:  00:4B5E                      ;shot_collision_ptr						word
+     358:  00:4B5E                      ;shape_info_ptr							word
+     359:  00:4B5E                      ;update_scenes_ptr						word
+     360:  00:4B5E                      ;RestoringBackgrounStrategyPtr			word
+     361:  00:4B5E                      ;foo									byte
+     362:  00:4B5E                      
+     363:  00:4B5E                      ActorSetupInfoTable:
+     364:  00:4B5E                      ;PROTA_ID
+     365:  00:4B5E  00 0A 08 00         	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
+     366:  00:4B62  EE 4C               	dw	LogicProta				;THIS PTR NOT IN USE
+     367:  00:4B64  91 4A               	dw	EnemyRegularKill
+     368:  00:4B66  C2 49               	dw	EmptyClippingStrategy
+     369:  00:4B68  FF FF               	dw	#ffff							;main loop controls that
+     370:  00:4B6A  CC 4A               	dw	UpdateProtaScene		;THIS PTR NOT IN USE
+     371:  00:4B6C  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+     372:  00:4B6E  FF                  	db  #ff								;foo
+     373:  00:4B6F                      
+     374:  00:4B6F                      ;GUYENEMY_GUY0_ID
+     375:  00:4B6F  01 0A 40 0C         	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
+     376:  00:4B73  9C 4D               	dw	LogicGuy0
+     377:  00:4B75  91 4A               	dw	EnemyRegularKill
+     378:  00:4B77  C2 49               	dw	EmptyClippingStrategy
+     379:  00:4B79  BF 4B               	dw	RegularEnemyShape
+     380:  00:4B7B  CC 4A               	dw	UpdateProtaScene;UpdateGuy0Scene
+     381:  00:4B7D  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+     382:  00:4B7F  FF                  	db  #ff								;foo
+     383:  00:4B80                      
+     384:  00:4B80                      ;ACTOR_DYING_ID
+     385:  00:4B80  00 0A 00 0A         	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
+     386:  00:4B84  E0 4D               	dw	LogicActorDying
+     387:  00:4B86  FC 48               	dw	DismissActor
+     388:  00:4B88  C2 49               	dw	EmptyClippingStrategy
+     389:  00:4B8A  FF FF               	dw	#ffff
+     390:  00:4B8C  E9 4D               	dw	UpdateDyingScene
+     391:  00:4B8E  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+     392:  00:4B90  FF                  	db  #ff								;foo
+     393:  00:4B91                      
+     394:  00:4B91                      ;ENEMY_GUNGUY_ID
+     395:  00:4B91  01 0A 40 14         	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
+     396:  00:4B95  23 4E               	dw	LogicGunGuy
+     397:  00:4B97  91 4A               	dw	EnemyRegularKill
+     398:  00:4B99  C2 49               	dw	EmptyClippingStrategy
+     399:  00:4B9B  BF 4B               	dw	RegularEnemyShape
+     400:  00:4B9D  CC 4A               	dw	UpdateProtaScene
+     401:  00:4B9F  D6 4A               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+     402:  00:4BA1  FF                  	db  #ff								;foo
+     403:  00:4BA2                      
+     404:  00:4BA2                      
+     405:  00:4BA2                      ;ENEMY_BULLET_ID
+     406:  00:4BA2  01 0A 60 1C         	db	1, 10, 01100000b, SCENE_BULLET
+     407:  00:4BA6  C7 4E               	dw	LogicBullet
+     408:  00:4BA8  FC 48               	dw	DismissActor
+     409:  00:4BAA  C2 49               	dw	EmptyClippingStrategy
+     410:  00:4BAC  C3 4B               	dw	BulletEnemyShape
+     411:  00:4BAE  CB 4A               	dw	NoSceneChange
+     412:  00:4BB0  26 4B               	dw	RestoringBackgrounStrategy1x1	;RestoringBackgrounStrategyPtr
+     413:  00:4BB2  FF                  	db  #ff
+     414:  00:4BB3                      
+     415:  00:4BB3                      
+     416:  00:4BB3                      
+     417:  00:4BB3                      
+     418:  00:4BB3                      
+     419:  00:4BB3                      
+     420:  00:4BB3                      
+     421:  00:4BB3                      
+     422:  00:4BB3                      
+     423:  00:4BB3                      
+     424:  00:4BB3                      
+     425:  00:4BB3                      
+     426:  00:4BB3                      
+     427:  00:4BB3                      InitEnemyByIdTable:
+     428:  00:4BB3  FF FF                       dw      #ffff           	 	;empty  0
+     429:  00:4BB5  E9 4C               		dw		InitProta	            ;PROTA_ID
+     430:  00:4BB7  79 4D                       dw      InitGuy0           	 	;ENEMY_GUY0_ID
+     431:  00:4BB9  CF 4D               		dw		InitActorDying			;ACTOR_DYING_ID
+     432:  00:4BBB  F9 4D               		dw		InitGunGuy				;ENEMY_GUNGUY_ID
+     433:  00:4BBD  AE 4E               		dw		InitBullet				;ENEMY_BULLET_ID
+     434:  00:4BBF                      
+     435:  00:4BBF                      ;Collision shapes
+     436:  00:4BBF                      RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
+     437:  00:4BBF  00 08 00 0C         		db		0,8,0,12
+     438:  00:4BC3                      BulletEnemyShape:
+     439:  00:4BC3  00 04 00 02         		db		0,4,0,2
+     440:  00:4BC7                      
+     441:  00:4BC7                      
+     442:  00:4BC7                      
+     443:  00:4BC7                      
+     444:  00:4BC7                      scenes_table:
+     445:  00:4BC7                      
+     446:  00:4BC7  (00:0000)           SPRITE_ID_BASE      equ     0
+     447:  00:4BC7                      ;	assign SPRITE_ID_BASE	0
+     448:  00:4BC7  (00:0000)           SCENE_PLAYER_RIGHT_0		equ		SPRITE_ID_BASE+0
+     449:  00:4BC7  (00:0001)           SCENE_PLAYER_RIGHT_1		equ		SPRITE_ID_BASE+1
+     450:  00:4BC7  (00:0002)           SCENE_PLAYER_RIGHT_2		equ		SPRITE_ID_BASE+2
+     451:  00:4BC7  (00:0003)           SCENE_PLAYER_RIGHT_3		equ		SPRITE_ID_BASE+3
+     452:  00:4BC7  (00:0004)           SCENE_PLAYER_LEFT_0			equ		SPRITE_ID_BASE+4
+     453:  00:4BC7  (00:0005)           SCENE_PLAYER_LEFT_1			equ		SPRITE_ID_BASE+5
+     454:  00:4BC7  (00:0006)           SCENE_PLAYER_LEFT_2			equ		SPRITE_ID_BASE+6
+     455:  00:4BC7  (00:0007)           SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
+     456:  00:4BC7  01 4C               		dw	player_scene_right_0
+     457:  00:4BC9  09 4C               		dw	player_scene_right_1
+     458:  00:4BCB  11 4C                       dw  player_scene_right_2
+     459:  00:4BCD  19 4C                       dw  player_scene_right_3
+     460:  00:4BCF                      
+     461:  00:4BCF  21 4C               		dw	player_scene_left_0
+     462:  00:4BD1  29 4C               		dw	player_scene_left_1
+     463:  00:4BD3  31 4C                       dw  player_scene_left_2
+     464:  00:4BD5  39 4C                       dw  player_scene_left_3
+     465:  00:4BD7                      
+     466:  00:4BD7                      
+     467:  00:4BD7  (00:0008)           SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
+     468:  00:4BD7  (00:0009)           SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
+     469:  00:4BD7  (00:000A)           SCENE_ACTOR_DYING_RIGHT_0			equ		SPRITE_ID_BASE+10
+     470:  00:4BD7  (00:000B)           SCENE_ACTOR_DYING_LEFT_0			equ		SPRITE_ID_BASE+11
+     471:  00:4BD7                      
+     472:  00:4BD7  41 4C               		dw	player_scene_slash_right_0
+     473:  00:4BD9  49 4C               		dw	player_scene_slash_left_0
+     474:  00:4BDB  51 4C               		dw	actor_dying_right_0
+     475:  00:4BDD  59 4C               		dw	actor_dying_left_0
+     476:  00:4BDF                      
+     477:  00:4BDF                      
+     478:  00:4BDF  (00:000C)           SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+12
+     479:  00:4BDF  (00:000D)           SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+13
+     480:  00:4BDF  (00:000E)           SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+14
+     481:  00:4BDF  (00:000F)           SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+15
+     482:  00:4BDF  (00:0010)           SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+16
+     483:  00:4BDF  (00:0011)           SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+17
+     484:  00:4BDF  (00:0012)           SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+18
+     485:  00:4BDF  (00:0013)           SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+19
+     486:  00:4BDF  61 4C               		dw	guy0_scene_right_0
+     487:  00:4BE1  69 4C               		dw	guy0_scene_right_1
+     488:  00:4BE3  71 4C                       dw  guy0_scene_right_2
+     489:  00:4BE5  79 4C                       dw  guy0_scene_right_3
+     490:  00:4BE7                      
+     491:  00:4BE7  81 4C               		dw	guy0_scene_left_0
+     492:  00:4BE9  89 4C               		dw	guy0_scene_left_1
+     493:  00:4BEB  91 4C                       dw  guy0_scene_left_2
+     494:  00:4BED  99 4C                       dw  guy0_scene_left_3
+     495:  00:4BEF                      
+     496:  00:4BEF                      
+     497:  00:4BEF                      
+     498:  00:4BEF  (00:0014)           SCENE_GUNGUY_RIGHT_0			equ		SPRITE_ID_BASE+20
+     499:  00:4BEF  (00:0015)           SCENE_GUNGUY_RIGHT_1			equ		SPRITE_ID_BASE+21
+     500:  00:4BEF  (00:0016)           SCENE_GUNGUY_RIGHT_2			equ		SPRITE_ID_BASE+22
+     501:  00:4BEF  (00:0017)           SCENE_GUNGUY_RIGHT_3			equ		SPRITE_ID_BASE+23
+     502:  00:4BEF  (00:0018)           SCENE_GUNGUY_LEFT_0				equ		SPRITE_ID_BASE+24
+     503:  00:4BEF  (00:0019)           SCENE_GUNGUY_LEFT_1				equ		SPRITE_ID_BASE+25
+     504:  00:4BEF  (00:001A)           SCENE_GUNGUY_LEFT_2				equ		SPRITE_ID_BASE+26
+     505:  00:4BEF  (00:001B)           SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
+     506:  00:4BEF  A1 4C               		dw	gunguy_scene_right_0
+     507:  00:4BF1  A9 4C               		dw	gunguy_scene_right_1
+     508:  00:4BF3  B1 4C                       dw  gunguy_scene_right_2
+     509:  00:4BF5  B9 4C                       dw  gunguy_scene_right_3
+     510:  00:4BF7                      
+     511:  00:4BF7  C1 4C               		dw	gunguy_scene_left_0
+     512:  00:4BF9  C9 4C               		dw	gunguy_scene_left_1
+     513:  00:4BFB  D1 4C                       dw  gunguy_scene_left_2
+     514:  00:4BFD  D9 4C                       dw  gunguy_scene_left_3
+     515:  00:4BFF                      
+     516:  00:4BFF  (00:001C)           SCENE_BULLET					equ		SPRITE_ID_BASE+28
+     517:  00:4BFF  E1 4C               		dw	bullet_scene_0
+     518:  00:4C01                      
+     519:  00:4C01                      
+     520:  00:4C01                      
+     521:  00:4C01                      
+     522:  00:4C01                      
+     523:  00:4C01                      
+     524:  00:4C01                      
+     525:  00:4C01                      player_scene_right_0:
+     526:  00:4C01  00 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 0
+     527:  00:4C05  10 00 18 00         	dw 16,24
+     528:  00:4C09                      player_scene_right_1:
+     529:  00:4C09  10 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 0
+     530:  00:4C0D  10 00 18 00         	dw 16,24
+     531:  00:4C11                      player_scene_right_2:
+     532:  00:4C11  20 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 0
+     533:  00:4C15  10 00 18 00         	dw 16,24
+     534:  00:4C19                      player_scene_right_3:
+     535:  00:4C19  30 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 0
+     536:  00:4C1D  10 00 18 00         	dw 16,24
+     537:  00:4C21                      
+     538:  00:4C21                      player_scene_left_0:
+     539:  00:4C21  40 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 0
+     540:  00:4C25  10 00 18 00         	dw 16,24
+     541:  00:4C29                      player_scene_left_1:
+     542:  00:4C29  50 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 0
+     543:  00:4C2D  10 00 18 00         	dw 16,24
+     544:  00:4C31                      player_scene_left_2:
+     545:  00:4C31  60 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 0
+     546:  00:4C35  10 00 18 00         	dw 16,24
+     547:  00:4C39                      player_scene_left_3:
+     548:  00:4C39  70 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 0
+     549:  00:4C3D  10 00 18 00         	dw 16,24
+     550:  00:4C41                      
+     551:  00:4C41                      
+     552:  00:4C41                      
+     553:  00:4C41                      player_scene_slash_right_0:
+     554:  00:4C41  80 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
+     555:  00:4C45  10 00 18 00         	dw 16,24
+     556:  00:4C49                      player_scene_slash_left_0:
+     557:  00:4C49  90 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
+     558:  00:4C4D  10 00 18 00         	dw 16,24
+     559:  00:4C51                      
+     560:  00:4C51                      
+     561:  00:4C51                      actor_dying_right_0:
+     562:  00:4C51  A0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 0
+     563:  00:4C55  10 00 18 00         	dw 16,24
+     564:  00:4C59                      actor_dying_left_0:
+     565:  00:4C59  B0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 0
+     566:  00:4C5D  10 00 18 00         	dw 16,24
+     567:  00:4C61                      
+     568:  00:4C61                      guy0_scene_right_0:
+     569:  00:4C61  00 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     570:  00:4C65  10 00 18 00         	dw 16,24
+     571:  00:4C69                      guy0_scene_right_1:
+     572:  00:4C69  10 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     573:  00:4C6D  10 00 18 00         	dw 16,24
+     574:  00:4C71                      guy0_scene_right_2:
+     575:  00:4C71  20 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     576:  00:4C75  10 00 18 00         	dw 16,24
+     577:  00:4C79                      guy0_scene_right_3:
+     578:  00:4C79  30 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     579:  00:4C7D  10 00 18 00         	dw 16,24
+     580:  00:4C81                      
+     581:  00:4C81                      guy0_scene_left_0:
+     582:  00:4C81  40 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     583:  00:4C85  10 00 18 00         	dw 16,24
+     584:  00:4C89                      guy0_scene_left_1:
+     585:  00:4C89  50 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     586:  00:4C8D  10 00 18 00         	dw 16,24
+     587:  00:4C91                      guy0_scene_left_2:
+     588:  00:4C91  60 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     589:  00:4C95  10 00 18 00         	dw 16,24
+     590:  00:4C99                      guy0_scene_left_3:
+     591:  00:4C99  70 00 18 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 1*24
+     592:  00:4C9D  10 00 18 00         	dw 16,24
+     593:  00:4CA1                      
+     594:  00:4CA1                      
+     595:  00:4CA1                      
+     596:  00:4CA1                      
+     597:  00:4CA1                      gunguy_scene_right_0:
+     598:  00:4CA1  00 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     599:  00:4CA5  10 00 18 00         	dw 16,24
+     600:  00:4CA9                      gunguy_scene_right_1:
+     601:  00:4CA9  10 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 1*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     602:  00:4CAD  10 00 18 00         	dw 16,24
+     603:  00:4CB1                      gunguy_scene_right_2:
+     604:  00:4CB1  20 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     605:  00:4CB5  10 00 18 00         	dw 16,24
+     606:  00:4CB9                      gunguy_scene_right_3:
+     607:  00:4CB9  30 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 3*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     608:  00:4CBD  10 00 18 00         	dw 16,24
+     609:  00:4CC1                      
+     610:  00:4CC1                      gunguy_scene_left_0:
+     611:  00:4CC1  40 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     612:  00:4CC5  10 00 18 00         	dw 16,24
+     613:  00:4CC9                      gunguy_scene_left_1:
+     614:  00:4CC9  50 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 5*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     615:  00:4CCD  10 00 18 00         	dw 16,24
+     616:  00:4CD1                      gunguy_scene_left_2:
+     617:  00:4CD1  60 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 6*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     618:  00:4CD5  10 00 18 00         	dw 16,24
+     619:  00:4CD9                      gunguy_scene_left_3:
+     620:  00:4CD9  70 00 30 03         	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 2*24
+     621:  00:4CDD  10 00 18 00         	dw 16,24
+     622:  00:4CE1                      
+     623:  00:4CE1                      
+     624:  00:4CE1                      bullet_scene_0:
+     625:  00:4CE1  C0 00 00 03         	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0*24
+     626:  00:4CE5  08 00 03 00         	dw 8,3	;quite tiny
+      11.  00:4CE9                      
+      12.  00:4CE9                          include     "logic/LogicProta.asm"
+       1:  00:4CE9  (00:0300)           PROTA_RIGHT_SPEED       equ     SCROLL_SPEED
+       2:  00:4CE9  (00:FFFFFD00)       PROTA_LEFT_SPEED       equ     -SCROLL_SPEED
+       3:  00:4CE9                      
+       4:  00:4CE9                      
+       5:  00:4CE9                      InitProta:
+       6:  00:4CE9  DD 36 23 00                 ld              [ix+ACTOR.Direction],0
+       7:  00:4CED                      
+       8:  00:4CED  C9                          ret
+       9:  00:4CEE                      
+      10:  00:4CEE                      
+      11:  00:4CEE                      
+      12:  00:4CEE                      LogicProta:
+      13:  00:4CEE  21 C0 C5                            ld              hl,ProtaStabCounter
+      14:  00:4CF1  7E                                  ld              a,(hl)
+      15:  00:4CF2  B7                                  or              a
+      16:  00:4CF3  28 12                               jr              z,.nostabbing
+      17:  00:4CF5  35                                  dec             (hl)
+      18:  00:4CF6  C0                                  ret             nz
+      19:  00:4CF7  DD 7E 23                            ld              a,[ix+ACTOR.Direction]       
+      20:  00:4CFA  B7                                  or              a
+      21:  00:4CFB  28 05                               jr.             z,.setrightscene
+      22:  00:4CFD                      ;.setleftscene:
+      23:  00:4CFD  DD 36 11 04                         ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
+      24:  00:4D01  C9                                  ret
+      25:  00:4D02                      .setrightscene:
+      26:  00:4D02  DD 36 11 00                         ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0                
+      27:  00:4D06  C9                                  ret
+      28:  00:4D07                      
+      29:  00:4D07                      .nostabbing:
+      30:  00:4D07  3A 01 C0            		ld              a,[ControlStatus]       ;1s2TRLDU
+      31:  00:4D0A  CB 67                               bit             4,a
+      32:  00:4D0C  20 35                               jr.             nz,.stab
+      33:  00:4D0E  CB 5F               		bit             3,a                     ;R?
+      34:  00:4D10  20 06               		jr.	        nz,.right
+      35:  00:4D12  CB 57                               bit             2,a
+      36:  00:4D14  20 14                               jr.             nz,.left
+      37:  00:4D16                      
+      38:  00:4D16  18 49               		jr.	        .stop
+      39:  00:4D18                      
+      40:  00:4D18                      .right
+      41:  00:4D18  3E 00                               ld              a,RIGHT_DIRECTION
+      42:  00:4D1A  06 00                               ld              b,SCENE_PLAYER_RIGHT_0
+      43:  00:4D1C  CD 6E 4D                            call            CheckIfDirectionChangedAndUpdateSpriteId
+      44:  00:4D1F                      
+      45:  00:4D1F  3E 01                               ld              a,1
+      46:  00:4D21  DD 77 0E                            ld              (ix+ACTOR.Moving),a
+      47:  00:4D24                                      ;Set player speed
+      48:  00:4D24  11 00 03                            ld              de,PROTA_RIGHT_SPEED
+      49:  00:4D27  C3 A6 44                            jp              SetActorSpeedX
+      50:  00:4D2A                      
+      51:  00:4D2A                      .left:
+      52:  00:4D2A  3E 01                               ld              a,LEFT_DIRECTION
+      53:  00:4D2C  06 04                               ld              b,SCENE_PLAYER_LEFT_0
+      54:  00:4D2E  CD 6E 4D                            call            CheckIfDirectionChangedAndUpdateSpriteId
+      55:  00:4D31                      
+      56:  00:4D31  DD 36 23 01                         ld              [ix+ACTOR.Direction],1
+      57:  00:4D35  DD 36 0E 01                         ld              (ix+ACTOR.Moving),1
+      58:  00:4D39  AF                                  xor             a
+      59:  00:4D3A  32 C1 C5                            ld              (requests),a
+      60:  00:4D3D                      
+      61:  00:4D3D  11 00 FD                            ld              de,PROTA_LEFT_SPEED
+      62:  00:4D40  C3 A6 44                            jp              SetActorSpeedX
+      63:  00:4D43                      
+      64:  00:4D43                      
+      65:  00:4D43                      .stab:
+      66:  00:4D43  3A C0 C5                            ld              a,[ProtaStabCounter]
+      67:  00:4D46  B7                                  or              a
+      68:  00:4D47  C0                                  ret             nz
+      69:  00:4D48  3E 04                               ld              a,PROTA_STAB_COUNTER_MAX
+      70:  00:4D4A  32 C0 C5                            ld              [ProtaStabCounter],a  ;set stab counter 
+      71:  00:4D4D  AF                                  xor             a
+      72:  00:4D4E  DD 77 0E                            ld              (ix+ACTOR.Moving),a
+      73:  00:4D51  DD 7E 23                            ld              a,[ix+ACTOR.Direction]
+      74:  00:4D54  B7                                  or              a
+      75:  00:4D55  20 05                               jr              nz,.stableft
+      76:  00:4D57                      ;.stabright:
+      77:  00:4D57  DD 36 11 08                         ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_RIGHT_0
+      78:  00:4D5B  C9                                  ret
+      79:  00:4D5C                      .stableft:
+      80:  00:4D5C  DD 36 11 09                         ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_LEFT_0
+      81:  00:4D60  C9                                  ret
+      82:  00:4D61                      
+      83:  00:4D61                      
+      84:  00:4D61                      .stop:
+      85:  00:4D61  AF                                  xor             a
+      86:  00:4D62  DD 77 0E                            ld              (ix+ACTOR.Moving),a
+      87:  00:4D65  32 C1 C5                            ld              (requests),a
+      88:  00:4D68  11 00 00                            ld              de,00
+      89:  00:4D6B  C3 A6 44                            jp              SetActorSpeedX
+      90:  00:4D6E                      
+      91:  00:4D6E                      
+      92:  00:4D6E                      
+      93:  00:4D6E                      
+      94:  00:4D6E                      ; a - current direction, 0 for example
+      95:  00:4D6E                      ; b - new scene if needed SCENE_PLAYER_RIGHT_0 for example
+      96:  00:4D6E                      CheckIfDirectionChangedAndUpdateSpriteId:
+      97:  00:4D6E  DD BE 23                            cp              [ix+ACTOR.Direction] ;old direction
+      98:  00:4D71  C8                                  ret             z
+      99:  00:4D72  DD 77 23                            ld              [ix+ACTOR.Direction],a
+     100:  00:4D75  DD 70 11                            ld              [ix+ACTOR.SpriteId],b
+     101:  00:4D78  C9                                  ret
+      13.  00:4D79                          include     "logic/LogicActorGuy0.asm"
+       1:  00:4D79                      InitGuy0:
+       2:  00:4D79  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+       3:  00:4D7C  DD 77 23            			ld		[ix+ACTOR.Direction],a
+       4:  00:4D7F  CD 59 44            			call	jumpIndex
+       5:  00:4D82  86 4D               			dw		.init_right
+       6:  00:4D84  91 4D               			dw		.init_left
+       7:  00:4D86                      
+       8:  00:4D86                      .init_right:					
+       9:  00:4D86  11 40 03            					ld		de,SCROLL_SPEED+#0040;#0280;#0100;
+      10:  00:4D89  CD A6 44            					call	SetActorSpeedX										
+      11:  00:4D8C  DD 36 11 0C         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
+      12:  00:4D90  C9                  					ret	
+      13:  00:4D91                      
+      14:  00:4D91                      
+      15:  00:4D91                      .init_left:
+      16:  00:4D91  11 C0 FC            					ld		de,-SCROLL_SPEED-#0040;-#0280;-#0100;
+      17:  00:4D94  CD A6 44            					call	SetActorSpeedX
+      18:  00:4D97  DD 36 11 10         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
+      19:  00:4D9B  C9                  					ret
+      20:  00:4D9C                      
+      21:  00:4D9C                      
+      22:  00:4D9C                      LogicGuy0:
+      23:  00:4D9C  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      24:  00:4D9F  B7                  					or		a
+      25:  00:4DA0  28 0D               					jr		z,.right
+      26:  00:4DA2                      ;.left:						
+      27:  00:4DA2  11 F7 FF            					ld		de,-9
+      28:  00:4DA5  CD BC 4D            					call	CheckActorStepOnTokenEnd
+      29:  00:4DA8  C0                  					ret		nz
+      30:  00:4DA9  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      31:  00:4DAD  18 D7               					jr. 	InitGuy0.init_right
+      32:  00:4DAF                      .right:
+      33:  00:4DAF  11 08 00            					ld		de,8
+      34:  00:4DB2  CD BC 4D            					call	CheckActorStepOnTokenEnd
+      35:  00:4DB5  C0                  					ret		nz
+      36:  00:4DB6  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+      37:  00:4DBA  18 D5               					jr. 	InitGuy0.init_left
+      38:  00:4DBC                      					
+      39:  00:4DBC                      
+      40:  00:4DBC                      ;ix - ACTOR ptr
+      41:  00:4DBC                      ;de - offset en pixels
+      42:  00:4DBC                      ;	ret
+      43:  00:4DBC                      ;		Z token found yes, NZ no found
+      44:  00:4DBC                      CheckActorStepOnTokenEnd:
+      45:  00:4DBC  DD 6E 0B            					ld		l,[ix+ACTOR.XWorld+0]
+      46:  00:4DBF  DD 66 0C            					ld		h,[ix+ACTOR.XWorld+1]
+      47:  00:4DC2  19                  					add		hl,de
+      48:  00:4DC3  DD 7E 03            					ld		a,[ix+ACTOR.Y]
+      49:  00:4DC6  C6 08               					add		8
+      50:  00:4DC8  4F                  					ld		c,a
+      51:  00:4DC9  CD C8 47            					call	getMapIdAtWorldXY
+      52:  00:4DCC  FE FE               					cp		TOKEN_END
+      53:  00:4DCE  C9                  					ret
+      54:  00:4DCF                      
+      55:  00:4DCF                      
+      56:  00:4DCF                      
+      57:  00:4DCF                      
+      58:  00:4DCF                      			/*
+      59:  00:4DCF                    ~ 			ld		[ix+ACTOR.Status],a
+      60:  00:4DCF                    ~ 			or		a
+      61:  00:4DCF                    ~ 			jr.		z,LogicGuy0.init_right
+      62:  00:4DCF                    ~ 			jr.		LogicGuy0.init_left
+      63:  00:4DCF                    ~ 			*/
+      64:  00:4DCF                      
+      65:  00:4DCF                      
+      66:  00:4DCF                      /*
+      67:  00:4DCF                    ~ ;ix - actor structure ptr
+      68:  00:4DCF                    ~ LogicGuy0:					
+      69:  00:4DCF                    ~ 					ld		a,(ix+ACTOR.Status)
+      70:  00:4DCF                    ~ 					call	jumpIndex
+      71:  00:4DCF                    ~ 					dw		.moveright
+      72:  00:4DCF                    ~ 					dw		.moveleft
+      73:  00:4DCF                    ~ 					
+      74:  00:4DCF                    ~ .moveright:
+      75:  00:4DCF                    ~ 					ld		a,(ix+ACTOR.X)
+      76:  00:4DCF                    ~ 					cp		255-24
+      77:  00:4DCF                    ~ 					jr.		c,.carryon
+      78:  00:4DCF                    ~ .init_left:
+      79:  00:4DCF                    ~ 					ld		de,-#0280;-#0100;
+      80:  00:4DCF                    ~ 					call	SetActorSpeedX
+      81:  00:4DCF                    ~ 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
+      82:  00:4DCF                    ~ 					ld		(ix+ACTOR.Status),1					
+      83:  00:4DCF                    ~ 					jr.		.carryon
+      84:  00:4DCF                    ~ 							
+      85:  00:4DCF                    ~ .moveleft:				
+      86:  00:4DCF                    ~ 					ld		a,(ix+ACTOR.X)
+      87:  00:4DCF                    ~ 					cp		16+16
+      88:  00:4DCF                    ~ 					jr.		nc,.carryon
+      89:  00:4DCF                    ~ .init_right:					
+      90:  00:4DCF                    ~ 					ld		de,#0280;#0100;
+      91:  00:4DCF                    ~ 					call	SetActorSpeedX										
+      92:  00:4DCF                    ~ 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
+      93:  00:4DCF                    ~ 					ld		(ix+ACTOR.Status),0
+      94:  00:4DCF                    ~ 					;jr.		.carryon
+      95:  00:4DCF                    ~ 					
+      96:  00:4DCF                    ~ .carryon:
+      97:  00:4DCF                    ~ 					ret
+      98:  00:4DCF                    ~ */
+      99:  00:4DCF                      
+     100:  00:4DCF                      
+     101:  00:4DCF                      
+     102:  00:4DCF                      
+      14.  00:4DCF                          include     "logic/LogicActorDying.asm"
+       1:  00:4DCF  (00:000F)           DYING_COUNTER_MAX       equ     15
+       2:  00:4DCF                      
+       3:  00:4DCF                      InitActorDying:
+       4:  00:4DCF  DD 7E 22                    ld		a,[ix+ACTOR.Parameter]
+       5:  00:4DD2  DD 77 23                    ld      [ix+ACTOR.Direction],a
+       6:  00:4DD5  06 0A                       ld      b,SCENE_ACTOR_DYING_RIGHT_0
+       7:  00:4DD7  80                          add     b
+       8:  00:4DD8  DD 77 11                    ld      [ix+ACTOR.SpriteId],a
+       9:  00:4DDB  DD 36 1F 0F                 ld      [ix+ACTOR.Counter],DYING_COUNTER_MAX
+      10:  00:4DDF  C9                          ret
+      11:  00:4DE0                      
+      12:  00:4DE0                      
+      13:  00:4DE0                      LogicActorDying:
+      14:  00:4DE0  DD 35 1F                    dec     (ix+ACTOR.Counter)
+      15:  00:4DE3  C0                          ret     nz
+      16:  00:4DE4  DD 36 0F 00                 ld      (ix+ACTOR.Life),0
+      17:  00:4DE8  C9                          ret
+      18:  00:4DE9                      
+      19:  00:4DE9                      
+      20:  00:4DE9                      UpdateDyingScene:
+      21:  00:4DE9  DD CB 1F 46                 bit     0,(ix+ACTOR.Counter)
+      22:  00:4DED  28 05                       jr      z,1f 
+      23:  00:4DEF  DD CB 10 A6                 res     4,(ix+ACTOR.ControlFlags)
+      24:  00:4DF3  C9                          ret
+      25:  00:4DF4                      1:
+      26:  00:4DF4  DD CB 10 E6                 set     4,(ix+ACTOR.ControlFlags)
+      27:  00:4DF8  C9                          ret
+      15.  00:4DF9                          include     "logic/LogicActorGunGuy.asm"
+       1:  00:4DF9  (00:000A)           GUNGUY_WALKING_CYCLE_0_MAX_COUNTER		equ	10
+       2:  00:4DF9  (00:0014)           GUNGUY_WALKING_CYCLE_1_MAX_COUNTER		equ	20
+       3:  00:4DF9                      
+       4:  00:4DF9  (00:0005)           GUNGUY_WAIT_TIME						equ	5
+       5:  00:4DF9                      
+       6:  00:4DF9  (00:0000)           GUNGUY_STATUS_WALKING					equ	0
+       7:  00:4DF9  (00:0001)           GUNGUY_STATUS_WAITING_0					equ	1
+       8:  00:4DF9  (00:0002)           GUNGUY_STATUS_WAITING_1					equ	2
+       9:  00:4DF9                      
+      10:  00:4DF9                      
+      11:  00:4DF9                      
+      12:  00:4DF9                      InitGunGuy:
+      13:  00:4DF9  DD 36 01 00         			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
+      14:  00:4DFD  CD 9D 4E            			call	GunGuyAssignWalkingCycle
+      15:  00:4E00  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+      16:  00:4E03  DD 77 23            			ld		[ix+ACTOR.Direction],a
+      17:  00:4E06  CD 59 44            			call	jumpIndex
+      18:  00:4E09  0D 4E               			dw		.init_right
+      19:  00:4E0B  18 4E               			dw		.init_left
+      20:  00:4E0D                      .init_right:					
+      21:  00:4E0D  11 40 03                        ld		de,SCROLL_SPEED+#0040
+      22:  00:4E10  CD A6 44                        call	SetActorSpeedX										
+      23:  00:4E13  DD 36 11 14                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_RIGHT_0
+      24:  00:4E17  C9                              ret	
+      25:  00:4E18                      
+      26:  00:4E18                      
+      27:  00:4E18                      .init_left:
+      28:  00:4E18  11 C0 FC                        ld		de,-SCROLL_SPEED-#0040
+      29:  00:4E1B  CD A6 44                        call	SetActorSpeedX
+      30:  00:4E1E  DD 36 11 18                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_LEFT_0
+      31:  00:4E22  C9                              ret
+      32:  00:4E23                      
+      33:  00:4E23                      
+      34:  00:4E23                      ;TODO: common code with guy0
+      35:  00:4E23                      LogicGunGuy:
+      36:  00:4E23                      
+      37:  00:4E23  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      38:  00:4E26  CD 59 44            					call	jumpIndex
+      39:  00:4E29  2F 4E               					dw		.walk
+      40:  00:4E2B  4D 4E               					dw		.wait0
+      41:  00:4E2D  6D 4E               					dw		.wait1
+      42:  00:4E2F                      .walk:
+      43:  00:4E2F  CD 7B 4E            					call    .commonwalking
+      44:  00:4E32                      					
+      45:  00:4E32  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      46:  00:4E35  C0                  					ret     nz
+      47:  00:4E36                      					
+      48:  00:4E36                      					;ix already set
+      49:  00:4E36  FD 21 27 C4         					ld		iy,prota
+      50:  00:4E3A  CD 98 48            					call	ActorOppositeActor
+      51:  00:4E3D  B7                  					or		a		;0 keep walking, !0 get ready to shoot 
+      52:  00:4E3E  CA 9D 4E            					jp  	z,GunGuyAssignWalkingCycle				
+      53:  00:4E41                      
+      54:  00:4E41  DD 36 01 01         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
+      55:  00:4E45  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
+      56:  00:4E49  DD 35 0E            					dec		(ix+ACTOR.Moving)
+      57:  00:4E4C  C9                  					ret
+      58:  00:4E4D                      
+      59:  00:4E4D                      .wait0:
+      60:  00:4E4D  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      61:  00:4E50  C0                  					ret     nz
+      62:  00:4E51                      
+      63:  00:4E51  DD 36 01 02         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
+      64:  00:4E55  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
+      65:  00:4E59                      					;shoot
+      66:  00:4E59                      ;C -  Actor ID
+      67:  00:4E59                      ;B -  Parameter
+      68:  00:4E59                      ;DE - WorldX
+      69:  00:4E59                      ;H  - Y
+      70:  00:4E59  0E 05               					ld		c,ENEMY_BULLET_ID
+      71:  00:4E5B  DD 46 23            					ld		b,[ix+ACTOR.Direction]
+      72:  00:4E5E  DD 5E 0B            					ld		e,[ix+ACTOR.XWorld+0]
+      73:  00:4E61  DD 56 0C            					ld		d,[ix+ACTOR.XWorld+1]
+      74:  00:4E64  DD 7E 03            					ld		a,[ix+ACTOR.Y]
+      75:  00:4E67  C6 08               					add		8
+      76:  00:4E69  67                  					ld		h,a
+      77:  00:4E6A  C3 27 4A            					jp		AddEnemy
+      78:  00:4E6D                      							
+      79:  00:4E6D                      	
+      80:  00:4E6D                      .wait1:		
+      81:  00:4E6D  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      82:  00:4E70  C0                  					ret     nz
+      83:  00:4E71                      					
+      84:  00:4E71  CD 9D 4E            					call	GunGuyAssignWalkingCycle
+      85:  00:4E74  DD 36 01 00         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
+      86:  00:4E78  DD 34 0E            					inc		(ix+ACTOR.Moving)					
+      87:  00:4E7B                      .commonwalking:
+      88:  00:4E7B  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      89:  00:4E7E  B7                  					or		a
+      90:  00:4E7F  28 0E               					jr		z,.right
+      91:  00:4E81                      ;.left:						
+      92:  00:4E81  11 F7 FF            					ld		de,-9
+      93:  00:4E84  CD BC 4D            					call	CheckActorStepOnTokenEnd
+      94:  00:4E87  C0                  					ret		nz
+      95:  00:4E88  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      96:  00:4E8C  C3 0D 4E            					jr. 	InitGunGuy.init_right
+      97:  00:4E8F                      .right:
+      98:  00:4E8F  11 08 00            					ld		de,8
+      99:  00:4E92  CD BC 4D            					call	CheckActorStepOnTokenEnd
+     100:  00:4E95  C0                  					ret		nz
+     101:  00:4E96  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+     102:  00:4E9A  C3 18 4E            					jr. 	InitGunGuy.init_left
+     103:  00:4E9D                      
+     104:  00:4E9D                      
+     105:  00:4E9D                      
+     106:  00:4E9D                      
+     107:  00:4E9D                      
+     108:  00:4E9D                      GunGuyAssignWalkingCycle:
+     109:  00:4E9D  21 07 C0            				ld		hl,ticks
+     110:  00:4EA0  CB 46               				bit		0,(hl)
+     111:  00:4EA2  28 05               				jr		z,1f
+     112:  00:4EA4  DD 36 1F 14         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
+     113:  00:4EA8  C9                  				ret
+     114:  00:4EA9                      1:
+     115:  00:4EA9  DD 36 1F 0A         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_0_MAX_COUNTER				
+     116:  00:4EAD  C9                  				ret
+     117:  00:4EAE                      
+     118:  00:4EAE                      
+     119:  00:4EAE                      
+     120:  00:4EAE                      
+      16.  00:4EAE                          include     "logic/LogicActorBullet.asm"
+       1:  00:4EAE  (00:0800)           BULLET_SPEED            equ              #0800
+       2:  00:4EAE                      
+       3:  00:4EAE                      InitBullet:
+       4:  00:4EAE  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+       5:  00:4EB1  DD 77 23            			ld		[ix+ACTOR.Direction],a
+       6:  00:4EB4  CD 59 44            			call	jumpIndex
+       7:  00:4EB7  BB 4E               			dw		.init_right
+       8:  00:4EB9  C1 4E               			dw		.init_left
+       9:  00:4EBB                      
+      10:  00:4EBB                      .init_right:					
+      11:  00:4EBB  11 00 08                        ld		de,BULLET_SPEED
+      12:  00:4EBE  C3 A6 44                        jp  	SetActorSpeedX										
+      13:  00:4EC1                      
+      14:  00:4EC1                      
+      15:  00:4EC1                      .init_left:
+      16:  00:4EC1  11 00 F8                        ld		de,-BULLET_SPEED
+      17:  00:4EC4  C3 A6 44                        jp	    SetActorSpeedX
+      18:  00:4EC7                      
+      19:  00:4EC7                      LogicBullet:
+      20:  00:4EC7  C9                              ret
+      17.  00:4EC8                          
+     568   00:4EC8                      
+     569   00:4EC8                      
+     570   00:4EC8                      
+     571   00:4EC8                      
+     572   00:4EC8                      
+     573   00:4EC8                      
+     574   00:4EC8                      
+     575   00:4EC8                      map:		
+     576   00:4EC8  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
+     577   00:5CC8                      tiles2copycoordsTable:
+     578   00:5CC8  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     579   00:60C8                      
+     580   00:60C8                      
+     581   00:60C8                      
+     582   00:60C8                      
+     583   00:60C8  00 (7992)                   ds  #8000-$
      584   00:8000                      ;megarom page 0	END
      585   00:8000                      
      586   00:8000                      ;megarom page 1
@@ -4214,11 +4231,11 @@ Errors: 0
 00:00000003   ACTOR_DYING_ID
 00:00000004   ENEMY_GUNGUY_ID
 00:00000005   ENEMY_BULLET_ID
-00:00004B59   ActorSetupInfoTable
-00:00004BAE   InitEnemyByIdTable
-00:00004BBA   RegularEnemyShape
-00:00004BBE   BulletEnemyShape
-00:00004BC2   scenes_table
+00:00004B5E   ActorSetupInfoTable
+00:00004BB3   InitEnemyByIdTable
+00:00004BBF   RegularEnemyShape
+00:00004BC3   BulletEnemyShape
+00:00004BC7   scenes_table
 00:00000000   SPRITE_ID_BASE
 00:00000000   SCENE_PLAYER_RIGHT_0
 00:00000001 X SCENE_PLAYER_RIGHT_1
@@ -4249,79 +4266,80 @@ Errors: 0
 00:0000001A X SCENE_GUNGUY_LEFT_2
 00:0000001B X SCENE_GUNGUY_LEFT_3
 00:0000001C   SCENE_BULLET
-00:00004BFC   player_scene_right_0
-00:00004C04   player_scene_right_1
-00:00004C0C   player_scene_right_2
-00:00004C14   player_scene_right_3
-00:00004C1C   player_scene_left_0
-00:00004C24   player_scene_left_1
-00:00004C2C   player_scene_left_2
-00:00004C34   player_scene_left_3
-00:00004C3C   player_scene_slash_right_0
-00:00004C44   player_scene_slash_left_0
-00:00004C4C   actor_dying_right_0
-00:00004C54   actor_dying_left_0
-00:00004C5C   guy0_scene_right_0
-00:00004C64   guy0_scene_right_1
-00:00004C6C   guy0_scene_right_2
-00:00004C74   guy0_scene_right_3
-00:00004C7C   guy0_scene_left_0
-00:00004C84   guy0_scene_left_1
-00:00004C8C   guy0_scene_left_2
-00:00004C94   guy0_scene_left_3
-00:00004C9C   gunguy_scene_right_0
-00:00004CA4   gunguy_scene_right_1
-00:00004CAC   gunguy_scene_right_2
-00:00004CB4   gunguy_scene_right_3
-00:00004CBC   gunguy_scene_left_0
-00:00004CC4   gunguy_scene_left_1
-00:00004CCC   gunguy_scene_left_2
-00:00004CD4   gunguy_scene_left_3
-00:00004CDC   bullet_scene_0
+00:00004C01   player_scene_right_0
+00:00004C09   player_scene_right_1
+00:00004C11   player_scene_right_2
+00:00004C19   player_scene_right_3
+00:00004C21   player_scene_left_0
+00:00004C29   player_scene_left_1
+00:00004C31   player_scene_left_2
+00:00004C39   player_scene_left_3
+00:00004C41   player_scene_slash_right_0
+00:00004C49   player_scene_slash_left_0
+00:00004C51   actor_dying_right_0
+00:00004C59   actor_dying_left_0
+00:00004C61   guy0_scene_right_0
+00:00004C69   guy0_scene_right_1
+00:00004C71   guy0_scene_right_2
+00:00004C79   guy0_scene_right_3
+00:00004C81   guy0_scene_left_0
+00:00004C89   guy0_scene_left_1
+00:00004C91   guy0_scene_left_2
+00:00004C99   guy0_scene_left_3
+00:00004CA1   gunguy_scene_right_0
+00:00004CA9   gunguy_scene_right_1
+00:00004CB1   gunguy_scene_right_2
+00:00004CB9   gunguy_scene_right_3
+00:00004CC1   gunguy_scene_left_0
+00:00004CC9   gunguy_scene_left_1
+00:00004CD1   gunguy_scene_left_2
+00:00004CD9   gunguy_scene_left_3
+00:00004CE1   bullet_scene_0
 00:00000300   PROTA_RIGHT_SPEED
 00:FFFFFD00   PROTA_LEFT_SPEED
-00:00004CE4   InitProta
-00:00004CE9   LogicProta
-00:00004CFD   LogicProta.setrightscene
-00:00004D02   LogicProta.nostabbing
-00:00004D13   LogicProta.right
-00:00004D25   LogicProta.left
-00:00004D3E   LogicProta.stab
-00:00004D57   LogicProta.stableft
-00:00004D5C   LogicProta.stop
-00:00004D69   CheckIfDirectionChangedAndUpdateSpriteId
-00:00004D74   InitGuy0
-00:00004D81   InitGuy0.init_right
-00:00004D8C   InitGuy0.init_left
-00:00004D97   LogicGuy0
-00:00004DAA   LogicGuy0.right
-00:00004DB7   CheckActorStepOnTokenEnd
+00:00004CE9   InitProta
+00:00004CEE   LogicProta
+00:00004D02   LogicProta.setrightscene
+00:00004D07   LogicProta.nostabbing
+00:00004D18   LogicProta.right
+00:00004D2A   LogicProta.left
+00:00004D43   LogicProta.stab
+00:00004D5C   LogicProta.stableft
+00:00004D61   LogicProta.stop
+00:00004D6E   CheckIfDirectionChangedAndUpdateSpriteId
+00:00004D79   InitGuy0
+00:00004D86   InitGuy0.init_right
+00:00004D91   InitGuy0.init_left
+00:00004D9C   LogicGuy0
+00:00004DAF   LogicGuy0.right
+00:00004DBC   CheckActorStepOnTokenEnd
 00:0000000F   DYING_COUNTER_MAX
-00:00004DCA   InitActorDying
-00:00004DDB   LogicActorDying
-00:00004DE4   UpdateDyingScene
+00:00004DCF   InitActorDying
+00:00004DE0   LogicActorDying
+00:00004DE9   UpdateDyingScene
 00:0000000A   GUNGUY_WALKING_CYCLE_0_MAX_COUNTER
 00:00000014   GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
 00:00000005   GUNGUY_WAIT_TIME
 00:00000000   GUNGUY_STATUS_WALKING
 00:00000001   GUNGUY_STATUS_WAITING_0
 00:00000002   GUNGUY_STATUS_WAITING_1
-00:00004DF4   InitGunGuy
-00:00004E08   InitGunGuy.init_right
-00:00004E13   InitGunGuy.init_left
-00:00004E1E   LogicGunGuy
-00:00004E2A   LogicGunGuy.walk
-00:00004E48   LogicGunGuy.wait0
-00:00004E65   LogicGunGuy.wait1
-00:00004E73   LogicGunGuy.commonwalking
-00:00004E86   LogicGunGuy.right
-00:00004E93   GunGuyAssignWalkingCycle
-00:00004EA4   InitBullet
-00:00004EB1   InitBullet.init_right
-00:00004EB7   InitBullet.init_left
-00:00004EBD   LogicBullet
-00:00004EBE   map
-00:00005CBE   tiles2copycoordsTable
+00:00004DF9   InitGunGuy
+00:00004E0D   InitGunGuy.init_right
+00:00004E18   InitGunGuy.init_left
+00:00004E23   LogicGunGuy
+00:00004E2F   LogicGunGuy.walk
+00:00004E4D   LogicGunGuy.wait0
+00:00004E6D   LogicGunGuy.wait1
+00:00004E7B   LogicGunGuy.commonwalking
+00:00004E8F   LogicGunGuy.right
+00:00004E9D   GunGuyAssignWalkingCycle
+00:00000800   BULLET_SPEED
+00:00004EAE   InitBullet
+00:00004EBB   InitBullet.init_right
+00:00004EC1   InitBullet.init_left
+00:00004EC7   LogicBullet
+00:00004EC8   map
+00:00005CC8   tiles2copycoordsTable
 00:00008006   memory_initial_values
 00:00008607 X memory_initial_values_end
 00:00008607   bitmap_tileset

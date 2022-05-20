@@ -71,7 +71,9 @@ LogicGunGuy:
 					ld		b,[ix+ACTOR.Direction]
 					ld		e,[ix+ACTOR.XWorld+0]
 					ld		d,[ix+ACTOR.XWorld+1]
-					ld		h,[ix+ACTOR.Y] ;;;WARNING TODO it's not ok!!!
+					ld		a,[ix+ACTOR.Y]
+					add		8
+					ld		h,a
 					jp		AddEnemy
 							
 	

@@ -1,3 +1,5 @@
+BULLET_SPEED            equ              #0800
+
 InitBullet:
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
@@ -6,12 +8,12 @@ InitBullet:
 			dw		.init_left
 
 .init_right:					
-            ld		de,SCROLL_SPEED+#0040;#0280;#0100;
+            ld		de,BULLET_SPEED
             jp  	SetActorSpeedX										
 
 
 .init_left:
-            ld		de,-SCROLL_SPEED-#0040;-#0280;-#0100;
+            ld		de,-BULLET_SPEED
             jp	    SetActorSpeedX
 
 LogicBullet:

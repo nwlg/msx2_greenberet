@@ -287,6 +287,8 @@ RestoringBackgrounStrategy2x3:
 
 RestoringBackgrounStrategy1x1:
 					ld		a,(ix+ACTOR.X)
+					cp		#10
+					push	af						;(*)(if X is too left, careful with cache)
 [3]					srl		a
 
 					ld		h,0
@@ -305,11 +307,22 @@ RestoringBackgrounStrategy1x1:
 										
 					ld		iy,[current_cache_ptr]
 					add		iy,de
-
+					
 					;TODO: optimize
-					ld		[iy+0],#ff
-					ld		[iy-1],#ff
+					;ld		[iy+0],#ff
+					;ld		[iy-1],#ff
 					ld		[iy+1],#ff	
+					
+					;ld		[iy+0-16],#ff
+					;ld		[iy+1-16],#ff
+					ld		[iy-1-16],#ff		
+
+					pop		af						;(*) if x too left					
+					ret		c
+
+					;ld		[iy+0-32],#ff
+					;ld		[iy+1-32],#ff
+					ld		[iy-1-32],#ff				
 					ret
 
 
