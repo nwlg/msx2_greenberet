@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.20 - 20:54:36]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.20 - 21:14:48]
 
 gberetmsx2.asm
 Errors: 0
@@ -1693,7 +1693,7 @@ Errors: 0
       95:  00:4575                              
       96:  00:4575                              
       97:  00:4575                              ;init vars
-      98:  00:4575  21 C8 4E                    ld	hl,map
+      98:  00:4575  21 CB 4E                    ld	hl,map
       99:  00:4578  22 0D C0                    ld	[topleft_map_pivote],hl
      100:  00:457B  21 58 49            		ld	hl,MapActors
      101:  00:457E  22 0A C0            		ld	[actor_spawner_ptr],hl
@@ -2052,7 +2052,7 @@ Errors: 0
      454:  00:4732  D1                  		pop		de			;
      455:  00:4733  19                  		add		hl,de		;+*2
      456:  00:4734                      	
-     457:  00:4734  11 C8 4E            		ld		de,map
+     457:  00:4734  11 CB 4E            		ld		de,map
      458:  00:4737  19                  		add		hl,de
      459:  00:4738  22 0D C0            		ld		[topleft_map_pivote],hl
      460:  00:473B                      
@@ -2179,7 +2179,7 @@ Errors: 0
      580:  00:47B2  6F                  		ld		l,a
      581:  00:47B3  29                  		add		hl,hl		;x2
      582:  00:47B4  29                  		add		hl,hl		;x4
-     583:  00:47B5  11 C8 5C            		ld		de,tiles2copycoordsTable	
+     583:  00:47B5  11 CB 5C            		ld		de,tiles2copycoordsTable	
      584:  00:47B8  19                  		add		hl,de
      585:  00:47B9  C9                  		ret
      586:  00:47BA                      
@@ -2241,7 +2241,7 @@ Errors: 0
      642:  00:47E5  06 00               		ld		b,0
      643:  00:47E7                      		;c has the right value
      644:  00:47E7  09                  		add		hl,bc
-     645:  00:47E8  01 C8 4E            		ld		bc,map
+     645:  00:47E8  01 CB 4E            		ld		bc,map
      646:  00:47EB  09                  		add		hl,bc
      647:  00:47EC  7E                  		ld		a,[hl]
      648:  00:47ED  C9                  		ret
@@ -3301,7 +3301,7 @@ Errors: 0
      404:  00:4BA2                      
      405:  00:4BA2                      ;ENEMY_BULLET_ID
      406:  00:4BA2  01 0A 60 1C         	db	1, 10, 01100000b, SCENE_BULLET
-     407:  00:4BA6  C7 4E               	dw	LogicBullet
+     407:  00:4BA6  CA 4E               	dw	LogicBullet
      408:  00:4BA8  FC 48               	dw	DismissActor
      409:  00:4BAA  C2 49               	dw	EmptyClippingStrategy
      410:  00:4BAC  C3 4B               	dw	BulletEnemyShape
@@ -3327,7 +3327,7 @@ Errors: 0
      430:  00:4BB7  79 4D                       dw      InitGuy0           	 	;ENEMY_GUY0_ID
      431:  00:4BB9  CF 4D               		dw		InitActorDying			;ACTOR_DYING_ID
      432:  00:4BBB  F9 4D               		dw		InitGunGuy				;ENEMY_GUNGUY_ID
-     433:  00:4BBD  AE 4E               		dw		InitBullet				;ENEMY_BULLET_ID
+     433:  00:4BBD  B1 4E               		dw		InitBullet				;ENEMY_BULLET_ID
      434:  00:4BBF                      
      435:  00:4BBF                      ;Collision shapes
      436:  00:4BBF                      RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -3769,7 +3769,7 @@ Errors: 0
       11:  00:4DF9                      
       12:  00:4DF9                      InitGunGuy:
       13:  00:4DF9  DD 36 01 00         			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-      14:  00:4DFD  CD 9D 4E            			call	GunGuyAssignWalkingCycle
+      14:  00:4DFD  CD A0 4E            			call	GunGuyAssignWalkingCycle
       15:  00:4E00  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
       16:  00:4E03  DD 77 23            			ld		[ix+ACTOR.Direction],a
       17:  00:4E06  CD 59 44            			call	jumpIndex
@@ -3795,10 +3795,10 @@ Errors: 0
       37:  00:4E23  DD 7E 01            					ld		a,(ix+ACTOR.Status)
       38:  00:4E26  CD 59 44            					call	jumpIndex
       39:  00:4E29  2F 4E               					dw		.walk
-      40:  00:4E2B  4D 4E               					dw		.wait0
-      41:  00:4E2D  6D 4E               					dw		.wait1
+      40:  00:4E2B  4F 4E               					dw		.wait0
+      41:  00:4E2D  6F 4E               					dw		.wait1
       42:  00:4E2F                      .walk:
-      43:  00:4E2F  CD 7B 4E            					call    .commonwalking
+      43:  00:4E2F  CD 7E 4E            					call    .commonwalking
       44:  00:4E32                      					
       45:  00:4E32  DD 35 1F            					dec		(ix+ACTOR.Counter)
       46:  00:4E35  C0                  					ret     nz
@@ -3806,114 +3806,114 @@ Errors: 0
       48:  00:4E36                      					;ix already set
       49:  00:4E36  FD 21 27 C4         					ld		iy,prota
       50:  00:4E3A  CD 98 48            					call	ActorOppositeActor
-      51:  00:4E3D  B7                  					or		a		;0 keep walking, !0 get ready to shoot 
-      52:  00:4E3E  CA 9D 4E            					jp  	z,GunGuyAssignWalkingCycle				
-      53:  00:4E41                      
-      54:  00:4E41  DD 36 01 01         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
-      55:  00:4E45  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-      56:  00:4E49  DD 35 0E            					dec		(ix+ACTOR.Moving)
-      57:  00:4E4C  C9                  					ret
-      58:  00:4E4D                      
-      59:  00:4E4D                      .wait0:
-      60:  00:4E4D  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      61:  00:4E50  C0                  					ret     nz
-      62:  00:4E51                      
-      63:  00:4E51  DD 36 01 02         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
-      64:  00:4E55  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-      65:  00:4E59                      					;shoot
-      66:  00:4E59                      ;C -  Actor ID
-      67:  00:4E59                      ;B -  Parameter
-      68:  00:4E59                      ;DE - WorldX
-      69:  00:4E59                      ;H  - Y
-      70:  00:4E59  0E 05               					ld		c,ENEMY_BULLET_ID
-      71:  00:4E5B  DD 46 23            					ld		b,[ix+ACTOR.Direction]
-      72:  00:4E5E  DD 5E 0B            					ld		e,[ix+ACTOR.XWorld+0]
-      73:  00:4E61  DD 56 0C            					ld		d,[ix+ACTOR.XWorld+1]
-      74:  00:4E64  DD 7E 03            					ld		a,[ix+ACTOR.Y]
-      75:  00:4E67  C6 08               					add		8
-      76:  00:4E69  67                  					ld		h,a
-      77:  00:4E6A  C3 27 4A            					jp		AddEnemy
-      78:  00:4E6D                      							
-      79:  00:4E6D                      	
-      80:  00:4E6D                      .wait1:		
-      81:  00:4E6D  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      82:  00:4E70  C0                  					ret     nz
-      83:  00:4E71                      					
-      84:  00:4E71  CD 9D 4E            					call	GunGuyAssignWalkingCycle
-      85:  00:4E74  DD 36 01 00         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-      86:  00:4E78  DD 34 0E            					inc		(ix+ACTOR.Moving)					
-      87:  00:4E7B                      .commonwalking:
-      88:  00:4E7B  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      89:  00:4E7E  B7                  					or		a
-      90:  00:4E7F  28 0E               					jr		z,.right
-      91:  00:4E81                      ;.left:						
-      92:  00:4E81  11 F7 FF            					ld		de,-9
-      93:  00:4E84  CD BC 4D            					call	CheckActorStepOnTokenEnd
-      94:  00:4E87  C0                  					ret		nz
-      95:  00:4E88  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      96:  00:4E8C  C3 0D 4E            					jr. 	InitGunGuy.init_right
-      97:  00:4E8F                      .right:
-      98:  00:4E8F  11 08 00            					ld		de,8
-      99:  00:4E92  CD BC 4D            					call	CheckActorStepOnTokenEnd
-     100:  00:4E95  C0                  					ret		nz
-     101:  00:4E96  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-     102:  00:4E9A  C3 18 4E            					jr. 	InitGunGuy.init_left
-     103:  00:4E9D                      
-     104:  00:4E9D                      
-     105:  00:4E9D                      
-     106:  00:4E9D                      
-     107:  00:4E9D                      
-     108:  00:4E9D                      GunGuyAssignWalkingCycle:
-     109:  00:4E9D  21 07 C0            				ld		hl,ticks
-     110:  00:4EA0  CB 46               				bit		0,(hl)
-     111:  00:4EA2  28 05               				jr		z,1f
-     112:  00:4EA4  DD 36 1F 14         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
-     113:  00:4EA8  C9                  				ret
-     114:  00:4EA9                      1:
-     115:  00:4EA9  DD 36 1F 0A         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_0_MAX_COUNTER				
-     116:  00:4EAD  C9                  				ret
-     117:  00:4EAE                      
-     118:  00:4EAE                      
-     119:  00:4EAE                      
-     120:  00:4EAE                      
-      16.  00:4EAE                          include     "logic/LogicActorBullet.asm"
-       1:  00:4EAE  (00:0800)           BULLET_SPEED            equ              #0800
-       2:  00:4EAE                      
-       3:  00:4EAE                      InitBullet:
-       4:  00:4EAE  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-       5:  00:4EB1  DD 77 23            			ld		[ix+ACTOR.Direction],a
-       6:  00:4EB4  CD 59 44            			call	jumpIndex
-       7:  00:4EB7  BB 4E               			dw		.init_right
-       8:  00:4EB9  C1 4E               			dw		.init_left
-       9:  00:4EBB                      
-      10:  00:4EBB                      .init_right:					
-      11:  00:4EBB  11 00 08                        ld		de,BULLET_SPEED
-      12:  00:4EBE  C3 A6 44                        jp  	SetActorSpeedX										
-      13:  00:4EC1                      
-      14:  00:4EC1                      
-      15:  00:4EC1                      .init_left:
-      16:  00:4EC1  11 00 F8                        ld		de,-BULLET_SPEED
-      17:  00:4EC4  C3 A6 44                        jp	    SetActorSpeedX
-      18:  00:4EC7                      
-      19:  00:4EC7                      LogicBullet:
-      20:  00:4EC7  C9                              ret
-      17.  00:4EC8                          
-     568   00:4EC8                      
-     569   00:4EC8                      
-     570   00:4EC8                      
-     571   00:4EC8                      
-     572   00:4EC8                      
-     573   00:4EC8                      
-     574   00:4EC8                      
-     575   00:4EC8                      map:		
-     576   00:4EC8  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
-     577   00:5CC8                      tiles2copycoordsTable:
-     578   00:5CC8  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     579   00:60C8                      
-     580   00:60C8                      
-     581   00:60C8                      
-     582   00:60C8                      
-     583   00:60C8  00 (7992)                   ds  #8000-$
+      51:  00:4E3D  CB 47               					bit		0,a		;0 keep walking, !0 get ready to shoot 
+      52:  00:4E3F  CA A0 4E            					jp  	z,GunGuyAssignWalkingCycle				
+      53:  00:4E42                      
+      54:  00:4E42  DD 36 01 01         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
+      55:  00:4E46  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
+      56:  00:4E4A  DD 36 0E 00         					ld		(ix+ACTOR.Moving),0
+      57:  00:4E4E  C9                  					ret
+      58:  00:4E4F                      
+      59:  00:4E4F                      .wait0:
+      60:  00:4E4F  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      61:  00:4E52  C0                  					ret     nz
+      62:  00:4E53                      
+      63:  00:4E53  DD 36 01 02         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
+      64:  00:4E57  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
+      65:  00:4E5B                      					;shoot
+      66:  00:4E5B                      ;C -  Actor ID
+      67:  00:4E5B                      ;B -  Parameter
+      68:  00:4E5B                      ;DE - WorldX
+      69:  00:4E5B                      ;H  - Y
+      70:  00:4E5B  0E 05               					ld		c,ENEMY_BULLET_ID
+      71:  00:4E5D  DD 46 23            					ld		b,[ix+ACTOR.Direction]
+      72:  00:4E60  DD 5E 0B            					ld		e,[ix+ACTOR.XWorld+0]
+      73:  00:4E63  DD 56 0C            					ld		d,[ix+ACTOR.XWorld+1]
+      74:  00:4E66  DD 7E 03            					ld		a,[ix+ACTOR.Y]
+      75:  00:4E69  C6 08               					add		8
+      76:  00:4E6B  67                  					ld		h,a
+      77:  00:4E6C  C3 27 4A            					jp		AddEnemy
+      78:  00:4E6F                      							
+      79:  00:4E6F                      	
+      80:  00:4E6F                      .wait1:		
+      81:  00:4E6F  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      82:  00:4E72  C0                  					ret     nz
+      83:  00:4E73                      					
+      84:  00:4E73  CD A0 4E            					call	GunGuyAssignWalkingCycle
+      85:  00:4E76  DD 36 01 00         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
+      86:  00:4E7A  DD 36 0E 01         					ld		(ix+ACTOR.Moving),1					
+      87:  00:4E7E                      .commonwalking:
+      88:  00:4E7E  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      89:  00:4E81  B7                  					or		a
+      90:  00:4E82  28 0E               					jr		z,.right
+      91:  00:4E84                      ;.left:						
+      92:  00:4E84  11 F7 FF            					ld		de,-9
+      93:  00:4E87  CD BC 4D            					call	CheckActorStepOnTokenEnd
+      94:  00:4E8A  C0                  					ret		nz
+      95:  00:4E8B  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      96:  00:4E8F  C3 0D 4E            					jr. 	InitGunGuy.init_right
+      97:  00:4E92                      .right:
+      98:  00:4E92  11 08 00            					ld		de,8
+      99:  00:4E95  CD BC 4D            					call	CheckActorStepOnTokenEnd
+     100:  00:4E98  C0                  					ret		nz
+     101:  00:4E99  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+     102:  00:4E9D  C3 18 4E            					jr. 	InitGunGuy.init_left
+     103:  00:4EA0                      
+     104:  00:4EA0                      
+     105:  00:4EA0                      
+     106:  00:4EA0                      
+     107:  00:4EA0                      
+     108:  00:4EA0                      GunGuyAssignWalkingCycle:
+     109:  00:4EA0  21 07 C0            				ld		hl,ticks
+     110:  00:4EA3  CB 46               				bit		0,(hl)
+     111:  00:4EA5  28 05               				jr		z,1f
+     112:  00:4EA7  DD 36 1F 14         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
+     113:  00:4EAB  C9                  				ret
+     114:  00:4EAC                      1:
+     115:  00:4EAC  DD 36 1F 0A         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_0_MAX_COUNTER				
+     116:  00:4EB0  C9                  				ret
+     117:  00:4EB1                      
+     118:  00:4EB1                      
+     119:  00:4EB1                      
+     120:  00:4EB1                      
+      16.  00:4EB1                          include     "logic/LogicActorBullet.asm"
+       1:  00:4EB1  (00:0800)           BULLET_SPEED            equ              #0800
+       2:  00:4EB1                      
+       3:  00:4EB1                      InitBullet:
+       4:  00:4EB1  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+       5:  00:4EB4  DD 77 23            			ld		[ix+ACTOR.Direction],a
+       6:  00:4EB7  CD 59 44            			call	jumpIndex
+       7:  00:4EBA  BE 4E               			dw		.init_right
+       8:  00:4EBC  C4 4E               			dw		.init_left
+       9:  00:4EBE                      
+      10:  00:4EBE                      .init_right:					
+      11:  00:4EBE  11 00 08                        ld		de,BULLET_SPEED
+      12:  00:4EC1  C3 A6 44                        jp  	SetActorSpeedX										
+      13:  00:4EC4                      
+      14:  00:4EC4                      
+      15:  00:4EC4                      .init_left:
+      16:  00:4EC4  11 00 F8                        ld		de,-BULLET_SPEED
+      17:  00:4EC7  C3 A6 44                        jp	    SetActorSpeedX
+      18:  00:4ECA                      
+      19:  00:4ECA                      LogicBullet:
+      20:  00:4ECA  C9                              ret
+      17.  00:4ECB                          
+     568   00:4ECB                      
+     569   00:4ECB                      
+     570   00:4ECB                      
+     571   00:4ECB                      
+     572   00:4ECB                      
+     573   00:4ECB                      
+     574   00:4ECB                      
+     575   00:4ECB                      map:		
+     576   00:4ECB  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
+     577   00:5CCB                      tiles2copycoordsTable:
+     578   00:5CCB  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     579   00:60CB                      
+     580   00:60CB                      
+     581   00:60CB                      
+     582   00:60CB                      
+     583   00:60CB  00 (7989)                   ds  #8000-$
      584   00:8000                      ;megarom page 0	END
      585   00:8000                      
      586   00:8000                      ;megarom page 1
@@ -4328,18 +4328,18 @@ Errors: 0
 00:00004E18   InitGunGuy.init_left
 00:00004E23   LogicGunGuy
 00:00004E2F   LogicGunGuy.walk
-00:00004E4D   LogicGunGuy.wait0
-00:00004E6D   LogicGunGuy.wait1
-00:00004E7B   LogicGunGuy.commonwalking
-00:00004E8F   LogicGunGuy.right
-00:00004E9D   GunGuyAssignWalkingCycle
+00:00004E4F   LogicGunGuy.wait0
+00:00004E6F   LogicGunGuy.wait1
+00:00004E7E   LogicGunGuy.commonwalking
+00:00004E92   LogicGunGuy.right
+00:00004EA0   GunGuyAssignWalkingCycle
 00:00000800   BULLET_SPEED
-00:00004EAE   InitBullet
-00:00004EBB   InitBullet.init_right
-00:00004EC1   InitBullet.init_left
-00:00004EC7   LogicBullet
-00:00004EC8   map
-00:00005CC8   tiles2copycoordsTable
+00:00004EB1   InitBullet
+00:00004EBE   InitBullet.init_right
+00:00004EC4   InitBullet.init_left
+00:00004ECA   LogicBullet
+00:00004ECB   map
+00:00005CCB   tiles2copycoordsTable
 00:00008006   memory_initial_values
 00:00008607 X memory_initial_values_end
 00:00008607   bitmap_tileset

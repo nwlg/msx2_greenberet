@@ -48,12 +48,12 @@ LogicGunGuy:
 					;ix already set
 					ld		iy,prota
 					call	ActorOppositeActor
-					or		a		;0 keep walking, !0 get ready to shoot 
+					bit		0,a		;0 keep walking, !0 get ready to shoot 
 					jp  	z,GunGuyAssignWalkingCycle				
 
 					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
 					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-					dec		(ix+ACTOR.Moving)
+					ld		(ix+ACTOR.Moving),0
 					ret
 
 .wait0:
@@ -83,7 +83,7 @@ LogicGunGuy:
 					
 					call	GunGuyAssignWalkingCycle
 					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-					inc		(ix+ACTOR.Moving)					
+					ld		(ix+ACTOR.Moving),1					
 .commonwalking:
 					ld		a,[ix+ACTOR.Direction]
 					or		a
