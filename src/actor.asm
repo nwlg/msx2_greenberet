@@ -345,6 +345,7 @@ ENEMY_GUY0_ID               equ     2
 ACTOR_DYING_ID				equ		3
 ENEMY_GUNGUY_ID				equ		4
 ENEMY_BULLET_ID				equ		5
+ENEMY_REGULARGUY_ID			equ		6
 
 
 
@@ -412,8 +413,15 @@ ActorSetupInfoTable:
 	dw	RestoringBackgrounStrategy1x1	;RestoringBackgrounStrategyPtr
 	db  #ff
 
-
-
+;ENEMY_REGULARGUY_ID
+	db	1, 10, 01000000b, SCENE_REGULARGUY_RIGHT_0
+	dw	LogicRegularGuy
+	dw	EnemyRegularKill
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	UpdateProtaScene
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  #ff
 
 
 
@@ -431,6 +439,8 @@ InitEnemyByIdTable:
 		dw		InitActorDying			;ACTOR_DYING_ID
 		dw		InitGunGuy				;ENEMY_GUNGUY_ID
 		dw		InitBullet				;ENEMY_BULLET_ID
+		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
+
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -513,7 +523,28 @@ SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
         dw  gunguy_scene_left_2
         dw  gunguy_scene_left_3
 
-SCENE_BULLET					equ		SPRITE_ID_BASE+28
+
+
+SCENE_REGULARGUY_RIGHT_0			equ		SPRITE_ID_BASE+28
+SCENE_REGULARGUY_RIGHT_1			equ		SPRITE_ID_BASE+29
+SCENE_REGULARGUY_RIGHT_2			equ		SPRITE_ID_BASE+30
+SCENE_REGULARGUY_RIGHT_3			equ		SPRITE_ID_BASE+31
+SCENE_REGULARGUY_LEFT_0			equ		SPRITE_ID_BASE+32
+SCENE_REGULARGUY_LEFT_1			equ		SPRITE_ID_BASE+33
+SCENE_REGULARGUY_LEFT_2			equ		SPRITE_ID_BASE+34
+SCENE_REGULARGUY_LEFT_3			equ		SPRITE_ID_BASE+35
+		dw	regularguy_scene_right_0
+		dw	regularguy_scene_right_1
+        dw  regularguy_scene_right_2
+        dw  regularguy_scene_right_3
+
+		dw	regularguy_scene_left_0
+		dw	regularguy_scene_left_1
+        dw  regularguy_scene_left_2
+        dw  regularguy_scene_left_3
+
+
+SCENE_BULLET					equ		SPRITE_ID_BASE+36
 		dw	bullet_scene_0
 
 
@@ -620,6 +651,32 @@ gunguy_scene_left_3:
 	dw ISO_SPRITES_X_BASE_0 + 7*16,ISO_SPRITES_Y_BASE_0 + 2*24
 	dw 16,24
 
+
+regularguy_scene_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+regularguy_scene_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+regularguy_scene_right_2:
+	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+regularguy_scene_right_3:
+	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+
+regularguy_scene_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+regularguy_scene_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+regularguy_scene_left_2:
+	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
+regularguy_scene_left_3:
+	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 1*24
+	dw 16,24
 
 bullet_scene_0:
 	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0*24
