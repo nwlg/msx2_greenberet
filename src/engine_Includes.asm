@@ -14,4 +14,5 @@
     include     "logic/LogicActorDying.asm"
     include     "logic/LogicActorGunGuy.asm"
     include     "logic/LogicActorBullet.asm"
-    include     "logic/LogicActorRegularGuy.asm"    
+    include     "logic/LogicActorRegularGuy.asm"
+    include     "logic/LogicActorJumpingGuy.asm"

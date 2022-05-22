@@ -37,21 +37,6 @@ LogicGuy0:
 					jr. 	InitGuy0.init_left
 					
 
-;ix - ACTOR ptr
-;de - offset en pixels
-;	ret
-;		Z token found yes, NZ no found
-CheckActorStepOnTokenEnd:
-					ld		l,[ix+ACTOR.XWorld+0]
-					ld		h,[ix+ACTOR.XWorld+1]
-					add		hl,de
-					ld		a,[ix+ACTOR.Y]
-					add		8
-					ld		c,a
-					call	getMapIdAtWorldXY
-					cp		TOKEN_END
-					ret
-
 
 
 

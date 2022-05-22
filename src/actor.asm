@@ -217,6 +217,48 @@ ChkIXCenterHitByIYShape:
 
 
 
+
+
+
+
+;ix - ACTOR ptr
+;de - offset en pixels
+;	ret
+;		Z token found yes, NZ no found
+CheckActorStepOnTokenEnd:
+					ld		l,[ix+ACTOR.XWorld+0]
+					ld		h,[ix+ACTOR.XWorld+1]
+					add		hl,de
+					ld		a,[ix+ACTOR.Y]
+					add		8
+					ld		c,a
+					call	getMapIdAtWorldXY
+					cp		TOKEN_END
+					ret
+
+
+
+
+;ix, iy - ptr ACTOR str
+;	return
+;		a==1 if ix direction is facing iy
+ActorOppositeActor:
+;             IX     IY
+;--------------+-----+--------
+;IX-IY  C   direction 0   OK   C+0  = 1 NC
+;	   NC   direction 1   OK   NC+1 = 1 NC				
+;											C+1  =0  C
+;											NC+0 =0  NC
+					ld		a,(ix+ACTOR.X)
+					cp		(iy+ACTOR.X)
+					ld		a,(ix+ACTOR.Direction)
+					adc		0				;C+Direction
+					ret
+
+
+					
+
+
 ;#     #                                      #                                #####                                     
 ;#     # #####  #####    ##   ##### ######   # #    ####  #####  ####  #####  #     #  ####  ###### #    # ######  ####  
 ;#     # #    # #    #  #  #    #   #       #   #  #    #   #   #    # #    # #       #    # #      ##   # #      #      
@@ -346,7 +388,7 @@ ACTOR_DYING_ID				equ		3
 ENEMY_GUNGUY_ID				equ		4
 ENEMY_BULLET_ID				equ		5
 ENEMY_REGULARGUY_ID			equ		6
-
+ENEMY_JUMPINGGUY_ID			equ		7
 
 
 ;Moving									byte	; 0 not moving
@@ -423,7 +465,15 @@ ActorSetupInfoTable:
 	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
 	db  #ff
 
-
+;ENEMY_JUMPINGGUY_ID
+	db	1, 10, 01000000b, SCENE_JUMPINGGUY_RIGHT_0
+	dw	LogicJumpingGuy
+	dw	EnemyRegularKill
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	UpdateProtaScene
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  #ff
 
 
 
@@ -440,7 +490,7 @@ InitEnemyByIdTable:
 		dw		InitGunGuy				;ENEMY_GUNGUY_ID
 		dw		InitBullet				;ENEMY_BULLET_ID
 		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
-
+		dw		InitJumpingGuy			;ENEMY_JUMPINGGUY_ID
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -544,7 +594,30 @@ SCENE_REGULARGUY_LEFT_3			equ		SPRITE_ID_BASE+35
         dw  regularguy_scene_left_3
 
 
-SCENE_BULLET					equ		SPRITE_ID_BASE+36
+
+
+
+SCENE_JUMPINGGUY_RIGHT_0			equ		SPRITE_ID_BASE+36
+SCENE_JUMPINGGUY_RIGHT_1			equ		SPRITE_ID_BASE+37
+SCENE_JUMPINGGUY_RIGHT_2			equ		SPRITE_ID_BASE+38
+SCENE_JUMPINGGUY_RIGHT_3			equ		SPRITE_ID_BASE+39
+SCENE_JUMPINGGUY_LEFT_0			equ		SPRITE_ID_BASE+40
+SCENE_JUMPINGGUY_LEFT_1			equ		SPRITE_ID_BASE+41
+SCENE_JUMPINGGUY_LEFT_2			equ		SPRITE_ID_BASE+42
+SCENE_JUMPINGGUY_LEFT_3			equ		SPRITE_ID_BASE+43
+		dw	jumpingguy_scene_right_0
+		dw	jumpingguy_scene_right_1
+        dw  jumpingguy_scene_right_2
+        dw  jumpingguy_scene_right_3
+
+		dw	jumpingguy_scene_left_0
+		dw	jumpingguy_scene_left_1
+        dw  jumpingguy_scene_left_2
+        dw  jumpingguy_scene_left_3
+
+
+
+SCENE_BULLET					equ		SPRITE_ID_BASE+44
 		dw	bullet_scene_0
 
 
@@ -677,6 +750,41 @@ regularguy_scene_left_2:
 regularguy_scene_left_3:
 	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 16,24
+
+
+
+
+
+
+jumpingguy_scene_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+jumpingguy_scene_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+jumpingguy_scene_right_2:
+	dw ISO_SPRITES_X_BASE_0 + 10*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+jumpingguy_scene_right_3:
+	dw ISO_SPRITES_X_BASE_0 + 11*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+
+jumpingguy_scene_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+jumpingguy_scene_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 13*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+jumpingguy_scene_left_2:
+	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+jumpingguy_scene_left_3:
+	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 2*24
+	dw 16,24
+
+
+
+
 
 bullet_scene_0:
 	dw ISO_SPRITES_X_BASE_0 + 12*16,ISO_SPRITES_Y_BASE_0 + 0*24
