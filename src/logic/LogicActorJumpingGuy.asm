@@ -9,9 +9,11 @@ JUMPINGGUY_JUMP_INITAL_IMPULSE		equ		#0400
 JUMPINGGUY_JUMP_STEP				equ		(JUMPINGGUY_JUMP_INITAL_IMPULSE/JUMPINGGUY_JUMP_MAX_STEP_COUNTER)*2
 
 InitJumpingGuy:
-			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
+			
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
+.common:
+			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
@@ -44,8 +46,13 @@ LogicJumpingGuy:
 					or		a		;remove carry
 					sbc 	hl,bc					 
 					jr      nc,1f
-					ld		bc,#ffff
-					add		hl,bc		;it's now positive
+					;hl is negative... to positive!
+					xor a
+					sub l
+					ld l,a
+					sbc a,a
+					sub h
+					ld h,a		;it's now positive
 1:					
 					or		a
 					ld		bc,JUMPINGGUY_RADIO_TO_JUMP
@@ -56,7 +63,7 @@ LogicJumpingGuy:
 					ld		iy,prota
 					call	ActorOppositeActor
 					bit		0,a
-					jr		nz,.carryon
+					jr		z,.carryon
 					;about to start their jumping
 					;JUMP!!!!
 					ld		(ix+ACTOR.Status), STATE_JUMPINGGUY_JUMPING
@@ -95,4 +102,5 @@ LogicJumpingGuy:
 					ld		(ix+ACTOR.Y),a					
 					ld		de,#00
 					call	SetActorSpeedY
-					jp		InitJumpingGuy
+					ld		a,[ix+ACTOR.Direction]
+					jp		InitJumpingGuy.common

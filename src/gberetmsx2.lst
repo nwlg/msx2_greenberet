@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.22 - 10:23:27]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.05.24 - 08:58:02]
 
 gberetmsx2.asm
 Errors: 0
@@ -1693,7 +1693,7 @@ Errors: 0
       95:  00:4575                              
       96:  00:4575                              
       97:  00:4575                              ;init vars
-      98:  00:4575  21 27 51                    ld	hl,map
+      98:  00:4575  21 2C 51                    ld	hl,map
       99:  00:4578  22 0D C0                    ld	[topleft_map_pivote],hl
      100:  00:457B  21 4C 49            		ld	hl,MapActors
      101:  00:457E  22 0A C0            		ld	[actor_spawner_ptr],hl
@@ -2052,7 +2052,7 @@ Errors: 0
      454:  00:4732  D1                  		pop		de			;
      455:  00:4733  19                  		add		hl,de		;+*2
      456:  00:4734                      	
-     457:  00:4734  11 27 51            		ld		de,map
+     457:  00:4734  11 2C 51            		ld		de,map
      458:  00:4737  19                  		add		hl,de
      459:  00:4738  22 0D C0            		ld		[topleft_map_pivote],hl
      460:  00:473B                      
@@ -2179,7 +2179,7 @@ Errors: 0
      580:  00:47B2  6F                  		ld		l,a
      581:  00:47B3  29                  		add		hl,hl		;x2
      582:  00:47B4  29                  		add		hl,hl		;x4
-     583:  00:47B5  11 27 5F            		ld		de,tiles2copycoordsTable	
+     583:  00:47B5  11 2C 5F            		ld		de,tiles2copycoordsTable	
      584:  00:47B8  19                  		add		hl,de
      585:  00:47B9  C9                  		ret
      586:  00:47BA                      
@@ -2241,7 +2241,7 @@ Errors: 0
      642:  00:47E5  06 00               		ld		b,0
      643:  00:47E7                      		;c has the right value
      644:  00:47E7  09                  		add		hl,bc
-     645:  00:47E8  01 27 51            		ld		bc,map
+     645:  00:47E8  01 2C 51            		ld		bc,map
      646:  00:47EB  09                  		add		hl,bc
      647:  00:47EC  7E                  		ld		a,[hl]
      648:  00:47ED  C9                  		ret
@@ -4153,109 +4153,117 @@ Errors: 0
        9:  00:5084  (00:0080)           JUMPINGGUY_JUMP_STEP				equ		(JUMPINGGUY_JUMP_INITAL_IMPULSE/JUMPINGGUY_JUMP_MAX_STEP_COUNTER)*2
       10:  00:5084                      
       11:  00:5084                      InitJumpingGuy:
-      12:  00:5084  DD 36 01 00         			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
-      13:  00:5088  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-      14:  00:508B  DD 77 23            			ld		[ix+ACTOR.Direction],a
-      15:  00:508E  CD 59 44            			call	jumpIndex
-      16:  00:5091  95 50               			dw		.init_right
-      17:  00:5093  A0 50               			dw		.init_left
-      18:  00:5095                      
-      19:  00:5095                      .init_right:					
-      20:  00:5095  11 40 03            					ld		de,SCROLL_SPEED+#0040
-      21:  00:5098  CD A6 44            					call	SetActorSpeedX										
-      22:  00:509B  DD 36 11 24         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_RIGHT_0
-      23:  00:509F  C9                  					ret	
-      24:  00:50A0                      
-      25:  00:50A0                      
-      26:  00:50A0                      .init_left:
-      27:  00:50A0  11 C0 FC            					ld		de,-SCROLL_SPEED-#0040
-      28:  00:50A3  CD A6 44            					call	SetActorSpeedX
-      29:  00:50A6  DD 36 11 28         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_LEFT_0
-      30:  00:50AA  C9                  					ret
-      31:  00:50AB                      
-      32:  00:50AB                      
+      12:  00:5084                      			
+      13:  00:5084  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+      14:  00:5087  DD 77 23            			ld		[ix+ACTOR.Direction],a
+      15:  00:508A                      .common:
+      16:  00:508A  DD 36 01 00         			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
+      17:  00:508E  CD 59 44            			call	jumpIndex
+      18:  00:5091  95 50               			dw		.init_right
+      19:  00:5093  A0 50               			dw		.init_left
+      20:  00:5095                      
+      21:  00:5095                      .init_right:					
+      22:  00:5095  11 40 03            					ld		de,SCROLL_SPEED+#0040
+      23:  00:5098  CD A6 44            					call	SetActorSpeedX										
+      24:  00:509B  DD 36 11 24         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_RIGHT_0
+      25:  00:509F  C9                  					ret	
+      26:  00:50A0                      
+      27:  00:50A0                      
+      28:  00:50A0                      .init_left:
+      29:  00:50A0  11 C0 FC            					ld		de,-SCROLL_SPEED-#0040
+      30:  00:50A3  CD A6 44            					call	SetActorSpeedX
+      31:  00:50A6  DD 36 11 28         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_LEFT_0
+      32:  00:50AA  C9                  					ret
       33:  00:50AB                      
-      34:  00:50AB                      LogicJumpingGuy:
-      35:  00:50AB  DD 7E 01            					ld		a,(ix+ACTOR.Status)
-      36:  00:50AE  CD 59 44            					call	jumpIndex
-      37:  00:50B1  B5 50               					dw		.walk
-      38:  00:50B3  0E 51               					dw		.jumping
-      39:  00:50B5                      
-      40:  00:50B5                      .walk:				;first check if facing prota & if really close to start jumping
-      41:  00:50B5  2A 32 C4            					ld		hl,(prota+ACTOR.XWorld)
-      42:  00:50B8  DD 4E 0B            					ld		c,(ix+ACTOR.XWorld+0)
-      43:  00:50BB  DD 46 0C            					ld		b,(ix+ACTOR.XWorld+1)
-      44:  00:50BE  B7                  					or		a		;remove carry
-      45:  00:50BF  ED 42               					sbc 	hl,bc					 
-      46:  00:50C1  30 04               					jr      nc,1f
-      47:  00:50C3  01 FF FF            					ld		bc,#ffff
-      48:  00:50C6  09                  					add		hl,bc		;it's now positive
-      49:  00:50C7                      1:					
-      50:  00:50C7  B7                  					or		a
-      51:  00:50C8  01 20 00            					ld		bc,JUMPINGGUY_RADIO_TO_JUMP
-      52:  00:50CB  ED 42               					sbc		hl,bc		;so C if inside radio 
-      53:  00:50CD  30 1F               					jr		nc,.carryon
-      54:  00:50CF                      					;now let's see if it's facing prota
-      55:  00:50CF                      					;ix set
-      56:  00:50CF  FD 21 27 C4         					ld		iy,prota
-      57:  00:50D3  CD 82 4B            					call	ActorOppositeActor
-      58:  00:50D6  CB 47               					bit		0,a
-      59:  00:50D8  20 14               					jr		nz,.carryon
-      60:  00:50DA                      					;about to start their jumping
-      61:  00:50DA                      					;JUMP!!!!
-      62:  00:50DA  DD 36 01 01         					ld		(ix+ACTOR.Status), STATE_JUMPINGGUY_JUMPING
-      63:  00:50DE  DD 36 1F 10         					ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
-      64:  00:50E2                      					;save Y
-      65:  00:50E2  DD 7E 03            					ld		a,(ix+ACTOR.Y)
-      66:  00:50E5  DD 77 1E            					ld		(ix+ACTOR.foo),a
-      67:  00:50E8  11 00 FC            					ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
-      68:  00:50EB  C3 97 44            					jp		SetActorSpeedY
-      69:  00:50EE                      
-      70:  00:50EE                      
-      71:  00:50EE                      .carryon:
-      72:  00:50EE  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      73:  00:50F1  B7                  					or		a
-      74:  00:50F2  28 0D               					jr		z,.right
-      75:  00:50F4                      ;.left:						
-      76:  00:50F4  11 F7 FF            					ld		de,-9
-      77:  00:50F7  CD 6F 4B            					call	CheckActorStepOnTokenEnd
-      78:  00:50FA  C0                  					ret		nz
-      79:  00:50FB  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      80:  00:50FF  18 94               					jr. 	InitJumpingGuy.init_right
-      81:  00:5101                      .right:
-      82:  00:5101  11 08 00            					ld		de,8
-      83:  00:5104  CD 6F 4B            					call	CheckActorStepOnTokenEnd
-      84:  00:5107  C0                  					ret		nz
-      85:  00:5108  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-      86:  00:510C  18 92               					jr. 	InitJumpingGuy.init_left  
-      87:  00:510E                      
-      88:  00:510E                      .jumping:
-      89:  00:510E  11 80 00            					ld		de,JUMPINGGUY_JUMP_STEP
-      90:  00:5111  CD 8F 44            					call	AddActorSpeedY
-      91:  00:5114  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      92:  00:5117  C0                  					ret		nz
-      93:  00:5118                      					;stop jumping
-      94:  00:5118  DD 7E 1E            					ld		a,(ix+ACTOR.foo)
-      95:  00:511B  DD 77 03            					ld		(ix+ACTOR.Y),a					
-      96:  00:511E  11 00 00            					ld		de,#00
-      97:  00:5121  CD 97 44            					call	SetActorSpeedY
-      98:  00:5124  C3 84 50            					jp		InitJumpingGuy
-     568   00:5127                      
-     569   00:5127                      
-     570   00:5127                      
-     571   00:5127                      
-     572   00:5127                      
-     573   00:5127                      
-     574   00:5127                      
-     575   00:5127                      map:		
-     576   00:5127  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
-     577   00:5F27                      tiles2copycoordsTable:
-     578   00:5F27  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     579   00:6327                      
-     580   00:6327                      
-     581   00:6327                      
-     582   00:6327                      
-     583   00:6327  00 (7385)                   ds  #8000-$
+      34:  00:50AB                      
+      35:  00:50AB                      
+      36:  00:50AB                      LogicJumpingGuy:
+      37:  00:50AB  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      38:  00:50AE  CD 59 44            					call	jumpIndex
+      39:  00:50B1  B5 50               					dw		.walk
+      40:  00:50B3  10 51               					dw		.jumping
+      41:  00:50B5                      
+      42:  00:50B5                      .walk:				;first check if facing prota & if really close to start jumping
+      43:  00:50B5  2A 32 C4            					ld		hl,(prota+ACTOR.XWorld)
+      44:  00:50B8  DD 4E 0B            					ld		c,(ix+ACTOR.XWorld+0)
+      45:  00:50BB  DD 46 0C            					ld		b,(ix+ACTOR.XWorld+1)
+      46:  00:50BE  B7                  					or		a		;remove carry
+      47:  00:50BF  ED 42               					sbc 	hl,bc					 
+      48:  00:50C1  30 06               					jr      nc,1f
+      49:  00:50C3                      					;hl is negative... to positive!
+      50:  00:50C3  AF                  					xor a
+      51:  00:50C4  95                  					sub l
+      52:  00:50C5  6F                  					ld l,a
+      53:  00:50C6  9F                  					sbc a,a
+      54:  00:50C7  94                  					sub h
+      55:  00:50C8  67                  					ld h,a		;it's now positive
+      56:  00:50C9                      1:					
+      57:  00:50C9  B7                  					or		a
+      58:  00:50CA  01 20 00            					ld		bc,JUMPINGGUY_RADIO_TO_JUMP
+      59:  00:50CD  ED 42               					sbc		hl,bc		;so C if inside radio 
+      60:  00:50CF  30 1F               					jr		nc,.carryon
+      61:  00:50D1                      					;now let's see if it's facing prota
+      62:  00:50D1                      					;ix set
+      63:  00:50D1  FD 21 27 C4         					ld		iy,prota
+      64:  00:50D5  CD 82 4B            					call	ActorOppositeActor
+      65:  00:50D8  CB 47               					bit		0,a
+      66:  00:50DA  28 14               					jr		z,.carryon
+      67:  00:50DC                      					;about to start their jumping
+      68:  00:50DC                      					;JUMP!!!!
+      69:  00:50DC  DD 36 01 01         					ld		(ix+ACTOR.Status), STATE_JUMPINGGUY_JUMPING
+      70:  00:50E0  DD 36 1F 10         					ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
+      71:  00:50E4                      					;save Y
+      72:  00:50E4  DD 7E 03            					ld		a,(ix+ACTOR.Y)
+      73:  00:50E7  DD 77 1E            					ld		(ix+ACTOR.foo),a
+      74:  00:50EA  11 00 FC            					ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
+      75:  00:50ED  C3 97 44            					jp		SetActorSpeedY
+      76:  00:50F0                      
+      77:  00:50F0                      
+      78:  00:50F0                      .carryon:
+      79:  00:50F0  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      80:  00:50F3  B7                  					or		a
+      81:  00:50F4  28 0D               					jr		z,.right
+      82:  00:50F6                      ;.left:						
+      83:  00:50F6  11 F7 FF            					ld		de,-9
+      84:  00:50F9  CD 6F 4B            					call	CheckActorStepOnTokenEnd
+      85:  00:50FC  C0                  					ret		nz
+      86:  00:50FD  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      87:  00:5101  18 92               					jr. 	InitJumpingGuy.init_right
+      88:  00:5103                      .right:
+      89:  00:5103  11 08 00            					ld		de,8
+      90:  00:5106  CD 6F 4B            					call	CheckActorStepOnTokenEnd
+      91:  00:5109  C0                  					ret		nz
+      92:  00:510A  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+      93:  00:510E  18 90               					jr. 	InitJumpingGuy.init_left  
+      94:  00:5110                      
+      95:  00:5110                      .jumping:
+      96:  00:5110  11 80 00            					ld		de,JUMPINGGUY_JUMP_STEP
+      97:  00:5113  CD 8F 44            					call	AddActorSpeedY
+      98:  00:5116  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      99:  00:5119  C0                  					ret		nz
+     100:  00:511A                      					;stop jumping
+     101:  00:511A  DD 7E 1E            					ld		a,(ix+ACTOR.foo)
+     102:  00:511D  DD 77 03            					ld		(ix+ACTOR.Y),a					
+     103:  00:5120  11 00 00            					ld		de,#00
+     104:  00:5123  CD 97 44            					call	SetActorSpeedY
+     105:  00:5126  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+     106:  00:5129  C3 8A 50            					jp		InitJumpingGuy.common
+     568   00:512C                      
+     569   00:512C                      
+     570   00:512C                      
+     571   00:512C                      
+     572   00:512C                      
+     573   00:512C                      
+     574   00:512C                      
+     575   00:512C                      map:		
+     576   00:512C  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
+     577   00:5F2C                      tiles2copycoordsTable:
+     578   00:5F2C  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     579   00:632C                      
+     580   00:632C                      
+     581   00:632C                      
+     582   00:632C                      
+     583   00:632C  00 (7380)                   ds  #8000-$
      584   00:8000                      ;megarom page 0	END
      585   00:8000                      
      586   00:8000                      ;megarom page 1
@@ -4726,15 +4734,16 @@ Errors: 0
 00:00000400   JUMPINGGUY_JUMP_INITAL_IMPULSE
 00:00000080   JUMPINGGUY_JUMP_STEP
 00:00005084   InitJumpingGuy
+00:0000508A   InitJumpingGuy.common
 00:00005095   InitJumpingGuy.init_right
 00:000050A0   InitJumpingGuy.init_left
 00:000050AB   LogicJumpingGuy
 00:000050B5   LogicJumpingGuy.walk
-00:000050EE   LogicJumpingGuy.carryon
-00:00005101   LogicJumpingGuy.right
-00:0000510E   LogicJumpingGuy.jumping
-00:00005127   map
-00:00005F27   tiles2copycoordsTable
+00:000050F0   LogicJumpingGuy.carryon
+00:00005103   LogicJumpingGuy.right
+00:00005110   LogicJumpingGuy.jumping
+00:0000512C   map
+00:00005F2C   tiles2copycoordsTable
 00:00008006   memory_initial_values
 00:00008607 X memory_initial_values_end
 00:00008607   bitmap_tileset
