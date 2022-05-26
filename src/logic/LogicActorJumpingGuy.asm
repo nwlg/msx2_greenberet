@@ -19,14 +19,14 @@ InitJumpingGuy:
 			dw		.init_left
 
 .init_right:					
-					ld		de,SCROLL_SPEED+#0040
+					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
 					call	SetActorSpeedX										
 					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_RIGHT_0
 					ret	
 
 
 .init_left:
-					ld		de,-SCROLL_SPEED-#0040
+					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
 					call	SetActorSpeedX
 					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_LEFT_0
 					ret
@@ -47,6 +47,7 @@ LogicJumpingGuy:
 					sbc 	hl,bc					 
 					jr      nc,1f
 					;hl is negative... to positive!
+					//https://www.smspower.org/Development/Z80ProgrammingTechniques#x16bitNeg
 					xor a
 					sub l
 					ld l,a

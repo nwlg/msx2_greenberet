@@ -6,14 +6,14 @@ InitGuy0:
 			dw		.init_left
 
 .init_right:					
-					ld		de,SCROLL_SPEED+#0040;#0280;#0100;
+					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
 					call	SetActorSpeedX										
 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
 					ret	
 
 
 .init_left:
-					ld		de,-SCROLL_SPEED-#0040;-#0280;-#0100;
+					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
 					call	SetActorSpeedX
 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
 					ret

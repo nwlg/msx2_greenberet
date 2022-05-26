@@ -607,13 +607,15 @@ bitmap_tileset_pal:
 ;megarom page 3
         org #8000
 sprites:
-		incbin	"../resources/test_sprites_256x96.raw"
+		incbin	"../resources/test_sprites_256x152.raw_0"
         ds  #C000-$
 ;megarom page 3 END
 
 
 ;megarom page 4
         org #8000
-        db  0
+sprites2:
+		incbin	"../resources/test_sprites_256x152.raw_1"
+sprites2_end:                
         ds  #C000-$
 ;megarom page 4 END

@@ -352,8 +352,8 @@ RestoringBackgrounStrategy1x1:
 					
 					;TODO: optimize
 					;ld		[iy+0],#ff
-					;ld		[iy-1],#ff
-					ld		[iy+1],#ff	
+					;;;;;;;ld		[iy-1],#ff
+					;ld		[iy+1],#ff			;????????? TODO:review...maybe -1
 					
 					;ld		[iy+0-16],#ff
 					;ld		[iy+1-16],#ff
@@ -366,6 +366,69 @@ RestoringBackgrounStrategy1x1:
 					;ld		[iy+1-32],#ff
 					ld		[iy-1-32],#ff				
 					ret
+
+
+RestoringBackgrounStrategy2x3JumpingGuy:
+					ld		a,(ix+ACTOR.Status)
+					;cp		STATE_JUMPINGGUY_JUMPING
+					dec		a		;0?->jumping!
+					jr.     nz,RestoringBackgrounStrategy2x3
+
+					;TODO: optimize
+					ld		a,(ix+ACTOR.X)
+					cp		#10
+					push	af						;(*)(if X is too left, careful with cache)
+[3]					srl		a
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x
+
+					
+					ld		a,(ix+ACTOR.Y)
+					sub		16				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0
+
+					add		hl,bc					
+					ex		de,hl
+										
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+
+					;TODO: optimize
+					ld		[iy+0],#ff
+					ld		[iy+1],#ff
+					ld		[iy-1],#ff
+					ld		[iy+2],#ff
+
+					ld		[iy+0-16],#ff
+					ld		[iy+1-16],#ff
+					ld		[iy-1-16],#ff	
+					ld		[iy+2-16],#ff	
+					pop		af						;(*) if x too left					
+					ret		c
+
+					ld		[iy+0-32],#ff
+					ld		[iy+1-32],#ff
+					ld		[iy-1-32],#ff				
+					ld		[iy+2-32],#ff				
+					ret
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -472,7 +535,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateProtaScene
-	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  #ff
 
 
