@@ -2,14 +2,249 @@ PROTA_RIGHT_SPEED       equ     SCROLL_SPEED
 PROTA_LEFT_SPEED       equ     -SCROLL_SPEED
 
 
-InitProta:
-        ld              [ix+ACTOR.Direction],0
+;States
+PROTA_STATUS_IDLE                       equ             0
+PROTA_STATUS_WALKING                    equ             1
+PROTA_STATUS_STABBING_STANDINGUP        equ             2
+PROTA_STATUS_DUCKING                    equ             3
+PROTA_STATUS_STABBING_DUCKING           equ             4
+PROTA_STATUS_JUMPING                    equ             5
+PROTA_STATUS_STABBING_JUMPING           equ             6
+PROTA_STATUS_STAIRS                     equ             7
 
+
+
+
+
+
+
+
+/*
+                                                L               R               U               D               Ust             Dst             Stab
+PROTA_STATUS_IDLE                               WALKING         WALKING         JUMPING         DUCKING         STAIRS          STAIRS          STABBING_STANDINGUP
+PROTA_STATUS_WALKING                            WALKING         WALKING         JUMPING         DUCKING         STAIRS          STAIRS          STABBING_STANDINGUP
+PROTA_STATUS_STABBING_STANDINGUP                STABBING_ST..UP STABBING_ST..UP STABBING_ST..UP STABBING_ST..UP STABBING_ST..UP STABBING_ST..UP STABBING_ST..UP
+PROTA_STATUS_DUCKING                    
+PROTA_STATUS_STABBING_DUCKING           
+PROTA_STATUS_JUMPING                    
+PROTA_STATUS_STABBING_JUMPING           
+PROTA_STATUS_STAIRS                     
+
+
+
+
+
+*/
+
+
+
+
+
+InitProta:
+        ld              [ix+ACTOR.Direction],RIGHT_DIRECTION
+.common: 
+        call            ProtaResetSpriteIdByDirection       
+        ld              [ix+ACTOR.Status],PROTA_STATUS_IDLE
+        ld              de,0
+        ld              hl,0
+        call            SetActorSpeed
         ret
 
 
 
 LogicProta:
+                ld              hl,ProtaStabCounter
+                ld              a,(hl)
+                or              a
+                jr.             z,.ProtaActionNoStabbing
+                dec             (hl)
+                ret             nz
+                jr.             InitProta.common             
+
+.ProtaActionNoStabbing:
+
+        ld		a,(ix+ACTOR.Status)
+	call	        jumpIndex
+        dw              ProtaStatusIdle
+        dw              ProtaStatusWalking
+        dw              ProtaStatusStabbingStandingup
+        dw              ProtaStatusDucking
+        dw              ProtaStatusStabbingDucking
+        dw              ProtaStatusJumping
+        dw              ProtaStatusStabbingJumping
+        dw              ProtaStatusStairs
+
+
+
+ProtaStatusIdle:
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        
+        bit             4,a
+        jr.             nz,ProtaActionStab
+
+        call	        jumpIndex
+        dw              ProtaActionIdle
+        dw              ProtaActionUp
+        dw              ProtaActionDown
+        dw              ProtaActionNothing;.upDown
+        dw              ProtaActionLeft
+        dw              ProtaActionLeftUp
+        dw              ProtaActionLeftDown
+        dw              ProtaActionNothing;.leftUpDown
+        dw              ProtaActionRight
+        dw              ProtaActionRightUp
+        dw              ProtaActionRightDown
+        dw              ProtaActionNothing;.rightUpDown
+        dw              ProtaActionNothing
+        dw              ProtaActionNothing
+        dw              ProtaActionNothing
+        dw              ProtaActionNothing
+ProtaActionNothing:
+        ret
+ProtaActionIdle:
+                xor             a
+                ld              (ix+ACTOR.Moving),a
+                ld              (requests),a
+                ld              de,00
+                jp              SetActorSpeedX
+
+ProtaActionUp:
+        ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
+        ret
+ProtaActionDown:
+        ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
+        ld              de,#0000
+        call            SetActorSpeedX
+        ld              a,[ix+ACTOR.Direction]
+        or              a
+        jr              nz,.left
+        ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_DUCKING_RIGHT_0
+        ret
+.left:
+        ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_DUCKING_LEFT_0
+        ret
+ProtaActionLeft:
+                ld              a,LEFT_DIRECTION
+                ld              b,SCENE_PLAYER_LEFT_0
+                call            CheckIfDirectionChangedAndUpdateSpriteId
+
+                ld              [ix+ACTOR.Direction],1
+                ld              (ix+ACTOR.Moving),1
+                xor             a
+                ld              (requests),a
+
+                ld              [ix+ACTOR.Status],PROTA_STATUS_WALKING
+
+                ld              de,PROTA_LEFT_SPEED
+                jp              SetActorSpeedX
+ProtaActionRight:                  
+                ld              a,RIGHT_DIRECTION
+                ld              b,SCENE_PLAYER_RIGHT_0
+                call            CheckIfDirectionChangedAndUpdateSpriteId
+
+                ld              a,1
+                ld              (ix+ACTOR.Moving),a
+       
+                ld              [ix+ACTOR.Status],PROTA_STATUS_WALKING
+
+                ;Set player speed
+                ld              de,PROTA_RIGHT_SPEED
+                jp              SetActorSpeedX
+
+ProtaActionLeftUp:
+        ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
+        ret
+ProtaActionLeftDown:
+        ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
+        ret
+
+ProtaActionRightUp:
+        ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
+        ret
+ProtaActionRightDown:
+        ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
+        ret
+
+ProtaActionStab:
+                ld              a,[ProtaStabCounter]
+                or              a
+                ret             nz
+                ld              a,PROTA_STAB_COUNTER_MAX
+                ld              [ProtaStabCounter],a  ;set stab counter 
+                xor             a
+                ld              (ix+ACTOR.Moving),a
+                ld              a,[ix+ACTOR.Direction]
+                or              a
+                jr              nz,.stableft
+;.stabright:
+                ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_RIGHT_0
+                ret
+.stableft:
+                ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_LEFT_0
+                ret
+
+
+
+
+
+
+
+
+
+
+
+ProtaStatusWalking:
+        ;so we are already walking ... let's see if this is changing or continuing
+        ld              a,[ControlStatus]       ;1s2TRLDU
+
+        bit             4,a
+        jr.             nz,ProtaActionStab
+
+        call	        jumpIndex
+        dw              ProtaActionIdle
+        dw              ProtaActionUp
+        dw              ProtaActionDown
+        dw              ProtaActionNothing;.upDown
+        dw              ProtaActionLeft
+        dw              ProtaActionLeftUp
+        dw              ProtaActionLeftDown
+        dw              ProtaActionNothing;.leftUpDown
+        dw              ProtaActionRight
+        dw              ProtaActionRightUp
+        dw              ProtaActionRightDown
+        dw              ProtaActionNothing;.rightUpDown
+        dw              ProtaActionNothing
+        dw              ProtaActionNothing
+        dw              ProtaActionNothing
+        dw              ProtaActionNothing
+
+
+ProtaStatusStabbingStandingup:
+
+
+ProtaStatusDucking:
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             1,a
+        jp              nz,ProtaActionDown 
+        jr.             InitProta.common
+
+
+ProtaStatusStabbingDucking:
+
+
+ProtaStatusJumping:
+
+
+ProtaStatusStabbingJumping:
+
+
+ProtaStatusStairs:
+
+
+
+
+
+/*
                 ld              hl,ProtaStabCounter
                 ld              a,(hl)
                 or              a
@@ -34,7 +269,8 @@ LogicProta:
 		jr.	        nz,.right
                 bit             2,a
                 jr.             nz,.left
-
+                bit             1,a
+                jr.             nz,.down
 		jr.	        .stop
 
 .right
@@ -60,6 +296,10 @@ LogicProta:
 
                 ld              de,PROTA_LEFT_SPEED
                 jp              SetActorSpeedX
+
+.down:
+                ld              (ix+ACTOR.Moving),0
+
 
 
 .stab:
@@ -88,7 +328,7 @@ LogicProta:
                 ld              de,00
                 jp              SetActorSpeedX
 
-
+*/
 
 
 ; a - current direction, 0 for example
@@ -99,3 +339,11 @@ CheckIfDirectionChangedAndUpdateSpriteId:
                 ld              [ix+ACTOR.Direction],a
                 ld              [ix+ACTOR.SpriteId],b
                 ret
+
+ProtaResetSpriteIdByDirection:
+                ld              a,[ix+ACTOR.Direction]
+[2]             rlca            ;*4
+                ld              b,SCENE_PLAYER_RIGHT_0
+                add             a,b
+                ld              [ix+ACTOR.SpriteId],a
+                ret                
