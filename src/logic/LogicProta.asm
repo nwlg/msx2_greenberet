@@ -59,7 +59,11 @@ LogicProta:
                 jr.             z,.ProtaActionNoStabbing
                 dec             (hl)
                 ret             nz
-                jr.             InitProta.common             
+                ld              a,[ControlStatus]       ;1s2TRLDU
+                bit             1,a                     ;still ducking?
+                jr.             z,InitProta.common
+                ld              (ix+ACTOR.Status),PROTA_STATUS_DUCKING
+                             
 
 .ProtaActionNoStabbing:
 
@@ -111,7 +115,24 @@ ProtaActionIdle:
 ProtaActionUp:
         ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
         ret
+
 ProtaActionDown:
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             4,a
+        jr.             z,.dontstartstabbing
+        ;start ducking stabbing 
+        ld              [ix+ACTOR.Status],PROTA_STATUS_STABBING_DUCKING
+        ld              a,PROTA_STAB_COUNTER_MAX
+        ld              [ProtaStabCounter],a  ;set stab counter 
+        ;scene
+        ld              a,[ix+ACTOR.Direction]
+        ld              b,SCENE_PLAYER_DUCKING_SLASHING_RIGHT_0
+        add             a,b
+        ld              (ix+ACTOR.SpriteId),a
+        ret        
+
+
+.dontstartstabbing:        
         ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
         ld              de,#0000
         call            SetActorSpeedX
@@ -229,8 +250,8 @@ ProtaStatusDucking:
         jr.             InitProta.common
 
 
-ProtaStatusStabbingDucking:
-
+ProtaStatusStabbingDucking:             ;TODO:not sure if this state is ever reached!
+                ret
 
 ProtaStatusJumping:
 

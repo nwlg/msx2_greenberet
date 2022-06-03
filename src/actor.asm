@@ -276,6 +276,8 @@ UpdateProtaScene:
 				ld				a,(ix+ACTOR.Status)
 				cp				PROTA_STATUS_DUCKING
 				ret				z
+				cp				PROTA_STATUS_STABBING_DUCKING
+				ret				z
 UpdateGeneralActorScene:
                 ld              a,(ix+ACTOR.Moving)
                 or              a
