@@ -9,7 +9,7 @@ PROTA_STATUS_STABBING_STANDINGUP        equ             2
 PROTA_STATUS_DUCKING                    equ             3
 PROTA_STATUS_STABBING_DUCKING           equ             4
 PROTA_STATUS_JUMPING                    equ             5
-PROTA_STATUS_STABBING_JUMPING           equ             6
+PROTA_STATUS_STABBING_JUMPING           equ             6       ;TODO: not in use?
 PROTA_STATUS_STAIRS                     equ             7
 
 
@@ -56,7 +56,10 @@ LogicProta:
                 ld              hl,ProtaStabCounter
                 ld              a,(hl)
                 or              a
-                jr.             z,.ProtaActionNoStabbing
+                jr.             z,.ProtaCheckStatus
+                ld              a,[ix+ACTOR.Status]             ;?jumping????
+                cp              PROTA_STATUS_JUMPING
+                jr              z,.ProtaCheckStatus
                 dec             (hl)
                 ret             nz
                 ld              a,[ControlStatus]       ;1s2TRLDU
@@ -65,7 +68,7 @@ LogicProta:
                 ld              (ix+ACTOR.Status),PROTA_STATUS_DUCKING
                              
 
-.ProtaActionNoStabbing:
+.ProtaCheckStatus:
 
         ld		a,(ix+ACTOR.Status)
 	call	        jumpIndex
@@ -214,6 +217,7 @@ ProtaActionStab:
                 ld              [ProtaStabCounter],a  ;set stab counter 
                 xor             a
                 ld              (ix+ACTOR.Moving),a
+.common:                
                 ld              a,[ix+ACTOR.Direction]
                 or              a
                 jr              nz,.stableft
@@ -274,11 +278,31 @@ ProtaStatusStabbingDucking:             ;TODO:not sure if this state is ever rea
                 ret
 
 ProtaStatusJumping:
+        ld              a,[ProtaStabCounter]
+        or              a
+        jr              z,1f
+        ld              a,PROTA_STAB_COUNTER_MAX        ;recharge counter... we don't care about countdown
+        ld              [ProtaStabCounter],a 
+1:
+
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             4,a        
+        jr              z,1f
+        ;request stabbing when jumping
+        ld              a,PROTA_STAB_COUNTER_MAX        ;recharge counter... we don't care about countdown
+        ld              [ProtaStabCounter],a        
+        call            ProtaActionStab.common          ;sets stabbing scene
+
+1:
                 ld		de,JUMPINGGUY_JUMP_STEP
                 call	        AddActorSpeedY
                 dec		(ix+ACTOR.Counter)
                 ret		nz
                 ;stop jumping
+
+        xor             a
+        ld              [ProtaStabCounter],a                    ;just in case prota was stabbing
+
                 ld		a,(ix+ACTOR.foo)
                 ld		(ix+ACTOR.Y),a					
                 ld		de,#00

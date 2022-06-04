@@ -88,8 +88,14 @@ AddFixedActor:
 		ld		[iy + ACTOR.XWorld+0],e
 		ld		[iy + ACTOR.XWorld+1],d
 		ld		[iy + ACTOR.Y],h
-
 		ld		[new_actor_ptr],iy			;save return value
+
+		xor		a
+		ld		[iy+ACTOR.SpeedYdec],a
+		ld		[iy+ACTOR.SpeedXdec],a			;clean speed
+		ld		[iy+ACTOR.SpeedY],a
+		ld		[iy+ACTOR.SpeedX],a				;clean speed
+
 		;xor		a
 		;ld		[iy + ACTOR.Moving],a								;default is not moving
 
@@ -277,6 +283,8 @@ UpdateProtaScene:
 				cp				PROTA_STATUS_DUCKING
 				ret				z
 				cp				PROTA_STATUS_STABBING_DUCKING
+				ret				z
+				cp				PROTA_STATUS_JUMPING
 				ret				z
 UpdateGeneralActorScene:
                 ld              a,(ix+ACTOR.Moving)
