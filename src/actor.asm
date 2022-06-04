@@ -297,6 +297,13 @@ UpdateGeneralActorScene:
 ;#   #   #           #   #   #     # #      #  #   #  ### #####  #  # # #    #       #   #   #####    #   #  ### # #           # 
 ;#    #  #      #    #   #   #     # #    # #   #  #    # #   #  #   ## #    # #     #   #   #   #    #   #    # # #      #    # 
 ;#     # ######  ####    #   ######   ####  #    #  ####  #    # #    # #####   #####    #   #    #   #    ####  # ######  ####
+
+
+RestoringBackgrounStrategy2x3Prota:
+					ld		a,(ix+ACTOR.Status)
+					cp		PROTA_STATUS_JUMPING
+					jr.		z,RestoringBackgrounStrategy2x3JumpingGuy.common
+
 RestoringBackgrounStrategy2x3:
 					ld		a,(ix+ACTOR.X)
 					cp		#10
@@ -382,7 +389,7 @@ RestoringBackgrounStrategy2x3JumpingGuy:
 					;cp		STATE_JUMPINGGUY_JUMPING
 					dec		a		;0?->jumping!
 					jr.     nz,RestoringBackgrounStrategy2x3
-
+.common:
 					;TODO: optimize
 					ld		a,(ix+ACTOR.X)
 					cp		#10
@@ -483,7 +490,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	#ffff							;main loop controls that
 	dw	UpdateGeneralActorScene		;THIS PTR NOT IN USE
-	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3Prota;RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
 	db  #ff								;foo
 
 ;GUYENEMY_GUY0_ID

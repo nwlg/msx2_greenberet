@@ -114,7 +114,14 @@ ProtaActionIdle:
 
 ProtaActionUp:
         ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
-        ret
+        ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
+        ld              (ix+ACTOR.Moving),1
+        ;save Y
+        ld		a,(ix+ACTOR.Y)
+        ld		(ix+ACTOR.foo),a
+        ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
+        jp		SetActorSpeedY
+
 
 ProtaActionDown:
         ld              a,[ControlStatus]       ;1s2TRLDU
@@ -172,16 +179,29 @@ ProtaActionRight:
                 ld              de,PROTA_RIGHT_SPEED
                 jp              SetActorSpeedX
 
-ProtaActionLeftUp:
-        ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
-        ret
 ProtaActionLeftDown:
-        ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
+        ld      [ix+ACTOR.Status],PROTA_STATUS_DUCKING
         ret
 
 ProtaActionRightUp:
-        ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
-        ret
+        ld      a,RIGHT_DIRECTION
+        ld      (ix+ACTOR.Direction),a
+        call    ProtaResetSpriteIdByDirection
+        ld      de,PROTA_RIGHT_SPEED
+        call    SetActorSpeedX        
+        jp      ProtaActionUp
+        
+ProtaActionLeftUp:
+        ld      a,LEFT_DIRECTION
+        ld      (ix+ACTOR.Direction),a
+        call    ProtaResetSpriteIdByDirection
+        ld      de,PROTA_LEFT_SPEED
+        call    SetActorSpeedX        
+        jp      ProtaActionUp
+
+
+
+
 ProtaActionRightDown:
         ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
         ret
@@ -254,7 +274,17 @@ ProtaStatusStabbingDucking:             ;TODO:not sure if this state is ever rea
                 ret
 
 ProtaStatusJumping:
-
+                ld		de,JUMPINGGUY_JUMP_STEP
+                call	        AddActorSpeedY
+                dec		(ix+ACTOR.Counter)
+                ret		nz
+                ;stop jumping
+                ld		a,(ix+ACTOR.foo)
+                ld		(ix+ACTOR.Y),a					
+                ld		de,#00
+                call	        SetActorSpeedY
+                ld		a,[ix+ACTOR.Direction]
+                jp		InitProta.common
 
 ProtaStatusStabbingJumping:
 
