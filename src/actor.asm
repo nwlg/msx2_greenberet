@@ -226,7 +226,6 @@ ChkIXCenterHitByIYShape:
 
 
 
-
 ;ix - ACTOR ptr
 ;de - offset en pixels
 ;	ret
@@ -241,6 +240,39 @@ CheckActorStepOnTokenEnd:
 					call	getMapIdAtWorldXY
 					cp		TOKEN_END
 					ret
+
+
+;ix - ACTOR ptr
+;[TempData] byte offset for [ix+ACTOR.Y]
+;	ret
+;		Z token found yes, NZ no found
+;checks from actor xworld-2 to xworld+1,y+8 if ladder left and right are present
+CheckActorStepOnAnyLadder:
+					ld		l,[ix+ACTOR.XWorld+0]
+					ld		h,[ix+ACTOR.XWorld+1]
+					ld		de,-2
+					add		hl,de
+					ld		a,[TempData]	;offset for Y
+					add		a,[ix+ACTOR.Y]
+					;add		8
+					ld		c,a
+					call	getMapIdAtWorldXY
+					cp		TOKEN_LADDER_LEFT
+					ret		nz					;bye!
+					ld		l,[ix+ACTOR.XWorld+0]
+					ld		h,[ix+ACTOR.XWorld+1]
+					ld		de,1
+					add		hl,de
+					ld		a,[TempData]	;offset for Y
+					add		a,[ix+ACTOR.Y]
+					;add		8
+					ld		c,a
+					call	getMapIdAtWorldXY
+					cp		TOKEN_LADDER_RIGHT
+					ret
+
+
+
 
 
 
@@ -286,6 +318,8 @@ UpdateProtaScene:
 				ret				z
 				cp				PROTA_STATUS_JUMPING
 				ret				z
+				cp				PROTA_STATUS_STAIRS
+				jr.				z, UpdateProtaSceneStairs
 UpdateGeneralActorScene:
                 ld              a,(ix+ACTOR.Moving)
                 or              a
@@ -293,7 +327,9 @@ UpdateGeneralActorScene:
 
                 ld              b,1
                 jp              Anim4FramesActor
-
+UpdateProtaSceneStairs:
+				ld				b,1
+				jp				Anim2FramesActor
 
 
 
@@ -310,6 +346,8 @@ UpdateGeneralActorScene:
 RestoringBackgrounStrategy2x3Prota:
 					ld		a,(ix+ACTOR.Status)
 					cp		PROTA_STATUS_JUMPING
+					jr.		z,RestoringBackgrounStrategy2x3JumpingGuy.common
+					cp		PROTA_STATUS_STAIRS
 					jr.		z,RestoringBackgrounStrategy2x3JumpingGuy.common
 
 RestoringBackgrounStrategy2x3:

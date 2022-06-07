@@ -2,13 +2,15 @@
 proc follow_shooting {} {
 	global after_time_id
 	
-	osd configure btvlayer.punto0 -relx [peek 0xc42c] -rely [peek 0xc42a] 
-	osd configure btvlayer.punto1 -relx [peek 0xc476] -rely [peek 0xc474] 
+	set valy [expr {[peek 0xc42a] + 16}]
+	
+	osd configure btvlayer.punto0 -relx [peek 0xc42c] -rely $valy 
+	#osd configure btvlayer.punto1 -relx [peek 0xc476] -rely [peek 0xc474] 
 	
 	set after_time_id [after frame follow_shooting]
 }
 
 osd_widgets::msx_init btvlayer
 osd create rectangle btvlayer.punto0 -x 0 -y 0 -w 1 -h 1 -rgb 0xffffff
-osd create rectangle btvlayer.punto1 -x 0 -y 0 -w 1 -h 1 -rgb 0xffffff
+#osd create rectangle btvlayer.punto1 -x 0 -y 0 -w 1 -h 1 -rgb 0xffffff
 follow_shooting

@@ -2,6 +2,9 @@ PROTA_RIGHT_SPEED       equ     SCROLL_SPEED
 PROTA_LEFT_SPEED       equ     -SCROLL_SPEED
 
 
+PROTA_UPDOWNSTAIRS_SPEED        EQU     #0400
+
+
 ;States
 PROTA_STATUS_IDLE                       equ             0
 PROTA_STATUS_WALKING                    equ             1
@@ -9,9 +12,8 @@ PROTA_STATUS_STABBING_STANDINGUP        equ             2
 PROTA_STATUS_DUCKING                    equ             3
 PROTA_STATUS_STABBING_DUCKING           equ             4
 PROTA_STATUS_JUMPING                    equ             5
-PROTA_STATUS_STABBING_JUMPING           equ             6       ;TODO: not in use?
-PROTA_STATUS_STAIRS                     equ             7
-
+PROTA_STATUS_STAIRS                     equ             6
+;PROTA_STATUS_STABBING_JUMPING           equ             7       ;TODO: not in use?
 
 
 
@@ -43,6 +45,12 @@ PROTA_STATUS_STAIRS
 InitProta:
         ld              [ix+ACTOR.Direction],RIGHT_DIRECTION
 .common: 
+        ;correct Y coord because of stairs
+        /*ld              a,[ix+ACTOR.Y]
+        dec             a                  ;go down one 
+        and             11111000b          ;and multiple of 8
+        ld              [ix+ACTOR.Y],a
+*/
         call            ProtaResetSpriteIdByDirection       
         ld              [ix+ACTOR.Status],PROTA_STATUS_IDLE
         ld              de,0
@@ -78,7 +86,6 @@ LogicProta:
         dw              ProtaStatusDucking
         dw              ProtaStatusStabbingDucking
         dw              ProtaStatusJumping
-        dw              ProtaStatusStabbingJumping
         dw              ProtaStatusStairs
 
 
@@ -116,6 +123,20 @@ ProtaActionIdle:
                 jp              SetActorSpeedX
 
 ProtaActionUp:
+        ;ix already set
+        call            ProtaCheckStairsPointA
+        jr              nz,.nostairs
+        ;start going upstairs
+        ld              [ix+ACTOR.Status],PROTA_STATUS_STAIRS
+        ld              (ix+ACTOR.Moving),1
+        ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_STAIRS_0
+        ld		de,#0000
+        call		SetActorSpeedX
+        ld		de,-PROTA_UPDOWNSTAIRS_SPEED
+        jp		SetActorSpeedY
+
+.nostairs:
+        ;starts jumping
         ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
         ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
         ld              (ix+ACTOR.Moving),1
@@ -127,6 +148,19 @@ ProtaActionUp:
 
 
 ProtaActionDown:
+        ;ix already set
+        call            ProtaCheckStairsPointB
+        jr              nz,.nostairs
+        ;start going upstairs
+        ld              [ix+ACTOR.Status],PROTA_STATUS_STAIRS
+        ld              (ix+ACTOR.Moving),1
+        ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_STAIRS_0
+        ld		de,#0000
+        call		SetActorSpeedX
+        ld		de,PROTA_UPDOWNSTAIRS_SPEED
+        jp		SetActorSpeedY
+
+.nostairs
         ld              a,[ControlStatus]       ;1s2TRLDU
         bit             4,a
         jr.             z,.dontstartstabbing
@@ -310,100 +344,56 @@ ProtaStatusJumping:
                 ld		a,[ix+ACTOR.Direction]
                 jp		InitProta.common
 
-ProtaStatusStabbingJumping:
+;ProtaStatusStabbingJumping:
 
 
 ProtaStatusStairs:
+        ;ix already set
+        ;;call            CheckActorStepOnAnyLadder
+        ;;jp		nz,InitProta.common
+
+;still stairs
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             0,a
+        jr              nz,.goingup
+        bit             1,a
+        jr              nz,.goingdown
+;not moving buy in the middle of stairs
+        ;abort animation
+        ld              (ix+ACTOR.ANIM_CNT),9   ;odd number is enough
+        ld		de,#00
+        jp	        SetActorSpeedY
+
+.goingup:
+        call            ProtaCheckStairsPointA
+        jp		nz,InitProta.common
+        ld		de,-PROTA_UPDOWNSTAIRS_SPEED
+        jp	        SetActorSpeedY
+.goingdown:
+        call            ProtaCheckStairsPointB
+        jp		nz,InitProta.common
+        ld		de,PROTA_UPDOWNSTAIRS_SPEED
+        jp	        SetActorSpeedY
+        
 
 
+;	ret
+;		Z token found yes, NZ no found
+ProtaCheckStairsPointA:
+        ;ix ready
+        ld              a,15                    ;bottom Y (still belongs to actor)
+        ld              [TempData],a
+        jp              CheckActorStepOnAnyLadder
 
 
+;	ret
+;		Z token found yes, NZ no found
+ProtaCheckStairsPointB:
+        ;ix ready
+        ld              a,16                    ;first Y below actor
+        ld              [TempData],a
+        jp              CheckActorStepOnAnyLadder
 
-/*
-                ld              hl,ProtaStabCounter
-                ld              a,(hl)
-                or              a
-                jr              z,.nostabbing
-                dec             (hl)
-                ret             nz
-                ld              a,[ix+ACTOR.Direction]       
-                or              a
-                jr.             z,.setrightscene
-;.setleftscene:
-                ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_LEFT_0
-                ret
-.setrightscene:
-                ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_RIGHT_0                
-                ret
-
-.nostabbing:
-		ld              a,[ControlStatus]       ;1s2TRLDU
-                bit             4,a
-                jr.             nz,.stab
-		bit             3,a                     ;R?
-		jr.	        nz,.right
-                bit             2,a
-                jr.             nz,.left
-                bit             1,a
-                jr.             nz,.down
-		jr.	        .stop
-
-.right
-                ld              a,RIGHT_DIRECTION
-                ld              b,SCENE_PLAYER_RIGHT_0
-                call            CheckIfDirectionChangedAndUpdateSpriteId
-
-                ld              a,1
-                ld              (ix+ACTOR.Moving),a
-                ;Set player speed
-                ld              de,PROTA_RIGHT_SPEED
-                jp              SetActorSpeedX
-
-.left:
-                ld              a,LEFT_DIRECTION
-                ld              b,SCENE_PLAYER_LEFT_0
-                call            CheckIfDirectionChangedAndUpdateSpriteId
-
-                ld              [ix+ACTOR.Direction],1
-                ld              (ix+ACTOR.Moving),1
-                xor             a
-                ld              (requests),a
-
-                ld              de,PROTA_LEFT_SPEED
-                jp              SetActorSpeedX
-
-.down:
-                ld              (ix+ACTOR.Moving),0
-
-
-
-.stab:
-                ld              a,[ProtaStabCounter]
-                or              a
-                ret             nz
-                ld              a,PROTA_STAB_COUNTER_MAX
-                ld              [ProtaStabCounter],a  ;set stab counter 
-                xor             a
-                ld              (ix+ACTOR.Moving),a
-                ld              a,[ix+ACTOR.Direction]
-                or              a
-                jr              nz,.stableft
-;.stabright:
-                ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_RIGHT_0
-                ret
-.stableft:
-                ld              (ix+ACTOR.SpriteId),SCENE_PLAYER_SLASH_LEFT_0
-                ret
-
-
-.stop:
-                xor             a
-                ld              (ix+ACTOR.Moving),a
-                ld              (requests),a
-                ld              de,00
-                jp              SetActorSpeedX
-
-*/
 
 
 ; a - current direction, 0 for example

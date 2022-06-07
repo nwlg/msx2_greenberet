@@ -612,7 +612,7 @@ flip_drawing_displaying_pages:
 ;hl-WorldX
 ;c-Y
 getMapIdAtWorldXY:
-		;return [(WorldX/8)*14+(Y/8)+map]
+		;return A=[(WorldX/8)*14+(Y/8)+map]
 
 		;HL/8
 		;/8
