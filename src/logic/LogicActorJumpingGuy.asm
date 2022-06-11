@@ -123,10 +123,10 @@ LogicJumpingGuy:
 		ld		a,[ix+ACTOR.Direction]
 		or		a
 		jr.		nz,1f
-		ld		de,PROTA_RIGHT_SPEED
+		ld		de,#0100
 		jr		2f
 1:
-		ld		de,-PROTA_RIGHT_SPEED
+		ld		de,-#0100
 2:
 		call	SetActorSpeedX
 

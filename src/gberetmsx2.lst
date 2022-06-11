@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.11 - 17:06:34]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.11 - 17:16:45]
 
 gberetmsx2.asm
 Errors: 0
@@ -4974,10 +4974,10 @@ Errors: 0
      123:  00:5582  DD 7E 23            		ld		a,[ix+ACTOR.Direction]
      124:  00:5585  B7                  		or		a
      125:  00:5586  20 05               		jr.		nz,1f
-     126:  00:5588  11 00 03            		ld		de,PROTA_RIGHT_SPEED
+     126:  00:5588  11 00 01            		ld		de,#0100
      127:  00:558B  18 03               		jr		2f
      128:  00:558D                      1:
-     129:  00:558D  11 00 FD            		ld		de,-PROTA_RIGHT_SPEED
+     129:  00:558D  11 00 FF            		ld		de,-#0100
      130:  00:5590                      2:
      131:  00:5590  CD A6 44            		call	SetActorSpeedX
      132:  00:5593                      
