@@ -1,5 +1,6 @@
 STATE_JUMPINGGUY_WALKING			equ		0
 STATE_JUMPINGGUY_JUMPING			equ		1
+STATE_JUMPINGGUY_FALLINGDOWN		equ		2
 
 
 JUMPINGGUY_RADIO_TO_JUMP			equ		32
@@ -34,10 +35,19 @@ InitJumpingGuy:
 
 
 LogicJumpingGuy:
+        ld              a,(ix+ACTOR.Status)
+        ;cp              STATE_JUMPINGGUY_WALKING
+        or				a
+		jr              nz,1f
+        call            CheckActorStepOnFloor
+        jr.             nc,.setfallingstate
+
+1:
 					ld		a,(ix+ACTOR.Status)
 					call	jumpIndex
 					dw		.walk
 					dw		.jumping
+					dw 		.falling
 
 .walk:				;first check if facing prota & if really close to start jumping
 					ld		hl,(prota+ACTOR.XWorld)
@@ -105,3 +115,29 @@ LogicJumpingGuy:
 					call	SetActorSpeedY
 					ld		a,[ix+ACTOR.Direction]
 					jp		InitJumpingGuy.common
+
+
+.setfallingstate:
+        ld              (ix+ACTOR.Status),STATE_JUMPINGGUY_FALLINGDOWN
+		;speedX is increased as prota (once on floor, speed it's restored)
+		ld		a,[ix+ACTOR.Direction]
+		or		a
+		jr.		nz,1f
+		ld		de,PROTA_RIGHT_SPEED
+		jr		2f
+1:
+		ld		de,-PROTA_RIGHT_SPEED
+2:
+		call	SetActorSpeedX
+
+        ld              de,ACTOR_FALLING_SPEED
+        jp              SetActorSpeedY					
+
+.falling:
+        call            CheckActorStepOnFloor
+        ret             nc
+        ;stop falling
+                ld		de,#00
+                call	SetActorSpeedY
+                ld		a,[ix+ACTOR.Direction]
+                jp		InitJumpingGuy.common                

@@ -450,8 +450,9 @@ RestoringBackgrounStrategy1x1:
 RestoringBackgrounStrategy2x3JumpingGuy:
 					ld		a,(ix+ACTOR.Status)
 					;cp		STATE_JUMPINGGUY_JUMPING
-					dec		a		;0?->jumping!
-					jr.     nz,RestoringBackgrounStrategy2x3
+					;dec		a		;0?->jumping!
+					or		a
+					jr.     z,RestoringBackgrounStrategy2x3
 .common:
 					;TODO: optimize
 					ld		a,(ix+ACTOR.X)
