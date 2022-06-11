@@ -70,5 +70,6 @@ ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
 ON_SCREEN_START_X_FROM_LEFT      equ     #00e8
 
 TOKEN_END                   equ     254
-TOKEN_LADDER_LEFT           equ     55
-TOKEN_LADDER_RIGHT           equ     56
+TOKEN_LADDER_LEFT           equ     17
+TOKEN_LADDER_RIGHT           equ    18
+MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT

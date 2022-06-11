@@ -272,7 +272,20 @@ CheckActorStepOnAnyLadder:
 					ret
 
 
-
+;ix - ACTOR ptr
+;	ret
+;		C there is floor below, NC there is not floor below
+CheckActorStepOnFloor:
+					ld		l,[ix+ACTOR.XWorld+0]
+					ld		h,[ix+ACTOR.XWorld+1]
+					ld		a,16
+					add		a,[ix+ACTOR.Y]
+					ld		c,a
+				;hl-WorldX
+				;c-Y
+					call	getMapIdAtWorldXY
+					cp		MAX_FLOOR_ID+1
+					ret
 
 
 

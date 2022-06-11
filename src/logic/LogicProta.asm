@@ -13,10 +13,7 @@ PROTA_STATUS_DUCKING                    equ             3
 PROTA_STATUS_STABBING_DUCKING           equ             4
 PROTA_STATUS_JUMPING                    equ             5
 PROTA_STATUS_STAIRS                     equ             6
-;PROTA_STATUS_STABBING_JUMPING           equ             7       ;TODO: not in use?
-
-
-
+PROTA_STATUS_FALLING                    equ             7       
 
 
 
@@ -91,6 +88,9 @@ LogicProta:
 
 
 ProtaStatusIdle:
+        call            CheckActorStepOnFloor
+        jr.             nc,.setfallingstate
+
         ld              a,[ControlStatus]       ;1s2TRLDU
         
         bit             4,a
@@ -113,6 +113,11 @@ ProtaStatusIdle:
         dw              ProtaActionNothing
         dw              ProtaActionNothing
         dw              ProtaActionNothing
+
+.setfallingstate:
+        ld              (ix+ACTOR.Status),PROTA_STATUS_FALLING
+        jr              $
+        ret       
 ProtaActionNothing:
         ret
 ProtaActionIdle:
@@ -273,6 +278,8 @@ ProtaActionStab:
 
 
 ProtaStatusWalking:
+        call            CheckActorStepOnFloor
+        jr.             nc,ProtaStatusIdle.setfallingstate        
         ;so we are already walking ... let's see if this is changing or continuing
         ld              a,[ControlStatus]       ;1s2TRLDU
 
