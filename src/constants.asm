@@ -73,3 +73,5 @@ TOKEN_END                   equ     254
 TOKEN_LADDER_LEFT           equ     17
 TOKEN_LADDER_RIGHT           equ    18
 MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT
+
+ACTOR_FALLING_SPEED         equ     #0400

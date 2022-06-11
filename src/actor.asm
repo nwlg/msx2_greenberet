@@ -331,6 +331,8 @@ UpdateProtaScene:
 				ret				z
 				cp				PROTA_STATUS_JUMPING
 				ret				z
+				cp				PROTA_STATUS_FALLING
+				ret				z
 				cp				PROTA_STATUS_STAIRS
 				jr.				z, UpdateProtaSceneStairs
 UpdateGeneralActorScene:
@@ -361,6 +363,8 @@ RestoringBackgrounStrategy2x3Prota:
 					cp		PROTA_STATUS_JUMPING
 					jr.		z,RestoringBackgrounStrategy2x3JumpingGuy.common
 					cp		PROTA_STATUS_STAIRS
+					jr.		z,RestoringBackgrounStrategy2x3JumpingGuy.common
+					cp		PROTA_STATUS_FALLING
 					jr.		z,RestoringBackgrounStrategy2x3JumpingGuy.common
 
 RestoringBackgrounStrategy2x3:

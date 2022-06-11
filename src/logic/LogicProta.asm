@@ -84,13 +84,19 @@ LogicProta:
         dw              ProtaStatusStabbingDucking
         dw              ProtaStatusJumping
         dw              ProtaStatusStairs
+        dw              ProtaFallingDown
 
 
 
 ProtaStatusIdle:
+        ld              a,(ix+ACTOR.Status)
+        cp              PROTA_STATUS_FALLING
+        jr              z,1f
+
         call            CheckActorStepOnFloor
         jr.             nc,.setfallingstate
 
+1:
         ld              a,[ControlStatus]       ;1s2TRLDU
         
         bit             4,a
@@ -116,8 +122,8 @@ ProtaStatusIdle:
 
 .setfallingstate:
         ld              (ix+ACTOR.Status),PROTA_STATUS_FALLING
-        jr              $
-        ret       
+        ld              de,ACTOR_FALLING_SPEED
+        jp              SetActorSpeedY
 ProtaActionNothing:
         ret
 ProtaActionIdle:
@@ -351,8 +357,14 @@ ProtaStatusJumping:
                 ld		a,[ix+ACTOR.Direction]
                 jp		InitProta.common
 
-;ProtaStatusStabbingJumping:
-
+ProtaFallingDown:
+        call            CheckActorStepOnFloor
+        ret             nc
+        ;stop falling
+                ld		de,#00
+                call	        SetActorSpeedY
+                ld		a,[ix+ACTOR.Direction]
+                jp		InitProta.common                
 
 ProtaStatusStairs:
         ;ix already set
@@ -382,6 +394,7 @@ ProtaStatusStairs:
         ld		de,PROTA_UPDOWNSTAIRS_SPEED
         jp	        SetActorSpeedY
         
+
 
 
 ;	ret
