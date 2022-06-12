@@ -65,7 +65,7 @@ ACTOR.ClippingStrateyPtr: equ 00000016h
 ACTOR.ShapeInfoPtr: equ 00000018h
 ACTOR.UpdateScenesPtr: equ 0000001Ah
 ACTOR.RestoringBackgrounStrategyPtr: equ 0000001Ch
-ACTOR.foo: equ 0000001Eh
+ACTOR.YLevel: equ 0000001Eh
 ACTOR.Counter: equ 0000001Fh
 ACTOR.ANIM_CNT: equ 00000020h
 ACTOR.CollisionCfg: equ 00000021h

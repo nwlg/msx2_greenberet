@@ -42,7 +42,7 @@ ClippingStrateyPtr 						word
 ShapeInfoPtr							word
 UpdateScenesPtr							word
 RestoringBackgrounStrategyPtr			word
-foo										byte	
+YLevel									byte	
 
 ;------		INITIALSATION_ACTOR_BLOCK_SIZE bytes 
 

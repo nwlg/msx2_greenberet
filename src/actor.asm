@@ -306,7 +306,11 @@ ActorOppositeActor:
 					adc		0				;C+Direction
 					ret
 
-
+;ix - actor ptr
+SetActorLevel:
+			ld		a,(ix+ACTOR.Y)
+			ld		(ix+ACTOR.YLevel),a
+			ret
 					
 
 

@@ -39,7 +39,7 @@ PROTA_STATUS_STAIRS
 
 
 
-InitProta:
+InitProta:        
         ld              [ix+ACTOR.Direction],RIGHT_DIRECTION
 .common: 
         ;correct Y coord because of stairs
@@ -48,13 +48,12 @@ InitProta:
         and             11111000b          ;and multiple of 8
         ld              [ix+ACTOR.Y],a
 */
+        call            SetActorLevel
         call            ProtaResetSpriteIdByDirection       
         ld              [ix+ACTOR.Status],PROTA_STATUS_IDLE
         ld              de,0
         ld              hl,0
-        call            SetActorSpeed
-        ret
-
+        jp              SetActorSpeed
 
 
 LogicProta:
@@ -151,9 +150,8 @@ ProtaActionUp:
         ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
         ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
         ld              (ix+ACTOR.Moving),1
-        ;save Y
-        ld		a,(ix+ACTOR.Y)
-        ld		(ix+ACTOR.foo),a
+        ;save Y level
+        call            SetActorLevel
         ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
         jp		SetActorSpeedY
 
@@ -350,8 +348,8 @@ ProtaStatusJumping:
         xor             a
         ld              [ProtaStabCounter],a                    ;just in case prota was stabbing
 
-                ld		a,(ix+ACTOR.foo)
-                ld		(ix+ACTOR.Y),a					
+                ld		a,(ix+ACTOR.YLevel)
+                ld		(ix+ACTOR.Y),a
                 ld		de,#00
                 call	        SetActorSpeedY
                 ld		a,[ix+ACTOR.Direction]

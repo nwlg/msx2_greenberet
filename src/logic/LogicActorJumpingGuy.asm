@@ -14,7 +14,10 @@ InitJumpingGuy:
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
 .common:
+			push	af
+			call	SetActorLevel
 			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
+			pop		af
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
@@ -49,7 +52,24 @@ LogicJumpingGuy:
 					dw		.jumping
 					dw 		.falling
 
-.walk:				;first check if facing prota & if really close to start jumping
+.walk:	
+;actually we check if they are in the same level
+					ld		a,(prota+ACTOR.YLevel)
+					cp		(ix+ACTOR.YLevel)
+					jr.		nz,.carryon
+					/*
+					;//now check Y radious if it's close enough
+					ld		a,(prota+ACTOR.Y)
+					sub		(ix+ACTOR.Y)
+					jr		nc,1f
+					neg		;if negative, let's make it positive
+1:
+					cp		JUMPINGGUY_RADIO_TO_JUMP
+					jr.		nc,.carryon
+					*/
+
+
+			;first check if facing prota & if really close to start jumping
 					ld		hl,(prota+ACTOR.XWorld)
 					ld		c,(ix+ACTOR.XWorld+0)
 					ld		b,(ix+ACTOR.XWorld+1)
@@ -68,7 +88,7 @@ LogicJumpingGuy:
 					or		a
 					ld		bc,JUMPINGGUY_RADIO_TO_JUMP
 					sbc		hl,bc		;so C if inside radio 
-					jr		nc,.carryon
+					jr.		nc,.carryon
 					;now let's see if it's facing prota
 					;ix set
 					ld		iy,prota
@@ -80,8 +100,8 @@ LogicJumpingGuy:
 					ld		(ix+ACTOR.Status), STATE_JUMPINGGUY_JUMPING
 					ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
 					;save Y
-					ld		a,(ix+ACTOR.Y)
-					ld		(ix+ACTOR.foo),a
+;					ld		a,(ix+ACTOR.Y)
+;					ld		(ix+ACTOR.foo),a
 					ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
 					jp		SetActorSpeedY
 
@@ -109,7 +129,7 @@ LogicJumpingGuy:
 					dec		(ix+ACTOR.Counter)
 					ret		nz
 					;stop jumping
-					ld		a,(ix+ACTOR.foo)
+					ld		a,(ix+ACTOR.YLevel)
 					ld		(ix+ACTOR.Y),a					
 					ld		de,#00
 					call	SetActorSpeedY
