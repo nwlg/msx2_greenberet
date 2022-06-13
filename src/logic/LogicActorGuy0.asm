@@ -1,6 +1,15 @@
+STATE_GUY0_WALKING			equ		0
+STATE_GUY0_FALLINGDOWN		equ		1
+
+
 InitGuy0:
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
+.common:			
+			push	af
+			call	SetActorLevel
+			ld		(ix+ACTOR.Status),STATE_GUY0_WALKING
+			pop		af
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
@@ -20,6 +29,21 @@ InitGuy0:
 
 
 LogicGuy0:
+        ld              a,(ix+ACTOR.Status)
+        ;cp              STATE_GUY0_WALKING
+        or				a
+		jr              nz,1f
+        call            CheckActorStepOnFloor
+        jr.             nc,.setfallingstate
+
+1:
+					ld		a,(ix+ACTOR.Status)
+					call	jumpIndex
+					dw		.walk
+					dw 		.falling
+
+
+.walk:
 					ld		a,[ix+ACTOR.Direction]
 					or		a
 					jr		z,.right
@@ -40,48 +64,16 @@ LogicGuy0:
 
 
 
-			/*
-			ld		[ix+ACTOR.Status],a
-			or		a
-			jr.		z,LogicGuy0.init_right
-			jr.		LogicGuy0.init_left
-			*/
+.setfallingstate:
+        ld              (ix+ACTOR.Status),STATE_GUY0_FALLINGDOWN
+		jp				LogicJumpingGuy.setfallingstate.common			
 
-
-/*
-;ix - actor structure ptr
-LogicGuy0:					
-					ld		a,(ix+ACTOR.Status)
-					call	jumpIndex
-					dw		.moveright
-					dw		.moveleft
-					
-.moveright:
-					ld		a,(ix+ACTOR.X)
-					cp		255-24
-					jr.		c,.carryon
-.init_left:
-					ld		de,-#0280;-#0100;
-					call	SetActorSpeedX
-					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
-					ld		(ix+ACTOR.Status),1					
-					jr.		.carryon
-							
-.moveleft:				
-					ld		a,(ix+ACTOR.X)
-					cp		16+16
-					jr.		nc,.carryon
-.init_right:					
-					ld		de,#0280;#0100;
-					call	SetActorSpeedX										
-					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
-					ld		(ix+ACTOR.Status),0
-					;jr.		.carryon
-					
-.carryon:
-					ret
-*/
-
-
-
+.falling:
+        call            CheckActorStepOnFloor
+        ret             nc
+        ;stop falling
+                ld		de,#00
+                call	SetActorSpeedY
+                ld		a,[ix+ACTOR.Direction]
+                jp		InitGuy0.common 
 

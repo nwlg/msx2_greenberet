@@ -568,7 +568,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene;UpdateGuy0Scene
-	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  #ff								;foo
 
 ;ACTOR_DYING_ID
@@ -609,7 +609,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene
-	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  #ff
 
 ;ENEMY_JUMPINGGUY_ID

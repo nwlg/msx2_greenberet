@@ -139,6 +139,7 @@ LogicJumpingGuy:
 
 .setfallingstate:
         ld              (ix+ACTOR.Status),STATE_JUMPINGGUY_FALLINGDOWN
+.setfallingstate.common:
 		;speedX is increased as prota (once on floor, speed it's restored)
 		ld		a,[ix+ACTOR.Direction]
 		or		a

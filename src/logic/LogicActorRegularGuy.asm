@@ -1,6 +1,15 @@
+STATE_REGULARGUY_WALKING			equ		0
+STATE_REGULARGUY_FALLINGDOWN		equ		1
+
+
 InitRegularGuy:
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
+.common:
+			push	af
+			call	SetActorLevel
+			ld		(ix+ACTOR.Status),STATE_REGULARGUY_WALKING
+			pop		af			
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
@@ -19,6 +28,20 @@ InitRegularGuy:
 					ret
 
 LogicRegularGuy:
+        ld              a,(ix+ACTOR.Status)
+        ;cp              STATE_REGULARGUY_WALKING
+        or				a
+		jr              nz,1f
+        call            CheckActorStepOnFloor
+        jr.             nc,.setfallingstate
+
+1:
+					ld		a,(ix+ACTOR.Status)
+					call	jumpIndex
+					dw		.walk
+					dw 		.falling
+
+.walk:
 					ld		a,[ix+ACTOR.Direction]
 					or		a
 					jr		z,.right
@@ -33,4 +56,18 @@ LogicRegularGuy:
 					call	CheckActorStepOnTokenEnd
 					ret		nz
 					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-					jr. 	InitRegularGuy.init_left  
+					jr. 	InitRegularGuy.init_left
+
+
+.setfallingstate:
+        ld              (ix+ACTOR.Status),STATE_REGULARGUY_FALLINGDOWN
+		jp				LogicJumpingGuy.setfallingstate.common			
+
+.falling:
+        call            CheckActorStepOnFloor
+        ret             nc
+        ;stop falling
+                ld		de,#00
+                call	SetActorSpeedY
+                ld		a,[ix+ACTOR.Direction]
+                jp		InitRegularGuy.common 

@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.12 - 17:40:55]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.13 - 07:24:12]
 
 gberetmsx2.asm
 Errors: 0
@@ -1706,7 +1706,7 @@ Errors: 0
      103:  00:458B                              
      104:  00:458B                              
      105:  00:458B                              ;init vars
-     106:  00:458B  21 B6 55                    ld	hl,map
+     106:  00:458B  21 20 56                    ld	hl,map
      107:  00:458E  22 0D C0                    ld	[topleft_map_pivote],hl
      108:  00:4591  21 62 49            		ld	hl,MapActors
      109:  00:4594  22 0A C0            		ld	[actor_spawner_ptr],hl
@@ -2065,7 +2065,7 @@ Errors: 0
      462:  00:4748  D1                  		pop		de			;
      463:  00:4749  19                  		add		hl,de		;+*2
      464:  00:474A                      	
-     465:  00:474A  11 B6 55            		ld		de,map
+     465:  00:474A  11 20 56            		ld		de,map
      466:  00:474D  19                  		add		hl,de
      467:  00:474E  22 0D C0            		ld		[topleft_map_pivote],hl
      468:  00:4751                      
@@ -2192,7 +2192,7 @@ Errors: 0
      588:  00:47C8  6F                  		ld		l,a
      589:  00:47C9  29                  		add		hl,hl		;x2
      590:  00:47CA  29                  		add		hl,hl		;x4
-     591:  00:47CB  11 B6 63            		ld		de,tiles2copycoordsTable	
+     591:  00:47CB  11 20 64            		ld		de,tiles2copycoordsTable	
      592:  00:47CE  19                  		add		hl,de
      593:  00:47CF  C9                  		ret
      594:  00:47D0                      
@@ -2254,7 +2254,7 @@ Errors: 0
      650:  00:47FB  06 00               		ld		b,0
      651:  00:47FD                      		;c has the right value
      652:  00:47FD  09                  		add		hl,bc
-     653:  00:47FE  01 B6 55            		ld		bc,map
+     653:  00:47FE  01 20 56            		ld		bc,map
      654:  00:4801  09                  		add		hl,bc
      655:  00:4802  7E                  		ld		a,[hl]
      656:  00:4803  C9                  		ret
@@ -2729,9 +2729,9 @@ Errors: 0
     1103:  00:49FC                      	db	#00,64,		#01,ENEMY_REGULARGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
     1103:  00:49FC  00 40 01 06 01 E8 68 
     1104:  00:4A03                      
-    1105:  00:4A03                      
-    1106:  00:4A03                      	db	#00,64,		#01,ENEMY_JUMPINGGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
-    1106:  00:4A03  00 40 01 07 00 12 48 
+    1105:  00:4A03                      ;//
+    1106:  00:4A03                      	db	#00,64,		#01,ENEMY_REGULARGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+    1106:  00:4A03  00 40 01 06 00 12 48 
     1107:  00:4A0A                      
     1108:  00:4A0A                      	db	#00,64,		#01,ENEMY_REGULARGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
     1108:  00:4A0A  00 40 01 06 01 E8 68 
@@ -3544,27 +3544,27 @@ Errors: 0
      563:  00:4D47                      
      564:  00:4D47                      ;GUYENEMY_GUY0_ID
      565:  00:4D47  01 0A 40 0C         	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
-     566:  00:4D4B  6F 53               	dw	LogicGuy0
+     566:  00:4D4B  78 53               	dw	LogicGuy0
      567:  00:4D4D  7A 4B               	dw	EnemyRegularKill
      568:  00:4D4F  9E 4A               	dw	EmptyClippingStrategy
      569:  00:4D51  BD 4D               	dw	RegularEnemyShape
      570:  00:4D53  2E 4C               	dw	UpdateGeneralActorScene;UpdateGuy0Scene
-     571:  00:4D55  4F 4C               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+     571:  00:4D55  D3 4C               	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
      572:  00:4D57  FF                  	db  #ff								;foo
      573:  00:4D58                      
      574:  00:4D58                      ;ACTOR_DYING_ID
      575:  00:4D58  00 0A 00 0A         	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
-     576:  00:4D5C  A0 53               	dw	LogicActorDying
+     576:  00:4D5C  D5 53               	dw	LogicActorDying
      577:  00:4D5E  06 49               	dw	DismissActor
      578:  00:4D60  9E 4A               	dw	EmptyClippingStrategy
      579:  00:4D62  FF FF               	dw	#ffff
-     580:  00:4D64  A9 53               	dw	UpdateDyingScene
+     580:  00:4D64  DE 53               	dw	UpdateDyingScene
      581:  00:4D66  4F 4C               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
      582:  00:4D68  FF                  	db  #ff								;foo
      583:  00:4D69                      
      584:  00:4D69                      ;ENEMY_GUNGUY_ID
      585:  00:4D69  01 0A 40 14         	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
-     586:  00:4D6D  E3 53               	dw	LogicGunGuy
+     586:  00:4D6D  18 54               	dw	LogicGunGuy
      587:  00:4D6F  7A 4B               	dw	EnemyRegularKill
      588:  00:4D71  9E 4A               	dw	EmptyClippingStrategy
      589:  00:4D73  BD 4D               	dw	RegularEnemyShape
@@ -3575,7 +3575,7 @@ Errors: 0
      594:  00:4D7A                      
      595:  00:4D7A                      ;ENEMY_BULLET_ID
      596:  00:4D7A  01 0A 60 2C         	db	1, 10, 01100000b, SCENE_BULLET
-     597:  00:4D7E  8A 54               	dw	LogicBullet
+     597:  00:4D7E  BF 54               	dw	LogicBullet
      598:  00:4D80  06 49               	dw	DismissActor
      599:  00:4D82  9E 4A               	dw	EmptyClippingStrategy
      600:  00:4D84  C1 4D               	dw	BulletEnemyShape
@@ -3585,17 +3585,17 @@ Errors: 0
      604:  00:4D8B                      
      605:  00:4D8B                      ;ENEMY_REGULARGUY_ID
      606:  00:4D8B  01 0A 40 1C         	db	1, 10, 01000000b, SCENE_REGULARGUY_RIGHT_0
-     607:  00:4D8F  AE 54               	dw	LogicRegularGuy
+     607:  00:4D8F  EC 54               	dw	LogicRegularGuy
      608:  00:4D91  7A 4B               	dw	EnemyRegularKill
      609:  00:4D93  9E 4A               	dw	EmptyClippingStrategy
      610:  00:4D95  BD 4D               	dw	RegularEnemyShape
      611:  00:4D97  2E 4C               	dw	UpdateGeneralActorScene
-     612:  00:4D99  4F 4C               	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+     612:  00:4D99  D3 4C               	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
      613:  00:4D9B  FF                  	db  #ff
      614:  00:4D9C                      
      615:  00:4D9C                      ;ENEMY_JUMPINGGUY_ID
      616:  00:4D9C  01 0A 40 24         	db	1, 10, 01000000b, SCENE_JUMPINGGUY_RIGHT_0
-     617:  00:4DA0  FA 54               	dw	LogicJumpingGuy
+     617:  00:4DA0  64 55               	dw	LogicJumpingGuy
      618:  00:4DA2  7A 4B               	dw	EnemyRegularKill
      619:  00:4DA4  9E 4A               	dw	EmptyClippingStrategy
      620:  00:4DA6  BD 4D               	dw	RegularEnemyShape
@@ -3614,11 +3614,11 @@ Errors: 0
      633:  00:4DAD  FF FF                       dw      #ffff           	 	;empty  0
      634:  00:4DAF  DB 50               		dw		InitProta	            ;PROTA_ID
      635:  00:4DB1  4C 53                       dw      InitGuy0           	 	;ENEMY_GUY0_ID
-     636:  00:4DB3  8F 53               		dw		InitActorDying			;ACTOR_DYING_ID
-     637:  00:4DB5  B9 53               		dw		InitGunGuy				;ENEMY_GUNGUY_ID
-     638:  00:4DB7  71 54               		dw		InitBullet				;ENEMY_BULLET_ID
-     639:  00:4DB9  8B 54               		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
-     640:  00:4DBB  CE 54               		dw		InitJumpingGuy			;ENEMY_JUMPINGGUY_ID
+     636:  00:4DB3  C4 53               		dw		InitActorDying			;ACTOR_DYING_ID
+     637:  00:4DB5  EE 53               		dw		InitGunGuy				;ENEMY_GUNGUY_ID
+     638:  00:4DB7  A6 54               		dw		InitBullet				;ENEMY_BULLET_ID
+     639:  00:4DB9  C0 54               		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
+     640:  00:4DBB  38 55               		dw		InitJumpingGuy			;ENEMY_JUMPINGGUY_ID
      641:  00:4DBD                      
      642:  00:4DBD                      ;Collision shapes
      643:  00:4DBD                      RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -4556,480 +4556,510 @@ Errors: 0
      431:  00:5348  DD 77 11                            ld              [ix+ACTOR.SpriteId],a
      432:  00:534B  C9                                  ret                
       13.  00:534C                          include     "logic/LogicActorGuy0.asm"
-       1:  00:534C                      InitGuy0:
-       2:  00:534C  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-       3:  00:534F  DD 77 23            			ld		[ix+ACTOR.Direction],a
-       4:  00:5352  CD 59 44            			call	jumpIndex
-       5:  00:5355  59 53               			dw		.init_right
-       6:  00:5357  64 53               			dw		.init_left
-       7:  00:5359                      
-       8:  00:5359                      .init_right:					
-       9:  00:5359  11 80 03            					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
-      10:  00:535C  CD A6 44            					call	SetActorSpeedX										
-      11:  00:535F  DD 36 11 0C         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
-      12:  00:5363  C9                  					ret	
-      13:  00:5364                      
-      14:  00:5364                      
-      15:  00:5364                      .init_left:
-      16:  00:5364  11 80 FC            					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
-      17:  00:5367  CD A6 44            					call	SetActorSpeedX
-      18:  00:536A  DD 36 11 10         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
-      19:  00:536E  C9                  					ret
-      20:  00:536F                      
-      21:  00:536F                      
-      22:  00:536F                      LogicGuy0:
-      23:  00:536F  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      24:  00:5372  B7                  					or		a
-      25:  00:5373  28 0D               					jr		z,.right
-      26:  00:5375                      ;.left:						
-      27:  00:5375  11 F7 FF            					ld		de,-9
-      28:  00:5378  CD B4 4B            					call	CheckActorStepOnTokenEnd
-      29:  00:537B  C0                  					ret		nz
-      30:  00:537C  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      31:  00:5380  18 D7               					jr. 	InitGuy0.init_right
-      32:  00:5382                      .right:
-      33:  00:5382  11 08 00            					ld		de,8
-      34:  00:5385  CD B4 4B            					call	CheckActorStepOnTokenEnd
-      35:  00:5388  C0                  					ret		nz
-      36:  00:5389  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-      37:  00:538D  18 D5               					jr. 	InitGuy0.init_left
-      38:  00:538F                      					
-      39:  00:538F                      
-      40:  00:538F                      
-      41:  00:538F                      
-      42:  00:538F                      
-      43:  00:538F                      			/*
-      44:  00:538F                    ~ 			ld		[ix+ACTOR.Status],a
-      45:  00:538F                    ~ 			or		a
-      46:  00:538F                    ~ 			jr.		z,LogicGuy0.init_right
-      47:  00:538F                    ~ 			jr.		LogicGuy0.init_left
-      48:  00:538F                    ~ 			*/
-      49:  00:538F                      
-      50:  00:538F                      
-      51:  00:538F                      /*
-      52:  00:538F                    ~ ;ix - actor structure ptr
-      53:  00:538F                    ~ LogicGuy0:					
-      54:  00:538F                    ~ 					ld		a,(ix+ACTOR.Status)
-      55:  00:538F                    ~ 					call	jumpIndex
-      56:  00:538F                    ~ 					dw		.moveright
-      57:  00:538F                    ~ 					dw		.moveleft
-      58:  00:538F                    ~ 					
-      59:  00:538F                    ~ .moveright:
-      60:  00:538F                    ~ 					ld		a,(ix+ACTOR.X)
-      61:  00:538F                    ~ 					cp		255-24
-      62:  00:538F                    ~ 					jr.		c,.carryon
-      63:  00:538F                    ~ .init_left:
-      64:  00:538F                    ~ 					ld		de,-#0280;-#0100;
-      65:  00:538F                    ~ 					call	SetActorSpeedX
-      66:  00:538F                    ~ 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
-      67:  00:538F                    ~ 					ld		(ix+ACTOR.Status),1					
-      68:  00:538F                    ~ 					jr.		.carryon
-      69:  00:538F                    ~ 							
-      70:  00:538F                    ~ .moveleft:				
-      71:  00:538F                    ~ 					ld		a,(ix+ACTOR.X)
-      72:  00:538F                    ~ 					cp		16+16
-      73:  00:538F                    ~ 					jr.		nc,.carryon
-      74:  00:538F                    ~ .init_right:					
-      75:  00:538F                    ~ 					ld		de,#0280;#0100;
-      76:  00:538F                    ~ 					call	SetActorSpeedX										
-      77:  00:538F                    ~ 					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
-      78:  00:538F                    ~ 					ld		(ix+ACTOR.Status),0
-      79:  00:538F                    ~ 					;jr.		.carryon
-      80:  00:538F                    ~ 					
-      81:  00:538F                    ~ .carryon:
-      82:  00:538F                    ~ 					ret
-      83:  00:538F                    ~ */
-      84:  00:538F                      
-      85:  00:538F                      
-      86:  00:538F                      
-      87:  00:538F                      
-      14.  00:538F                          include     "logic/LogicActorDying.asm"
-       1:  00:538F  (00:000F)           DYING_COUNTER_MAX       equ     15
-       2:  00:538F                      
-       3:  00:538F                      InitActorDying:
-       4:  00:538F  DD 7E 22                    ld		a,[ix+ACTOR.Parameter]
-       5:  00:5392  DD 77 23                    ld      [ix+ACTOR.Direction],a
-       6:  00:5395  06 0A                       ld      b,SCENE_ACTOR_DYING_RIGHT_0
-       7:  00:5397  80                          add     b
-       8:  00:5398  DD 77 11                    ld      [ix+ACTOR.SpriteId],a
-       9:  00:539B  DD 36 1F 0F                 ld      [ix+ACTOR.Counter],DYING_COUNTER_MAX
-      10:  00:539F  C9                          ret
-      11:  00:53A0                      
-      12:  00:53A0                      
-      13:  00:53A0                      LogicActorDying:
-      14:  00:53A0  DD 35 1F                    dec     (ix+ACTOR.Counter)
-      15:  00:53A3  C0                          ret     nz
-      16:  00:53A4  DD 36 0F 00                 ld      (ix+ACTOR.Life),0
-      17:  00:53A8  C9                          ret
-      18:  00:53A9                      
-      19:  00:53A9                      
-      20:  00:53A9                      UpdateDyingScene:
-      21:  00:53A9  DD CB 1F 46                 bit     0,(ix+ACTOR.Counter)
-      22:  00:53AD  28 05                       jr      z,1f 
-      23:  00:53AF  DD CB 10 A6                 res     4,(ix+ACTOR.ControlFlags)
-      24:  00:53B3  C9                          ret
-      25:  00:53B4                      1:
-      26:  00:53B4  DD CB 10 E6                 set     4,(ix+ACTOR.ControlFlags)
-      27:  00:53B8  C9                          ret
-      15.  00:53B9                          include     "logic/LogicActorGunGuy.asm"
-       1:  00:53B9  (00:000A)           GUNGUY_WALKING_CYCLE_0_MAX_COUNTER		equ	10
-       2:  00:53B9  (00:0014)           GUNGUY_WALKING_CYCLE_1_MAX_COUNTER		equ	20
-       3:  00:53B9                      
-       4:  00:53B9  (00:0005)           GUNGUY_WAIT_TIME						equ	5
-       5:  00:53B9                      
-       6:  00:53B9  (00:0000)           GUNGUY_STATUS_WALKING					equ	0
-       7:  00:53B9  (00:0001)           GUNGUY_STATUS_WAITING_0					equ	1
-       8:  00:53B9  (00:0002)           GUNGUY_STATUS_WAITING_1					equ	2
-       9:  00:53B9                      
-      10:  00:53B9                      
-      11:  00:53B9                      
-      12:  00:53B9                      InitGunGuy:
-      13:  00:53B9  DD 36 01 00         			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-      14:  00:53BD  CD 60 54            			call	GunGuyAssignWalkingCycle
-      15:  00:53C0  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-      16:  00:53C3  DD 77 23            			ld		[ix+ACTOR.Direction],a
-      17:  00:53C6  CD 59 44            			call	jumpIndex
-      18:  00:53C9  CD 53               			dw		.init_right
-      19:  00:53CB  D8 53               			dw		.init_left
-      20:  00:53CD                      .init_right:					
-      21:  00:53CD  11 80 03                        ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
-      22:  00:53D0  CD A6 44                        call	SetActorSpeedX										
-      23:  00:53D3  DD 36 11 14                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_RIGHT_0
-      24:  00:53D7  C9                              ret	
-      25:  00:53D8                      
-      26:  00:53D8                      
-      27:  00:53D8                      .init_left:
-      28:  00:53D8  11 80 FC                        ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
-      29:  00:53DB  CD A6 44                        call	SetActorSpeedX
-      30:  00:53DE  DD 36 11 18                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_LEFT_0
-      31:  00:53E2  C9                              ret
-      32:  00:53E3                      
-      33:  00:53E3                      
-      34:  00:53E3                      ;TODO: common code with guy0
-      35:  00:53E3                      LogicGunGuy:
-      36:  00:53E3                      
-      37:  00:53E3  DD 7E 01            					ld		a,(ix+ACTOR.Status)
-      38:  00:53E6  CD 59 44            					call	jumpIndex
-      39:  00:53E9  EF 53               					dw		.walk
-      40:  00:53EB  0F 54               					dw		.wait0
-      41:  00:53ED  2F 54               					dw		.wait1
-      42:  00:53EF                      .walk:
-      43:  00:53EF  CD 3E 54            					call    .commonwalking
-      44:  00:53F2                      					
-      45:  00:53F2  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      46:  00:53F5  C0                  					ret     nz
-      47:  00:53F6                      					
-      48:  00:53F6                      					;ix already set
-      49:  00:53F6  FD 21 27 C4         					ld		iy,prota
-      50:  00:53FA  CD 07 4C            					call	ActorOppositeActor
-      51:  00:53FD  CB 47               					bit		0,a		;0 keep walking, !0 get ready to shoot 
-      52:  00:53FF  CA 60 54            					jp  	z,GunGuyAssignWalkingCycle				
-      53:  00:5402                      
-      54:  00:5402  DD 36 01 01         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
-      55:  00:5406  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-      56:  00:540A  DD 36 0E 00         					ld		(ix+ACTOR.Moving),0
-      57:  00:540E  C9                  					ret
-      58:  00:540F                      
-      59:  00:540F                      .wait0:
-      60:  00:540F  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      61:  00:5412  C0                  					ret     nz
-      62:  00:5413                      
-      63:  00:5413  DD 36 01 02         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
-      64:  00:5417  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
-      65:  00:541B                      					;shoot
-      66:  00:541B                      ;C -  Actor ID
-      67:  00:541B                      ;B -  Parameter
-      68:  00:541B                      ;DE - WorldX
-      69:  00:541B                      ;H  - Y
-      70:  00:541B  0E 05               					ld		c,ENEMY_BULLET_ID
-      71:  00:541D  DD 46 23            					ld		b,[ix+ACTOR.Direction]
-      72:  00:5420  DD 5E 0B            					ld		e,[ix+ACTOR.XWorld+0]
-      73:  00:5423  DD 56 0C            					ld		d,[ix+ACTOR.XWorld+1]
-      74:  00:5426  DD 7E 03            					ld		a,[ix+ACTOR.Y]
-      75:  00:5429  C6 08               					add		8
-      76:  00:542B  67                  					ld		h,a
-      77:  00:542C  C3 03 4B            					jp		AddEnemy
-      78:  00:542F                      							
-      79:  00:542F                      	
-      80:  00:542F                      .wait1:		
-      81:  00:542F  DD 35 1F            					dec		(ix+ACTOR.Counter)
-      82:  00:5432  C0                  					ret     nz
-      83:  00:5433                      					
-      84:  00:5433  CD 60 54            					call	GunGuyAssignWalkingCycle
-      85:  00:5436  DD 36 01 00         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-      86:  00:543A  DD 36 0E 01         					ld		(ix+ACTOR.Moving),1					
-      87:  00:543E                      .commonwalking:
-      88:  00:543E  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      89:  00:5441  B7                  					or		a
-      90:  00:5442  28 0E               					jr		z,.right
-      91:  00:5444                      ;.left:						
-      92:  00:5444  11 F7 FF            					ld		de,-9
-      93:  00:5447  CD B4 4B            					call	CheckActorStepOnTokenEnd
-      94:  00:544A  C0                  					ret		nz
-      95:  00:544B  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      96:  00:544F  C3 CD 53            					jr. 	InitGunGuy.init_right
-      97:  00:5452                      .right:
-      98:  00:5452  11 08 00            					ld		de,8
-      99:  00:5455  CD B4 4B            					call	CheckActorStepOnTokenEnd
-     100:  00:5458  C0                  					ret		nz
-     101:  00:5459  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-     102:  00:545D  C3 D8 53            					jr. 	InitGunGuy.init_left
-     103:  00:5460                      
-     104:  00:5460                      
-     105:  00:5460                      
-     106:  00:5460                      
-     107:  00:5460                      
-     108:  00:5460                      GunGuyAssignWalkingCycle:
-     109:  00:5460  21 07 C0            				ld		hl,ticks
-     110:  00:5463  CB 46               				bit		0,(hl)
-     111:  00:5465  28 05               				jr		z,1f
-     112:  00:5467  DD 36 1F 14         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
-     113:  00:546B  C9                  				ret
-     114:  00:546C                      1:
-     115:  00:546C  DD 36 1F 0A         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_0_MAX_COUNTER				
-     116:  00:5470  C9                  				ret
-     117:  00:5471                      
-     118:  00:5471                      
-     119:  00:5471                      
-     120:  00:5471                      
-      16.  00:5471                          include     "logic/LogicActorBullet.asm"
-       1:  00:5471  (00:0800)           BULLET_SPEED            equ              #0800
-       2:  00:5471                      
-       3:  00:5471                      InitBullet:
-       4:  00:5471  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-       5:  00:5474  DD 77 23            			ld		[ix+ACTOR.Direction],a
-       6:  00:5477  CD 59 44            			call	jumpIndex
-       7:  00:547A  7E 54               			dw		.init_right
-       8:  00:547C  84 54               			dw		.init_left
-       9:  00:547E                      
-      10:  00:547E                      .init_right:					
-      11:  00:547E  11 00 08                        ld		de,BULLET_SPEED
-      12:  00:5481  C3 A6 44                        jp  	SetActorSpeedX										
-      13:  00:5484                      
-      14:  00:5484                      
-      15:  00:5484                      .init_left:
-      16:  00:5484  11 00 F8                        ld		de,-BULLET_SPEED
-      17:  00:5487  C3 A6 44                        jp	    SetActorSpeedX
-      18:  00:548A                      
-      19:  00:548A                      LogicBullet:
-      20:  00:548A  C9                              ret
-      17.  00:548B                          include     "logic/LogicActorRegularGuy.asm"
-       1:  00:548B                      InitRegularGuy:
-       2:  00:548B  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-       3:  00:548E  DD 77 23            			ld		[ix+ACTOR.Direction],a
-       4:  00:5491  CD 59 44            			call	jumpIndex
-       5:  00:5494  98 54               			dw		.init_right
-       6:  00:5496  A3 54               			dw		.init_left
-       7:  00:5498                      
-       8:  00:5498                      .init_right:					
-       9:  00:5498  11 80 03            					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
-      10:  00:549B  CD A6 44            					call	SetActorSpeedX										
-      11:  00:549E  DD 36 11 1C         					ld		(ix+ACTOR.SpriteId),SCENE_REGULARGUY_RIGHT_0
-      12:  00:54A2  C9                  					ret	
-      13:  00:54A3                      
-      14:  00:54A3                      
-      15:  00:54A3                      .init_left:
-      16:  00:54A3  11 80 FC            					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
-      17:  00:54A6  CD A6 44            					call	SetActorSpeedX
-      18:  00:54A9  DD 36 11 20         					ld		(ix+ACTOR.SpriteId),SCENE_REGULARGUY_LEFT_0
-      19:  00:54AD  C9                  					ret
-      20:  00:54AE                      
-      21:  00:54AE                      LogicRegularGuy:
-      22:  00:54AE  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-      23:  00:54B1  B7                  					or		a
-      24:  00:54B2  28 0D               					jr		z,.right
-      25:  00:54B4                      ;.left:						
-      26:  00:54B4  11 F7 FF            					ld		de,-9
-      27:  00:54B7  CD B4 4B            					call	CheckActorStepOnTokenEnd
-      28:  00:54BA  C0                  					ret		nz
-      29:  00:54BB  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-      30:  00:54BF  18 D7               					jr. 	InitRegularGuy.init_right
-      31:  00:54C1                      .right:
-      32:  00:54C1  11 08 00            					ld		de,8
-      33:  00:54C4  CD B4 4B            					call	CheckActorStepOnTokenEnd
-      34:  00:54C7  C0                  					ret		nz
-      35:  00:54C8  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-      36:  00:54CC  18 D5               					jr. 	InitRegularGuy.init_left  
-      18.  00:54CE                          include     "logic/LogicActorJumpingGuy.asm"
-       1:  00:54CE  (00:0000)           STATE_JUMPINGGUY_WALKING			equ		0
-       2:  00:54CE  (00:0001)           STATE_JUMPINGGUY_JUMPING			equ		1
-       3:  00:54CE  (00:0002)           STATE_JUMPINGGUY_FALLINGDOWN		equ		2
-       4:  00:54CE                      
-       5:  00:54CE                      
-       6:  00:54CE  (00:0020)           JUMPINGGUY_RADIO_TO_JUMP			equ		32
-       7:  00:54CE  (00:0010)           JUMPINGGUY_JUMP_MAX_STEP_COUNTER			equ		16
-       8:  00:54CE                      
-       9:  00:54CE  (00:0400)           JUMPINGGUY_JUMP_INITAL_IMPULSE		equ		#0400
-      10:  00:54CE  (00:0080)           JUMPINGGUY_JUMP_STEP				equ		(JUMPINGGUY_JUMP_INITAL_IMPULSE/JUMPINGGUY_JUMP_MAX_STEP_COUNTER)*2
-      11:  00:54CE                      
-      12:  00:54CE                      InitJumpingGuy:
-      13:  00:54CE                      			
-      14:  00:54CE  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
-      15:  00:54D1  DD 77 23            			ld		[ix+ACTOR.Direction],a
-      16:  00:54D4                      .common:
-      17:  00:54D4  F5                  			push	af
-      18:  00:54D5  CD 13 4C            			call	SetActorLevel
-      19:  00:54D8  DD 36 01 00         			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
-      20:  00:54DC  F1                  			pop		af
-      21:  00:54DD  CD 59 44            			call	jumpIndex
-      22:  00:54E0  E4 54               			dw		.init_right
-      23:  00:54E2  EF 54               			dw		.init_left
-      24:  00:54E4                      
-      25:  00:54E4                      .init_right:					
-      26:  00:54E4  11 80 03            					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
-      27:  00:54E7  CD A6 44            					call	SetActorSpeedX										
-      28:  00:54EA  DD 36 11 24         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_RIGHT_0
-      29:  00:54EE  C9                  					ret	
-      30:  00:54EF                      
-      31:  00:54EF                      
-      32:  00:54EF                      .init_left:
-      33:  00:54EF  11 80 FC            					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
-      34:  00:54F2  CD A6 44            					call	SetActorSpeedX
-      35:  00:54F5  DD 36 11 28         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_LEFT_0
-      36:  00:54F9  C9                  					ret
-      37:  00:54FA                      
-      38:  00:54FA                      
-      39:  00:54FA                      
-      40:  00:54FA                      LogicJumpingGuy:
-      41:  00:54FA  DD 7E 01                    ld              a,(ix+ACTOR.Status)
-      42:  00:54FD                              ;cp              STATE_JUMPINGGUY_WALKING
-      43:  00:54FD  B7                          or				a
-      44:  00:54FE  20 06               		jr              nz,1f
-      45:  00:5500  CD F5 4B                    call            CheckActorStepOnFloor
-      46:  00:5503  D2 8B 55                    jr.             nc,.setfallingstate
-      47:  00:5506                      
-      48:  00:5506                      1:
-      49:  00:5506  DD 7E 01            					ld		a,(ix+ACTOR.Status)
-      50:  00:5509  CD 59 44            					call	jumpIndex
-      51:  00:550C  12 55               					dw		.walk
-      52:  00:550E  6F 55               					dw		.jumping
-      53:  00:5510  A6 55               					dw 		.falling
-      54:  00:5512                      
-      55:  00:5512                      .walk:	
-      56:  00:5512                      ;actually we check if they are in the same level
-      57:  00:5512  3A 45 C4            					ld		a,(prota+ACTOR.YLevel)
-      58:  00:5515  DD BE 1E            					cp		(ix+ACTOR.YLevel)
-      59:  00:5518  20 35               					jr.		nz,.carryon
-      60:  00:551A                      					/*
-      61:  00:551A                    ~ 					;//now check Y radious if it's close enough
-      62:  00:551A                    ~ 					ld		a,(prota+ACTOR.Y)
-      63:  00:551A                    ~ 					sub		(ix+ACTOR.Y)
-      64:  00:551A                    ~ 					jr		nc,1f
-      65:  00:551A                    ~ 					neg		;if negative, let's make it positive
-      66:  00:551A                    ~ 1:
-      67:  00:551A                    ~ 					cp		JUMPINGGUY_RADIO_TO_JUMP
-      68:  00:551A                    ~ 					jr.		nc,.carryon
-      69:  00:551A                    ~ 					*/
-      70:  00:551A                      
-      71:  00:551A                      
-      72:  00:551A                      			;first check if facing prota & if really close to start jumping
-      73:  00:551A  2A 32 C4            					ld		hl,(prota+ACTOR.XWorld)
-      74:  00:551D  DD 4E 0B            					ld		c,(ix+ACTOR.XWorld+0)
-      75:  00:5520  DD 46 0C            					ld		b,(ix+ACTOR.XWorld+1)
-      76:  00:5523  B7                  					or		a		;remove carry
-      77:  00:5524  ED 42               					sbc 	hl,bc					 
-      78:  00:5526  30 06               					jr      nc,1f
-      79:  00:5528                      					;hl is negative... to positive!
-      80:  00:5528                      					//https://www.smspower.org/Development/Z80ProgrammingTechniques#x16bitNeg
-      81:  00:5528  AF                  					xor a
-      82:  00:5529  95                  					sub l
-      83:  00:552A  6F                  					ld l,a
-      84:  00:552B  9F                  					sbc a,a
-      85:  00:552C  94                  					sub h
-      86:  00:552D  67                  					ld h,a		;it's now positive
-      87:  00:552E                      1:					
-      88:  00:552E  B7                  					or		a
-      89:  00:552F  01 20 00            					ld		bc,JUMPINGGUY_RADIO_TO_JUMP
-      90:  00:5532  ED 42               					sbc		hl,bc		;so C if inside radio 
-      91:  00:5534  30 19               					jr.		nc,.carryon
-      92:  00:5536                      					;now let's see if it's facing prota
-      93:  00:5536                      					;ix set
-      94:  00:5536  FD 21 27 C4         					ld		iy,prota
-      95:  00:553A  CD 07 4C            					call	ActorOppositeActor
-      96:  00:553D  CB 47               					bit		0,a
-      97:  00:553F  28 0E               					jr		z,.carryon
-      98:  00:5541                      					;about to start their jumping
-      99:  00:5541                      					;JUMP!!!!
-     100:  00:5541  DD 36 01 01         					ld		(ix+ACTOR.Status), STATE_JUMPINGGUY_JUMPING
-     101:  00:5545  DD 36 1F 10         					ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
-     102:  00:5549                      					;save Y
-     103:  00:5549                      ;					ld		a,(ix+ACTOR.Y)
-     104:  00:5549                      ;					ld		(ix+ACTOR.foo),a
-     105:  00:5549  11 00 FC            					ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
-     106:  00:554C  C3 97 44            					jp		SetActorSpeedY
-     107:  00:554F                      
-     108:  00:554F                      
-     109:  00:554F                      .carryon:
-     110:  00:554F  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-     111:  00:5552  B7                  					or		a
-     112:  00:5553  28 0D               					jr		z,.right
-     113:  00:5555                      ;.left:						
-     114:  00:5555  11 F7 FF            					ld		de,-9
-     115:  00:5558  CD B4 4B            					call	CheckActorStepOnTokenEnd
-     116:  00:555B  C0                  					ret		nz
-     117:  00:555C  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
-     118:  00:5560  18 82               					jr. 	InitJumpingGuy.init_right
-     119:  00:5562                      .right:
-     120:  00:5562  11 08 00            					ld		de,8
-     121:  00:5565  CD B4 4B            					call	CheckActorStepOnTokenEnd
-     122:  00:5568  C0                  					ret		nz
-     123:  00:5569  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
-     124:  00:556D  18 80               					jr. 	InitJumpingGuy.init_left  
-     125:  00:556F                      
-     126:  00:556F                      .jumping:
-     127:  00:556F  11 80 00            					ld		de,JUMPINGGUY_JUMP_STEP
-     128:  00:5572  CD 8F 44            					call	AddActorSpeedY
-     129:  00:5575  DD 35 1F            					dec		(ix+ACTOR.Counter)
-     130:  00:5578  C0                  					ret		nz
-     131:  00:5579                      					;stop jumping
-     132:  00:5579  DD 7E 1E            					ld		a,(ix+ACTOR.YLevel)
-     133:  00:557C  DD 77 03            					ld		(ix+ACTOR.Y),a					
-     134:  00:557F  11 00 00            					ld		de,#00
-     135:  00:5582  CD 97 44            					call	SetActorSpeedY
-     136:  00:5585  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
-     137:  00:5588  C3 D4 54            					jp		InitJumpingGuy.common
-     138:  00:558B                      
-     139:  00:558B                      
-     140:  00:558B                      .setfallingstate:
-     141:  00:558B  DD 36 01 02                 ld              (ix+ACTOR.Status),STATE_JUMPINGGUY_FALLINGDOWN
-     142:  00:558F                      		;speedX is increased as prota (once on floor, speed it's restored)
-     143:  00:558F  DD 7E 23            		ld		a,[ix+ACTOR.Direction]
-     144:  00:5592  B7                  		or		a
-     145:  00:5593  20 05               		jr.		nz,1f
-     146:  00:5595  11 00 01            		ld		de,#0100
-     147:  00:5598  18 03               		jr		2f
-     148:  00:559A                      1:
-     149:  00:559A  11 00 FF            		ld		de,-#0100
-     150:  00:559D                      2:
-     151:  00:559D  CD A6 44            		call	SetActorSpeedX
-     152:  00:55A0                      
-     153:  00:55A0  11 00 04                    ld              de,ACTOR_FALLING_SPEED
-     154:  00:55A3  C3 97 44                    jp              SetActorSpeedY					
-     155:  00:55A6                      
-     156:  00:55A6                      .falling:
-     157:  00:55A6  CD F5 4B                    call            CheckActorStepOnFloor
-     158:  00:55A9  D0                          ret             nc
-     159:  00:55AA                              ;stop falling
-     160:  00:55AA  11 00 00                            ld		de,#00
-     161:  00:55AD  CD 97 44                            call	SetActorSpeedY
-     162:  00:55B0  DD 7E 23                            ld		a,[ix+ACTOR.Direction]
-     163:  00:55B3  C3 D4 54                            jp		InitJumpingGuy.common                
-     568   00:55B6                      
-     569   00:55B6                      
-     570   00:55B6                      
-     571   00:55B6                      
-     572   00:55B6                      
-     573   00:55B6                      
-     574   00:55B6                      
-     575   00:55B6                      map:		
-     576   00:55B6  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
-     577   00:63B6                      tiles2copycoordsTable:
-     578   00:63B6  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     579   00:67B6                      
-     580   00:67B6                      
-     581   00:67B6                      
-     582   00:67B6                      
-     583   00:67B6  00 (6218)                   ds  #8000-$
+       1:  00:534C  (00:0000)           STATE_GUY0_WALKING			equ		0
+       2:  00:534C  (00:0001)           STATE_GUY0_FALLINGDOWN		equ		1
+       3:  00:534C                      
+       4:  00:534C                      
+       5:  00:534C                      InitGuy0:
+       6:  00:534C  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+       7:  00:534F  DD 77 23            			ld		[ix+ACTOR.Direction],a
+       8:  00:5352                      .common:			
+       9:  00:5352  F5                  			push	af
+      10:  00:5353  CD 13 4C            			call	SetActorLevel
+      11:  00:5356  DD 36 01 00         			ld		(ix+ACTOR.Status),STATE_GUY0_WALKING
+      12:  00:535A  F1                  			pop		af
+      13:  00:535B  CD 59 44            			call	jumpIndex
+      14:  00:535E  62 53               			dw		.init_right
+      15:  00:5360  6D 53               			dw		.init_left
+      16:  00:5362                      
+      17:  00:5362                      .init_right:					
+      18:  00:5362  11 80 03            					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
+      19:  00:5365  CD A6 44            					call	SetActorSpeedX										
+      20:  00:5368  DD 36 11 0C         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_RIGHT_0
+      21:  00:536C  C9                  					ret	
+      22:  00:536D                      
+      23:  00:536D                      
+      24:  00:536D                      .init_left:
+      25:  00:536D  11 80 FC            					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
+      26:  00:5370  CD A6 44            					call	SetActorSpeedX
+      27:  00:5373  DD 36 11 10         					ld		(ix+ACTOR.SpriteId),SCENE_GUY0_LEFT_0
+      28:  00:5377  C9                  					ret
+      29:  00:5378                      
+      30:  00:5378                      
+      31:  00:5378                      LogicGuy0:
+      32:  00:5378  DD 7E 01                    ld              a,(ix+ACTOR.Status)
+      33:  00:537B                              ;cp              STATE_GUY0_WALKING
+      34:  00:537B  B7                          or				a
+      35:  00:537C  20 05               		jr              nz,1f
+      36:  00:537E  CD F5 4B                    call            CheckActorStepOnFloor
+      37:  00:5381  30 2A                       jr.             nc,.setfallingstate
+      38:  00:5383                      
+      39:  00:5383                      1:
+      40:  00:5383  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      41:  00:5386  CD 59 44            					call	jumpIndex
+      42:  00:5389  8D 53               					dw		.walk
+      43:  00:538B  B4 53               					dw 		.falling
+      44:  00:538D                      
+      45:  00:538D                      
+      46:  00:538D                      .walk:
+      47:  00:538D  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      48:  00:5390  B7                  					or		a
+      49:  00:5391  28 0D               					jr		z,.right
+      50:  00:5393                      ;.left:						
+      51:  00:5393  11 F7 FF            					ld		de,-9
+      52:  00:5396  CD B4 4B            					call	CheckActorStepOnTokenEnd
+      53:  00:5399  C0                  					ret		nz
+      54:  00:539A  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      55:  00:539E  18 C2               					jr. 	InitGuy0.init_right
+      56:  00:53A0                      .right:
+      57:  00:53A0  11 08 00            					ld		de,8
+      58:  00:53A3  CD B4 4B            					call	CheckActorStepOnTokenEnd
+      59:  00:53A6  C0                  					ret		nz
+      60:  00:53A7  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+      61:  00:53AB  18 C0               					jr. 	InitGuy0.init_left
+      62:  00:53AD                      					
+      63:  00:53AD                      
+      64:  00:53AD                      
+      65:  00:53AD                      
+      66:  00:53AD                      
+      67:  00:53AD                      .setfallingstate:
+      68:  00:53AD  DD 36 01 01                 ld              (ix+ACTOR.Status),STATE_GUY0_FALLINGDOWN
+      69:  00:53B1  C3 F9 55            		jp				LogicJumpingGuy.setfallingstate.common			
+      70:  00:53B4                      
+      71:  00:53B4                      .falling:
+      72:  00:53B4  CD F5 4B                    call            CheckActorStepOnFloor
+      73:  00:53B7  D0                          ret             nc
+      74:  00:53B8                              ;stop falling
+      75:  00:53B8  11 00 00                            ld		de,#00
+      76:  00:53BB  CD 97 44                            call	SetActorSpeedY
+      77:  00:53BE  DD 7E 23                            ld		a,[ix+ACTOR.Direction]
+      78:  00:53C1  C3 52 53                            jp		InitGuy0.common 
+      79:  00:53C4                      
+      14.  00:53C4                          include     "logic/LogicActorDying.asm"
+       1:  00:53C4  (00:000F)           DYING_COUNTER_MAX       equ     15
+       2:  00:53C4                      
+       3:  00:53C4                      InitActorDying:
+       4:  00:53C4  DD 7E 22                    ld		a,[ix+ACTOR.Parameter]
+       5:  00:53C7  DD 77 23                    ld      [ix+ACTOR.Direction],a
+       6:  00:53CA  06 0A                       ld      b,SCENE_ACTOR_DYING_RIGHT_0
+       7:  00:53CC  80                          add     b
+       8:  00:53CD  DD 77 11                    ld      [ix+ACTOR.SpriteId],a
+       9:  00:53D0  DD 36 1F 0F                 ld      [ix+ACTOR.Counter],DYING_COUNTER_MAX
+      10:  00:53D4  C9                          ret
+      11:  00:53D5                      
+      12:  00:53D5                      
+      13:  00:53D5                      LogicActorDying:
+      14:  00:53D5  DD 35 1F                    dec     (ix+ACTOR.Counter)
+      15:  00:53D8  C0                          ret     nz
+      16:  00:53D9  DD 36 0F 00                 ld      (ix+ACTOR.Life),0
+      17:  00:53DD  C9                          ret
+      18:  00:53DE                      
+      19:  00:53DE                      
+      20:  00:53DE                      UpdateDyingScene:
+      21:  00:53DE  DD CB 1F 46                 bit     0,(ix+ACTOR.Counter)
+      22:  00:53E2  28 05                       jr      z,1f 
+      23:  00:53E4  DD CB 10 A6                 res     4,(ix+ACTOR.ControlFlags)
+      24:  00:53E8  C9                          ret
+      25:  00:53E9                      1:
+      26:  00:53E9  DD CB 10 E6                 set     4,(ix+ACTOR.ControlFlags)
+      27:  00:53ED  C9                          ret
+      15.  00:53EE                          include     "logic/LogicActorGunGuy.asm"
+       1:  00:53EE  (00:000A)           GUNGUY_WALKING_CYCLE_0_MAX_COUNTER		equ	10
+       2:  00:53EE  (00:0014)           GUNGUY_WALKING_CYCLE_1_MAX_COUNTER		equ	20
+       3:  00:53EE                      
+       4:  00:53EE  (00:0005)           GUNGUY_WAIT_TIME						equ	5
+       5:  00:53EE                      
+       6:  00:53EE  (00:0000)           GUNGUY_STATUS_WALKING					equ	0
+       7:  00:53EE  (00:0001)           GUNGUY_STATUS_WAITING_0					equ	1
+       8:  00:53EE  (00:0002)           GUNGUY_STATUS_WAITING_1					equ	2
+       9:  00:53EE                      
+      10:  00:53EE                      
+      11:  00:53EE                      
+      12:  00:53EE                      InitGunGuy:
+      13:  00:53EE  DD 36 01 00         			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
+      14:  00:53F2  CD 95 54            			call	GunGuyAssignWalkingCycle
+      15:  00:53F5  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+      16:  00:53F8  DD 77 23            			ld		[ix+ACTOR.Direction],a
+      17:  00:53FB  CD 59 44            			call	jumpIndex
+      18:  00:53FE  02 54               			dw		.init_right
+      19:  00:5400  0D 54               			dw		.init_left
+      20:  00:5402                      .init_right:					
+      21:  00:5402  11 80 03                        ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
+      22:  00:5405  CD A6 44                        call	SetActorSpeedX										
+      23:  00:5408  DD 36 11 14                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_RIGHT_0
+      24:  00:540C  C9                              ret	
+      25:  00:540D                      
+      26:  00:540D                      
+      27:  00:540D                      .init_left:
+      28:  00:540D  11 80 FC                        ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
+      29:  00:5410  CD A6 44                        call	SetActorSpeedX
+      30:  00:5413  DD 36 11 18                     ld		(ix+ACTOR.SpriteId),SCENE_GUNGUY_LEFT_0
+      31:  00:5417  C9                              ret
+      32:  00:5418                      
+      33:  00:5418                      
+      34:  00:5418                      ;TODO: common code with guy0
+      35:  00:5418                      LogicGunGuy:
+      36:  00:5418                      
+      37:  00:5418  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      38:  00:541B  CD 59 44            					call	jumpIndex
+      39:  00:541E  24 54               					dw		.walk
+      40:  00:5420  44 54               					dw		.wait0
+      41:  00:5422  64 54               					dw		.wait1
+      42:  00:5424                      .walk:
+      43:  00:5424  CD 73 54            					call    .commonwalking
+      44:  00:5427                      					
+      45:  00:5427  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      46:  00:542A  C0                  					ret     nz
+      47:  00:542B                      					
+      48:  00:542B                      					;ix already set
+      49:  00:542B  FD 21 27 C4         					ld		iy,prota
+      50:  00:542F  CD 07 4C            					call	ActorOppositeActor
+      51:  00:5432  CB 47               					bit		0,a		;0 keep walking, !0 get ready to shoot 
+      52:  00:5434  CA 95 54            					jp  	z,GunGuyAssignWalkingCycle				
+      53:  00:5437                      
+      54:  00:5437  DD 36 01 01         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_0
+      55:  00:543B  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
+      56:  00:543F  DD 36 0E 00         					ld		(ix+ACTOR.Moving),0
+      57:  00:5443  C9                  					ret
+      58:  00:5444                      
+      59:  00:5444                      .wait0:
+      60:  00:5444  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      61:  00:5447  C0                  					ret     nz
+      62:  00:5448                      
+      63:  00:5448  DD 36 01 02         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WAITING_1
+      64:  00:544C  DD 36 1F 05         					ld		(ix+ACTOR.Counter),GUNGUY_WAIT_TIME
+      65:  00:5450                      					;shoot
+      66:  00:5450                      ;C -  Actor ID
+      67:  00:5450                      ;B -  Parameter
+      68:  00:5450                      ;DE - WorldX
+      69:  00:5450                      ;H  - Y
+      70:  00:5450  0E 05               					ld		c,ENEMY_BULLET_ID
+      71:  00:5452  DD 46 23            					ld		b,[ix+ACTOR.Direction]
+      72:  00:5455  DD 5E 0B            					ld		e,[ix+ACTOR.XWorld+0]
+      73:  00:5458  DD 56 0C            					ld		d,[ix+ACTOR.XWorld+1]
+      74:  00:545B  DD 7E 03            					ld		a,[ix+ACTOR.Y]
+      75:  00:545E  C6 08               					add		8
+      76:  00:5460  67                  					ld		h,a
+      77:  00:5461  C3 03 4B            					jp		AddEnemy
+      78:  00:5464                      							
+      79:  00:5464                      	
+      80:  00:5464                      .wait1:		
+      81:  00:5464  DD 35 1F            					dec		(ix+ACTOR.Counter)
+      82:  00:5467  C0                  					ret     nz
+      83:  00:5468                      					
+      84:  00:5468  CD 95 54            					call	GunGuyAssignWalkingCycle
+      85:  00:546B  DD 36 01 00         					ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
+      86:  00:546F  DD 36 0E 01         					ld		(ix+ACTOR.Moving),1					
+      87:  00:5473                      .commonwalking:
+      88:  00:5473  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      89:  00:5476  B7                  					or		a
+      90:  00:5477  28 0E               					jr		z,.right
+      91:  00:5479                      ;.left:						
+      92:  00:5479  11 F7 FF            					ld		de,-9
+      93:  00:547C  CD B4 4B            					call	CheckActorStepOnTokenEnd
+      94:  00:547F  C0                  					ret		nz
+      95:  00:5480  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      96:  00:5484  C3 02 54            					jr. 	InitGunGuy.init_right
+      97:  00:5487                      .right:
+      98:  00:5487  11 08 00            					ld		de,8
+      99:  00:548A  CD B4 4B            					call	CheckActorStepOnTokenEnd
+     100:  00:548D  C0                  					ret		nz
+     101:  00:548E  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+     102:  00:5492  C3 0D 54            					jr. 	InitGunGuy.init_left
+     103:  00:5495                      
+     104:  00:5495                      
+     105:  00:5495                      
+     106:  00:5495                      
+     107:  00:5495                      
+     108:  00:5495                      GunGuyAssignWalkingCycle:
+     109:  00:5495  21 07 C0            				ld		hl,ticks
+     110:  00:5498  CB 46               				bit		0,(hl)
+     111:  00:549A  28 05               				jr		z,1f
+     112:  00:549C  DD 36 1F 14         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
+     113:  00:54A0  C9                  				ret
+     114:  00:54A1                      1:
+     115:  00:54A1  DD 36 1F 0A         				ld		(ix+ACTOR.Counter),GUNGUY_WALKING_CYCLE_0_MAX_COUNTER				
+     116:  00:54A5  C9                  				ret
+     117:  00:54A6                      
+     118:  00:54A6                      
+     119:  00:54A6                      
+     120:  00:54A6                      
+      16.  00:54A6                          include     "logic/LogicActorBullet.asm"
+       1:  00:54A6  (00:0800)           BULLET_SPEED            equ              #0800
+       2:  00:54A6                      
+       3:  00:54A6                      InitBullet:
+       4:  00:54A6  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+       5:  00:54A9  DD 77 23            			ld		[ix+ACTOR.Direction],a
+       6:  00:54AC  CD 59 44            			call	jumpIndex
+       7:  00:54AF  B3 54               			dw		.init_right
+       8:  00:54B1  B9 54               			dw		.init_left
+       9:  00:54B3                      
+      10:  00:54B3                      .init_right:					
+      11:  00:54B3  11 00 08                        ld		de,BULLET_SPEED
+      12:  00:54B6  C3 A6 44                        jp  	SetActorSpeedX										
+      13:  00:54B9                      
+      14:  00:54B9                      
+      15:  00:54B9                      .init_left:
+      16:  00:54B9  11 00 F8                        ld		de,-BULLET_SPEED
+      17:  00:54BC  C3 A6 44                        jp	    SetActorSpeedX
+      18:  00:54BF                      
+      19:  00:54BF                      LogicBullet:
+      20:  00:54BF  C9                              ret
+      17.  00:54C0                          include     "logic/LogicActorRegularGuy.asm"
+       1:  00:54C0  (00:0000)           STATE_REGULARGUY_WALKING			equ		0
+       2:  00:54C0  (00:0001)           STATE_REGULARGUY_FALLINGDOWN		equ		1
+       3:  00:54C0                      
+       4:  00:54C0                      
+       5:  00:54C0                      InitRegularGuy:
+       6:  00:54C0  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+       7:  00:54C3  DD 77 23            			ld		[ix+ACTOR.Direction],a
+       8:  00:54C6                      .common:
+       9:  00:54C6  F5                  			push	af
+      10:  00:54C7  CD 13 4C            			call	SetActorLevel
+      11:  00:54CA  DD 36 01 00         			ld		(ix+ACTOR.Status),STATE_REGULARGUY_WALKING
+      12:  00:54CE  F1                  			pop		af			
+      13:  00:54CF  CD 59 44            			call	jumpIndex
+      14:  00:54D2  D6 54               			dw		.init_right
+      15:  00:54D4  E1 54               			dw		.init_left
+      16:  00:54D6                      
+      17:  00:54D6                      .init_right:					
+      18:  00:54D6  11 80 03            					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
+      19:  00:54D9  CD A6 44            					call	SetActorSpeedX										
+      20:  00:54DC  DD 36 11 1C         					ld		(ix+ACTOR.SpriteId),SCENE_REGULARGUY_RIGHT_0
+      21:  00:54E0  C9                  					ret	
+      22:  00:54E1                      
+      23:  00:54E1                      
+      24:  00:54E1                      .init_left:
+      25:  00:54E1  11 80 FC            					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
+      26:  00:54E4  CD A6 44            					call	SetActorSpeedX
+      27:  00:54E7  DD 36 11 20         					ld		(ix+ACTOR.SpriteId),SCENE_REGULARGUY_LEFT_0
+      28:  00:54EB  C9                  					ret
+      29:  00:54EC                      
+      30:  00:54EC                      LogicRegularGuy:
+      31:  00:54EC  DD 7E 01                    ld              a,(ix+ACTOR.Status)
+      32:  00:54EF                              ;cp              STATE_REGULARGUY_WALKING
+      33:  00:54EF  B7                          or				a
+      34:  00:54F0  20 05               		jr              nz,1f
+      35:  00:54F2  CD F5 4B                    call            CheckActorStepOnFloor
+      36:  00:54F5  30 2A                       jr.             nc,.setfallingstate
+      37:  00:54F7                      
+      38:  00:54F7                      1:
+      39:  00:54F7  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      40:  00:54FA  CD 59 44            					call	jumpIndex
+      41:  00:54FD  01 55               					dw		.walk
+      42:  00:54FF  28 55               					dw 		.falling
+      43:  00:5501                      
+      44:  00:5501                      .walk:
+      45:  00:5501  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+      46:  00:5504  B7                  					or		a
+      47:  00:5505  28 0D               					jr		z,.right
+      48:  00:5507                      ;.left:						
+      49:  00:5507  11 F7 FF            					ld		de,-9
+      50:  00:550A  CD B4 4B            					call	CheckActorStepOnTokenEnd
+      51:  00:550D  C0                  					ret		nz
+      52:  00:550E  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+      53:  00:5512  18 C2               					jr. 	InitRegularGuy.init_right
+      54:  00:5514                      .right:
+      55:  00:5514  11 08 00            					ld		de,8
+      56:  00:5517  CD B4 4B            					call	CheckActorStepOnTokenEnd
+      57:  00:551A  C0                  					ret		nz
+      58:  00:551B  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+      59:  00:551F  18 C0               					jr. 	InitRegularGuy.init_left
+      60:  00:5521                      
+      61:  00:5521                      
+      62:  00:5521                      .setfallingstate:
+      63:  00:5521  DD 36 01 01                 ld              (ix+ACTOR.Status),STATE_REGULARGUY_FALLINGDOWN
+      64:  00:5525  C3 F9 55            		jp				LogicJumpingGuy.setfallingstate.common			
+      65:  00:5528                      
+      66:  00:5528                      .falling:
+      67:  00:5528  CD F5 4B                    call            CheckActorStepOnFloor
+      68:  00:552B  D0                          ret             nc
+      69:  00:552C                              ;stop falling
+      70:  00:552C  11 00 00                            ld		de,#00
+      71:  00:552F  CD 97 44                            call	SetActorSpeedY
+      72:  00:5532  DD 7E 23                            ld		a,[ix+ACTOR.Direction]
+      73:  00:5535  C3 C6 54                            jp		InitRegularGuy.common 
+      18.  00:5538                          include     "logic/LogicActorJumpingGuy.asm"
+       1:  00:5538  (00:0000)           STATE_JUMPINGGUY_WALKING			equ		0
+       2:  00:5538  (00:0001)           STATE_JUMPINGGUY_JUMPING			equ		1
+       3:  00:5538  (00:0002)           STATE_JUMPINGGUY_FALLINGDOWN		equ		2
+       4:  00:5538                      
+       5:  00:5538                      
+       6:  00:5538  (00:0020)           JUMPINGGUY_RADIO_TO_JUMP			equ		32
+       7:  00:5538  (00:0010)           JUMPINGGUY_JUMP_MAX_STEP_COUNTER			equ		16
+       8:  00:5538                      
+       9:  00:5538  (00:0400)           JUMPINGGUY_JUMP_INITAL_IMPULSE		equ		#0400
+      10:  00:5538  (00:0080)           JUMPINGGUY_JUMP_STEP				equ		(JUMPINGGUY_JUMP_INITAL_IMPULSE/JUMPINGGUY_JUMP_MAX_STEP_COUNTER)*2
+      11:  00:5538                      
+      12:  00:5538                      InitJumpingGuy:
+      13:  00:5538                      			
+      14:  00:5538  DD 7E 22            			ld		a,[ix+ACTOR.Parameter]
+      15:  00:553B  DD 77 23            			ld		[ix+ACTOR.Direction],a
+      16:  00:553E                      .common:
+      17:  00:553E  F5                  			push	af
+      18:  00:553F  CD 13 4C            			call	SetActorLevel
+      19:  00:5542  DD 36 01 00         			ld		(ix+ACTOR.Status),STATE_JUMPINGGUY_WALKING
+      20:  00:5546  F1                  			pop		af
+      21:  00:5547  CD 59 44            			call	jumpIndex
+      22:  00:554A  4E 55               			dw		.init_right
+      23:  00:554C  59 55               			dw		.init_left
+      24:  00:554E                      
+      25:  00:554E                      .init_right:					
+      26:  00:554E  11 80 03            					ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
+      27:  00:5551  CD A6 44            					call	SetActorSpeedX										
+      28:  00:5554  DD 36 11 24         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_RIGHT_0
+      29:  00:5558  C9                  					ret	
+      30:  00:5559                      
+      31:  00:5559                      
+      32:  00:5559                      .init_left:
+      33:  00:5559  11 80 FC            					ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
+      34:  00:555C  CD A6 44            					call	SetActorSpeedX
+      35:  00:555F  DD 36 11 28         					ld		(ix+ACTOR.SpriteId),SCENE_JUMPINGGUY_LEFT_0
+      36:  00:5563  C9                  					ret
+      37:  00:5564                      
+      38:  00:5564                      
+      39:  00:5564                      
+      40:  00:5564                      LogicJumpingGuy:
+      41:  00:5564  DD 7E 01                    ld              a,(ix+ACTOR.Status)
+      42:  00:5567                              ;cp              STATE_JUMPINGGUY_WALKING
+      43:  00:5567  B7                          or				a
+      44:  00:5568  20 06               		jr              nz,1f
+      45:  00:556A  CD F5 4B                    call            CheckActorStepOnFloor
+      46:  00:556D  D2 F5 55                    jr.             nc,.setfallingstate
+      47:  00:5570                      
+      48:  00:5570                      1:
+      49:  00:5570  DD 7E 01            					ld		a,(ix+ACTOR.Status)
+      50:  00:5573  CD 59 44            					call	jumpIndex
+      51:  00:5576  7C 55               					dw		.walk
+      52:  00:5578  D9 55               					dw		.jumping
+      53:  00:557A  10 56               					dw 		.falling
+      54:  00:557C                      
+      55:  00:557C                      .walk:	
+      56:  00:557C                      ;actually we check if they are in the same level
+      57:  00:557C  3A 45 C4            					ld		a,(prota+ACTOR.YLevel)
+      58:  00:557F  DD BE 1E            					cp		(ix+ACTOR.YLevel)
+      59:  00:5582  20 35               					jr.		nz,.carryon
+      60:  00:5584                      					/*
+      61:  00:5584                    ~ 					;//now check Y radious if it's close enough
+      62:  00:5584                    ~ 					ld		a,(prota+ACTOR.Y)
+      63:  00:5584                    ~ 					sub		(ix+ACTOR.Y)
+      64:  00:5584                    ~ 					jr		nc,1f
+      65:  00:5584                    ~ 					neg		;if negative, let's make it positive
+      66:  00:5584                    ~ 1:
+      67:  00:5584                    ~ 					cp		JUMPINGGUY_RADIO_TO_JUMP
+      68:  00:5584                    ~ 					jr.		nc,.carryon
+      69:  00:5584                    ~ 					*/
+      70:  00:5584                      
+      71:  00:5584                      
+      72:  00:5584                      			;first check if facing prota & if really close to start jumping
+      73:  00:5584  2A 32 C4            					ld		hl,(prota+ACTOR.XWorld)
+      74:  00:5587  DD 4E 0B            					ld		c,(ix+ACTOR.XWorld+0)
+      75:  00:558A  DD 46 0C            					ld		b,(ix+ACTOR.XWorld+1)
+      76:  00:558D  B7                  					or		a		;remove carry
+      77:  00:558E  ED 42               					sbc 	hl,bc					 
+      78:  00:5590  30 06               					jr      nc,1f
+      79:  00:5592                      					;hl is negative... to positive!
+      80:  00:5592                      					//https://www.smspower.org/Development/Z80ProgrammingTechniques#x16bitNeg
+      81:  00:5592  AF                  					xor a
+      82:  00:5593  95                  					sub l
+      83:  00:5594  6F                  					ld l,a
+      84:  00:5595  9F                  					sbc a,a
+      85:  00:5596  94                  					sub h
+      86:  00:5597  67                  					ld h,a		;it's now positive
+      87:  00:5598                      1:					
+      88:  00:5598  B7                  					or		a
+      89:  00:5599  01 20 00            					ld		bc,JUMPINGGUY_RADIO_TO_JUMP
+      90:  00:559C  ED 42               					sbc		hl,bc		;so C if inside radio 
+      91:  00:559E  30 19               					jr.		nc,.carryon
+      92:  00:55A0                      					;now let's see if it's facing prota
+      93:  00:55A0                      					;ix set
+      94:  00:55A0  FD 21 27 C4         					ld		iy,prota
+      95:  00:55A4  CD 07 4C            					call	ActorOppositeActor
+      96:  00:55A7  CB 47               					bit		0,a
+      97:  00:55A9  28 0E               					jr		z,.carryon
+      98:  00:55AB                      					;about to start their jumping
+      99:  00:55AB                      					;JUMP!!!!
+     100:  00:55AB  DD 36 01 01         					ld		(ix+ACTOR.Status), STATE_JUMPINGGUY_JUMPING
+     101:  00:55AF  DD 36 1F 10         					ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
+     102:  00:55B3                      					;save Y
+     103:  00:55B3                      ;					ld		a,(ix+ACTOR.Y)
+     104:  00:55B3                      ;					ld		(ix+ACTOR.foo),a
+     105:  00:55B3  11 00 FC            					ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
+     106:  00:55B6  C3 97 44            					jp		SetActorSpeedY
+     107:  00:55B9                      
+     108:  00:55B9                      
+     109:  00:55B9                      .carryon:
+     110:  00:55B9  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+     111:  00:55BC  B7                  					or		a
+     112:  00:55BD  28 0D               					jr		z,.right
+     113:  00:55BF                      ;.left:						
+     114:  00:55BF  11 F7 FF            					ld		de,-9
+     115:  00:55C2  CD B4 4B            					call	CheckActorStepOnTokenEnd
+     116:  00:55C5  C0                  					ret		nz
+     117:  00:55C6  DD 36 23 00         					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
+     118:  00:55CA  18 82               					jr. 	InitJumpingGuy.init_right
+     119:  00:55CC                      .right:
+     120:  00:55CC  11 08 00            					ld		de,8
+     121:  00:55CF  CD B4 4B            					call	CheckActorStepOnTokenEnd
+     122:  00:55D2  C0                  					ret		nz
+     123:  00:55D3  DD 36 23 01         					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
+     124:  00:55D7  18 80               					jr. 	InitJumpingGuy.init_left  
+     125:  00:55D9                      
+     126:  00:55D9                      .jumping:
+     127:  00:55D9  11 80 00            					ld		de,JUMPINGGUY_JUMP_STEP
+     128:  00:55DC  CD 8F 44            					call	AddActorSpeedY
+     129:  00:55DF  DD 35 1F            					dec		(ix+ACTOR.Counter)
+     130:  00:55E2  C0                  					ret		nz
+     131:  00:55E3                      					;stop jumping
+     132:  00:55E3  DD 7E 1E            					ld		a,(ix+ACTOR.YLevel)
+     133:  00:55E6  DD 77 03            					ld		(ix+ACTOR.Y),a					
+     134:  00:55E9  11 00 00            					ld		de,#00
+     135:  00:55EC  CD 97 44            					call	SetActorSpeedY
+     136:  00:55EF  DD 7E 23            					ld		a,[ix+ACTOR.Direction]
+     137:  00:55F2  C3 3E 55            					jp		InitJumpingGuy.common
+     138:  00:55F5                      
+     139:  00:55F5                      
+     140:  00:55F5                      .setfallingstate:
+     141:  00:55F5  DD 36 01 02                 ld              (ix+ACTOR.Status),STATE_JUMPINGGUY_FALLINGDOWN
+     142:  00:55F9                      .setfallingstate.common:
+     143:  00:55F9                      		;speedX is increased as prota (once on floor, speed it's restored)
+     144:  00:55F9  DD 7E 23            		ld		a,[ix+ACTOR.Direction]
+     145:  00:55FC  B7                  		or		a
+     146:  00:55FD  20 05               		jr.		nz,1f
+     147:  00:55FF  11 00 01            		ld		de,#0100
+     148:  00:5602  18 03               		jr		2f
+     149:  00:5604                      1:
+     150:  00:5604  11 00 FF            		ld		de,-#0100
+     151:  00:5607                      2:
+     152:  00:5607  CD A6 44            		call	SetActorSpeedX
+     153:  00:560A                      
+     154:  00:560A  11 00 04                    ld              de,ACTOR_FALLING_SPEED
+     155:  00:560D  C3 97 44                    jp              SetActorSpeedY					
+     156:  00:5610                      
+     157:  00:5610                      .falling:
+     158:  00:5610  CD F5 4B                    call            CheckActorStepOnFloor
+     159:  00:5613  D0                          ret             nc
+     160:  00:5614                              ;stop falling
+     161:  00:5614  11 00 00                            ld		de,#00
+     162:  00:5617  CD 97 44                            call	SetActorSpeedY
+     163:  00:561A  DD 7E 23                            ld		a,[ix+ACTOR.Direction]
+     164:  00:561D  C3 3E 55                            jp		InitJumpingGuy.common                
+     568   00:5620                      
+     569   00:5620                      
+     570   00:5620                      
+     571   00:5620                      
+     572   00:5620                      
+     573   00:5620                      
+     574   00:5620                      
+     575   00:5620                      map:		
+     576   00:5620  (0E00)              		incbin	"../resources/untitled.dat_256X14_transposed.dat"
+     577   00:6420                      tiles2copycoordsTable:
+     578   00:6420  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     579   00:6820                      
+     580   00:6820                      
+     581   00:6820                      
+     582   00:6820                      
+     583   00:6820  00 (6112)                   ds  #8000-$
      584   00:8000                      ;megarom page 0	END
      585   00:8000                      
      586   00:8000                      ;megarom page 1
@@ -5576,41 +5606,53 @@ Errors: 0
 00:0000532D   ProtaCheckStairsPointB
 00:00005335   CheckIfDirectionChangedAndUpdateSpriteId
 00:00005340   ProtaResetSpriteIdByDirection
+00:00000000   STATE_GUY0_WALKING
+00:00000001   STATE_GUY0_FALLINGDOWN
 00:0000534C   InitGuy0
-00:00005359   InitGuy0.init_right
-00:00005364   InitGuy0.init_left
-00:0000536F   LogicGuy0
-00:00005382   LogicGuy0.right
+00:00005352   InitGuy0.common
+00:00005362   InitGuy0.init_right
+00:0000536D   InitGuy0.init_left
+00:00005378   LogicGuy0
+00:0000538D   LogicGuy0.walk
+00:000053A0   LogicGuy0.right
+00:000053AD   LogicGuy0.setfallingstate
+00:000053B4   LogicGuy0.falling
 00:0000000F   DYING_COUNTER_MAX
-00:0000538F   InitActorDying
-00:000053A0   LogicActorDying
-00:000053A9   UpdateDyingScene
+00:000053C4   InitActorDying
+00:000053D5   LogicActorDying
+00:000053DE   UpdateDyingScene
 00:0000000A   GUNGUY_WALKING_CYCLE_0_MAX_COUNTER
 00:00000014   GUNGUY_WALKING_CYCLE_1_MAX_COUNTER
 00:00000005   GUNGUY_WAIT_TIME
 00:00000000   GUNGUY_STATUS_WALKING
 00:00000001   GUNGUY_STATUS_WAITING_0
 00:00000002   GUNGUY_STATUS_WAITING_1
-00:000053B9   InitGunGuy
-00:000053CD   InitGunGuy.init_right
-00:000053D8   InitGunGuy.init_left
-00:000053E3   LogicGunGuy
-00:000053EF   LogicGunGuy.walk
-00:0000540F   LogicGunGuy.wait0
-00:0000542F   LogicGunGuy.wait1
-00:0000543E   LogicGunGuy.commonwalking
-00:00005452   LogicGunGuy.right
-00:00005460   GunGuyAssignWalkingCycle
+00:000053EE   InitGunGuy
+00:00005402   InitGunGuy.init_right
+00:0000540D   InitGunGuy.init_left
+00:00005418   LogicGunGuy
+00:00005424   LogicGunGuy.walk
+00:00005444   LogicGunGuy.wait0
+00:00005464   LogicGunGuy.wait1
+00:00005473   LogicGunGuy.commonwalking
+00:00005487   LogicGunGuy.right
+00:00005495   GunGuyAssignWalkingCycle
 00:00000800   BULLET_SPEED
-00:00005471   InitBullet
-00:0000547E   InitBullet.init_right
-00:00005484   InitBullet.init_left
-00:0000548A   LogicBullet
-00:0000548B   InitRegularGuy
-00:00005498   InitRegularGuy.init_right
-00:000054A3   InitRegularGuy.init_left
-00:000054AE   LogicRegularGuy
-00:000054C1   LogicRegularGuy.right
+00:000054A6   InitBullet
+00:000054B3   InitBullet.init_right
+00:000054B9   InitBullet.init_left
+00:000054BF   LogicBullet
+00:00000000   STATE_REGULARGUY_WALKING
+00:00000001   STATE_REGULARGUY_FALLINGDOWN
+00:000054C0   InitRegularGuy
+00:000054C6   InitRegularGuy.common
+00:000054D6   InitRegularGuy.init_right
+00:000054E1   InitRegularGuy.init_left
+00:000054EC   LogicRegularGuy
+00:00005501   LogicRegularGuy.walk
+00:00005514   LogicRegularGuy.right
+00:00005521   LogicRegularGuy.setfallingstate
+00:00005528   LogicRegularGuy.falling
 00:00000000   STATE_JUMPINGGUY_WALKING
 00:00000001   STATE_JUMPINGGUY_JUMPING
 00:00000002   STATE_JUMPINGGUY_FALLINGDOWN
@@ -5618,19 +5660,20 @@ Errors: 0
 00:00000010   JUMPINGGUY_JUMP_MAX_STEP_COUNTER
 00:00000400   JUMPINGGUY_JUMP_INITAL_IMPULSE
 00:00000080   JUMPINGGUY_JUMP_STEP
-00:000054CE   InitJumpingGuy
-00:000054D4   InitJumpingGuy.common
-00:000054E4   InitJumpingGuy.init_right
-00:000054EF   InitJumpingGuy.init_left
-00:000054FA   LogicJumpingGuy
-00:00005512   LogicJumpingGuy.walk
-00:0000554F   LogicJumpingGuy.carryon
-00:00005562   LogicJumpingGuy.right
-00:0000556F   LogicJumpingGuy.jumping
-00:0000558B   LogicJumpingGuy.setfallingstate
-00:000055A6   LogicJumpingGuy.falling
-00:000055B6   map
-00:000063B6   tiles2copycoordsTable
+00:00005538   InitJumpingGuy
+00:0000553E   InitJumpingGuy.common
+00:0000554E   InitJumpingGuy.init_right
+00:00005559   InitJumpingGuy.init_left
+00:00005564   LogicJumpingGuy
+00:0000557C   LogicJumpingGuy.walk
+00:000055B9   LogicJumpingGuy.carryon
+00:000055CC   LogicJumpingGuy.right
+00:000055D9   LogicJumpingGuy.jumping
+00:000055F5   LogicJumpingGuy.setfallingstate
+00:000055F9   LogicJumpingGuy.setfallingstate.common
+00:00005610   LogicJumpingGuy.falling
+00:00005620   map
+00:00006420   tiles2copycoordsTable
 00:00008006   memory_initial_values
 00:00008607 X memory_initial_values_end
 00:00008607   bitmap_tileset
