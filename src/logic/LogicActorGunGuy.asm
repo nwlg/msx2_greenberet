@@ -6,14 +6,20 @@ GUNGUY_WAIT_TIME						equ	5
 GUNGUY_STATUS_WALKING					equ	0
 GUNGUY_STATUS_WAITING_0					equ	1
 GUNGUY_STATUS_WAITING_1					equ	2
+GUNGUY_STATUS_FALLINGDOWN				equ	3
 
 
 
-InitGunGuy:
-			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
-			call	GunGuyAssignWalkingCycle
+
+InitGunGuy:						
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
+.common:
+			push	af
+			call	GunGuyAssignWalkingCycle
+			call	SetActorLevel
+			ld		(ix+ACTOR.Status),GUNGUY_STATUS_WALKING
+			pop		af				
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
@@ -33,19 +39,32 @@ InitGunGuy:
 
 ;TODO: common code with guy0
 LogicGunGuy:
-
+        ld              a,(ix+ACTOR.Status)
+        cp              GUNGUY_STATUS_FALLINGDOWN
+		jr.             z,1f
+        call            CheckActorStepOnFloor
+        jr.             nc,.setfallingstate
+1:
 					ld		a,(ix+ACTOR.Status)
 					call	jumpIndex
 					dw		.walk
 					dw		.wait0
 					dw		.wait1
+					dw		.falling
 .walk:
 					call    .commonwalking
 					
 					dec		(ix+ACTOR.Counter)
 					ret     nz
 					
-					;ix already set
+;shall I shoot?
+;first, we check if they are in the same level
+					ld		a,(prota+ACTOR.YLevel)
+					cp		(ix+ACTOR.YLevel)
+					jr.		nz,GunGuyAssignWalkingCycle
+					;if we are here ... prota and gunguy are in the same level
+					;continue checking if gungy is facing prota
+					;ix already set					
 					ld		iy,prota
 					call	ActorOppositeActor
 					bit		0,a		;0 keep walking, !0 get ready to shoot 
@@ -101,7 +120,18 @@ LogicGunGuy:
 					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
 					jr. 	InitGunGuy.init_left
 
+.setfallingstate:
+        ld              (ix+ACTOR.Status),GUNGUY_STATUS_FALLINGDOWN
+		jp				LogicJumpingGuy.setfallingstate.common			
 
+.falling:
+        call            CheckActorStepOnFloor
+        ret             nc
+        ;stop falling
+                ld		de,#00
+                call	SetActorSpeedY
+                ld		a,[ix+ACTOR.Direction]
+                jp		InitGunGuy.common 
 
 
 

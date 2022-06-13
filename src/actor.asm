@@ -501,7 +501,11 @@ RestoringBackgrounStrategy2x3JumpingGuy:
 					ret
 
 
-
+RestoringBackgrounStrategy2x3GunGuy:
+					ld		a,(ix+ACTOR.Status)
+					cp		GUNGUY_STATUS_FALLINGDOWN
+					jr.     z,RestoringBackgrounStrategy2x3JumpingGuy.common
+					jr.		RestoringBackgrounStrategy2x3
 
 
 
@@ -588,7 +592,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene
-	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3GunGuy	;RestoringBackgrounStrategyPtr
 	db  #ff								;foo
 
 
