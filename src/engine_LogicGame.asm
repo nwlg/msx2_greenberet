@@ -823,6 +823,32 @@ CheckActorCollision:
 					;;;;;;ahora si se mata al prota y al enemigo o no etc
 					jr		nc,.next
 					;so there is contact between actors
+
+					;special case jumping guy jumping and prota not jumping ..prota die regardless stabbing
+					ld		a,(iy+ACTOR.Id)
+					cp		ENEMY_JUMPINGGUY_ID
+					jr		nz,1f
+			;?????
+					ld		a,(iy+ACTOR.YLevel)
+					cp		(ix+ACTOR.YLevel)		;same level?
+					jr.		nz,.next
+			;?????
+					ld		a,(iy+ACTOR.Status)
+					cp		STATE_JUMPINGGUY_JUMPING
+					jr		nz,1f
+					ld		a,(ix+ACTOR.Status)	;prota
+					cp		PROTA_STATUS_JUMPING
+					jr.		nz,.killActorIX
+1:
+					;bullet
+					ld		a,(iy+ACTOR.Id)
+					cp		ENEMY_BULLET_ID
+					jr		nz,1f
+					ld		a,(ix+ACTOR.Status)	;prota
+					cp		PROTA_STATUS_DUCKING
+					jr		z,.next
+					
+1:
 					bit     5, (iy+ACTOR.ControlFlags) ;if shot
 					jr		nz,.killActorIX
 					ld		a,(ProtaStabCounter)			;stabbing?
@@ -834,6 +860,9 @@ CheckActorCollision:
 					jr.		z,.killActorIY
 					;stabbing staring at wrong side ... prota dead
 .killActorIX:
+					;kill prota
+					call	KillProta
+					jr		$
 					ld		(ix+ACTOR.Life),0
 					ret
 .killActorIY:
@@ -845,7 +874,24 @@ CheckActorCollision:
 					jr		.loop
 
 
-
+KillProta:
+					xor		a
+					ld		b,20
+.loop:
+					push	bc
+					ld		b,7
+					inc		a
+					and		#0f
+					push	af
+					call	VDPWriteReg
+[2]					halt
+					pop		af
+					pop		bc
+					djnz	.loop
+					ld		a,1
+					ld		b,7
+					call	VDPWriteReg
+					ret
 
 
 

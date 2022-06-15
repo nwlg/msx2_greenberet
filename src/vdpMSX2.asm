@@ -200,8 +200,13 @@ setpage:
             ei
             out (0x99),a
             ret
-
-
+;a - Value, b - Reg
+VDPWriteReg:
+            out (0x99),a
+			ld	a,128
+            add	b
+            out (0x99),a
+			ret
 
 
 setup_vdp_sprites_bit:

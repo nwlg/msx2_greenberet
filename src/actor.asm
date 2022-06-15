@@ -208,9 +208,29 @@ ChkIXCenterHitByIYShape:
 															; C means collision, NC no collision
 
                     inc     hl
+					;;;
+					;prota.direction 0->add negative 1->add positive
+					ld		a,(ProtaStabCounter)
+					or		a
+					jr		z,1f
+					ld		a,(prota+ACTOR.Direction)
+					or		a
+					ld		a,4
+					jr		nz,.pos
+					neg
+.pos:					
+					ld		b,a
+					jr		2f
+1:
+					ld		b,0
+2:
+					;;;
                     ld      a, (iy+ACTOR.X)                 ; Actor iy X
                     add     a, (hl)                         ; Add shape/size offset X
-                    inc     hl
+                    ;;;
+					add		b		;;;
+					;;;
+					inc     hl
                     sub     (ix+ACTOR.X)					; Actor ix X
                     jr      nc, .ChkIXCenterHitByIYShape3
 
@@ -621,7 +641,7 @@ ActorSetupInfoTable:
 	dw	LogicJumpingGuy
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
-	dw	RegularEnemyShape
+	dw	JumpingGuyEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  #ff
@@ -645,12 +665,15 @@ InitEnemyByIdTable:
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
-		db		0,8,0,12
+		;db		0,8,0,12
+		db		0,12,0,7
 BulletEnemyShape:
-		db		0,4,0,2
+		;db		0,4,0,2
+		db		0,9,0,8
+JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
+		db		0,22,0,4
 
-
-
+;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 
 scenes_table:
 
