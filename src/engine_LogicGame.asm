@@ -875,6 +875,12 @@ CheckActorCollision:
 
 
 KillProta:
+;advance 1 frame more
+		call	WaitCopyToFinish
+		call	flip_drawing_displaying_pages
+		ld	a,1
+		ld	(framePainted),a
+;;regular operation
 					xor		a
 					ld		b,20
 .loop:
