@@ -281,7 +281,7 @@ CheckActorStepOnTokenEnd:
 CheckActorStepOnAnyLadder:
 					ld		l,[ix+ACTOR.XWorld+0]
 					ld		h,[ix+ACTOR.XWorld+1]
-					ld		de,-2
+					ld		de,-4;-2
 					add		hl,de
 					ld		a,[TempData]	;offset for Y
 					add		a,[ix+ACTOR.Y]
@@ -292,7 +292,7 @@ CheckActorStepOnAnyLadder:
 					ret		nz					;bye!
 					ld		l,[ix+ACTOR.XWorld+0]
 					ld		h,[ix+ACTOR.XWorld+1]
-					ld		de,1
+					ld		de,3;1
 					add		hl,de
 					ld		a,[TempData]	;offset for Y
 					add		a,[ix+ACTOR.Y]

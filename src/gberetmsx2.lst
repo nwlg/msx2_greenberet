@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.19 - 14:39:28]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.19 - 19:04:58]
 
 gberetmsx2.asm
 Errors: 0
@@ -127,7 +127,7 @@ Errors: 0
       23.  00:4000  (00:001F)           CACHE_COLUMNS: equ 0000001Fh
       24.  00:4000  (00:0010)           CACHE_ROWS: equ 00000010h
       25.  00:4000  (00:0003)           SCENE_CHANGE_COUNTER: equ 00000003h
-      26.  00:4000  (00:0006)           NUMBER_OF_TICKS_PER_FRAME: equ 00000006h
+      26.  00:4000  (00:0005)           NUMBER_OF_TICKS_PER_FRAME: equ 00000005h
       27.  00:4000  (00:0300)           SCROLL_SPEED: equ 00000300h
       28.  00:4000  (00:0004)           PROTA_STAB_COUNTER_MAX: equ 00000004h
       29.  00:4000  (00:0080)           EXTRA_SPEED_ENEMY_ACTOR: equ 00000080h
@@ -744,7 +744,7 @@ Errors: 0
      524   00:4233                      
      525   00:4233                      
      526   00:4233  7E                          ld		a,(hl)
-     527   00:4234  FE 06                       cp		NUMBER_OF_TICKS_PER_FRAME
+     527   00:4234  FE 05                       cp		NUMBER_OF_TICKS_PER_FRAME
      528   00:4236  38 1E                       jr 		c,.end
      529   00:4238  3A 17 C0                    ld		a,(framePainted)
      530   00:423B  B7                          or		a
@@ -1911,7 +1911,7 @@ Errors: 0
      303:  00:468D  32 06 C0            		ld 		(vblank_flag),a
      304:  00:4690                      
      305:  00:4690  3A 07 C0            		ld		a,[ticks]
-     306:  00:4693  FE 06               		cp		NUMBER_OF_TICKS_PER_FRAME
+     306:  00:4693  FE 05               		cp		NUMBER_OF_TICKS_PER_FRAME
      307:  00:4695  38 EF               		jr 		c, .loop
      308:  00:4697                      
      309:  00:4697  AF                  		xor 	a
@@ -3321,7 +3321,7 @@ Errors: 0
      281:  00:4C4E                      CheckActorStepOnAnyLadder:
      282:  00:4C4E  DD 6E 0B            					ld		l,[ix+ACTOR.XWorld+0]
      283:  00:4C51  DD 66 0C            					ld		h,[ix+ACTOR.XWorld+1]
-     284:  00:4C54  11 FE FF            					ld		de,-2
+     284:  00:4C54  11 FC FF            					ld		de,-4;-2
      285:  00:4C57  19                  					add		hl,de
      286:  00:4C58  3A C3 C5            					ld		a,[TempData]	;offset for Y
      287:  00:4C5B  DD 86 03            					add		a,[ix+ACTOR.Y]
@@ -3332,7 +3332,7 @@ Errors: 0
      292:  00:4C64  C0                  					ret		nz					;bye!
      293:  00:4C65  DD 6E 0B            					ld		l,[ix+ACTOR.XWorld+0]
      294:  00:4C68  DD 66 0C            					ld		h,[ix+ACTOR.XWorld+1]
-     295:  00:4C6B  11 01 00            					ld		de,1
+     295:  00:4C6B  11 03 00            					ld		de,3;1
      296:  00:4C6E  19                  					add		hl,de
      297:  00:4C6F  3A C3 C5            					ld		a,[TempData]	;offset for Y
      298:  00:4C72  DD 86 03            					add		a,[ix+ACTOR.Y]
@@ -5253,7 +5253,7 @@ Errors: 0
 00:0000001F   CACHE_COLUMNS
 00:00000010   CACHE_ROWS
 00:00000003 X SCENE_CHANGE_COUNTER
-00:00000006   NUMBER_OF_TICKS_PER_FRAME
+00:00000005   NUMBER_OF_TICKS_PER_FRAME
 00:00000300   SCROLL_SPEED
 00:00000004   PROTA_STAB_COUNTER_MAX
 00:00000080   EXTRA_SPEED_ENEMY_ACTOR
