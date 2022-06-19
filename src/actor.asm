@@ -90,6 +90,17 @@ AddFixedActor:
 		ld		[iy + ACTOR.Y],h
 		ld		[new_actor_ptr],iy			;save return value
 
+		;calculate actual X
+		ex		de,hl
+        ld      de,(map_step_counter+1)
+		ld		a,e						
+		and		11111000b
+		ld		e,a						
+        xor     a
+        sbc     hl,de
+        ld      (iy+ACTOR.X),l               ;assing prota onscreen X
+
+
 		xor		a
 		ld		[iy+ACTOR.SpeedYdec],a
 		ld		[iy+ACTOR.SpeedXdec],a			;clean speed

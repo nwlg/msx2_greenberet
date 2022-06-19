@@ -847,7 +847,9 @@ CheckActorCollision:
 					ld		a,(ix+ACTOR.Status)	;prota
 					cp		PROTA_STATUS_DUCKING
 					jr		z,.next
-					
+					cp		PROTA_STATUS_STABBING_DUCKING
+					jr		z,.next					
+
 1:
 					bit     5, (iy+ACTOR.ControlFlags) ;if shot
 					jr		nz,.killActorIX
