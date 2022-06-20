@@ -112,6 +112,7 @@ GameNewRoom:
         ld	[actor_spawner_next],hl		; 0 read first command
 		xor	a		
 		ld	[ProtaStabCounter],a
+		ld	[requests],a
 		ld	[actor_spawner_stop],a
         ld	[map_step_counter+2],a
         ld	[last_offset_buffer_0],a
@@ -121,7 +122,8 @@ GameNewRoom:
         ld	[vblank_flag],a
         ld	[ticks],a
         ld	(framePainted),a
-		ld	[requests],a
+		ld	[bazooka_load],a
+		ld	[bazooka_sprite_offset],a
         
         inc	a
         ld	[displaying_page],a
@@ -824,8 +826,15 @@ CheckActorCollision:
 					jr		nc,.next
 					;so there is contact between actors
 
-					;special case jumping guy jumping and prota not jumping ..prota die regardless stabbing
+					;bazooka?
 					ld		a,(iy+ACTOR.Id)
+					cp		ITEM_BAZOOKA_ID
+					jr		nz,1f
+					ld		(iy+ACTOR.Life),0
+					jr.		.next
+1:
+					;special case jumping guy jumping and prota not jumping ..prota die regardless stabbing
+					;ld		a,(iy+ACTOR.Id)
 					cp		ENEMY_JUMPINGGUY_ID
 					jr		nz,1f
 			;?????

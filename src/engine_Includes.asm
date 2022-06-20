@@ -16,3 +16,4 @@
     include     "logic/LogicActorBullet.asm"
     include     "logic/LogicActorRegularGuy.asm"
     include     "logic/LogicActorJumpingGuy.asm"
+    include     "logic/LogicActorItemBazooka.asm"

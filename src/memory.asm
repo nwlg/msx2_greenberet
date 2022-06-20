@@ -44,6 +44,9 @@ last_offset_buffer_0		db	0			;0 or 1
 last_offset_buffer_1		db	0			;0 or 1
 framePainted				db	0			;0 no , 1 yes
 
+bazooka_load				db	0
+bazooka_sprite_offset		db	0
+
 current_cache_ptr			dw	0
 						;## 16
 cache0						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed

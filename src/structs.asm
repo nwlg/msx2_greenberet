@@ -27,7 +27,7 @@ VisualStatus		BYTE				;READONLY ;Bit 7 - 0 no visible, 1 visible
 Moving									byte	; 0 not moving
 Life									byte
 ControlFlags							byte		;b7 =  
-													;b6 = Collidable (skeleton is not)
+													;b6 = Collidable (skeleton is not, item bazooka jumping is not)
 													;b5 = It's shot
 													;b4 = 1->don't draw sprite
 													;b3 = 

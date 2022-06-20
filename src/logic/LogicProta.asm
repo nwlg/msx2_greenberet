@@ -100,6 +100,8 @@ ProtaStatusIdle:
         
         bit             4,a
         jr.             nz,ProtaActionStab
+        bit             5,a
+        jr.             nz,ProtaActionFireBazooka
 
         call	        jumpIndex
         dw              ProtaActionIdle
@@ -191,11 +193,14 @@ ProtaActionDown:
         call            SetActorSpeedX
         ld              a,[ix+ACTOR.Direction]
         or              a
+        ld		a,[bazooka_sprite_offset]
         jr              nz,.left
-        ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_DUCKING_RIGHT_0
+        add             SCENE_PLAYER_DUCKING_RIGHT_0
+        ld              [ix+ACTOR.SpriteId],a
         ret
 .left:
-        ld              [ix+ACTOR.SpriteId],SCENE_PLAYER_DUCKING_LEFT_0
+        add             SCENE_PLAYER_DUCKING_LEFT_0
+        ld              [ix+ACTOR.SpriteId],a
         ret
 ProtaActionLeft:
                 ld              a,LEFT_DIRECTION
@@ -272,8 +277,14 @@ ProtaActionStab:
                 ret
 
 
-
-
+ProtaActionFireBazooka:
+                ld              a,[bazooka_load]
+                sub             1
+                adc             0               ;if bazooka_load was zero remains 0
+                ld              [bazooka_load],a
+                ret             nz
+                ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
+                ret
 
 
 
@@ -289,6 +300,8 @@ ProtaStatusWalking:
 
         bit             4,a
         jr.             nz,ProtaActionStab
+        bit             5,a
+        jr.             nz,ProtaActionFireBazooka
 
         call	        jumpIndex
         dw              ProtaActionIdle
@@ -420,13 +433,18 @@ CheckIfDirectionChangedAndUpdateSpriteId:
                 cp              [ix+ACTOR.Direction] ;old direction
                 ret             z
                 ld              [ix+ACTOR.Direction],a
-                ld              [ix+ACTOR.SpriteId],b
+                ld		a,[bazooka_sprite_offset]                
+                add             b
+                ld              [ix+ACTOR.SpriteId],a
                 ret
 
 ProtaResetSpriteIdByDirection:
+                ld		a,[bazooka_sprite_offset]
+                ld              c,a                     ;save
                 ld              a,[ix+ACTOR.Direction]
 [2]             rlca            ;*4
                 ld              b,SCENE_PLAYER_RIGHT_0
                 add             a,b
+                add             a,c
                 ld              [ix+ACTOR.SpriteId],a
                 ret                

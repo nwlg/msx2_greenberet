@@ -164,6 +164,19 @@ AddFixedActor:
 		ret
 
 
+EnemyGuy0Killed:
+		;release bazooka
+		ld		c,ITEM_BAZOOKA_ID
+		;ld		b,(ix+ACTOR.Direction)
+		ld		e,(ix+ACTOR.XWorld+0)
+		ld		d,(ix+ACTOR.XWorld+1)
+		ld		h,(ix+ACTOR.Y)
+		;ld		a,(ix+ACTOR.Y)
+		;add		8
+		;ld		h,a
+		call	AddEnemy
+		;carry on with regular kill
+
 EnemyRegularKill:
 		;spawn skeleton
 		;C -  Actor ID
@@ -182,7 +195,17 @@ EnemyRegularKill:
 		jp		DismissActor
 
 
-
+GetItemBazookaActorKilled:
+		ld		a,(bazooka_load)
+		ld		b,a
+		xor		a
+		sub		b
+		ld		a,0
+		adc		3
+		ld		(bazooka_load),a
+		ld		a,PLAYER_SCENES_BAZOOKA_OFFSET
+		ld		[bazooka_sprite_offset],a
+		jp		DismissActor
 
 
 
@@ -440,6 +463,8 @@ RestoringBackgrounStrategy2x3:
 					ld		[iy-1-32],#ff				
 					ret
 
+;RestoringBackgrounStrategy2x1:
+;					ret
 
 RestoringBackgrounStrategy1x1:
 					ld		a,(ix+ACTOR.X)
@@ -571,6 +596,7 @@ ENEMY_GUNGUY_ID				equ		4
 ENEMY_BULLET_ID				equ		5
 ENEMY_REGULARGUY_ID			equ		6
 ENEMY_JUMPINGGUY_ID			equ		7
+ITEM_BAZOOKA_ID				equ		8
 
 
 ;Moving									byte	; 0 not moving
@@ -599,7 +625,7 @@ ActorSetupInfoTable:
 ;GUYENEMY_GUY0_ID
 	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
 	dw	LogicGuy0
-	dw	EnemyRegularKill
+	dw	EnemyGuy0Killed
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene;UpdateGuy0Scene
@@ -657,6 +683,17 @@ ActorSetupInfoTable:
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  #ff
 
+;ITEM_BAZOOKA_ID
+	db	1, 10, 00000000b, SCENE_ITEM_BAZOOKA
+	dw	LogicItemBazooka
+	dw	GetItemBazookaActorKilled
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	NoSceneChange
+	dw	RestoringBackgrounStrategy2x3;RestoringBackgrounStrategy2x1	;RestoringBackgrounStrategyPtr
+	db  #ff
+
+
 
 
 
@@ -673,6 +710,8 @@ InitEnemyByIdTable:
 		dw		InitBullet				;ENEMY_BULLET_ID
 		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
 		dw		InitJumpingGuy			;ENEMY_JUMPINGGUY_ID
+		dw		InitItemBazooka			;ITEM_BAZOOKA_ID
+
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -707,27 +746,53 @@ SCENE_PLAYER_LEFT_3			equ		SPRITE_ID_BASE+7
 		dw	player_scene_left_1
         dw  player_scene_left_2
         dw  player_scene_left_3
-
-
-SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+8
-SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+9
-SCENE_ACTOR_DYING_RIGHT_0			equ		SPRITE_ID_BASE+10
-SCENE_ACTOR_DYING_LEFT_0			equ		SPRITE_ID_BASE+11
-
+SCENE_PLAYER_DUCKING_RIGHT_0				equ		SPRITE_ID_BASE+8 
+SCENE_PLAYER_DUCKING_LEFT_0					equ		SPRITE_ID_BASE+9 
+		dw	player_ducking_scene_right_0
+		dw	player_ducking_scene_left_0
+SCENE_PLAYER_SLASH_RIGHT_0			equ		SPRITE_ID_BASE+10
+SCENE_PLAYER_SLASH_LEFT_0			equ		SPRITE_ID_BASE+11		
 		dw	player_scene_slash_right_0
 		dw	player_scene_slash_left_0
+
+SCENE_PLAYER_BAZOOKA_RIGHT_0		equ		SPRITE_ID_BASE+12
+SCENE_PLAYER_BAZOOKA_RIGHT_1		equ		SPRITE_ID_BASE+13
+SCENE_PLAYER_BAZOOKA_RIGHT_2		equ		SPRITE_ID_BASE+14
+SCENE_PLAYER_BAZOOKA_RIGHT_3		equ		SPRITE_ID_BASE+15
+SCENE_PLAYER_BAZOOKA_LEFT_0			equ		SPRITE_ID_BASE+16
+SCENE_PLAYER_BAZOOKA_LEFT_1			equ		SPRITE_ID_BASE+17
+SCENE_PLAYER_BAZOOKA_LEFT_2			equ		SPRITE_ID_BASE+18
+SCENE_PLAYER_BAZOOKA_LEFT_3			equ		SPRITE_ID_BASE+19
+		dw	player_bazooka_scene_right_0
+		dw	player_bazooka_scene_right_1
+        dw  player_bazooka_scene_right_2
+        dw  player_bazooka_scene_right_3
+
+		dw	player_bazooka_scene_left_0
+		dw	player_bazooka_scene_left_1
+        dw  player_bazooka_scene_left_2
+        dw  player_bazooka_scene_left_3
+SCENE_PLAYER_DUCKING_BAZOOKA_RIGHT_0		equ		SPRITE_ID_BASE+20					
+SCENE_PLAYER_DUCKING_BAZOOKA_LEFT_0			equ		SPRITE_ID_BASE+21
+		dw	player_ducking_bazooka_scene_right_0
+		dw	player_ducking_bazooka_scene_left_0
+SCENE_ACTOR_DYING_RIGHT_0			equ		SPRITE_ID_BASE+22
+SCENE_ACTOR_DYING_LEFT_0			equ		SPRITE_ID_BASE+23
 		dw	actor_dying_right_0
 		dw	actor_dying_left_0
 
 
-SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+12
-SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+13
-SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+14
-SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+15
-SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+16
-SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+17
-SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+18
-SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+19
+
+
+
+SCENE_GUY0_RIGHT_0			equ		SPRITE_ID_BASE+24
+SCENE_GUY0_RIGHT_1			equ		SPRITE_ID_BASE+25
+SCENE_GUY0_RIGHT_2			equ		SPRITE_ID_BASE+26
+SCENE_GUY0_RIGHT_3			equ		SPRITE_ID_BASE+27
+SCENE_GUY0_LEFT_0			equ		SPRITE_ID_BASE+28
+SCENE_GUY0_LEFT_1			equ		SPRITE_ID_BASE+29
+SCENE_GUY0_LEFT_2			equ		SPRITE_ID_BASE+30
+SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+31
 		dw	guy0_scene_right_0
 		dw	guy0_scene_right_1
         dw  guy0_scene_right_2
@@ -740,14 +805,14 @@ SCENE_GUY0_LEFT_3			equ		SPRITE_ID_BASE+19
 
 
 
-SCENE_GUNGUY_RIGHT_0			equ		SPRITE_ID_BASE+20
-SCENE_GUNGUY_RIGHT_1			equ		SPRITE_ID_BASE+21
-SCENE_GUNGUY_RIGHT_2			equ		SPRITE_ID_BASE+22
-SCENE_GUNGUY_RIGHT_3			equ		SPRITE_ID_BASE+23
-SCENE_GUNGUY_LEFT_0				equ		SPRITE_ID_BASE+24
-SCENE_GUNGUY_LEFT_1				equ		SPRITE_ID_BASE+25
-SCENE_GUNGUY_LEFT_2				equ		SPRITE_ID_BASE+26
-SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
+SCENE_GUNGUY_RIGHT_0			equ		SPRITE_ID_BASE+32
+SCENE_GUNGUY_RIGHT_1			equ		SPRITE_ID_BASE+33
+SCENE_GUNGUY_RIGHT_2			equ		SPRITE_ID_BASE+34
+SCENE_GUNGUY_RIGHT_3			equ		SPRITE_ID_BASE+35
+SCENE_GUNGUY_LEFT_0				equ		SPRITE_ID_BASE+36
+SCENE_GUNGUY_LEFT_1				equ		SPRITE_ID_BASE+37
+SCENE_GUNGUY_LEFT_2				equ		SPRITE_ID_BASE+38
+SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+39
 		dw	gunguy_scene_right_0
 		dw	gunguy_scene_right_1
         dw  gunguy_scene_right_2
@@ -760,14 +825,14 @@ SCENE_GUNGUY_LEFT_3				equ		SPRITE_ID_BASE+27
 
 
 
-SCENE_REGULARGUY_RIGHT_0			equ		SPRITE_ID_BASE+28
-SCENE_REGULARGUY_RIGHT_1			equ		SPRITE_ID_BASE+29
-SCENE_REGULARGUY_RIGHT_2			equ		SPRITE_ID_BASE+30
-SCENE_REGULARGUY_RIGHT_3			equ		SPRITE_ID_BASE+31
-SCENE_REGULARGUY_LEFT_0				equ		SPRITE_ID_BASE+32
-SCENE_REGULARGUY_LEFT_1				equ		SPRITE_ID_BASE+33
-SCENE_REGULARGUY_LEFT_2				equ		SPRITE_ID_BASE+34
-SCENE_REGULARGUY_LEFT_3				equ		SPRITE_ID_BASE+35
+SCENE_REGULARGUY_RIGHT_0			equ		SPRITE_ID_BASE+40
+SCENE_REGULARGUY_RIGHT_1			equ		SPRITE_ID_BASE+41
+SCENE_REGULARGUY_RIGHT_2			equ		SPRITE_ID_BASE+42
+SCENE_REGULARGUY_RIGHT_3			equ		SPRITE_ID_BASE+43
+SCENE_REGULARGUY_LEFT_0				equ		SPRITE_ID_BASE+44
+SCENE_REGULARGUY_LEFT_1				equ		SPRITE_ID_BASE+45
+SCENE_REGULARGUY_LEFT_2				equ		SPRITE_ID_BASE+46
+SCENE_REGULARGUY_LEFT_3				equ		SPRITE_ID_BASE+47
 		dw	regularguy_scene_right_0
 		dw	regularguy_scene_right_1
         dw  regularguy_scene_right_2
@@ -782,14 +847,14 @@ SCENE_REGULARGUY_LEFT_3				equ		SPRITE_ID_BASE+35
 
 
 
-SCENE_JUMPINGGUY_RIGHT_0			equ		SPRITE_ID_BASE+36
-SCENE_JUMPINGGUY_RIGHT_1			equ		SPRITE_ID_BASE+37
-SCENE_JUMPINGGUY_RIGHT_2			equ		SPRITE_ID_BASE+38
-SCENE_JUMPINGGUY_RIGHT_3			equ		SPRITE_ID_BASE+39
-SCENE_JUMPINGGUY_LEFT_0				equ		SPRITE_ID_BASE+40
-SCENE_JUMPINGGUY_LEFT_1				equ		SPRITE_ID_BASE+41
-SCENE_JUMPINGGUY_LEFT_2				equ		SPRITE_ID_BASE+42
-SCENE_JUMPINGGUY_LEFT_3				equ		SPRITE_ID_BASE+43
+SCENE_JUMPINGGUY_RIGHT_0			equ		SPRITE_ID_BASE+48
+SCENE_JUMPINGGUY_RIGHT_1			equ		SPRITE_ID_BASE+49
+SCENE_JUMPINGGUY_RIGHT_2			equ		SPRITE_ID_BASE+50
+SCENE_JUMPINGGUY_RIGHT_3			equ		SPRITE_ID_BASE+51
+SCENE_JUMPINGGUY_LEFT_0				equ		SPRITE_ID_BASE+52
+SCENE_JUMPINGGUY_LEFT_1				equ		SPRITE_ID_BASE+53
+SCENE_JUMPINGGUY_LEFT_2				equ		SPRITE_ID_BASE+54
+SCENE_JUMPINGGUY_LEFT_3				equ		SPRITE_ID_BASE+55
 		dw	jumpingguy_scene_right_0
 		dw	jumpingguy_scene_right_1
         dw  jumpingguy_scene_right_2
@@ -802,79 +867,54 @@ SCENE_JUMPINGGUY_LEFT_3				equ		SPRITE_ID_BASE+43
 
 
 
-SCENE_BULLET					equ		SPRITE_ID_BASE+44
+SCENE_BULLET					equ		SPRITE_ID_BASE+56
 		dw	bullet_scene_0
-SCENE_CANNONBALL				equ		SPRITE_ID_BASE+45
+SCENE_CANNONBALL				equ		SPRITE_ID_BASE+57
 		dw	cannonball_scene_0
-SCENE_BAZOOKA_RIGHT				equ		SPRITE_ID_BASE+46
+SCENE_BAZOOKA_RIGHT				equ		SPRITE_ID_BASE+58
 		dw	bazooka_bullet_scene_right_0
-SCENE_BAZOOKA_LEFT				equ		SPRITE_ID_BASE+47
+SCENE_BAZOOKA_LEFT				equ		SPRITE_ID_BASE+59
 		dw	bazooka_bullet_scene_left_0
 
-SCENE_LANDMINE_0				equ		SPRITE_ID_BASE+48
+SCENE_LANDMINE_0				equ		SPRITE_ID_BASE+60
 		dw	landmine_scene_0
-SCENE_LANDMINE_1				equ		SPRITE_ID_BASE+49
+SCENE_LANDMINE_1				equ		SPRITE_ID_BASE+61
 		dw	landmine_scene_1
 
 
-SCENE_EXPLOSION_0				equ		SPRITE_ID_BASE+50
+SCENE_EXPLOSION_0				equ		SPRITE_ID_BASE+62
 		dw	explosion_scene_0	
-SCENE_EXPLOSION_1				equ		SPRITE_ID_BASE+51
+SCENE_EXPLOSION_1				equ		SPRITE_ID_BASE+63
 		dw	explosion_scene_1	
 
-SCENE_ARTILERY_0				equ		SPRITE_ID_BASE+52
+SCENE_ARTILERY_0				equ		SPRITE_ID_BASE+64
 		dw	artillery_scene_0	
 
-SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+53
+SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+65
 		dw	parachute_scene_0
 
 
-SCENE_DOG_RIGHT_0				equ		SPRITE_ID_BASE+54
-SCENE_DOG_RIGHT_1				equ		SPRITE_ID_BASE+55
-SCENE_DOG_LEFT_0				equ		SPRITE_ID_BASE+56
-SCENE_DOG_LEFT_1				equ		SPRITE_ID_BASE+57
+SCENE_DOG_RIGHT_0				equ		SPRITE_ID_BASE+66
+SCENE_DOG_RIGHT_1				equ		SPRITE_ID_BASE+67
+SCENE_DOG_LEFT_0				equ		SPRITE_ID_BASE+68
+SCENE_DOG_LEFT_1				equ		SPRITE_ID_BASE+69
 		dw	dog_scene_right_0
 		dw	dog_scene_right_1
 		dw	dog_scene_left_0
 		dw	dog_scene_left_1
 
 
-SCENE_HELI_RIGHT_0				equ		SPRITE_ID_BASE+58
-SCENE_HELI_RIGHT_1				equ		SPRITE_ID_BASE+59
-SCENE_HELI_LEFT_0				equ		SPRITE_ID_BASE+60
-SCENE_HELI_LEFT_1				equ		SPRITE_ID_BASE+61
+SCENE_HELI_RIGHT_0				equ		SPRITE_ID_BASE+70
+SCENE_HELI_RIGHT_1				equ		SPRITE_ID_BASE+71
+SCENE_HELI_LEFT_0				equ		SPRITE_ID_BASE+72
+SCENE_HELI_LEFT_1				equ		SPRITE_ID_BASE+73
 		dw	heli_scene_right_0
 		dw	heli_scene_right_1
 		dw	heli_scene_left_0
 		dw	heli_scene_left_1
 
 
-SCENE_PLAYER_BAZOOKA_RIGHT_0		equ		SPRITE_ID_BASE+62
-SCENE_PLAYER_BAZOOKA_RIGHT_1		equ		SPRITE_ID_BASE+63
-SCENE_PLAYER_BAZOOKA_RIGHT_2		equ		SPRITE_ID_BASE+64
-SCENE_PLAYER_BAZOOKA_RIGHT_3		equ		SPRITE_ID_BASE+65
-SCENE_PLAYER_BAZOOKA_LEFT_0			equ		SPRITE_ID_BASE+66
-SCENE_PLAYER_BAZOOKA_LEFT_1			equ		SPRITE_ID_BASE+67
-SCENE_PLAYER_BAZOOKA_LEFT_2			equ		SPRITE_ID_BASE+68
-SCENE_PLAYER_BAZOOKA_LEFT_3			equ		SPRITE_ID_BASE+69
-		dw	player_bazooka_scene_right_0
-		dw	player_bazooka_scene_right_1
-        dw  player_bazooka_scene_right_2
-        dw  player_bazooka_scene_right_3
 
-		dw	player_bazooka_scene_left_0
-		dw	player_bazooka_scene_left_1
-        dw  player_bazooka_scene_left_2
-        dw  player_bazooka_scene_left_3
-
-SCENE_PLAYER_DUCKING_RIGHT_0				equ		SPRITE_ID_BASE+70
-SCENE_PLAYER_DUCKING_LEFT_0					equ		SPRITE_ID_BASE+71
-SCENE_PLAYER_DUCKING_BAZOOKA_RIGHT_0		equ		SPRITE_ID_BASE+72					
-SCENE_PLAYER_DUCKING_BAZOOKA_LEFT_0			equ		SPRITE_ID_BASE+73
-		dw	player_ducking_scene_right_0
-		dw	player_ducking_scene_left_0
-		dw	player_ducking_bazooka_scene_right_0
-		dw	player_ducking_bazooka_scene_left_0
 
 
 SCENE_PLAYER_DUCKING_SLASHING_RIGHT_0		equ		SPRITE_ID_BASE+74
@@ -889,7 +929,8 @@ SCENE_PLAYER_STAIRS_1		equ		SPRITE_ID_BASE+77
 
 SCENE_TRUCK_0					equ		SPRITE_ID_BASE+78
 		dw	truck_scene_right_0
-
+SCENE_ITEM_BAZOOKA				equ		SPRITE_ID_BASE+79
+		dw	item_bazooka
 
 
 
@@ -1178,3 +1219,9 @@ player_stairs_scene_1:
 truck_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 4*16,ISO_SPRITES_Y_BASE_0 + 1*24
 	dw 64,64
+
+
+item_bazooka:
+	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 112
+	dw 16,16
+
