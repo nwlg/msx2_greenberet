@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.22 - 07:54:26]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.06.22 - 08:00:27]
 
 gberetmsx2.asm
 Errors: 0
@@ -131,91 +131,92 @@ Errors: 0
       27.  00:4000  (00:0300)           SCROLL_SPEED: equ 00000300h
       28.  00:4000  (00:0004)           PROTA_STAB_COUNTER_MAX: equ 00000004h
       29.  00:4000  (00:0080)           EXTRA_SPEED_ENEMY_ACTOR: equ 00000080h
-      30.  00:4000  (00:000C)           PLAYER_SCENES_BAZOOKA_OFFSET: equ 0000000Ch
-      31.  00:4000  (00:0011)           INITIALSATION_ACTOR_BLOCK_SIZE: equ 00000011h
-      32.  00:4000  (00:0000)           ISO_SPRITES_X_BASE_0: equ 00000000h
-      33.  00:4000  (00:0300)           ISO_SPRITES_Y_BASE_0: equ 00000300h
-      34.  00:4000  (00:0000)           RIGHT_DIRECTION: equ 00000000h
-      35.  00:4000  (00:0001)           LEFT_DIRECTION: equ 00000001h
-      36.  00:4000  (00:006E)           ENEMY_RADIOUS_EXIT_SCREEN: equ 0000006Eh
-      37.  00:4000  (00:0068)           ON_SCREEN_Y_FLOOR: equ 00000068h
-      38.  00:4000  (00:0048)           ON_SCREEN_Y_FLOOR_2: equ 00000048h
-      39.  00:4000  (00:0012)           ON_SCREEN_START_X_FROM_RIGHT: equ 00000012h
-      40.  00:4000  (00:00E8)           ON_SCREEN_START_X_FROM_LEFT: equ 000000E8h
-      41.  00:4000  (00:00FE)           TOKEN_END: equ 000000FEh
-      42.  00:4000  (00:0011)           TOKEN_LADDER_LEFT: equ 00000011h
-      43.  00:4000  (00:0012)           TOKEN_LADDER_RIGHT: equ 00000012h
-      44.  00:4000  (00:0012)           MAX_FLOOR_ID: equ 00000012h
-      45.  00:4000  (00:0400)           ACTOR_FALLING_SPEED: equ 00000400h
-      46.  00:4000  (00:0000)           ACTOR.Id: equ 00000000h
-      47.  00:4000  (00:0001)           ACTOR.Status: equ 00000001h
-      48.  00:4000  (00:0002)           ACTOR.Ydec: equ 00000002h
-      49.  00:4000  (00:0003)           ACTOR.Y: equ 00000003h
-      50.  00:4000  (00:0004)           ACTOR.Xdec: equ 00000004h
-      51.  00:4000  (00:0005)           ACTOR.X: equ 00000005h
-      52.  00:4000  (00:0006)           ACTOR.SpeedYdec: equ 00000006h
-      53.  00:4000  (00:0007)           ACTOR.SpeedY: equ 00000007h
-      54.  00:4000  (00:0008)           ACTOR.SpeedXdec: equ 00000008h
-      55.  00:4000  (00:0009)           ACTOR.SpeedX: equ 00000009h
-      56.  00:4000  (00:000A)           ACTOR.XWorlddec: equ 0000000Ah
-      57.  00:4000  (00:000B)           ACTOR.XWorld: equ 0000000Bh
-      58.  00:4000  (00:000D)           ACTOR.VisualStatus: equ 0000000Dh
-      59.  00:4000  (00:000E)           ACTOR.Moving: equ 0000000Eh
-      60.  00:4000  (00:000F)           ACTOR.Life: equ 0000000Fh
-      61.  00:4000  (00:0010)           ACTOR.ControlFlags: equ 00000010h
-      62.  00:4000  (00:0011)           ACTOR.SpriteId: equ 00000011h
-      63.  00:4000  (00:0012)           ACTOR.LogicUpdatePtr: equ 00000012h
-      64.  00:4000  (00:0014)           ACTOR.KillLogicPtr: equ 00000014h
-      65.  00:4000  (00:0016)           ACTOR.ClippingStrateyPtr: equ 00000016h
-      66.  00:4000  (00:0018)           ACTOR.ShapeInfoPtr: equ 00000018h
-      67.  00:4000  (00:001A)           ACTOR.UpdateScenesPtr: equ 0000001Ah
-      68.  00:4000  (00:001C)           ACTOR.RestoringBackgrounStrategyPtr: equ 0000001Ch
-      69.  00:4000  (00:001E)           ACTOR.YLevel: equ 0000001Eh
-      70.  00:4000  (00:001F)           ACTOR.Counter: equ 0000001Fh
-      71.  00:4000  (00:0020)           ACTOR.ANIM_CNT: equ 00000020h
-      72.  00:4000  (00:0021)           ACTOR.CollisionCfg: equ 00000021h
-      73.  00:4000  (00:0022)           ACTOR.Parameter: equ 00000022h
-      74.  00:4000  (00:0023)           ACTOR.Direction: equ 00000023h
-      75.  00:4000  (00:0024)           ACTOR.firstSpriteId: equ 00000024h
-      76.  00:4000  (00:0025)           ACTOR: equ 00000025h
-      77.  00:4000  (00:C000)           mem_start: equ 0000C000h
-      78.  00:4000  (00:C000)           GameTickFlag: equ 0000C000h
-      79.  00:4000  (00:C001)           ControlStatus: equ 0000C001h
-      80.  00:4000  (00:C002)           GameStatus: equ 0000C002h
-      81.  00:4000  (00:C003)           SubStatus: equ 0000C003h
-      82.  00:4000  (00:C004)           PreviousControlStatus: equ 0000C004h
-      83.  00:4000  (00:C005)           GameEngineStarted: equ 0000C005h
-      84.  00:4000  (00:C006)           vblank_flag: equ 0000C006h
-      85.  00:4000  (00:C007)           ticks: equ 0000C007h
-      86.  00:4000  (00:C008)           actor_spawner_next: equ 0000C008h
-      87.  00:4000  (00:C00A)           actor_spawner_ptr: equ 0000C00Ah
-      88.  00:4000  (00:C00C)           actor_spawner_stop: equ 0000C00Ch
-      89.  00:4000  (00:C00D)           topleft_map_pivote: equ 0000C00Dh
-      90.  00:4000  (00:C00F)           map_step_counter: equ 0000C00Fh
-      91.  00:4000  (00:C012)           current_offset: equ 0000C012h
-      92.  00:4000  (00:C013)           drawing_page: equ 0000C013h
-      93.  00:4000  (00:C014)           displaying_page: equ 0000C014h
-      94.  00:4000  (00:C015)           last_offset_buffer_0: equ 0000C015h
-      95.  00:4000  (00:C016)           last_offset_buffer_1: equ 0000C016h
-      96.  00:4000  (00:C017)           framePainted: equ 0000C017h
-      97.  00:4000  (00:C018)           bazooka_load: equ 0000C018h
-      98.  00:4000  (00:C019)           bazooka_sprite_offset: equ 0000C019h
-      99.  00:4000  (00:C01A)           current_cache_ptr: equ 0000C01Ah
-     100.  00:4000  (00:C01C)           cache0: equ 0000C01Ch
-     101.  00:4000  (00:C20C)           cache1: equ 0000C20Ch
-     102.  00:4000  (00:C3FC)           hmmm_str: equ 0000C3FCh
-     103.  00:4000  (00:C40B)           hmmm_small_str: equ 0000C40Bh
-     104.  00:4000  (00:C41A)           lmmm_str: equ 0000C41Ah
-     105.  00:4000  (00:C429)           prota: equ 0000C429h
-     106.  00:4000  (00:C44E)           actors: equ 0000C44Eh
-     107.  00:4000  (00:C5C2)           ProtaStabCounter: equ 0000C5C2h
-     108.  00:4000  (00:C5C3)           requests: equ 0000C5C3h
-     109.  00:4000  (00:C5C4)           current_number_of_actors: equ 0000C5C4h
-     110.  00:4000  (00:C5C5)           TempData: equ 0000C5C5h
-     111.  00:4000  (00:C5C7)           TempData2: equ 0000C5C7h
-     112.  00:4000  (00:C5C9)           new_actor_ptr: equ 0000C5C9h
-     113.  00:4000  (00:C5CB)           sprites_attribs_buffer: equ 0000C5CBh
-     114.  00:4000  (00:C603)           mem_end: equ 0000C603h
+      30.  00:4000  (00:000A)           MAX_NUMBER_ACTORS: equ 0000000Ah
+      31.  00:4000  (00:000C)           PLAYER_SCENES_BAZOOKA_OFFSET: equ 0000000Ch
+      32.  00:4000  (00:0011)           INITIALSATION_ACTOR_BLOCK_SIZE: equ 00000011h
+      33.  00:4000  (00:0000)           ISO_SPRITES_X_BASE_0: equ 00000000h
+      34.  00:4000  (00:0300)           ISO_SPRITES_Y_BASE_0: equ 00000300h
+      35.  00:4000  (00:0000)           RIGHT_DIRECTION: equ 00000000h
+      36.  00:4000  (00:0001)           LEFT_DIRECTION: equ 00000001h
+      37.  00:4000  (00:006E)           ENEMY_RADIOUS_EXIT_SCREEN: equ 0000006Eh
+      38.  00:4000  (00:0068)           ON_SCREEN_Y_FLOOR: equ 00000068h
+      39.  00:4000  (00:0048)           ON_SCREEN_Y_FLOOR_2: equ 00000048h
+      40.  00:4000  (00:0012)           ON_SCREEN_START_X_FROM_RIGHT: equ 00000012h
+      41.  00:4000  (00:00E8)           ON_SCREEN_START_X_FROM_LEFT: equ 000000E8h
+      42.  00:4000  (00:00FE)           TOKEN_END: equ 000000FEh
+      43.  00:4000  (00:0011)           TOKEN_LADDER_LEFT: equ 00000011h
+      44.  00:4000  (00:0012)           TOKEN_LADDER_RIGHT: equ 00000012h
+      45.  00:4000  (00:0012)           MAX_FLOOR_ID: equ 00000012h
+      46.  00:4000  (00:0400)           ACTOR_FALLING_SPEED: equ 00000400h
+      47.  00:4000  (00:0000)           ACTOR.Id: equ 00000000h
+      48.  00:4000  (00:0001)           ACTOR.Status: equ 00000001h
+      49.  00:4000  (00:0002)           ACTOR.Ydec: equ 00000002h
+      50.  00:4000  (00:0003)           ACTOR.Y: equ 00000003h
+      51.  00:4000  (00:0004)           ACTOR.Xdec: equ 00000004h
+      52.  00:4000  (00:0005)           ACTOR.X: equ 00000005h
+      53.  00:4000  (00:0006)           ACTOR.SpeedYdec: equ 00000006h
+      54.  00:4000  (00:0007)           ACTOR.SpeedY: equ 00000007h
+      55.  00:4000  (00:0008)           ACTOR.SpeedXdec: equ 00000008h
+      56.  00:4000  (00:0009)           ACTOR.SpeedX: equ 00000009h
+      57.  00:4000  (00:000A)           ACTOR.XWorlddec: equ 0000000Ah
+      58.  00:4000  (00:000B)           ACTOR.XWorld: equ 0000000Bh
+      59.  00:4000  (00:000D)           ACTOR.VisualStatus: equ 0000000Dh
+      60.  00:4000  (00:000E)           ACTOR.Moving: equ 0000000Eh
+      61.  00:4000  (00:000F)           ACTOR.Life: equ 0000000Fh
+      62.  00:4000  (00:0010)           ACTOR.ControlFlags: equ 00000010h
+      63.  00:4000  (00:0011)           ACTOR.SpriteId: equ 00000011h
+      64.  00:4000  (00:0012)           ACTOR.LogicUpdatePtr: equ 00000012h
+      65.  00:4000  (00:0014)           ACTOR.KillLogicPtr: equ 00000014h
+      66.  00:4000  (00:0016)           ACTOR.ClippingStrateyPtr: equ 00000016h
+      67.  00:4000  (00:0018)           ACTOR.ShapeInfoPtr: equ 00000018h
+      68.  00:4000  (00:001A)           ACTOR.UpdateScenesPtr: equ 0000001Ah
+      69.  00:4000  (00:001C)           ACTOR.RestoringBackgrounStrategyPtr: equ 0000001Ch
+      70.  00:4000  (00:001E)           ACTOR.YLevel: equ 0000001Eh
+      71.  00:4000  (00:001F)           ACTOR.Counter: equ 0000001Fh
+      72.  00:4000  (00:0020)           ACTOR.ANIM_CNT: equ 00000020h
+      73.  00:4000  (00:0021)           ACTOR.CollisionCfg: equ 00000021h
+      74.  00:4000  (00:0022)           ACTOR.Parameter: equ 00000022h
+      75.  00:4000  (00:0023)           ACTOR.Direction: equ 00000023h
+      76.  00:4000  (00:0024)           ACTOR.firstSpriteId: equ 00000024h
+      77.  00:4000  (00:0025)           ACTOR: equ 00000025h
+      78.  00:4000  (00:C000)           mem_start: equ 0000C000h
+      79.  00:4000  (00:C000)           GameTickFlag: equ 0000C000h
+      80.  00:4000  (00:C001)           ControlStatus: equ 0000C001h
+      81.  00:4000  (00:C002)           GameStatus: equ 0000C002h
+      82.  00:4000  (00:C003)           SubStatus: equ 0000C003h
+      83.  00:4000  (00:C004)           PreviousControlStatus: equ 0000C004h
+      84.  00:4000  (00:C005)           GameEngineStarted: equ 0000C005h
+      85.  00:4000  (00:C006)           vblank_flag: equ 0000C006h
+      86.  00:4000  (00:C007)           ticks: equ 0000C007h
+      87.  00:4000  (00:C008)           actor_spawner_next: equ 0000C008h
+      88.  00:4000  (00:C00A)           actor_spawner_ptr: equ 0000C00Ah
+      89.  00:4000  (00:C00C)           actor_spawner_stop: equ 0000C00Ch
+      90.  00:4000  (00:C00D)           topleft_map_pivote: equ 0000C00Dh
+      91.  00:4000  (00:C00F)           map_step_counter: equ 0000C00Fh
+      92.  00:4000  (00:C012)           current_offset: equ 0000C012h
+      93.  00:4000  (00:C013)           drawing_page: equ 0000C013h
+      94.  00:4000  (00:C014)           displaying_page: equ 0000C014h
+      95.  00:4000  (00:C015)           last_offset_buffer_0: equ 0000C015h
+      96.  00:4000  (00:C016)           last_offset_buffer_1: equ 0000C016h
+      97.  00:4000  (00:C017)           framePainted: equ 0000C017h
+      98.  00:4000  (00:C018)           current_cache_ptr: equ 0000C018h
+      99.  00:4000  (00:C01A)           cache0: equ 0000C01Ah
+     100.  00:4000  (00:C20A)           cache1: equ 0000C20Ah
+     101.  00:4000  (00:C3FA)           hmmm_str: equ 0000C3FAh
+     102.  00:4000  (00:C409)           hmmm_small_str: equ 0000C409h
+     103.  00:4000  (00:C418)           lmmm_str: equ 0000C418h
+     104.  00:4000  (00:C427)           prota: equ 0000C427h
+     105.  00:4000  (00:C44C)           actors: equ 0000C44Ch
+     106.  00:4000  (00:C5BF)           ProtaStabCounter: equ 0000C5BFh
+     107.  00:4000  (00:C5C0)           requests: equ 0000C5C0h
+     108.  00:4000  (00:C5C1)           current_number_of_actors: equ 0000C5C1h
+     109.  00:4000  (00:C5C2)           TempData: equ 0000C5C2h
+     110.  00:4000  (00:C5C4)           TempData2: equ 0000C5C4h
+     111.  00:4000  (00:C5C6)           new_actor_ptr: equ 0000C5C6h
+     112.  00:4000  (00:C5C8)           bazooka_load: equ 0000C5C8h
+     113.  00:4000  (00:C5C9)           bazooka_sprite_offset: equ 0000C5C9h
+     114.  00:4000  (00:C5CA)           sprites_attribs_buffer: equ 0000C5CAh
+     115.  00:4000  (00:C602)           mem_end: equ 0000C602h
        7   00:4000                      
        8   00:4000                      
        9   00:4000                          	org	#4000
@@ -529,7 +530,7 @@ Errors: 0
      310   00:4170  32 FF 77          >   ld (#77FF), A
      311   00:4173  21 06 80                    ld      hl,memory_initial_values
      312   00:4176  11 00 C0                    ld      de,mem_start
-     313   00:4179  01 03 06                    ld      bc,mem_end - mem_start
+     313   00:4179  01 02 06                    ld      bc,mem_end - mem_start
      314   00:417C  ED B0                       ldir    
      315   00:417E                      		SetASCII16Bank2 1
      315   00:417E                    > 
@@ -1657,11 +1658,11 @@ Errors: 0
       46:  00:451E  3E 01                       ld		a,1
       47:  00:4520  21 00 00                    ld		hl,#0000
       48:  00:4523  CD 66 42                    call	SetVdp_Write
-      49:  00:4526  21 09 86                    ld		hl,bitmap_tileset
+      49:  00:4526  21 08 86                    ld		hl,bitmap_tileset
       50:  00:4529  11 00 20                    ld		de,#2000
       51:  00:452C  CD 82 42                    call	myldirvm
       52:  00:452F                              
-      53:  00:452F  21 09 A6                    ld		hl,bitmap_tileset_pal
+      53:  00:452F  21 08 A6                    ld		hl,bitmap_tileset_pal
       54:  00:4532  CD 9A 42                    call	SetPalet
       55:  00:4535                      
       56:  00:4535  3E 03               		ld		a,3
@@ -1696,21 +1697,21 @@ Errors: 0
       85:  00:456C                              
       86:  00:456C                              ;init copy structures
       87:  00:456C  21 57 4B                    ld	hl,hmmm_str_init
-      88:  00:456F  11 04 C4                    ld	de,hmmm_str+8
+      88:  00:456F  11 02 C4                    ld	de,hmmm_str+8
       89:  00:4572  01 07 00                    ld	bc,7		
       90:  00:4575  ED B0                       ldir
       91:  00:4577  21 5E 4B                    ld	hl,hmmm_small_str_init
-      92:  00:457A  11 13 C4                    ld	de,hmmm_small_str+8
+      92:  00:457A  11 11 C4                    ld	de,hmmm_small_str+8
       93:  00:457D  01 07 00                    ld	bc,7		
       94:  00:4580  ED B0                       ldir
       95:  00:4582                      
       96:  00:4582  21 65 4B                    ld	hl,lmmm_str_init
-      97:  00:4585  11 22 C4                    ld	de,lmmm_str+8
+      97:  00:4585  11 20 C4                    ld	de,lmmm_str+8
       98:  00:4588  01 07 00                    ld	bc,7		
       99:  00:458B  ED B0                       ldir		
      100:  00:458D                              ;srcy for lmmm_str is always 8+512+256
      101:  00:458D  21 08 03                    ld	hl,8+512+256
-     102:  00:4590  22 1C C4                    ld	(lmmm_str+2),hl
+     102:  00:4590  22 1A C4                    ld	(lmmm_str+2),hl
      103:  00:4593                              
      104:  00:4593                              
      105:  00:4593                              ;init vars
@@ -1722,8 +1723,8 @@ Errors: 0
      111:  00:45A2  22 0F C0                    ld	[map_step_counter],hl
      112:  00:45A5  22 08 C0                    ld	[actor_spawner_next],hl		; 0 read first command
      113:  00:45A8  AF                  		xor	a		
-     114:  00:45A9  32 C2 C5            		ld	[ProtaStabCounter],a
-     115:  00:45AC  32 C3 C5            		ld	[requests],a
+     114:  00:45A9  32 BF C5            		ld	[ProtaStabCounter],a
+     115:  00:45AC  32 C0 C5            		ld	[requests],a
      116:  00:45AF  32 0C C0            		ld	[actor_spawner_stop],a
      117:  00:45B2  32 11 C0                    ld	[map_step_counter+2],a
      118:  00:45B5  32 15 C0                    ld	[last_offset_buffer_0],a
@@ -1733,15 +1734,15 @@ Errors: 0
      122:  00:45C1  32 06 C0                    ld	[vblank_flag],a
      123:  00:45C4  32 07 C0                    ld	[ticks],a
      124:  00:45C7  32 17 C0                    ld	(framePainted),a
-     125:  00:45CA  32 18 C0            		ld	[bazooka_load],a
-     126:  00:45CD  32 19 C0            		ld	[bazooka_sprite_offset],a
+     125:  00:45CA  32 C8 C5            		ld	[bazooka_load],a
+     126:  00:45CD  32 C9 C5            		ld	[bazooka_sprite_offset],a
      127:  00:45D0                              
      128:  00:45D0  3C                          inc	a
      129:  00:45D1  32 14 C0                    ld	[displaying_page],a
      130:  00:45D4                      		
      131:  00:45D4                      		;clean actors table
-     132:  00:45D4  21 4E C4            		ld		hl,actors
-     133:  00:45D7  11 4F C4            		ld		de,actors+1
+     132:  00:45D4  21 4C C4            		ld		hl,actors
+     133:  00:45D7  11 4D C4            		ld		de,actors+1
      134:  00:45DA  36 00               		ld		(hl),0
      135:  00:45DC  01 71 01            		ld		bc,ACTOR*10-1
      136:  00:45DF  ED B0               		ldir
@@ -1755,7 +1756,7 @@ Errors: 0
      144:  00:45E5  3E 01                       ld      a,1
      145:  00:45E7  32 05 C0                    ld      [GameEngineStarted],a
      146:  00:45EA                      
-     147:  00:45EA  FD 21 29 C4         		ld		iy,prota
+     147:  00:45EA  FD 21 27 C4         		ld		iy,prota
      148:  00:45EE  0E 01               		ld		c,PROTA_ID
      149:  00:45F0  06 00               		ld		b,0		;parameter
      150:  00:45F2  11 14 00            		ld		de,#0014
@@ -1882,7 +1883,7 @@ Errors: 0
      271:  00:464A                      
      272:  00:464A                      
      273:  00:464A  21 5B 46            		ld		hl,sprites_initial_attribs		;rom
-     274:  00:464D  11 CB C5            		ld		de,sprites_attribs_buffer		;ram
+     274:  00:464D  11 CA C5            		ld		de,sprites_attribs_buffer		;ram
      275:  00:4650  01 38 00            		ld		bc,14*4
      276:  00:4653  ED B0               		ldir
      277:  00:4655                      
@@ -1936,12 +1937,12 @@ Errors: 0
      325:  00:46B7                      
      326:  00:46B7  CD 26 47            		call	DecideIfWeNeedScrollRequest
      327:  00:46BA                      
-     328:  00:46BA  21 C3 C5            		ld		hl,requests
+     328:  00:46BA  21 C0 C5            		ld		hl,requests
      329:  00:46BD  CB 46               		bit		0,(hl)
      330:  00:46BF  C4 3C 47            		call	nz,UpdateScrollIfRequest	
      331:  00:46C2  CD 1E 4B            		call	update_sprites_offsets
      332:  00:46C5                      
-     333:  00:46C5  DD 21 29 C4         		ld		ix,prota
+     333:  00:46C5  DD 21 27 C4         		ld		ix,prota
      334:  00:46C9  CD 4D 49            		call	fromXWorldToXScreen
      335:  00:46CC                      
      336:  00:46CC                      
@@ -1950,17 +1951,17 @@ Errors: 0
      339:  00:46CF  B7                  		or	a
      340:  00:46D0  20 05               		jr	nz,.page1
      341:  00:46D2                      ;page0
-     342:  00:46D2  11 1C C0            		ld	de,cache0	
+     342:  00:46D2  11 1A C0            		ld	de,cache0	
      343:  00:46D5  18 03               		jr.	.cont0
      344:  00:46D7                      .page1:
-     345:  00:46D7  11 0C C2            		ld	de,cache1
+     345:  00:46D7  11 0A C2            		ld	de,cache1
      346:  00:46DA                      		
      347:  00:46DA                      .cont0:
-     348:  00:46DA  ED 53 1A C0         		ld	[current_cache_ptr],de
+     348:  00:46DA  ED 53 18 C0         		ld	[current_cache_ptr],de
      349:  00:46DE                      		;paint background
      350:  00:46DE  CD 6D 47            		call	PaintBackground
      351:  00:46E1                      		;paint prota
-     352:  00:46E1  DD 21 29 C4         		ld		ix,prota
+     352:  00:46E1  DD 21 27 C4         		ld		ix,prota
      353:  00:46E5  CD C9 4A            		call	PaintActorOnScreen
      354:  00:46E8                      
      355:  00:46E8                      
@@ -2010,7 +2011,7 @@ Errors: 0
      399:  00:4719                      
      400:  00:4719                      
      401:  00:4719                      UpdateJustProtaBeforePaintingBackground:
-     402:  00:4719  DD 21 29 C4         		ld		ix,prota
+     402:  00:4719  DD 21 27 C4         		ld		ix,prota
      403:  00:471D  DD 34 20            		inc     (ix+ACTOR.ANIM_CNT)
      404:  00:4720  CD E9 51            		call	LogicProta
      405:  00:4723  C3 E7 4C            		jp		UpdateProtaScene
@@ -2024,13 +2025,13 @@ Errors: 0
      413:  00:4729  11 80 00            		ld		de,128
      414:  00:472C  19                  		add		hl,de
      415:  00:472D  EB                  		ex		de,hl
-     416:  00:472E  2A 34 C4            		ld		hl,[prota+ACTOR.XWorld]
+     416:  00:472E  2A 32 C4            		ld		hl,[prota+ACTOR.XWorld]
      417:  00:4731  AF                  		xor		a		;C flag unset
      418:  00:4732  ED 52               		sbc		hl,de
      419:  00:4734  17                  		rla		;carry's value put into bit 0
      420:  00:4735  2F                  		cpl		;other way round
      421:  00:4736  E6 01               		and		#01
-     422:  00:4738  32 C3 C5            		ld		[requests],a
+     422:  00:4738  32 C0 C5            		ld		[requests],a
      423:  00:473B  C9                  		ret	
      424:  00:473C                      
      425:  00:473C                      
@@ -2114,7 +2115,7 @@ Errors: 0
      503:  00:4776                      .loopX:
      504:  00:4776  C5                  		push	bc						;save y counter			;(1)
      505:  00:4777                      
-     506:  00:4777  DD 22 00 C4         		ld		[hmmm_str+4],ix			;dst x is set for all y inner loop
+     506:  00:4777  DD 22 FE C3         		ld		[hmmm_str+4],ix			;dst x is set for all y inner loop
      507:  00:477B                      		;init Y loop
      508:  00:477B  FD 21 10 00         		ld		iy,0+8+8
      509:  00:477F  06 0E               		ld		b,CACHE_ROWS-2					;y counter				
@@ -2134,14 +2135,14 @@ Errors: 0
      523:  00:478A                      		;draw 
      524:  00:478A                      		;a contains tile Id
      525:  00:478A  CD E1 47            		call	getTileSrc			;hl ptr to tile srcx srcy location on VRAM
-     526:  00:478D  11 FC C3            		ld		de,hmmm_str
+     526:  00:478D  11 FA C3            		ld		de,hmmm_str
      527:  00:4790                      [4]		ldi								;srcx, srcy copied
      527:  00:4790  ED A0 ED A0 ED A0 ED A0 
      528:  00:4798                      
      529:  00:4798                      		;ld		[hmmm_str+4],ix			;dst x
-     530:  00:4798  FD 22 02 C4         		ld		[hmmm_str+6],iy			;dst y 
+     530:  00:4798  FD 22 00 C4         		ld		[hmmm_str+6],iy			;dst y 
      531:  00:479C                      		
-     532:  00:479C  21 FC C3            		ld		hl,hmmm_str
+     532:  00:479C  21 FA C3            		ld		hl,hmmm_str
      533:  00:479F  CD FF 42            		call	DoCopy
      534:  00:47A2                      
      535:  00:47A2                      
@@ -2174,8 +2175,8 @@ Errors: 0
      562:  00:47B9                      
      563:  00:47B9                      
      564:  00:47B9                      reset_cache_0:
-     565:  00:47B9  21 1C C0            		ld		hl,cache0
-     566:  00:47BC  11 1D C0            		ld		de,cache0+1
+     565:  00:47B9  21 1A C0            		ld		hl,cache0
+     566:  00:47BC  11 1B C0            		ld		de,cache0+1
      567:  00:47BF  36 FF               		ld		(hl),#ff
      568:  00:47C1  01 EF 01            		ld		bc,CACHE_ROWS*CACHE_COLUMNS-1
      569:  00:47C4  ED B0               		ldir
@@ -2185,8 +2186,8 @@ Errors: 0
      573:  00:47CD                      
      574:  00:47CD                      
      575:  00:47CD                      reset_cache_1:
-     576:  00:47CD  21 0C C2            		ld		hl,cache1
-     577:  00:47D0  11 0D C2            		ld		de,cache1+1
+     576:  00:47CD  21 0A C2            		ld		hl,cache1
+     577:  00:47D0  11 0B C2            		ld		de,cache1+1
      578:  00:47D3  36 FF               		ld		(hl),#ff
      579:  00:47D5  01 EF 01            		ld		bc,CACHE_ROWS*CACHE_COLUMNS-1
      580:  00:47D8  ED B0               		ldir
@@ -2296,7 +2297,7 @@ Errors: 0
      684:  00:481F                      ;#     # #      #    # #    #   #   #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
      685:  00:481F                      ; #####  #      #####  #    #   #   ###### #     # ###### ###### #     #  ####    #    ####  #    #  #### 
      686:  00:481F                      UpdateAllActors:
-     687:  00:481F  DD 21 4E C4         		ld		ix,actors
+     687:  00:481F  DD 21 4C C4         		ld		ix,actors
      688:  00:4823                      .loop:
      689:  00:4823  DD 7E 00            		ld		a,(ix)
      690:  00:4826  3C                  		inc		a
@@ -2422,8 +2423,8 @@ Errors: 0
      810:  00:488B                      ;					or		a
      811:  00:488B                      ;					ret		nz
      812:  00:488B                      
-     813:  00:488B  FD 21 4E C4         					ld		iy,actors					
-     814:  00:488F  DD 21 29 C4         					ld		ix,prota
+     813:  00:488B  FD 21 4C C4         					ld		iy,actors					
+     814:  00:488F  DD 21 27 C4         					ld		ix,prota
      815:  00:4893                      					
      816:  00:4893                      .loop:
      817:  00:4893  FD 7E 00            					ld		a,(iy+ACTOR.Id)
@@ -2479,7 +2480,7 @@ Errors: 0
      867:  00:48DF                      1:
      868:  00:48DF  FD CB 10 6E         					bit     5, (iy+ACTOR.ControlFlags) ;if shot
      869:  00:48E3  20 0C               					jr		nz,.killActorIX
-     870:  00:48E5  3A C2 C5            					ld		a,(ProtaStabCounter)			;stabbing?
+     870:  00:48E5  3A BF C5            					ld		a,(ProtaStabCounter)			;stabbing?
      871:  00:48E8  B7                  					or		a
      872:  00:48E9  28 06               					jr		z,.killActorIX
      873:  00:48EB                      					;so it's stabbing...right direction?
@@ -2884,13 +2885,13 @@ Errors: 0
     1239:  00:4AED                      					
     1240:  00:4AED  FD 6E 00            					ld		l,(iy+0)			;
     1241:  00:4AF0  FD 66 01            					ld		h,(iy+1)
-    1242:  00:4AF3  11 1A C4            					ld		de,lmmm_str+0
+    1242:  00:4AF3  11 18 C4            					ld		de,lmmm_str+0
     1243:  00:4AF6  01 04 00            					ld		bc,4
     1244:  00:4AF9  ED B0               					ldir						;79t/14s
     1245:  00:4AFB                      					;hl ready to read w/h
     1246:  00:4AFB                      					
     1247:  00:4AFB                      					;width /  height
-    1248:  00:4AFB  11 22 C4            					ld		de,lmmm_str+8		;width start
+    1248:  00:4AFB  11 20 C4            					ld		de,lmmm_str+8		;width start
     1249:  00:4AFE  01 04 00            					ld		bc,4
     1250:  00:4B01  ED B0               					ldir
     1251:  00:4B03                      
@@ -2899,15 +2900,15 @@ Errors: 0
     1254:  00:4B05  DD 7E 05            					ld		a,(ix+ACTOR.X)
     1255:  00:4B08  D6 08               					sub		8
     1256:  00:4B0A  6F                  					ld		l,a		;h already 0						
-    1257:  00:4B0B  22 1E C4            					ld		(lmmm_str+4),hl				
+    1257:  00:4B0B  22 1C C4            					ld		(lmmm_str+4),hl				
     1258:  00:4B0E                      					
     1259:  00:4B0E                      					;dst y			;DoCopy will select the right VRAM page
     1260:  00:4B0E  DD 7E 03            					ld		a,(ix+ACTOR.Y)
     1261:  00:4B11  D6 08               					sub		8
     1262:  00:4B13  6F                  					ld		l,a		;h already 0
-    1263:  00:4B14  22 20 C4            					ld		(lmmm_str+6),hl				
+    1263:  00:4B14  22 1E C4            					ld		(lmmm_str+6),hl				
     1264:  00:4B17                      
-    1265:  00:4B17  21 1A C4            					ld		hl,lmmm_str
+    1265:  00:4B17  21 18 C4            					ld		hl,lmmm_str
     1266:  00:4B1A  C3 FF 42            					jp		DoCopyCurrentDrawingPage
     1267:  00:4B1D                      
     1268:  00:4B1D                      
@@ -2922,7 +2923,7 @@ Errors: 0
     1277:  00:4B1E  3A 10 C0            		ld		a,[map_step_counter+1]
     1278:  00:4B21  E6 07               		and		#07
     1279:  00:4B23  4F                  		ld		c,a
-    1280:  00:4B24  21 CC C5            		ld		hl,sprites_attribs_buffer+1	;x attrib
+    1280:  00:4B24  21 CB C5            		ld		hl,sprites_attribs_buffer+1	;x attrib
     1281:  00:4B27  FD 21 5C 46         		ld		iy,sprites_initial_attribs+1;x attrib org
     1282:  00:4B2B  11 04 00            		ld		de,4
     1283:  00:4B2E  06 0E               		ld		b,14
@@ -2940,7 +2941,7 @@ Errors: 0
     1295:  00:4B3B  3E 01               		ld		a,1
     1296:  00:4B3D  21 00 F6            		ld		hl,#f600
     1297:  00:4B40  CD 66 42            		call	SetVdp_Write
-    1298:  00:4B43  21 CB C5            		ld		hl,sprites_attribs_buffer
+    1298:  00:4B43  21 CA C5            		ld		hl,sprites_attribs_buffer
     1299:  00:4B46  11 38 00            		ld		de,14*4
     1300:  00:4B49  C3 82 42            		jp		myldirvm
     1301:  00:4B4C                      
@@ -3067,8 +3068,8 @@ Errors: 0
       10:  00:4B74                      ;#       #   #  #    # #    # #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
       11:  00:4B74                      ;####### #    # #    #  ####  ###### #     # ###### ###### #     #  ####    #    ####  #    #  ####  
       12:  00:4B74                      EraseAllActors:
-      13:  00:4B74  21 29 C4            			ld      hl, prota	
-      14:  00:4B77  11 2A C4            			ld	    de, prota + 1
+      13:  00:4B74  21 27 C4            			ld      hl, prota	
+      14:  00:4B77  11 28 C4            			ld	    de, prota + 1
       15:  00:4B7A  01 7B 01            			ld	    bc, (MAX_ACTORS * (ACTOR+1)) - 1
       16:  00:4B7D  36 00               			ld	    (hl), #00                        
       17:  00:4B7F  ED B0               			ldir
@@ -3102,7 +3103,7 @@ Errors: 0
       45:  00:4B83  D5                  		push		de
       46:  00:4B84                      
       47:  00:4B84                      
-      48:  00:4B84  FD 21 4E C4         		ld		iy,actors
+      48:  00:4B84  FD 21 4C C4         		ld		iy,actors
       49:  00:4B88  11 25 00            		ld		de,ACTOR
       50:  00:4B8B                      .loop:
       51:  00:4B8B  FD 7E 00            		ld		a,(iy)
@@ -3145,7 +3146,7 @@ Errors: 0
       88:  00:4BAA  FD 73 0B            		ld		[iy + ACTOR.XWorld+0],e
       89:  00:4BAD  FD 72 0C            		ld		[iy + ACTOR.XWorld+1],d
       90:  00:4BB0  FD 74 03            		ld		[iy + ACTOR.Y],h
-      91:  00:4BB3  FD 22 C9 C5         		ld		[new_actor_ptr],iy			;save return value
+      91:  00:4BB3  FD 22 C6 C5         		ld		[new_actor_ptr],iy			;save return value
       92:  00:4BB7                      
       93:  00:4BB7                      		;calculate actual X
       94:  00:4BB7  EB                  		ex		de,hl
@@ -3253,16 +3254,16 @@ Errors: 0
      196:  00:4C2A                      
      197:  00:4C2A                      
      198:  00:4C2A                      GetItemBazookaActorKilled:
-     199:  00:4C2A  3A 18 C0            		ld		a,(bazooka_load)
+     199:  00:4C2A  3A C8 C5            		ld		a,(bazooka_load)
      200:  00:4C2D  47                  		ld		b,a
      201:  00:4C2E  AF                  		xor		a
      202:  00:4C2F  90                  		sub		b
      203:  00:4C30  3E 00               		ld		a,0
      204:  00:4C32  CE 03               		adc		3
-     205:  00:4C34  32 18 C0            		ld		(bazooka_load),a
+     205:  00:4C34  32 C8 C5            		ld		(bazooka_load),a
      206:  00:4C37  3E 0C               		ld		a,PLAYER_SCENES_BAZOOKA_OFFSET
-     207:  00:4C39  32 19 C0            		ld		[bazooka_sprite_offset],a
-     208:  00:4C3C  21 3A C4            		ld		hl,prota+ACTOR.SpriteId
+     207:  00:4C39  32 C9 C5            		ld		[bazooka_sprite_offset],a
+     208:  00:4C3C  21 38 C4            		ld		hl,prota+ACTOR.SpriteId
      209:  00:4C3F  86                  		add		a,(hl)
      210:  00:4C40  77                  		ld		(hl),a
      211:  00:4C41  C3 85 49            		jp		DismissActor
@@ -3304,10 +3305,10 @@ Errors: 0
      247:  00:4C5B  23                                      inc     hl
      248:  00:4C5C                      					;;;
      249:  00:4C5C                      					;prota.direction 0->add negative 1->add positive
-     250:  00:4C5C  3A C2 C5            					ld		a,(ProtaStabCounter)
+     250:  00:4C5C  3A BF C5            					ld		a,(ProtaStabCounter)
      251:  00:4C5F  B7                  					or		a
      252:  00:4C60  28 0D               					jr		z,1f
-     253:  00:4C62  3A 4C C4            					ld		a,(prota+ACTOR.Direction)
+     253:  00:4C62  3A 4A C4            					ld		a,(prota+ACTOR.Direction)
      254:  00:4C65  B7                  					or		a
      255:  00:4C66  3E 04               					ld		a,4
      256:  00:4C68  20 02               					jr		nz,.pos
@@ -3366,7 +3367,7 @@ Errors: 0
      309:  00:4C96  DD 66 0C            					ld		h,[ix+ACTOR.XWorld+1]
      310:  00:4C99  11 FC FF            					ld		de,-4;-2
      311:  00:4C9C  19                  					add		hl,de
-     312:  00:4C9D  3A C5 C5            					ld		a,[TempData]	;offset for Y
+     312:  00:4C9D  3A C2 C5            					ld		a,[TempData]	;offset for Y
      313:  00:4CA0  DD 86 03            					add		a,[ix+ACTOR.Y]
      314:  00:4CA3                      					;add		8
      315:  00:4CA3  4F                  					ld		c,a
@@ -3377,7 +3378,7 @@ Errors: 0
      320:  00:4CAD  DD 66 0C            					ld		h,[ix+ACTOR.XWorld+1]
      321:  00:4CB0  11 03 00            					ld		de,3;1
      322:  00:4CB3  19                  					add		hl,de
-     323:  00:4CB4  3A C5 C5            					ld		a,[TempData]	;offset for Y
+     323:  00:4CB4  3A C2 C5            					ld		a,[TempData]	;offset for Y
      324:  00:4CB7  DD 86 03            					add		a,[ix+ACTOR.Y]
      325:  00:4CBA                      					;add		8
      326:  00:4CBA  4F                  					ld		c,a
@@ -3505,7 +3506,7 @@ Errors: 0
      448:  00:4D3C  09                  					add		hl,bc					
      449:  00:4D3D  EB                  					ex		de,hl
      450:  00:4D3E                      										
-     451:  00:4D3E  FD 2A 1A C0         					ld		iy,[current_cache_ptr]
+     451:  00:4D3E  FD 2A 18 C0         					ld		iy,[current_cache_ptr]
      452:  00:4D42  FD 19               					add		iy,de
      453:  00:4D44                      
      454:  00:4D44                      					;TODO: optimize
@@ -3546,7 +3547,7 @@ Errors: 0
      489:  00:4D8C  09                  					add		hl,bc					
      490:  00:4D8D  EB                  					ex		de,hl
      491:  00:4D8E                      										
-     492:  00:4D8E  FD 2A 1A C0         					ld		iy,[current_cache_ptr]
+     492:  00:4D8E  FD 2A 18 C0         					ld		iy,[current_cache_ptr]
      493:  00:4D92  FD 19               					add		iy,de
      494:  00:4D94                      					
      495:  00:4D94                      					;TODO: optimize
@@ -3594,7 +3595,7 @@ Errors: 0
      537:  00:4DC7  09                  					add		hl,bc					
      538:  00:4DC8  EB                  					ex		de,hl
      539:  00:4DC9                      										
-     540:  00:4DC9  FD 2A 1A C0         					ld		iy,[current_cache_ptr]
+     540:  00:4DC9  FD 2A 18 C0         					ld		iy,[current_cache_ptr]
      541:  00:4DCD  FD 19               					add		iy,de
      542:  00:4DCF                      
      543:  00:4DCF                      					;TODO: optimize
@@ -4346,7 +4347,7 @@ Errors: 0
       57:  00:51E9                      
       58:  00:51E9                      
       59:  00:51E9                      LogicProta:
-      60:  00:51E9  21 C2 C5                            ld              hl,ProtaStabCounter
+      60:  00:51E9  21 BF C5                            ld              hl,ProtaStabCounter
       61:  00:51EC  7E                                  ld              a,(hl)
       62:  00:51ED  B7                                  or              a
       63:  00:51EE  28 14                               jr.             z,.ProtaCheckStatus
@@ -4419,7 +4420,7 @@ Errors: 0
      130:  00:5261                      ProtaActionIdle:
      131:  00:5261  AF                                  xor             a
      132:  00:5262  DD 77 0E                            ld              (ix+ACTOR.Moving),a
-     133:  00:5265  32 C3 C5                            ld              (requests),a
+     133:  00:5265  32 C0 C5                            ld              (requests),a
      134:  00:5268  11 00 00                            ld              de,00
      135:  00:526B  C3 AE 44                            jp              SetActorSpeedX
      136:  00:526E                      
@@ -4467,7 +4468,7 @@ Errors: 0
      178:  00:52C4                              ;start ducking stabbing 
      179:  00:52C4  DD 36 01 04                 ld              [ix+ACTOR.Status],PROTA_STATUS_STABBING_DUCKING
      180:  00:52C8  3E 04                       ld              a,PROTA_STAB_COUNTER_MAX
-     181:  00:52CA  32 C2 C5                    ld              [ProtaStabCounter],a  ;set stab counter 
+     181:  00:52CA  32 BF C5                    ld              [ProtaStabCounter],a  ;set stab counter 
      182:  00:52CD                              ;scene
      183:  00:52CD  DD 7E 23                    ld              a,[ix+ACTOR.Direction]
      184:  00:52D0  06 4A                       ld              b,SCENE_PLAYER_DUCKING_SLASHING_RIGHT_0
@@ -4482,7 +4483,7 @@ Errors: 0
      193:  00:52DE  CD AE 44                    call            SetActorSpeedX
      194:  00:52E1  DD 7E 23                    ld              a,[ix+ACTOR.Direction]
      195:  00:52E4  B7                          or              a
-     196:  00:52E5  3A 19 C0                    ld		a,[bazooka_sprite_offset]
+     196:  00:52E5  3A C9 C5                    ld		a,[bazooka_sprite_offset]
      197:  00:52E8  20 06                       jr              nz,.left
      198:  00:52EA  C6 08                       add             SCENE_PLAYER_DUCKING_RIGHT_0
      199:  00:52EC  DD 77 11                    ld              [ix+ACTOR.SpriteId],a
@@ -4499,7 +4500,7 @@ Errors: 0
      210:  00:52FD  DD 36 23 01                         ld              [ix+ACTOR.Direction],1
      211:  00:5301  DD 36 0E 01                         ld              (ix+ACTOR.Moving),1
      212:  00:5305  AF                                  xor             a
-     213:  00:5306  32 C3 C5                            ld              (requests),a
+     213:  00:5306  32 C0 C5                            ld              (requests),a
      214:  00:5309                      
      215:  00:5309  DD 36 01 01                         ld              [ix+ACTOR.Status],PROTA_STATUS_WALKING
      216:  00:530D                      
@@ -4547,11 +4548,11 @@ Errors: 0
      258:  00:5354  C9                          ret
      259:  00:5355                      
      260:  00:5355                      ProtaActionStab:
-     261:  00:5355  3A C2 C5                            ld              a,[ProtaStabCounter]
+     261:  00:5355  3A BF C5                            ld              a,[ProtaStabCounter]
      262:  00:5358  B7                                  or              a
      263:  00:5359  C0                                  ret             nz
      264:  00:535A  3E 04                               ld              a,PROTA_STAB_COUNTER_MAX
-     265:  00:535C  32 C2 C5                            ld              [ProtaStabCounter],a  ;set stab counter 
+     265:  00:535C  32 BF C5                            ld              [ProtaStabCounter],a  ;set stab counter 
      266:  00:535F  AF                                  xor             a
      267:  00:5360  DD 77 0E                            ld              (ix+ACTOR.Moving),a
      268:  00:5363                      .common:                
@@ -4567,14 +4568,14 @@ Errors: 0
      278:  00:5373                      
      279:  00:5373                      
      280:  00:5373                      ProtaActionFireBazooka:
-     281:  00:5373  3A 18 C0                            ld              a,[bazooka_load]
+     281:  00:5373  3A C8 C5                            ld              a,[bazooka_load]
      282:  00:5376  D6 01                               sub             1
      283:  00:5378  CE 00                               adc             0               ;if bazooka_load was zero remains 0
-     284:  00:537A  32 18 C0                            ld              [bazooka_load],a
+     284:  00:537A  32 C8 C5                            ld              [bazooka_load],a
      285:  00:537D  C0                                  ret             nz
-     286:  00:537E  32 19 C0                            ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
+     286:  00:537E  32 C9 C5                            ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
      287:  00:5381                      
-     288:  00:5381  21 3A C4            		ld		hl,prota+ACTOR.SpriteId
+     288:  00:5381  21 38 C4            		ld		hl,prota+ACTOR.SpriteId
      289:  00:5384  7E                  	        ld              a,(hl)
      290:  00:5385  D6 0C                               sub             PLAYER_SCENES_BAZOOKA_OFFSET
      291:  00:5387  77                  		ld		(hl),a
@@ -4630,11 +4631,11 @@ Errors: 0
      341:  00:53C8  C9                                  ret
      342:  00:53C9                      
      343:  00:53C9                      ProtaStatusJumping:
-     344:  00:53C9  3A C2 C5                    ld              a,[ProtaStabCounter]
+     344:  00:53C9  3A BF C5                    ld              a,[ProtaStabCounter]
      345:  00:53CC  B7                          or              a
      346:  00:53CD  28 05                       jr              z,1f
      347:  00:53CF  3E 04                       ld              a,PROTA_STAB_COUNTER_MAX        ;recharge counter... we don't care about countdown
-     348:  00:53D1  32 C2 C5                    ld              [ProtaStabCounter],a 
+     348:  00:53D1  32 BF C5                    ld              [ProtaStabCounter],a 
      349:  00:53D4                      1:
      350:  00:53D4                      
      351:  00:53D4  3A 01 C0                    ld              a,[ControlStatus]       ;1s2TRLDU
@@ -4642,7 +4643,7 @@ Errors: 0
      353:  00:53D9  28 08                       jr              z,1f
      354:  00:53DB                              ;request stabbing when jumping
      355:  00:53DB  3E 04                       ld              a,PROTA_STAB_COUNTER_MAX        ;recharge counter... we don't care about countdown
-     356:  00:53DD  32 C2 C5                    ld              [ProtaStabCounter],a        
+     356:  00:53DD  32 BF C5                    ld              [ProtaStabCounter],a        
      357:  00:53E0  CD 63 53                    call            ProtaActionStab.common          ;sets stabbing scene
      358:  00:53E3                      
      359:  00:53E3                      1:
@@ -4653,7 +4654,7 @@ Errors: 0
      364:  00:53ED                                      ;stop jumping
      365:  00:53ED                      
      366:  00:53ED  AF                          xor             a
-     367:  00:53EE  32 C2 C5                    ld              [ProtaStabCounter],a                    ;just in case prota was stabbing
+     367:  00:53EE  32 BF C5                    ld              [ProtaStabCounter],a                    ;just in case prota was stabbing
      368:  00:53F1                      
      369:  00:53F1  DD 7E 1E                            ld		a,(ix+ACTOR.YLevel)
      370:  00:53F4  DD 77 03                            ld		(ix+ACTOR.Y),a
@@ -4707,7 +4708,7 @@ Errors: 0
      418:  00:5440                      ProtaCheckStairsPointA:
      419:  00:5440                              ;ix ready
      420:  00:5440  3E 0F                       ld              a,15                    ;bottom Y (still belongs to actor)
-     421:  00:5442  32 C5 C5                    ld              [TempData],a
+     421:  00:5442  32 C2 C5                    ld              [TempData],a
      422:  00:5445  C3 93 4C                    jp              CheckActorStepOnAnyLadder
      423:  00:5448                      
      424:  00:5448                      
@@ -4716,7 +4717,7 @@ Errors: 0
      427:  00:5448                      ProtaCheckStairsPointB:
      428:  00:5448                              ;ix ready
      429:  00:5448  3E 10                       ld              a,16                    ;first Y below actor
-     430:  00:544A  32 C5 C5                    ld              [TempData],a
+     430:  00:544A  32 C2 C5                    ld              [TempData],a
      431:  00:544D  C3 93 4C                    jp              CheckActorStepOnAnyLadder
      432:  00:5450                      
      433:  00:5450                      
@@ -4727,13 +4728,13 @@ Errors: 0
      438:  00:5450  DD BE 23                            cp              [ix+ACTOR.Direction] ;old direction
      439:  00:5453  C8                                  ret             z
      440:  00:5454  DD 77 23                            ld              [ix+ACTOR.Direction],a
-     441:  00:5457  3A 19 C0                            ld		a,[bazooka_sprite_offset]                
+     441:  00:5457  3A C9 C5                            ld		a,[bazooka_sprite_offset]                
      442:  00:545A  80                                  add             b
      443:  00:545B  DD 77 11                            ld              [ix+ACTOR.SpriteId],a
      444:  00:545E  C9                                  ret
      445:  00:545F                      
      446:  00:545F                      ProtaResetSpriteIdByDirection:
-     447:  00:545F  3A 19 C0                            ld		a,[bazooka_sprite_offset]
+     447:  00:545F  3A C9 C5                            ld		a,[bazooka_sprite_offset]
      448:  00:5462  4F                                  ld              c,a                     ;save
      449:  00:5463  DD 7E 23                            ld              a,[ix+ACTOR.Direction]
      450:  00:5466  07 07               [2]             rlca            ;*4
@@ -4912,13 +4913,13 @@ Errors: 0
       59:  00:5563                      					
       60:  00:5563                      ;shall I shoot?
       61:  00:5563                      ;first, we check if they are in the same level
-      62:  00:5563  3A 47 C4            					ld		a,(prota+ACTOR.YLevel)
+      62:  00:5563  3A 45 C4            					ld		a,(prota+ACTOR.YLevel)
       63:  00:5566  DD BE 1E            					cp		(ix+ACTOR.YLevel)
       64:  00:5569  C2 ED 55            					jr.		nz,GunGuyAssignWalkingCycle
       65:  00:556C                      					;if we are here ... prota and gunguy are in the same level
       66:  00:556C                      					;continue checking if gungy is facing prota
       67:  00:556C                      					;ix already set					
-      68:  00:556C  FD 21 29 C4         					ld		iy,prota
+      68:  00:556C  FD 21 27 C4         					ld		iy,prota
       69:  00:5570  CD D3 4C            					call	ActorOppositeActor
       70:  00:5573  CB 47               					bit		0,a		;0 keep walking, !0 get ready to shoot 
       71:  00:5575  CA ED 55            					jp  	z,GunGuyAssignWalkingCycle				
@@ -5153,7 +5154,7 @@ Errors: 0
       54:  00:56D4                      
       55:  00:56D4                      .walk:	
       56:  00:56D4                      ;actually we check if they are in the same level
-      57:  00:56D4  3A 47 C4            					ld		a,(prota+ACTOR.YLevel)
+      57:  00:56D4  3A 45 C4            					ld		a,(prota+ACTOR.YLevel)
       58:  00:56D7  DD BE 1E            					cp		(ix+ACTOR.YLevel)
       59:  00:56DA  20 35               					jr.		nz,.carryon
       60:  00:56DC                      					/*
@@ -5169,7 +5170,7 @@ Errors: 0
       70:  00:56DC                      
       71:  00:56DC                      
       72:  00:56DC                      			;first check if facing prota & if really close to start jumping
-      73:  00:56DC  2A 34 C4            					ld		hl,(prota+ACTOR.XWorld)
+      73:  00:56DC  2A 32 C4            					ld		hl,(prota+ACTOR.XWorld)
       74:  00:56DF  DD 4E 0B            					ld		c,(ix+ACTOR.XWorld+0)
       75:  00:56E2  DD 46 0C            					ld		b,(ix+ACTOR.XWorld+1)
       76:  00:56E5  B7                  					or		a		;remove carry
@@ -5190,7 +5191,7 @@ Errors: 0
       91:  00:56F6  30 19               					jr.		nc,.carryon
       92:  00:56F8                      					;now let's see if it's facing prota
       93:  00:56F8                      					;ix set
-      94:  00:56F8  FD 21 29 C4         					ld		iy,prota
+      94:  00:56F8  FD 21 27 C4         					ld		iy,prota
       95:  00:56FC  CD D3 4C            					call	ActorOppositeActor
       96:  00:56FF  CB 47               					bit		0,a
       97:  00:5701  28 0E               					jr		z,.carryon
@@ -5279,7 +5280,7 @@ Errors: 0
       15:  00:5783  11 00 FC                        ld		de,-JUMPINGGUY_JUMP_INITAL_IMPULSE
       16:  00:5786  CD 9F 44                        call	SetActorSpeedY
       17:  00:5789                      
-      18:  00:5789  3A 4C C4                        ld      a,(prota+ACTOR.Direction)
+      18:  00:5789  3A 4A C4                        ld      a,(prota+ACTOR.Direction)
       19:  00:578C  DD 77 23                        ld      (ix+ACTOR.Direction), a
       20:  00:578F                      
       21:  00:578F  CD 61 44            			call	jumpIndex
@@ -5362,14 +5363,14 @@ Errors: 0
      593   00:C000                              org #8000
      594   00:8000  50 41 47 45 20 32           db  "PAGE 2"
      595   00:8006                      memory_initial_values:
-     596   00:8006  (0603)              	incbin		"memory.out"
-     597   00:8609                      memory_initial_values_end:
-     598   00:8609                      bitmap_tileset:
-     599   00:8609  (2000)              		incbin	"../resources/tileset_greenberet_256x64.raw"
-     600   00:A609                      bitmap_tileset_pal:
-     601   00:A609  (0020)              		incbin	"../resources/palette.pal"
-     602   00:A629                      
-     603   00:A629  00 (6615)                   ds  #C000-$
+     596   00:8006  (0602)              	incbin		"memory.out"
+     597   00:8608                      memory_initial_values_end:
+     598   00:8608                      bitmap_tileset:
+     599   00:8608  (2000)              		incbin	"../resources/tileset_greenberet_256x64.raw"
+     600   00:A608                      bitmap_tileset_pal:
+     601   00:A608  (0020)              		incbin	"../resources/palette.pal"
+     602   00:A628                      
+     603   00:A628  00 (6616)                   ds  #C000-$
      604   00:C000                      ;megarom page 2 END
      605   00:C000                      
      606   00:C000                      
@@ -5420,6 +5421,7 @@ Errors: 0
 00:00000300   SCROLL_SPEED
 00:00000004   PROTA_STAB_COUNTER_MAX
 00:00000080   EXTRA_SPEED_ENEMY_ACTOR
+00:0000000A X MAX_NUMBER_ACTORS
 00:0000000C   PLAYER_SCENES_BAZOOKA_OFFSET
 00:00000011   INITIALSATION_ACTOR_BLOCK_SIZE
 00:00000000   ISO_SPRITES_X_BASE_0
@@ -5487,24 +5489,24 @@ Errors: 0
 00:0000C015   last_offset_buffer_0
 00:0000C016   last_offset_buffer_1
 00:0000C017   framePainted
-00:0000C018   bazooka_load
-00:0000C019   bazooka_sprite_offset
-00:0000C01A   current_cache_ptr
-00:0000C01C   cache0
-00:0000C20C   cache1
-00:0000C3FC   hmmm_str
-00:0000C40B   hmmm_small_str
-00:0000C41A   lmmm_str
-00:0000C429   prota
-00:0000C44E   actors
-00:0000C5C2   ProtaStabCounter
-00:0000C5C3   requests
-00:0000C5C4 X current_number_of_actors
-00:0000C5C5   TempData
-00:0000C5C7 X TempData2
-00:0000C5C9   new_actor_ptr
-00:0000C5CB   sprites_attribs_buffer
-00:0000C603   mem_end
+00:0000C018   current_cache_ptr
+00:0000C01A   cache0
+00:0000C20A   cache1
+00:0000C3FA   hmmm_str
+00:0000C409   hmmm_small_str
+00:0000C418   lmmm_str
+00:0000C427   prota
+00:0000C44C   actors
+00:0000C5BF   ProtaStabCounter
+00:0000C5C0   requests
+00:0000C5C1 X current_number_of_actors
+00:0000C5C2   TempData
+00:0000C5C4 X TempData2
+00:0000C5C6   new_actor_ptr
+00:0000C5C8   bazooka_load
+00:0000C5C9   bazooka_sprite_offset
+00:0000C5CA   sprites_attribs_buffer
+00:0000C602   mem_end
 00:00004000 X romheader
 00:00004010   figure_where_rom_is
 00:0000402F   figure_where_ram_is
@@ -5994,9 +5996,9 @@ Errors: 0
 00:000057EF   map
 00:000065EF   tiles2copycoordsTable
 00:00008006   memory_initial_values
-00:00008609 X memory_initial_values_end
-00:00008609   bitmap_tileset
-00:0000A609   bitmap_tileset_pal
+00:00008608 X memory_initial_values_end
+00:00008608   bitmap_tileset
+00:0000A608   bitmap_tileset_pal
 00:00008000   sprites
 00:00008000   sprites2
 00:00008C00   sprites2_end

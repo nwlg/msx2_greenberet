@@ -44,8 +44,7 @@ last_offset_buffer_0		db	0			;0 or 1
 last_offset_buffer_1		db	0			;0 or 1
 framePainted				db	0			;0 no , 1 yes
 
-bazooka_load				db	0
-bazooka_sprite_offset		db	0
+
 
 current_cache_ptr			dw	0
 						;## 16
@@ -57,8 +56,8 @@ hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
 
 prota						ds ACTOR
-actors						ds ACTOR*10+1	;actors list + end token
-							db #ff	;TODO: remove ,... no hace falta
+actors						ds ACTOR*MAX_NUMBER_ACTORS	;actors list + end token
+							db #ff		;this is the end of the list
 
 
 ProtaStabCounter			db  0	;countdown ,0->no stabbing
@@ -67,6 +66,10 @@ current_number_of_actors:	db	0
 TempData					dw	0
 TempData2					dw	0
 new_actor_ptr				dw	0
+
+bazooka_load				db	0
+bazooka_sprite_offset		db	0
+
 
 sprites_attribs_buffer		ds	14*4
 mem_end:
