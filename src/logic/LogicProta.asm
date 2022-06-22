@@ -284,6 +284,11 @@ ProtaActionFireBazooka:
                 ld              [bazooka_load],a
                 ret             nz
                 ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
+
+		ld		hl,prota+ACTOR.SpriteId
+	        ld              a,(hl)
+                sub             PLAYER_SCENES_BAZOOKA_OFFSET
+		ld		(hl),a
                 ret
 
 

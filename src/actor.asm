@@ -205,6 +205,9 @@ GetItemBazookaActorKilled:
 		ld		(bazooka_load),a
 		ld		a,PLAYER_SCENES_BAZOOKA_OFFSET
 		ld		[bazooka_sprite_offset],a
+		ld		hl,prota+ACTOR.SpriteId
+		add		a,(hl)
+		ld		(hl),a
 		jp		DismissActor
 
 

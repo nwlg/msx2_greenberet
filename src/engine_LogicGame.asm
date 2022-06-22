@@ -128,6 +128,12 @@ GameNewRoom:
         inc	a
         ld	[displaying_page],a
 		
+		;clean actors table
+		ld		hl,actors
+		ld		de,actors+1
+		ld		(hl),0
+		ld		bc,ACTOR*10-1
+		ldir
  
         
         xor	a
@@ -345,7 +351,6 @@ GameMain:
 		;paint prota
 		ld		ix,prota
 		call	PaintActorOnScreen
-
 
 
 		call	ActorSpawner
