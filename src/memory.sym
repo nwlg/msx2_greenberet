@@ -111,5 +111,6 @@ TempData2: equ 0000C5C4h
 new_actor_ptr: equ 0000C5C6h
 bazooka_load: equ 0000C5C8h
 bazooka_sprite_offset: equ 0000C5C9h
-sprites_attribs_buffer: equ 0000C5CAh
-mem_end: equ 0000C602h
+bazooka_bullet_in_action: equ 0000C5CAh
+sprites_attribs_buffer: equ 0000C5CBh
+mem_end: equ 0000C603h

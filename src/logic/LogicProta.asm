@@ -278,18 +278,61 @@ ProtaActionStab:
 
 
 ProtaActionFireBazooka:
+                ld              a,[bazooka_bullet_in_action]
+                or              a
+                ret             nz
                 ld              a,[bazooka_load]
+                or              a
+                ret             z
+                
+                push            af
+                or              a
+                call            nz,.throwfire
+                pop             af
                 sub             1
                 adc             0               ;if bazooka_load was zero remains 0
                 ld              [bazooka_load],a
                 ret             nz
                 ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
 
+;TODO!! this is not right for certain prota scenes (stabbing etc)
+;ARREGLALO YA!!!!
 		ld		hl,prota+ACTOR.SpriteId
 	        ld              a,(hl)
                 sub             PLAYER_SCENES_BAZOOKA_OFFSET
 		ld		(hl),a
                 ret
+.throwfire:
+		;spawn skeleton
+		;C -  Actor ID
+		;B -  Parameter
+		;DE - WorldX
+		;H  - Y
+		; return
+		;   [new_actor_ptr] - ptr actor str
+		ld		c,BAZOOKA_FIRE_ID
+		ld		a,(ix+ACTOR.Direction)
+                or              a
+                ld              de,0
+                jr              z,1f
+                ld              de,-16
+1:                
+		ld		l,(ix+ACTOR.XWorld+0)
+		ld		h,(ix+ACTOR.XWorld+1)
+                add             hl,de
+                ex              de,hl;data on de
+
+                ld              a,(ix+ACTOR.Status)
+                cp              PROTA_STATUS_DUCKING
+                ld              b,8
+                jr              nz,1f
+                ld              b,16
+1:
+		ld		a,(ix+ACTOR.Y)
+                add             b;8
+                ;ld		b,(ix+ACTOR.Direction) ; parameter ;init already checks prota
+                ld              h,a
+		jp      	AddEnemy                
 
 
 
@@ -332,6 +375,8 @@ ProtaStatusStabbingStandingup:
 
 ProtaStatusDucking:
         ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             5,a
+        jr.             nz,ProtaActionFireBazooka
         bit             1,a
         jp              nz,ProtaActionDown 
         jr.             InitProta.common

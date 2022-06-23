@@ -124,6 +124,7 @@ GameNewRoom:
         ld	(framePainted),a
 		ld	[bazooka_load],a
 		ld	[bazooka_sprite_offset],a
+		ld	[bazooka_bullet_in_action],a
         
         inc	a
         ld	[displaying_page],a
@@ -1028,6 +1029,12 @@ ChkActorExitRoom:
 ;#     # # #    # #    # # #    # #    # #     # #    #   #   #    # #   #  
 ;######  #  ####  #    # #  ####   ####  #     #  ####    #    ####  #    #
 DismissActor:
+					ld		a, BAZOOKA_FIRE_ID
+					cp		(ix+ACTOR.Id)
+					jr		nz,1f
+		xor		a
+		ld		[bazooka_bullet_in_action],a
+1:
 					ld		(ix+ACTOR.Id),0
 					ret
 

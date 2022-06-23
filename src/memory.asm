@@ -69,7 +69,7 @@ new_actor_ptr				dw	0
 
 bazooka_load				db	0
 bazooka_sprite_offset		db	0
-
+bazooka_bullet_in_action	db	0
 
 sprites_attribs_buffer		ds	14*4
 mem_end:

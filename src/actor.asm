@@ -600,6 +600,7 @@ ENEMY_BULLET_ID				equ		5
 ENEMY_REGULARGUY_ID			equ		6
 ENEMY_JUMPINGGUY_ID			equ		7
 ITEM_BAZOOKA_ID				equ		8
+BAZOOKA_FIRE_ID				equ		9
 
 
 ;Moving									byte	; 0 not moving
@@ -607,7 +608,7 @@ ITEM_BAZOOKA_ID				equ		8
 ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
 ;SpriteId								byte	;from 0 to N
 ;update_logic_ptr						word
-;kill_logic_ptr							word
+;kill_logic_ptr							word	;how to kill actor if collision (not exiting from screen)
 ;shot_collision_ptr						word
 ;shape_info_ptr							word
 ;update_scenes_ptr						word
@@ -642,7 +643,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	#ffff
 	dw	UpdateDyingScene
-	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3JumpingGuy.common	;RestoringBackgrounStrategyPtr
 	db  #ff								;foo
 
 ;ENEMY_GUNGUY_ID
@@ -696,6 +697,15 @@ ActorSetupInfoTable:
 	dw	RestoringBackgrounStrategy2x3;RestoringBackgrounStrategy2x1	;RestoringBackgrounStrategyPtr
 	db  #ff
 
+;BAZOOKA_FIRE_ID
+	db	1, 10, 00000000b, SCENE_BAZOOKA_FIRE_RIGHT_0
+	dw	LogicBazookaFire
+	dw	#ffff;BazookaBulletKill
+	dw	EmptyClippingStrategy
+	dw	BazookaFireShape
+	dw	UpdateProtaSceneStairs	;2 frames
+	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
+	db  #ff
 
 
 
@@ -714,6 +724,7 @@ InitEnemyByIdTable:
 		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
 		dw		InitJumpingGuy			;ENEMY_JUMPINGGUY_ID
 		dw		InitItemBazooka			;ITEM_BAZOOKA_ID
+		dw		InitBazookaFire			;BAZOOKA_FIRE_ID
 
 
 ;Collision shapes
@@ -725,6 +736,8 @@ BulletEnemyShape:
 		db		0,9,0,8
 JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,22,0,4
+BazookaFireShape:
+		db		0,8,0,16
 
 ;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 
@@ -936,6 +949,14 @@ SCENE_ITEM_BAZOOKA				equ		SPRITE_ID_BASE+79
 		dw	item_bazooka
 
 
+SCENE_BAZOOKA_FIRE_RIGHT_0					equ		SPRITE_ID_BASE+80
+SCENE_BAZOOKA_FIRE_RIGHT_1					equ		SPRITE_ID_BASE+81
+SCENE_BAZOOKA_FIRE_LEFT_0					equ		SPRITE_ID_BASE+82
+SCENE_BAZOOKA_FIRE_LEFT_1					equ		SPRITE_ID_BASE+83
+		dw	bazooka_fire_right_0
+		dw	bazooka_fire_right_1
+		dw	bazooka_fire_left_0
+		dw	bazooka_fire_left_1				
 
 
 
@@ -1227,4 +1248,18 @@ truck_scene_right_0:
 item_bazooka:
 	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 112
 	dw 16,16
+
+
+bazooka_fire_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 208,ISO_SPRITES_Y_BASE_0 + 0
+	dw 32,8
+bazooka_fire_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 208,ISO_SPRITES_Y_BASE_0 + 8
+	dw 32,8
+bazooka_fire_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 192,ISO_SPRITES_Y_BASE_0 + 16
+	dw 32,8
+bazooka_fire_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 16
+	dw 32,8
 
