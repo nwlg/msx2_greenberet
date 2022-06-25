@@ -142,7 +142,7 @@ AddFixedActor:
 		add		hl,de		;18xN !!!
 		ld		de,ActorSetupInfoTable
 		add		hl,de		;hl source
-				
+
 		ld		de,ACTOR.Moving				;offset
 		push	iy							;((*))
 
@@ -578,10 +578,96 @@ RestoringBackgrounStrategy2x3GunGuy:
 					jr.		RestoringBackgrounStrategy2x3
 
 
+RestoringBackgroun4x1:
+					ld		iy,[current_cache_ptr]
+
+					ld		a,(ix+ACTOR.Y)
+					sub		16				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0				;bc , cache Y offset 
+
+
+					ld		a,(ix+ACTOR.X)
+					cp		16+8+4
+					jr.		c,.carefulwithleft
+					;calculate X coord
+[3]					srl		a					;/8
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl				;16*x
+
+					add		hl,bc					
+					ex		de,hl
+										
+					add		iy,de
+					ld		[iy+0],#ff
+					ld		[iy-16],#ff
+					ld		[iy-16-16],#ff	
+					ld		[iy-16-16-16],#ff	
+					ld		[iy+16],#ff
+					ld		[iy+16+16],#ff	
+					;ld		[iy+16+16+16],#ff
+					ret
 
 
 
 
+.carefulwithleft:
+					;invalidate from (0,Y) to (4,Y)
+					add		iy,bc
+
+					ld		[iy+0],#ff
+					ld		[iy+16],#ff
+					ld		[iy+16+16],#ff	
+					ld		[iy+16+16+16],#ff	
+					ld		[iy+16+16+16+16],#ff
+					ret	
+
+
+
+/*			
+
+
+					push	af						;(*)(if X is too left, careful with cache)
+[3]					srl		a					;/8
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl				;16*x
+
+					
+					ld		a,(ix+ACTOR.Y)
+					sub		16				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0
+
+					add		hl,bc					
+					ex		de,hl
+										
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+					pop		af
+					;C-> less ...careful with left side edge
+					;NC->regular operation
+					jr.     c,.carefulwithleft
+					;regular operation
+					;TODO: optimize
+					ld		[iy+0],#ff
+					ld		[iy-16],#ff
+					ld		[iy+16],#ff
+					ld		[iy-32],#ff	
+					ld		[iy+32],#ff	
+					ret
+.carefulwithleft:					
+					ld		[iy+0],#ff
+					ld		[iy+16],#ff
+					ld		[iy+32],#ff	
+					ret
+
+
+*/
 
 
 
@@ -737,9 +823,9 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	BazookaFireShape
 	dw	UpdateProtaSceneStairs	;2 frames
-	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
-	db  -8								;XCenterOffset
-	db  -8								;YCenterOffset	
+	dw	RestoringBackgroun4x1	;RestoringBackgrounStrategyPtr
+	db  -16								;XCenterOffset
+	db  -4								;YCenterOffset	
 	
 
 

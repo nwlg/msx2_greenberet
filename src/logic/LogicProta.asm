@@ -310,13 +310,16 @@ ProtaActionFireBazooka:
 		;H  - Y
 		; return
 		;   [new_actor_ptr] - ptr actor str
-		ld		c,BAZOOKA_FIRE_ID
+
+        	ld		c,BAZOOKA_FIRE_ID
 		ld		a,(ix+ACTOR.Direction)
                 or              a
-                ld              de,0
+                ld              de,OFFSET_FLAMETHROWER_FROM_PROTA
                 jr              z,1f
-                ld              de,-16
-1:                
+                ld              de,-OFFSET_FLAMETHROWER_FROM_PROTA
+1:        
+
+
 		ld		l,(ix+ACTOR.XWorld+0)
 		ld		h,(ix+ACTOR.XWorld+1)
                 add             hl,de
@@ -324,9 +327,9 @@ ProtaActionFireBazooka:
 
                 ld              a,(ix+ACTOR.Status)
                 cp              PROTA_STATUS_DUCKING
-                ld              b,8
+                ld              b,8-4;8
                 jr              nz,1f
-                ld              b,16
+                ld              b,16-4;16
 1:
 		ld		a,(ix+ACTOR.Y)
                 add             b;8

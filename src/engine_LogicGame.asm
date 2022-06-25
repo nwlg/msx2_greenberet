@@ -990,7 +990,43 @@ ChkActorExitRoom:
 					ld      a, (ix+ACTOR.Id)
 					or		a
 					ret		z
+					
+					ld		d, (ix+ACTOR.XWorld+1)
+					ld		e, (ix+ACTOR.XWorld+0)			;de actor XWorld
 
+					ld		bc, 16-2			
+					ld		a,(ix+ACTOR.Id)
+					cp		BAZOOKA_FIRE_ID
+					jr		nz,1f
+					ld		bc, 10+6+8+4-5
+1:
+					ld		hl,(map_step_counter+1)
+					;ld		bc,8
+					add		hl,bc			;hl left screen limit
+					
+					xor		a
+					sbc		hl,de
+					jr. 	nc,DismissActor		;actor too left
+
+
+					ld		hl,250		;carry will be substracte too ... it's included!
+					sbc		hl,bc
+					ld		c,l					
+					ld		b,h
+
+					ld		hl,(map_step_counter+1)
+;					ld		bc,256-8-8					
+					add		hl,bc			;hl right screen limit
+
+					xor		a
+					sbc		hl,de
+					ret		nc		
+					;actor too right
+
+
+
+
+/*
 					;bit		7,(ix+ACTOR.CollisionCfg)
 					;ret		nz
 
@@ -1015,11 +1051,16 @@ ChkActorExitRoom:
 					ld 		h,a
 
 1:
-					xor		a
 					ld		de, ENEMY_RADIOUS_EXIT_SCREEN;116;120;128-8			;range			
+					ld		a,(ix+ACTOR.Id)
+					cp		BAZOOKA_FIRE_ID
+					jr		nz,1f
+					ld		de, ENEMY_RADIOUS_EXIT_SCREEN-10
+1:
+					xor		a
 					sbc		hl, de
 					ret		c
-
+*/
 
 ;######                                     #                               
 ;#     # #  ####  #    # #  ####   ####    # #    ####  #####  ####  #####  
@@ -1135,7 +1176,7 @@ MapActors:
 	;		(1 byte)	#03-scroll on	
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
-	db	#00,16,		#01,ENEMY_JUMPINGGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	db	#00,16,		#01,ENEMY_GUY0_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	;db	#05
 	
