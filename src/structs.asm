@@ -42,15 +42,15 @@ ClippingStrateyPtr 						word
 ShapeInfoPtr							word
 UpdateScenesPtr							word
 RestoringBackgrounStrategyPtr			word
-YLevel									byte	
-
+XCenterOffset							byte
+YCenterOffset							byte
 ;------		INITIALSATION_ACTOR_BLOCK_SIZE bytes 
 
 
 
 
 
-
+YLevel				byte	
 Counter				BYTE	
 		
 

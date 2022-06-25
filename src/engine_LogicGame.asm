@@ -1259,13 +1259,15 @@ PaintActorOnScreen:
 					ld		h,0
 					;dst x
 					ld		a,(ix+ACTOR.X)
-					sub		8
+					;sub		8
+					add		(ix+ACTOR.XCenterOffset)
 					ld		l,a		;h already 0						
 					ld		(lmmm_str+4),hl				
 					
 					;dst y			;DoCopy will select the right VRAM page
 					ld		a,(ix+ACTOR.Y)
-					sub		8
+					;sub		8
+					add		(ix+ACTOR.YCenterOffset)
 					ld		l,a		;h already 0
 					ld		(lmmm_str+6),hl				
 

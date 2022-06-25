@@ -112,17 +112,17 @@ AddFixedActor:
 
 		ld		a,c
 		dec		a							;table start on index 1
-
-		;12*Val = 8*Val + 4*Val
-/*		ld		h,0
+/*
+		;OLD ;12*Val = 8*Val + 4*Val
+		ld		h,0
 		ld		l,a
 [2]		add		hl,hl		;4*Val
 		ld		d,h
 		ld		e,l			;de=4*Val
 		add		hl,hl		;hl=8*Val		
 		add		hl,de
-*/		
-		;;17xN = 16xN + N   INITIALSATION_ACTOR_BLOCK_SIZE
+
+		;OLD ;;;;;17xN = 16xN + N   INITIALSATION_ACTOR_BLOCK_SIZE			
 		ld		h,0
 		ld		l,a			;N=a
 [4]		add		hl,hl		;x16
@@ -131,7 +131,18 @@ AddFixedActor:
 		add		hl,de		;+N = 17xN
 		ld		de,ActorSetupInfoTable
 		add		hl,de		;hl source
-		
+*/		
+		;18xN = 16xN + 2xN
+		ld		h,0
+		ld		l,a			;N=a
+		add		hl,hl		;x2
+		ld		d,h
+		ld		e,l			;save on de
+[3]		add		hl,hl		;x2 already , x8 now = x16
+		add		hl,de		;18xN !!!
+		ld		de,ActorSetupInfoTable
+		add		hl,de		;hl source
+				
 		ld		de,ACTOR.Moving				;offset
 		push	iy							;((*))
 
@@ -613,7 +624,8 @@ BAZOOKA_FIRE_ID				equ		9
 ;shape_info_ptr							word
 ;update_scenes_ptr						word
 ;RestoringBackgrounStrategyPtr			word
-;foo									byte
+;XCenterOffset							byte	;I am not linking this to evey single frame to save space. This is a simple game and actor has always same size frames
+;YCenterOffset							byte
 
 ActorSetupInfoTable:
 ;PROTA_ID
@@ -624,7 +636,8 @@ ActorSetupInfoTable:
 	dw	#ffff							;main loop controls that
 	dw	UpdateGeneralActorScene		;THIS PTR NOT IN USE
 	dw	RestoringBackgrounStrategy2x3Prota;RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
-	db  #ff								;foo
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
 
 ;GUYENEMY_GUY0_ID
 	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
@@ -634,7 +647,9 @@ ActorSetupInfoTable:
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene;UpdateGuy0Scene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
-	db  #ff								;foo
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+	
 
 ;ACTOR_DYING_ID
 	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
@@ -644,7 +659,10 @@ ActorSetupInfoTable:
 	dw	#ffff
 	dw	UpdateDyingScene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy.common	;RestoringBackgrounStrategyPtr
-	db  #ff								;foo
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+
+
 
 ;ENEMY_GUNGUY_ID
 	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
@@ -654,7 +672,10 @@ ActorSetupInfoTable:
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	RestoringBackgrounStrategy2x3GunGuy	;RestoringBackgrounStrategyPtr
-	db  #ff								;foo
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+
+
 
 
 ;ENEMY_BULLET_ID
@@ -665,7 +686,10 @@ ActorSetupInfoTable:
 	dw	BulletEnemyShape
 	dw	NoSceneChange
 	dw	RestoringBackgrounStrategy1x1	;RestoringBackgrounStrategyPtr
-	db  #ff
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+	
+
 
 ;ENEMY_REGULARGUY_ID
 	db	1, 10, 01000000b, SCENE_REGULARGUY_RIGHT_0
@@ -675,7 +699,10 @@ ActorSetupInfoTable:
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
-	db  #ff
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+	
+
 
 ;ENEMY_JUMPINGGUY_ID
 	db	1, 10, 01000000b, SCENE_JUMPINGGUY_RIGHT_0
@@ -685,7 +712,10 @@ ActorSetupInfoTable:
 	dw	JumpingGuyEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
-	db  #ff
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+	
+
 
 ;ITEM_BAZOOKA_ID
 	db	1, 10, 00000000b, SCENE_ITEM_BAZOOKA
@@ -695,7 +725,10 @@ ActorSetupInfoTable:
 	dw	RegularEnemyShape
 	dw	NoSceneChange
 	dw	RestoringBackgrounStrategy2x3;RestoringBackgrounStrategy2x1	;RestoringBackgrounStrategyPtr
-	db  #ff
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+	
+
 
 ;BAZOOKA_FIRE_ID
 	db	1, 10, 00000000b, SCENE_BAZOOKA_FIRE_RIGHT_0
@@ -705,7 +738,10 @@ ActorSetupInfoTable:
 	dw	BazookaFireShape
 	dw	UpdateProtaSceneStairs	;2 frames
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
-	db  #ff
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+	
+
 
 
 
