@@ -18,3 +18,6 @@
     include     "logic/LogicActorJumpingGuy.asm"
     include     "logic/LogicActorItemBazooka.asm"
     include     "logic/LogicActorBazookaFire.asm"
+    include     "logic/LogicActorBazookaBullet.asm"
+    include     "logic/LogicActorGranadeExplosion.asm"
+    include     "logic/LogicActorProtaGranadeLaunched.asm"

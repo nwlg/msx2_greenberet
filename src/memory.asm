@@ -72,6 +72,7 @@ new_actor_ptr				dw	0
 bazooka_load				db	0
 bazooka_sprite_offset		db	0
 bazooka_bullet_in_action	db	0
+bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
 
 sprites_attribs_buffer		ds	14*4
 mem_end:

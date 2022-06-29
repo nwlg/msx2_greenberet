@@ -297,6 +297,9 @@ ProtaActionFireBazooka:
 
 ;TODO!! this is not right for certain prota scenes (stabbing etc)
 ;ARREGLALO YA!!!!
+                ld              a,[bazooka_type]
+                cp              2                                       ;if granade don't restore prota sprite scene offset
+                ret             z
 		ld		hl,prota+ACTOR.SpriteId
 	        ld              a,(hl)
                 sub             PLAYER_SCENES_BAZOOKA_OFFSET
@@ -311,7 +314,14 @@ ProtaActionFireBazooka:
 		; return
 		;   [new_actor_ptr] - ptr actor str
 
+                ld              a,[bazooka_type]
+                cp              2                
+                jp              z,.justgranade
+                or              a
         	ld		c,BAZOOKA_FIRE_ID
+                add             c
+                ld              c,a
+
 		ld		a,(ix+ACTOR.Direction)
                 or              a
                 ld              de,OFFSET_FLAMETHROWER_FROM_PROTA
@@ -319,11 +329,15 @@ ProtaActionFireBazooka:
                 ld              de,-OFFSET_FLAMETHROWER_FROM_PROTA
 1:        
 
-
 		ld		l,(ix+ACTOR.XWorld+0)
 		ld		h,(ix+ACTOR.XWorld+1)
                 add             hl,de
                 ex              de,hl;data on de
+
+;                ld              a,[bazooka_type]
+ ;               cp              2                
+  ;              jp              z,.justgranade
+
 
                 ld              a,(ix+ACTOR.Status)
                 cp              PROTA_STATUS_DUCKING
@@ -335,7 +349,21 @@ ProtaActionFireBazooka:
                 add             b;8
                 ;ld		b,(ix+ACTOR.Direction) ; parameter ;init already checks prota
                 ld              h,a
-		jp      	AddEnemy                
+                ld              b,0
+                jp      	AddEnemy                
+.justgranade:
+                ld		c,PROTA_GRANADE_LAUNCHED
+                jr.             ThrowGranade.noId
+
+ThrowGranade:
+		;ld		b,0							;no parm
+		ld		c,ITEM_BAZOOKA_ID
+.noId:                
+        	ld		e,(ix+ACTOR.XWorld+0)
+		ld		d,(ix+ACTOR.XWorld+1)
+		ld		h,(ix+ACTOR.Y)
+		jp	        AddEnemy
+
 
 
 

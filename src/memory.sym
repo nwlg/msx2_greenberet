@@ -28,7 +28,7 @@ SCROLL_SPEED: equ 00000300h
 PROTA_STAB_COUNTER_MAX: equ 00000004h
 EXTRA_SPEED_ENEMY_ACTOR: equ 00000080h
 MAX_NUMBER_ACTORS: equ 0000000Ah
-OFFSET_FLAMETHROWER_FROM_PROTA: equ 0000000Eh
+OFFSET_FLAMETHROWER_FROM_PROTA: equ 0000000Ah
 PLAYER_SCENES_BAZOOKA_OFFSET: equ 0000000Ch
 INITIALSATION_ACTOR_BLOCK_SIZE: equ 00000012h
 ISO_SPRITES_X_BASE_0: equ 00000000h
@@ -115,5 +115,6 @@ new_actor_ptr: equ 0000C5F2h
 bazooka_load: equ 0000C5F4h
 bazooka_sprite_offset: equ 0000C5F5h
 bazooka_bullet_in_action: equ 0000C5F6h
-sprites_attribs_buffer: equ 0000C5F7h
-mem_end: equ 0000C62Fh
+bazooka_type: equ 0000C5F7h
+sprites_attribs_buffer: equ 0000C5F8h
+mem_end: equ 0000C630h

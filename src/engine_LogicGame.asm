@@ -126,8 +126,13 @@ GameNewRoom:
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
         
+		ld	[bazooka_load],a
+
         inc	a
         ld	[displaying_page],a
+		
+		inc	a
+	ld	[bazooka_type],a
 		
 		;clean actors table
 		ld		hl,actors
@@ -998,7 +1003,7 @@ ChkActorExitRoom:
 					ld		a,(ix+ACTOR.Id)
 					cp		BAZOOKA_FIRE_ID
 					jr		nz,1f
-					ld		bc, 10+6+8+4-5
+					ld		bc, 10+6+8+4-5+2
 1:
 					ld		hl,(map_step_counter+1)
 					;ld		bc,8
@@ -1023,45 +1028,6 @@ ChkActorExitRoom:
 					ret		nc		
 					;actor too right
 
-
-
-
-/*
-					;bit		7,(ix+ACTOR.CollisionCfg)
-					;ret		nz
-
-					;bit		7,(ix+ACTOR.VisualStatus)
-					;ret		nz
-					
-					ld		hl,(map_step_counter+1)
-					ld		bc,128
-					add		hl,bc					;this is the center of the screen
-					ld		d, (ix+ACTOR.XWorld+1)
-					ld		e, (ix+ACTOR.XWorld+0)
-					xor		a
-					sbc		hl,de					;this returns actor radio around the center of the screen
-					jr		nc,1f
-
-					;16 bits neg
-					;xor 	a
-					sub 	l
-					ld 		l,a
-					sbc 	a,a
-					sub		h
-					ld 		h,a
-
-1:
-					ld		de, ENEMY_RADIOUS_EXIT_SCREEN;116;120;128-8			;range			
-					ld		a,(ix+ACTOR.Id)
-					cp		BAZOOKA_FIRE_ID
-					jr		nz,1f
-					ld		de, ENEMY_RADIOUS_EXIT_SCREEN-10
-1:
-					xor		a
-					sbc		hl, de
-					ret		c
-*/
-
 ;######                                     #                               
 ;#     # #  ####  #    # #  ####   ####    # #    ####  #####  ####  #####  
 ;#     # # #      ##  ## # #      #       #   #  #    #   #   #    # #    # 
@@ -1073,8 +1039,10 @@ DismissActor:
 					ld		a, BAZOOKA_FIRE_ID
 					cp		(ix+ACTOR.Id)
 					jr		nz,1f
+
 		xor		a
 		ld		[bazooka_bullet_in_action],a
+
 1:
 					ld		(ix+ACTOR.Id),0
 					ret

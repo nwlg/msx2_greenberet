@@ -177,15 +177,7 @@ AddFixedActor:
 
 EnemyGuy0Killed:
 		;release bazooka
-		ld		c,ITEM_BAZOOKA_ID
-		;ld		b,(ix+ACTOR.Direction)
-		ld		e,(ix+ACTOR.XWorld+0)
-		ld		d,(ix+ACTOR.XWorld+1)
-		ld		h,(ix+ACTOR.Y)
-		;ld		a,(ix+ACTOR.Y)
-		;add		8
-		;ld		h,a
-		call	AddEnemy
+		call	ThrowGranade
 		;carry on with regular kill
 
 EnemyRegularKill:
@@ -214,6 +206,11 @@ GetItemBazookaActorKilled:
 		ld		a,0
 		adc		3
 		ld		(bazooka_load),a
+		
+		ld		a,[bazooka_type]
+		cp		2					;granade?
+		jr.		z,DismissActor
+
 		ld		a,PLAYER_SCENES_BAZOOKA_OFFSET
 		ld		[bazooka_sprite_offset],a
 		ld		hl,prota+ACTOR.SpriteId
@@ -624,6 +621,43 @@ RestoringBackgroun4x1:
 					ld		[iy+16+16+16+16],#ff
 					ret	
 
+RestoringBackgroun2x1:
+					ld		iy,[current_cache_ptr]
+
+					ld		a,(ix+ACTOR.Y)
+					sub		16				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0				;bc , cache Y offset 
+
+
+					ld		a,(ix+ACTOR.X)
+					cp		16+8+4
+					jr.		c,.carefulwithleft
+					;calculate X coord
+[3]					srl		a					;/8
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl				;16*x
+
+					add		hl,bc					
+					ex		de,hl
+										
+					add		iy,de
+					ld		[iy+0],#ff
+					ld		[iy-16],#ff
+					ld		[iy-16-16],#ff	
+					ld		[iy+16],#ff
+					ret
+
+.carefulwithleft:
+					;invalidate from (0,Y) to (4,Y)
+					add		iy,bc
+					ld		[iy+0],#ff
+					ld		[iy+16],#ff
+					ld		[iy+16+16],#ff	
+					ld		[iy+16+16+16],#ff						
+					ret	
 
 
 /*			
@@ -698,6 +732,9 @@ ENEMY_REGULARGUY_ID			equ		6
 ENEMY_JUMPINGGUY_ID			equ		7
 ITEM_BAZOOKA_ID				equ		8
 BAZOOKA_FIRE_ID				equ		9
+BAZOOKA_BULLET_ID			equ		10
+PROTA_GRANADE_LAUNCHED		equ		11
+PROTA_GRANADE_EXPLOSION		equ		12
 
 
 ;Moving									byte	; 0 not moving
@@ -724,6 +761,7 @@ ActorSetupInfoTable:
 	dw	RestoringBackgrounStrategy2x3Prota;RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
+
 
 ;GUYENEMY_GUY0_ID
 	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
@@ -762,8 +800,6 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 
-
-
 ;ENEMY_BULLET_ID
 	db	1, 10, 01100000b, SCENE_BULLET
 	dw	LogicBullet
@@ -775,7 +811,6 @@ ActorSetupInfoTable:
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
 	
-
 
 ;ENEMY_REGULARGUY_ID
 	db	1, 10, 01000000b, SCENE_REGULARGUY_RIGHT_0
@@ -789,7 +824,6 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 	
 
-
 ;ENEMY_JUMPINGGUY_ID
 	db	1, 10, 01000000b, SCENE_JUMPINGGUY_RIGHT_0
 	dw	LogicJumpingGuy
@@ -802,7 +836,6 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 	
 
-
 ;ITEM_BAZOOKA_ID
 	db	1, 10, 00000000b, SCENE_ITEM_BAZOOKA
 	dw	LogicItemBazooka
@@ -813,13 +846,12 @@ ActorSetupInfoTable:
 	dw	RestoringBackgrounStrategy2x3;RestoringBackgrounStrategy2x1	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
-	
 
 
 ;BAZOOKA_FIRE_ID
-	db	1, 10, 00000000b, SCENE_BAZOOKA_FIRE_RIGHT_0
+	db	1, 10, 00001000b, SCENE_BAZOOKA_FIRE_RIGHT_0
 	dw	LogicBazookaFire
-	dw	#ffff;BazookaBulletKill
+	dw	#ffff
 	dw	EmptyClippingStrategy
 	dw	BazookaFireShape
 	dw	UpdateProtaSceneStairs	;2 frames
@@ -827,6 +859,44 @@ ActorSetupInfoTable:
 	db  -16								;XCenterOffset
 	db  -4								;YCenterOffset	
 	
+
+;BAZOOKA_BULLET_ID			
+	db	1, 10, 00001000b, SCENE_BAZOOKA_BULLET_RIGHT_0
+	dw	LogicBullet
+	dw	#ffff
+	dw	EmptyClippingStrategy
+	dw	BazookaBulletShape
+	dw	NoSceneChange			;1 frame
+	dw	RestoringBackgroun2x1	;RestoringBackgrounStrategyPtr
+	db  -8								;XCenterOffset
+	db  -4								;YCenterOffset	
+
+
+;PROTA_GRANADE_LAUNCHED
+	db	1, 10, 00000000b, SCENE_GRANADE_0
+	dw	LogicProtaGranadeLaunched
+	dw	#ffff
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	RestoringBackgrounStrategy2x3JumpingGuy;RestoringBackgroun2x1	;RestoringBackgrounStrategyPtr
+	db  -4								;XCenterOffset
+	db  -4								;YCenterOffset	
+
+
+;PROTA_GRANADE_EXPLOSION		
+	db	1, 10, 00001000b, SCENE_EXPLOSION_0
+	dw	LogicGranadeExplosion
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	GranadeExplosionShape
+	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+
+
+
 
 
 
@@ -837,16 +907,20 @@ ActorSetupInfoTable:
 
 
 InitEnemyByIdTable:
-        dw      #ffff           	 	;empty  0
-		dw		InitProta	            ;PROTA_ID
-        dw      InitGuy0           	 	;ENEMY_GUY0_ID
-		dw		InitActorDying			;ACTOR_DYING_ID
-		dw		InitGunGuy				;ENEMY_GUNGUY_ID
-		dw		InitBullet				;ENEMY_BULLET_ID
-		dw		InitRegularGuy			;ENEMY_REGULARGUY_ID
-		dw		InitJumpingGuy			;ENEMY_JUMPINGGUY_ID
-		dw		InitItemBazooka			;ITEM_BAZOOKA_ID
-		dw		InitBazookaFire			;BAZOOKA_FIRE_ID
+        dw      #ffff           	 		;empty  0
+		dw		InitProta	            	;PROTA_ID
+        dw      InitGuy0           	 		;ENEMY_GUY0_ID
+		dw		InitActorDying				;ACTOR_DYING_ID
+		dw		InitGunGuy					;ENEMY_GUNGUY_ID
+		dw		InitBullet					;ENEMY_BULLET_ID
+		dw		InitRegularGuy				;ENEMY_REGULARGUY_ID
+		dw		InitJumpingGuy				;ENEMY_JUMPINGGUY_ID
+		dw		InitItemBazooka				;ITEM_BAZOOKA_ID
+		dw		InitBazookaFire				;BAZOOKA_FIRE_ID
+		dw		InitBazookaBullet			;BAZOOKA_BULLET_ID
+		dw		InitProtaGranadeLaunched	;PROTA_GRANADE_LAUNCHED
+		dw		InitGranadeExplosion		;PROTA_GRANADE_EXPLOSION
+
 
 
 ;Collision shapes
@@ -860,6 +934,10 @@ JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,22,0,4
 BazookaFireShape:
 		db		0,8,0,16
+BazookaBulletShape:
+		db		0,8,0,18
+GranadeExplosionShape:
+		db		0,16,0,16	;wide
 
 ;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 
@@ -1021,15 +1099,16 @@ SCENE_LANDMINE_1				equ		SPRITE_ID_BASE+61
 
 
 SCENE_EXPLOSION_0				equ		SPRITE_ID_BASE+62
-		dw	explosion_scene_0	
 SCENE_EXPLOSION_1				equ		SPRITE_ID_BASE+63
-		dw	explosion_scene_1	
+		dw	explosion_0
+		dw	explosion_1
 
-SCENE_ARTILERY_0				equ		SPRITE_ID_BASE+64
-		dw	artillery_scene_0	
+
+SCENE_ARTILLERY_GUY_0			equ		SPRITE_ID_BASE+64
+		dw	artillery_guy_0	
 
 SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+65
-		dw	parachute_scene_0
+		dw	parachute_0
 
 
 SCENE_DOG_RIGHT_0				equ		SPRITE_ID_BASE+66
@@ -1079,6 +1158,29 @@ SCENE_BAZOOKA_FIRE_LEFT_1					equ		SPRITE_ID_BASE+83
 		dw	bazooka_fire_right_1
 		dw	bazooka_fire_left_0
 		dw	bazooka_fire_left_1				
+
+
+
+SCENE_BAZOOKA_BULLET_RIGHT_0				equ		SPRITE_ID_BASE+84
+SCENE_BAZOOKA_BULLET_LEFT_0					equ		SPRITE_ID_BASE+85
+		dw	bazooka_bullet_right_0
+		dw	bazooka_bullet_left_0
+
+SCENE_MINE_0				equ		SPRITE_ID_BASE+86
+SCENE_MINE_1				equ		SPRITE_ID_BASE+87
+		dw	mine_0
+		dw	mine_1	
+
+SCENE_ARTILLERY_BULLET_0	equ		SPRITE_ID_BASE+88
+		dw	artillery_bullet_0
+
+SCENE_GRANADE_0				equ		SPRITE_ID_BASE+89
+		dw	granade_0
+
+
+
+
+
 
 
 
@@ -1266,21 +1368,6 @@ landmine_scene_1:
 	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0*24 + 8
 	dw 8,8	
 
-explosion_scene_0:
-	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 4*24
-	dw 16,16
-explosion_scene_1:
-	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 4*24
-	dw 16,16
-
-artillery_scene_0:
-	dw ISO_SPRITES_X_BASE_0 + 128,ISO_SPRITES_Y_BASE_0 + 128
-	dw 16,24
-
-parachute_scene_0:
-	dw ISO_SPRITES_X_BASE_0 + 12*16+8,ISO_SPRITES_Y_BASE_0 + 4*24
-	dw 32,24	
-
 dog_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 4*24
 	dw 16,16
@@ -1368,7 +1455,7 @@ truck_scene_right_0:
 
 
 item_bazooka:
-	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 112
+	dw ISO_SPRITES_X_BASE_0 + 72,ISO_SPRITES_Y_BASE_0 + 96
 	dw 16,16
 
 
@@ -1384,4 +1471,42 @@ bazooka_fire_left_0:
 bazooka_fire_left_1:
 	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 16
 	dw 32,8
+
+
+bazooka_bullet_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 240,ISO_SPRITES_Y_BASE_0 + 0
+	dw 16,8
+bazooka_bullet_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 192,ISO_SPRITES_Y_BASE_0 + 8
+	dw 16,8
+
+mine_0:
+	dw ISO_SPRITES_X_BASE_0 + 240,ISO_SPRITES_Y_BASE_0 + 13
+	dw 8,3
+mine_1:	
+	dw ISO_SPRITES_X_BASE_0 + 248,ISO_SPRITES_Y_BASE_0 + 13
+	dw 8,3
+
+artillery_bullet_0:
+	dw ISO_SPRITES_X_BASE_0 + 200,ISO_SPRITES_Y_BASE_0 + 0
+	dw 8,3
+
+artillery_guy_0:
+	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 128
+	dw 8,3
+
+parachute_0:
+	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 128
+	dw 8*4,8*3
+
+granade_0:
+	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 96
+	dw 8,16
+
+explosion_0:
+	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 96
+	dw 16,16
+explosion_1:
+	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 112
+	dw 16,16
 

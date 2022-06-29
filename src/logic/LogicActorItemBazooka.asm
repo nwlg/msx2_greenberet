@@ -9,6 +9,13 @@ STATE_ITEM_BAZOOKA_FALLING      equ     2
 InitItemBazooka:
 			call	SetActorLevel
 
+
+            ld      a,[bazooka_type]
+            cp      2                   ;granade
+            jr      nz,1f
+            ld      (ix+ACTOR.SpriteId), SCENE_GRANADE_0
+
+1:
             ld      (ix+ACTOR.Status), STATE_ITEM_BAZOOKA_JUMPING
             ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
 
@@ -17,16 +24,30 @@ InitItemBazooka:
 
             ld      a,(prota+ACTOR.Direction)
             ld      (ix+ACTOR.Direction), a
-
+            ;TODO: optimazo speeds below
 			call	jumpIndex
 			dw		.init_right
 			dw		.init_left
 .init_right:					
+;            ld      a,[bazooka_type]
+;            cp      2  
+;            jr      nz,1f
+;            ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR+#0100
+;            jr      2f
+;1:
             ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
+;2:            
             jp  	SetActorSpeedX										
 .init_left:
+;            ld      a,[bazooka_type]
+;            cp      2  
+;            jr      nz,1f
+;            ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR-#0100
+;            jr      2f
+;1:
             ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
-            jp  	SetActorSpeedX	
+;2:            
+            jp  	SetActorSpeedX										
 
 
 
