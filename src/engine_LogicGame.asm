@@ -127,12 +127,13 @@ GameNewRoom:
 		ld	[bazooka_bullet_in_action],a
         
 		ld	[bazooka_load],a
-
+	
         inc	a
         ld	[displaying_page],a
 		
+		
 		inc	a
-	ld	[bazooka_type],a
+		ld	[bazooka_type],a
 		
 		;clean actors table
 		ld		hl,actors
@@ -1036,9 +1037,10 @@ ChkActorExitRoom:
 ;#     # # #    # #    # # #    # #    # #     # #    #   #   #    # #   #  
 ;######  #  ####  #    # #  ####   ####  #     #  ####    #    ####  #    #
 DismissActor:
-					ld		a, BAZOOKA_FIRE_ID
-					cp		(ix+ACTOR.Id)
-					jr		nz,1f
+					;ld		a, BAZOOKA_FIRE_ID
+					;cp		(ix+ACTOR.Id)
+					bit		3,(ix+ACTOR.ControlFlags)
+					jr		z,1f
 
 		xor		a
 		ld		[bazooka_bullet_in_action],a

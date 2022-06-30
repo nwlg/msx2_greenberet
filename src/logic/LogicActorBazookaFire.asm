@@ -4,9 +4,6 @@
 InitBazookaFire:
 			call	SetActorLevel
 
-            ld      a,1
-            ld      [bazooka_bullet_in_action],a
-
             ld      a,(prota+ACTOR.Direction)
             ld      (ix+ACTOR.Direction), a
 

@@ -64,9 +64,9 @@ LogicProtaGranadeLaunched:
             jp      SetActorSpeedY	        
 
 .waiting:
-            xor     a
-            ld      [bazooka_bullet_in_action],a
-
+            ;xor     a
+            ;ld      [bazooka_bullet_in_action],a
+            ;don't do this, it will be done when explosion is over
             ld      c,PROTA_GRANADE_EXPLOSION
         	ld		e,(ix+ACTOR.XWorld+0)
             ld		d,(ix+ACTOR.XWorld+1)

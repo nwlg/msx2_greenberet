@@ -306,6 +306,8 @@ ProtaActionFireBazooka:
 		ld		(hl),a
                 ret
 .throwfire:
+                ld      a,1
+                ld      [bazooka_bullet_in_action],a
 		;spawn skeleton
 		;C -  Actor ID
 		;B -  Parameter
