@@ -73,7 +73,8 @@ LogicProtaGranadeLaunched:
             ld		a,(ix+ACTOR.Y)
             add     8
             ld      h,a
-            call    AddEnemy
+            ld      iy,bazookaBullet
+            call   	AddFixedActor 
 
             jr.     DismissActor
 

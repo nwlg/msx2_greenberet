@@ -58,6 +58,7 @@ hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
 
 prota						ds ACTOR
+bazookaBullet				ds ACTOR
 actors						ds ACTOR*MAX_NUMBER_ACTORS	;actors list + end token
 							db #ff		;this is the end of the list
 

@@ -125,7 +125,7 @@ GameNewRoom:
 		ld	[bazooka_load],a
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
-        
+    	    ld	[bazooka_type],a
 		ld	[bazooka_load],a
 	
         inc	a
@@ -133,7 +133,7 @@ GameNewRoom:
 		
 		
 		inc	a
-		ld	[bazooka_type],a
+		
 		
 		;clean actors table
 		ld		hl,actors
@@ -151,77 +151,14 @@ GameNewRoom:
         ld      a,1
         ld      [GameEngineStarted],a
 
+		call	EraseAllActors
+
 		ld		iy,prota
 		ld		c,PROTA_ID
 		ld		b,0		;parameter
 		ld		de,#0014
 		ld		h,ON_SCREEN_Y_FLOOR
 		call	AddFixedActor
-
-
-/*
-		ld		c,ENEMY_GUY0_ID
-		ld		b,RIGHT_DIRECTION		;parameter
-		ld		de,#0012;#000c;#0020
-		ld		h,ON_SCREEN_Y_FLOOR_2
-		call	AddEnemy
-
-		ld		c,ENEMY_GUY0_ID
-		ld		b,LEFT_DIRECTION		;parameter
-		ld		de,#00e8;#00f4;#00f0
-		ld		h,ON_SCREEN_Y_FLOOR
-		call	AddEnemy
-
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0040
-		ld		h,ON_SCREEN_Y_FLOOR-24
-		call	AddEnemy
-;
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0024
-		ld		h,ON_SCREEN_Y_FLOOR
-		call	AddEnemy
-
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0034
-		ld		h,ON_SCREEN_Y_FLOOR-24
-		call	AddEnemy
-
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0044
-		ld		h,ON_SCREEN_Y_FLOOR
-		call	AddEnemy
-;
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0028
-		ld		h,ON_SCREEN_Y_FLOOR-24
-		call	AddEnemy
-
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0038
-		ld		h,ON_SCREEN_Y_FLOOR
-		call	AddEnemy
-
-		ld		c,ENEMY_GUY0_ID
-		ld		b,0		;parameter
-		ld		de,#0048
-		ld		h,ON_SCREEN_Y_FLOOR-24
-		call	AddEnemy
-;
-*/
-
-
-
-
-
-
-
 
 
         ei
@@ -365,6 +302,7 @@ GameMain:
 		;update and paint the remaining actors
 		call	UpdateAllActors
 		call	CheckActorCollision
+		call	CheckBazookaBulletCollision
 
 		call	WaitCopyToFinish
 		call	flip_drawing_displaying_pages
@@ -392,6 +330,11 @@ EngineMoveProta:
                     ld      l, (ix+ACTOR.Ydec)
                     ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
                     add     hl, de
+
+					ld		a,h
+					cp		Y_ACTOR_LIMIT
+					jp		c,addSpeedXonWorldX				; skip if too high
+
                     ld      (ix+ACTOR.Ydec), l
                     ld      (ix+ACTOR.Y), h                 ; Update X or Y
 					jp		addSpeedXonWorldX
@@ -691,7 +634,7 @@ getMapIdAtWorldXY:
 ;#     # #      #    # #    #   #   #      #     # #      #      #     # #    #   #   #    # #   #  #    # 
 ; #####  #      #####  #    #   #   ###### #     # ###### ###### #     #  ####    #    ####  #    #  #### 
 UpdateAllActors:
-		ld		ix,actors
+		ld		ix,bazookaBullet
 .loop:
 		ld		a,(ix)
 		inc		a
@@ -765,9 +708,14 @@ MoveActor2:
                     ld      l, (ix+ACTOR.Ydec)
                     ld      h, (ix+ACTOR.Y)                 ; HL = X or Y
                     add     hl, de
-                    ld      (ix+ACTOR.Ydec), l
-                    ld      (ix+ACTOR.Y), h                 ; Update X or Y
 					
+					ld		a,h
+                    cp		Y_ACTOR_LIMIT					;don't add Y if <Y_ACTOR_LIMIT
+					jp		c,1
+
+					ld      (ix+ACTOR.Ydec), l
+                    ld      (ix+ACTOR.Y), h                 ; Update X or Y
+1:					
 					;bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
 					;jr		nz,1f
 					call	addSpeedXonWorldX
@@ -921,6 +869,37 @@ KillProta:
 					ld		b,7
 					call	VDPWriteReg
 					ret
+
+
+/*
+	Check the only bubazookaBullet collisionStructInfo (radius)
+	with all alive actors center xy
+		if collision, kill them
+*/
+CheckBazookaBulletCollision:
+					ld		iy,bazookaBullet
+					ld		a,(iy)
+					or		a
+					ret		z
+					ld		ix,actors
+.loop:
+					ld		a,(ix)
+					inc		a
+					ret		z			;#FF? -> end
+					dec		a			
+					jr		z,.next		;#00 -> not in use
+					bit		5,(ix+ACTOR.ControlFlags)
+					jr		nz,.next		;
+					call	ChkIXCenterHitByIYShape
+					jr.		nc,.next
+					call	EnemyRegularKill
+
+.next:
+					ld		de,ACTOR
+					add		ix,de
+					jr		.loop
+
+
 
 
 

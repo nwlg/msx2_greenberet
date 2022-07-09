@@ -352,7 +352,9 @@ ProtaActionFireBazooka:
                 ;ld		b,(ix+ACTOR.Direction) ; parameter ;init already checks prota
                 ld              h,a
                 ld              b,0
-                jp      	AddEnemy                
+                ld              iy,bazookaBullet
+                jp      	AddFixedActor                
+
 .justgranade:
                 ld		c,PROTA_GRANADE_LAUNCHED
                 jr.             ThrowGranade.noId

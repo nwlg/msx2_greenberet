@@ -1,7 +1,7 @@
 DYING_COUNTER_MAX       equ     15
 
 InitActorDying:
-        ld		a,[ix+ACTOR.Parameter]
+        ld	a,[ix+ACTOR.Parameter]
         ld      [ix+ACTOR.Direction],a
         ld      b,SCENE_ACTOR_DYING_RIGHT_0
         add     b

@@ -573,7 +573,7 @@ vertical_retrace:
 
 
 map:		
-		incbin	"../resources/untitled.dat_256X14_transposed.dat"
+		incbin	"../resources/GB_map4.dat_424X14_transposed.dat";"../resources/GB_map1.dat_256X14_transposed.dat"
 tiles2copycoordsTable:
 		incbin	"../resources/maplookuptable8x8.dat"
 
@@ -596,7 +596,7 @@ memory_initial_values:
 	incbin		"memory.out"
 memory_initial_values_end:
 bitmap_tileset:
-		incbin	"../resources/tileset_greenberet_256x64.raw"
+		incbin	"../resources/GB_tileset4_256x56.raw";"../resources/GB_tileset1_256x56.raw"
 bitmap_tileset_pal:
 		incbin	"../resources/palette.pal"
 

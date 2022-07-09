@@ -41,8 +41,6 @@ SNSMAT		    equ #0141
 
 HINT:   		            EQU     #FD9F
 
-MAX_ACTORS                  equ     10
-
 CACHE_COLUMNS			    equ		31;27
 CACHE_ROWS				    equ		16
 
@@ -54,6 +52,7 @@ EXTRA_SPEED_ENEMY_ACTOR     equ     #0080
 MAX_NUMBER_ACTORS           equ     10
 OFFSET_FLAMETHROWER_FROM_PROTA  equ 14-4
 ;OFFSET_BAZOOKABULLET_FROM_PROTA  equ 8
+Y_ACTOR_LIMIT               equ     23
 
 PLAYER_SCENES_BAZOOKA_OFFSET    equ 12
 
@@ -73,8 +72,8 @@ ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
 ON_SCREEN_START_X_FROM_LEFT      equ     #00e8
 
 TOKEN_END                   equ     254
-TOKEN_LADDER_LEFT           equ     17
-TOKEN_LADDER_RIGHT           equ    18
+TOKEN_LADDER_LEFT           equ     14;12;17
+TOKEN_LADDER_RIGHT           equ    15;13;18
 MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT
 
 ACTOR_FALLING_SPEED         equ     #0400

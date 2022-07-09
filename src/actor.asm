@@ -12,7 +12,7 @@
 EraseAllActors:
 			ld      hl, prota	
 			ld	    de, prota + 1
-			ld	    bc, (MAX_ACTORS * (ACTOR+1)) - 1
+			ld	    bc, (((MAX_NUMBER_ACTORS+1)*ACTOR)+1) - 1
 			ld	    (hl), #00                        
 			ldir
 			ret
@@ -873,7 +873,7 @@ ActorSetupInfoTable:
 
 
 ;PROTA_GRANADE_LAUNCHED
-	db	1, 10, 00000000b, SCENE_GRANADE_0
+	db	1, 10, 00001000b, SCENE_GRANADE_0		;b3 set to be counted right if lost out of screen
 	dw	LogicProtaGranadeLaunched
 	dw	#ffff
 	dw	EmptyClippingStrategy
@@ -933,11 +933,11 @@ BulletEnemyShape:
 JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,22,0,4
 BazookaFireShape:
-		db		0,8,0,16
+		db		0,16,0,16
 BazookaBulletShape:
-		db		0,8,0,18
+		db		0,16,0,18
 GranadeExplosionShape:
-		db		0,16,0,16	;wide
+		db		0,18,0,24	;wide
 
 ;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 
