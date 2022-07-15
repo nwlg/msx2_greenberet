@@ -479,8 +479,9 @@ RestoringBackgrounStrategy2x3:
 
 RestoringBackgrounStrategy1x1:
 					ld		a,(ix+ACTOR.X)
-					cp		#10
-					push	af						;(*)(if X is too left, careful with cache)
+					sub		8
+;					cp		#10
+;					push	af						;(*)(if X is too left, careful with cache)
 [3]					srl		a
 
 					ld		h,0
@@ -499,23 +500,42 @@ RestoringBackgrounStrategy1x1:
 										
 					ld		iy,[current_cache_ptr]
 					add		iy,de
-					
-					;TODO: optimize
-					;ld		[iy+0],#ff
-					;;;;;;;ld		[iy-1],#ff
-					;ld		[iy+1],#ff			;????????? TODO:review...maybe -1
-					
-					;ld		[iy+0-16],#ff
-					;ld		[iy+1-16],#ff
-					ld		[iy-1-16],#ff		
+					ld		[iy+0],#ff
+					ld		[iy-1],#ff
+					ld		[iy+16],#ff
+					ld		[iy+16-1],#ff
+					ld		[iy-16],#ff
+					ld		[iy-16-1],#ff
 
-					pop		af						;(*) if x too left					
-					ret		c
+
+					;TODO: optimize
+					;ld		[iy+0],#ff	;no hace falta
+					;ld		[iy-1],#ff	;no
+					;ld		[iy+1],#ff	;no
+					/*
+					ld		[iy-16],#ff		;si
+					ld		[iy+16],#ff		;si		
+					ld		[iy-1-16],#ff	;si
+					ld		[iy+1+16],#ff	;si						
+
+					ld		a,(ix+ACTOR.X)
+					cp		255-22
+					ret		nc
+					ld		[iy+32],#ff					
+					ld		[iy-32],#ff										
+					ld		[iy+1+32],#ff							
+					ld		[iy-1-32],#ff
+					*/
+					ret
+
+
+;					pop		af						;(*) if x too left					
+;					ret		c
 
 					;ld		[iy+0-32],#ff
 					;ld		[iy+1-32],#ff
-					ld		[iy-1-32],#ff				
-					ret
+;;					ld		[iy-1-32],#ff				
+;;					ret
 
 
 RestoringBackgrounStrategy2x3JumpingGuy:
@@ -808,8 +828,8 @@ ActorSetupInfoTable:
 	dw	BulletEnemyShape
 	dw	NoSceneChange
 	dw	RestoringBackgrounStrategy1x1	;RestoringBackgrounStrategyPtr
-	db  -8								;XCenterOffset
-	db  -8								;YCenterOffset	
+	db  -4								;XCenterOffset
+	db  -1								;YCenterOffset	
 	
 
 ;ENEMY_REGULARGUY_ID
@@ -926,10 +946,10 @@ InitEnemyByIdTable:
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		;db		0,8,0,12
-		db		0,12,0,7
+		db		0,14,0,9
 BulletEnemyShape:
 		;db		0,4,0,2
-		db		0,9,0,8
+		db		0,6,0,6
 JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,22,0,4
 BazookaFireShape:

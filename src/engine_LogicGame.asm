@@ -128,8 +128,9 @@ GameNewRoom:
     	    ld	[bazooka_type],a
 		ld	[bazooka_load],a
 	
+	ld	[displaying_page],a
         inc	a
-        ld	[displaying_page],a
+        
 		
 		
 		inc	a
@@ -247,21 +248,22 @@ GameMain:
 		ld 		(vblank_flag),a
 
 .loop:
-		ld 		a,(vblank_flag)
-		or		a
-		jr 		z, .loop
+		;ld 		a,(vblank_flag)
+		;or		a
+		;jr 		z, .loop
 
 		xor 	a
 		ld 		(vblank_flag),a
 
-		ld		a,[ticks]
-		cp		NUMBER_OF_TICKS_PER_FRAME
-		jr 		c, .loop
+		;ld		a,[ticks]
+		;cp		NUMBER_OF_TICKS_PER_FRAME
+		;jr 		c, .loop
 
 		xor 	a
 		ld 		(vblank_flag),a
-		ld 		(ticks),a
-	
+		;ld 		(ticks),a
+        ;xor		a
+        ld		(framePainted),a	
 
 ;;;update just prota
 		call	UpdateJustProtaBeforePaintingBackground		;pushes scroll too 
@@ -1125,12 +1127,14 @@ MapActors:
 	;		(1 byte)	#03-scroll on	
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
-	db	#00,16,		#01,ENEMY_GUY0_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	;db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR
+	;db	#05
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	;db	#05
 	
 	db	#00,16,		#01,ENEMY_GUNGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
-	
+	;db	#05
 	db	#00,32,		#01,ENEMY_REGULARGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	db	#00,32,		#01,ENEMY_GUNGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 

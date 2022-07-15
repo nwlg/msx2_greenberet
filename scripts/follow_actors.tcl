@@ -5,7 +5,8 @@ proc follow_shooting {} {
 	set valy [expr {[peek 0xc42a] + 16}]
 	
 	#osd configure btvlayer.punto0 -relx [peek 0xc42c] -rely $valy 
-	osd configure btvlayer.punto0 -relx [peek 0xc453] -rely [peek 0xc451] 
+	osd configure btvlayer.punto0 -relx [peek 0xc4b7] -rely [peek 0xc4b5] 
+	#osd configure btvlayer.punto1 -relx [peek 0xc4b7] -rely [peek 0xc4b5] 
 	
 	set after_time_id [after frame follow_shooting]
 }

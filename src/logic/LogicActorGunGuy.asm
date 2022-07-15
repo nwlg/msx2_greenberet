@@ -91,7 +91,7 @@ LogicGunGuy:
 					ld		e,[ix+ACTOR.XWorld+0]
 					ld		d,[ix+ACTOR.XWorld+1]
 					ld		a,[ix+ACTOR.Y]
-					add		4								;Bullet position!!
+					;add		4								;Bullet position!!
 					ld		h,a
 					jp		AddEnemy
 							

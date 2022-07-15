@@ -523,12 +523,19 @@ vertical_retrace:
         inc		(hl)
 
 
-        ld		a,(hl)
-        cp		NUMBER_OF_TICKS_PER_FRAME
-        jr 		c,.end
+        ;ld		a,(hl)
+        ;cp		NUMBER_OF_TICKS_PER_FRAME
+        ;jr 		c,.end
         ld		a,(framePainted)
         or		a
         jr		z,.end
+
+        ld		a,(ticks)
+        cp		NUMBER_OF_TICKS_PER_FRAME
+        ret 		c
+        xor             a
+        ld 		(ticks),a
+
 
         call            dump_sprites_attribs_on_vram
 
@@ -541,8 +548,6 @@ vertical_retrace:
         ld		a,[displaying_page]
         call	        setpage		
         
-        xor		a
-        ld		(framePainted),a
 
 .end:
         
