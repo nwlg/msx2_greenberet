@@ -133,7 +133,7 @@ GameNewRoom:
 		ld	[bazooka_load],a
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
-    	    ld	[bazooka_type],a
+    	ld	[bazooka_type],a
 		ld	[bazooka_load],a
 	
 	ld	[displaying_page],a
@@ -235,8 +235,11 @@ GameNewRoom:
 		call	enable_line_interrupt
 		ld		a,160-4
 		call	line_interrupt_Set_Line
-		ei
 
+		xor		a
+		call	start_music_number
+
+		ei
 
         jp      nextSubStatus
 

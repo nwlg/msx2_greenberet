@@ -425,6 +425,10 @@ no_r800:
         ld      [GameEngineStarted],a
         call	setIM2tableAndHook		;disables interrupts
 
+        ld      a,#ff
+        ld      [music_current_song],a
+        ld      [sfx_current_sfx],a
+
         ei
 
 
@@ -524,6 +528,9 @@ vertical_retrace:
         ld	        [hline],a
         ld		a,134
         call	        line_interrupt_Set_Line
+        
+        ;play music/sfx
+        call	        play_frame
 
         ld              a,[GameEngineStarted]
         or              a
@@ -641,6 +648,7 @@ line_interrupt:
 
         include         "vdpMSX2.asm"
         include         "engine_Includes.asm"
+        include         "sound.asm"
 
 
 
@@ -678,6 +686,9 @@ bitmap_tileset_pal:
 dashboard:
                 incbin  "../resources/dashboard_224x31.raw"
 dashboard_end:
+music:
+                incbin  "../resources/music_psg_block.dat__0"
+music_end:
         ds  #C000-$
 ;megarom page 2 END
 

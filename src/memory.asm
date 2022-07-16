@@ -35,6 +35,15 @@ hline_map_step_counter		db	0
 hline_displaying_page		db	0
 
 
+replayer_current_index		dw	0
+music_current_page			db	0
+music_loop					db	0
+music_current_song			db	0
+frame_over					db	0
+replayer_sfx_current_index	dw	0
+sfx_current_page			db	0
+sfx_current_sfx				db	0
+
 actor_spawner_next			dw	0	;next map_step_counter
 actor_spawner_ptr			dw	0
 actor_spawner_stop			db	0	;0 false 1 true
