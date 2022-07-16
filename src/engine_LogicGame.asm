@@ -53,6 +53,13 @@ GameNewRoom:
         ld		hl,bitmap_tileset_pal
         call	SetPalet
 
+		;dashboard
+		ld		hl,dashboard_hmmc_str
+		ld		de,dashboard
+		di
+		call	render_hmmc
+		ei
+
 		ld		a,3
 		ld		[#7700],a
 
@@ -113,6 +120,7 @@ GameNewRoom:
 		xor	a		
 		ld	[ProtaStabCounter],a
 		ld	[requests],a
+		ld	[hline],a
 		ld	[actor_spawner_stop],a
         ld	[map_step_counter+2],a
         ld	[last_offset_buffer_0],a
@@ -222,6 +230,13 @@ GameNewRoom:
 
 
 		call	dump_sprites_attribs_on_vram	;ram->vram
+
+		di
+		call	enable_line_interrupt
+		ld		a,160-4
+		call	line_interrupt_Set_Line
+		ei
+
 
         jp      nextSubStatus
 
@@ -1128,6 +1143,7 @@ MapActors:
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
 	;db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	
 	db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR
 	;db	#05
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
@@ -1329,8 +1345,10 @@ lmmm_str_init:
 			DW  16,16+8           								;nx,ny
 			DB  0,0,#98
 
-
-
+dashboard_hmmc_str:
+			DW	16,138
+			DW	224,31											;w,h
+			db	0,0,10110000b									;HMMC
 
 /*
 character0:

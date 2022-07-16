@@ -30,6 +30,11 @@ GameEngineStarted			db	0
 
 vblank_flag					db	0
 ticks						db	0
+hline						db	0
+hline_map_step_counter		db	0
+hline_displaying_page		db	0
+
+
 actor_spawner_next			dw	0	;next map_step_counter
 actor_spawner_ptr			dw	0
 actor_spawner_stop			db	0	;0 false 1 true

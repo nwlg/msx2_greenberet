@@ -463,25 +463,32 @@ isr:
         push	iy
         push	ix
 
-                in              a,[#99]
-		bit             7,a
-                call            nz,vertical_retrace
-                
-/*                
-                in		a,[#66]
-		and		7
-		out		[#66],a
-		push	af
-		bit		1,a
-		call	nz,horizontal_retrace
-		pop		af
-		bit		0,a
-                ;push   af
-        	call	nz,vertical_retrace
-                ;pop    af
-		;bit		2,a
-		;call	nz,command_completion
+
+	xor     a               ;VDP Reg Status #0
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+	in      a,(#99)
+        bit     7,a
+        jr      z,line_interrupt
+/*
+	;; if bit 0 of register S#1 is 1, this is a line interrupt
+	;; read S#1:
+	ld      a,1  ; read S#1
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+	in      a,(#99)
+
+	rrca
+	jp              c,line_interrupt
 */
+        ;VBLANK
+        call            vertical_retrace
+
+.end:
+
+
 
         pop ix
         pop iy
@@ -512,6 +519,12 @@ isr:
 ;  # #   #       #    #     #     #  #     # #     # #               #    #  #          #    #    #  #     # #     # #       
 ;   #    ####### #     #    #    ###  #####  #     # #######         #     # #######    #    #     # #     #  #####  ####### 
 vertical_retrace:
+
+        xor             a
+        ld	        [hline],a
+        ld		a,134
+        call	        line_interrupt_Set_Line
+
         ld              a,[GameEngineStarted]
         or              a
         jr.             z,.end
@@ -540,12 +553,14 @@ vertical_retrace:
         call            dump_sprites_attribs_on_vram
 
         ld		a,[map_step_counter+1]
+        ld              [hline_map_step_counter],a
         and		00000111b
         out		(#99),a
         ld		A,18+128
         out		(#99),a			;set adjust
 
         ld		a,[displaying_page]
+        ld              [hline_displaying_page],a
         call	        setpage		
         
 
@@ -565,6 +580,62 @@ vertical_retrace:
 
 .skip:
 	ret
+
+
+
+
+
+line_interrupt:
+
+;ack
+	ld      a,1               ;VDP Reg Status #1
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+	in      a,(#99)
+
+        ld              a,[hline]
+        or              a
+        jr              z,.still_0
+;so we are in 192
+  
+
+  
+        ;set adjust
+        ld		a,[hline_map_step_counter]
+        and		00000111b
+        out		(#99),a
+        ld		A,18+128
+        out		(#99),a			;set adjust
+
+        ld		a,[hline_displaying_page]
+        call	        setpage
+
+        jp              isr.end
+.still_0:
+        ;next line
+        ld		a,180
+        ld              [hline],a
+        call	        line_interrupt_Set_Line        
+
+        ;set adjust
+        ld              a,#0f
+        out		(#99),a
+        ld		A,18+128
+        out		(#99),a			
+
+
+        xor             a               ;always show page 0, scoreboard is always here
+        call	        setpage	
+        jp              isr.end
+
+
+
+
+
+
+
+
 
 
 
@@ -604,7 +675,9 @@ bitmap_tileset:
 		incbin	"../resources/GB_tileset4_256x56.raw";"../resources/GB_tileset1_256x56.raw"
 bitmap_tileset_pal:
 		incbin	"../resources/palette.pal"
-
+dashboard:
+                incbin  "../resources/dashboard_224x31.raw"
+dashboard_end:
         ds  #C000-$
 ;megarom page 2 END
 

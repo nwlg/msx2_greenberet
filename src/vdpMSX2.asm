@@ -241,3 +241,104 @@ setup_vdp_sprites_bit:
 		ei
 		out	(#99),a
 		ret
+
+
+
+; HL = vdp command data
+; DE = graphic buffer
+render_hmmc:
+	;ld hl,COMMAND_HMMC ; vdp command data
+	;ld de,GRAPHIC ; graphic to dump
+
+.waitvdp: 
+	ld a,2
+	call ReadReg
+	and 1
+	jr nz,.waitvdp ; wait till the VDP is free
+	xor a
+	call ReadReg ; "resets" VDP register reading
+	push	hl
+	pop		ix
+	ld a,[de]
+[4]	sra	a
+	ld [ix+8],a ; sets first byte
+	ld a,36 ; first register to write
+	out ($99),a
+	ld a,17+128 ; autoincrement mode
+	out ($99),a
+	ld c,$9B
+	REPEAT 11
+	outi ; executes 11 out's, 1 for every reg
+	ENDREPEAT
+	ld a,44+128
+	out ($99),a
+	ld a,17+128 ; sets register to write data and sets autoincrement
+	out ($99),a
+	;inc de
+	ex de,hl ; HL now points to graphic
+.waittrans: 
+	ld a,2
+	call ReadReg ; reads S#2
+	bit 0,a
+	jp z,.endvdp ; the command is over
+	bit 7,a
+	jp z,.waittrans ; still not ready to transfer next byte
+	ld	a,[hl]
+	and	#0f	
+	out	[#9b],a
+	inc	hl
+.waittrans2:
+	ld a,2
+	call ReadReg ; reads S#2
+	bit 0,a
+	jp z,.endvdp ; the command is over
+	bit 7,a
+	jp z,.waittrans2 ; still not ready to transfer next byte
+	ld	a,[hl]
+[4]	sra	a
+	out	[#9b],a
+
+	
+	;outi ; dump data (faster!)
+	jp .waittrans ; loop
+.endvdp: 
+	xor a
+	call ReadReg ; "resets" VDP
+	;ei ; finish enabling interrupts
+	ret
+;
+; Name : ReadReg
+; Description : Reads VDP
+; Input : A=n (VDP register)
+; Output : A=S#n
+;
+ReadReg: 
+	out ($99),a
+	ld a,15+128
+	out ($99),a
+	in a,($99)
+	ret		
+
+
+;ints must be disabled	
+enable_line_interrupt:
+	ld		a,#16
+    out 	(#99),a
+    ld 		a,0+128
+    out 	(#99),a
+	ret		
+		
+disable_line_interrupt:
+	ld		a,#06
+    out 	(#99),a
+    ld 		a,0+128
+    out 	(#99),a
+	ret		
+
+;a - line number
+line_interrupt_Set_Line:
+		;ld		a,212			;line
+		out 	(#99),a
+		ld 		a,19+128
+		out 	(#99),a
+		ret
