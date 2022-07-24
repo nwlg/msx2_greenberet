@@ -774,6 +774,8 @@ PROTA_GRANADE_LAUNCHED		equ		11
 PROTA_GRANADE_EXPLOSION		equ		12
 ENEMY_LANDMINE				equ		13
 HARMLESS_EXPLOSION			equ		14
+ENEMY_ARTILLERY_GUY			equ		15
+
 
 
 ;Moving									byte	; 0 not moving
@@ -957,7 +959,16 @@ ActorSetupInfoTable:
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
 
-
+;ENEMY_ARTILLERY_GUY
+	db	1, 10, 01000000b, SCENE_ARTILLERY_GUY_0
+	dw	LogicArtilleryGuy
+	dw	EnemyRegularKill
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	NoSceneChange
+	dw	RestoringBackgrounStrategy2x3JumpingGuy
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
 
 
 
@@ -979,6 +990,7 @@ InitEnemyByIdTable:
 		dw		InitGranadeExplosion		;PROTA_GRANADE_EXPLOSION
 		dw		InitLandmine				;ENEMY_LANDMINE
 		dw		InitGranadeExplosion		;HARMLESS_EXPLOSION
+		dw		InitArtilleryGuy			;ENEMY_ARTILLERY_GUY
 
 
 
@@ -1554,7 +1566,7 @@ artillery_bullet_0:
 
 artillery_guy_0:
 	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 128
-	dw 8,3
+	dw 16,24
 
 parachute_0:
 	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 128
