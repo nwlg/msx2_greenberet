@@ -794,8 +794,11 @@ CheckActorCollision:
 					ret		z
 					dec		a							;0?
 					jr		z,.next
+					bit     2, (iy+ACTOR.ControlFlags) 	;bit2, pickable by prota?
+					jr		nz,1f	;skip if collidable	for killing another actor			
 					bit     6, (iy+ACTOR.ControlFlags) 	;bit6, check player collision with this actor
 					jr		z,.next
+1:
 					; In:
 					;   IX = Pointer to prota structure
 					;   IY = Pointer to enemy structure
@@ -838,7 +841,6 @@ CheckActorCollision:
 					jr		z,.next
 					cp		PROTA_STATUS_STABBING_DUCKING
 					jr		z,.next					
-
 1:
 					bit     5, (iy+ACTOR.ControlFlags) ;if shot
 					jr		nz,.killActorIX
@@ -908,11 +910,24 @@ CheckBazookaBulletCollision:
 					ret		z			;#FF? -> end
 					dec		a			
 					jr		z,.next		;#00 -> not in use
+					;exception for land mines. They have bit5 on to not been stabbed but they are killed
+					;by bazooka
+					;if enemy landmine and it's low, check if explode (collision)
+					cp		ENEMY_LANDMINE
+					jr		nz,1f
+					ld		a,(iy+ACTOR.Y)
+					cp		#74	
+					jr		z,2f			
+1:
 					bit		5,(ix+ACTOR.ControlFlags)
-					jr		nz,.next		;
+					jr		nz,.next		;is it shot or similar?
+					bit		6,(ix+ACTOR.ControlFlags)
+					jr		z,.next			;skeleton, item bazooka etc are not collidable 
+2:					
 					call	ChkIXCenterHitByIYShape
 					jr.		nc,.next
-					call	EnemyRegularKill
+					ld		(ix+ACTOR.Life),0	;xxxxxxxxxxxxxxxxxxxxxxxxxxx
+					;call	EnemyRegularKill 
 
 .next:
 					ld		de,ACTOR
@@ -1014,7 +1029,7 @@ ChkActorExitRoom:
 					jr. 	nc,DismissActor		;actor too left
 
 
-					ld		hl,250		;carry will be substracte too ... it's included!
+					ld		hl,252+2;250		;carry will be substracted too ... it's included!
 					sbc		hl,bc
 					ld		c,l					
 					ld		b,h
@@ -1145,13 +1160,19 @@ MapActors:
 	;		(1 byte)	#03-scroll on	
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
-	;db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
 	
 	db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR
 	;db	#05
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	;db	#05
-	
+
+	db	#00,32+8,		#01,ENEMY_LANDMINE, #00, ON_SCREEN_START_X_FROM_LEFT, ON_SCREEN_Y_FLOOR+16
+	db	#00,0,  		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
+	db	#00,32+8,		#01,ENEMY_LANDMINE, #00, ON_SCREEN_START_X_FROM_LEFT, ON_SCREEN_Y_FLOOR+16
+	db	#00,32+8,		#01,ENEMY_LANDMINE, #00, ON_SCREEN_START_X_FROM_LEFT, ON_SCREEN_Y_FLOOR+16
+	db	#00,32+8,		#01,ENEMY_LANDMINE, #00, ON_SCREEN_START_X_FROM_LEFT, ON_SCREEN_Y_FLOOR+16	
+
 	db	#00,16,		#01,ENEMY_GUNGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	;db	#05
 	db	#00,32,		#01,ENEMY_REGULARGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR

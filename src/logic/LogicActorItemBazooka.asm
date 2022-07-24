@@ -65,7 +65,7 @@ LogicItemBazooka:
             dec		(ix+ACTOR.Counter)
             ret		nz
             ;stop jumping
-            set     6,(ix+ACTOR.ControlFlags)           ;making item collidable 
+            set     2,(ix+ACTOR.ControlFlags)           ;making item pickable 
             ld      (ix+ACTOR.Status), STATE_ITEM_BAZOOKA_WAITING
             ld		a,(ix+ACTOR.YLevel)
             ld		(ix+ACTOR.Y),a					

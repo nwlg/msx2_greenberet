@@ -27,17 +27,17 @@ VisualStatus		BYTE				;READONLY ;Bit 7 - 0 no visible, 1 visible
 Moving									byte	; 0 not moving
 Life									byte
 ControlFlags							byte		;b7 =  
-													;b6 = Collidable (skeleton is not, item bazooka jumping is not)
-													;b5 = It's shot
+													;b6 = Collidable for killing by another actor (skeleton is not, item bazooka jumping is not)
+													;b5 = It's shot. Basically if kills prota but cannot be stabbed
 													;b4 = 1->don't draw sprite
 													;b3 = Collidable with enemies (firethrower fire, granade explosion, bazooka bullet)
-													;b2 = 
+													;b2 = Pickable. Prota may pick this actor up
 													;b1 = 
 													;b0 = 
 										;ControlFlags
 SpriteId								byte		;from 0 to N
 LogicUpdatePtr							word
-KillLogicPtr							word
+KillLogicPtr							word		;called when life is 0 (at UpdateAllActors)
 ClippingStrateyPtr 						word
 ShapeInfoPtr							word
 UpdateScenesPtr							word

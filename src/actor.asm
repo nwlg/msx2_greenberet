@@ -220,6 +220,23 @@ GetItemBazookaActorKilled:
 
 
 
+LandmineKill:
+		;shows harmless explosion
+		;C -  Actor ID
+		;B -  Parameter
+		;DE - WorldX
+		;H  - Y
+		; return
+		;   [new_actor_ptr] - ptr actor str		
+		ld		c,HARMLESS_EXPLOSION
+		;ld		b,(ix+ACTOR.Direction) ; we don't care
+		ld		e,(ix+ACTOR.XWorld+0)
+		ld		d,(ix+ACTOR.XWorld+1)
+		ld		a,(ix+ACTOR.Y)
+		sub		4;16
+		ld		h,a
+		call	AddEnemy
+		jp		DismissActor
 
 ;----------------------------------------------------------------------------
 ;
@@ -755,6 +772,8 @@ BAZOOKA_FIRE_ID				equ		9
 BAZOOKA_BULLET_ID			equ		10
 PROTA_GRANADE_LAUNCHED		equ		11
 PROTA_GRANADE_EXPLOSION		equ		12
+ENEMY_LANDMINE				equ		13
+HARMLESS_EXPLOSION			equ		14
 
 
 ;Moving									byte	; 0 not moving
@@ -771,7 +790,7 @@ PROTA_GRANADE_EXPLOSION		equ		12
 ;YCenterOffset							byte
 
 ActorSetupInfoTable:
-;PROTA_ID
+;PROTA_ID	;1
 	db	0, 10, 00001000b, SCENE_PLAYER_RIGHT_0	;player controlled
 	dw	LogicProta				;THIS PTR NOT IN USE
 	dw	EnemyRegularKill
@@ -783,7 +802,7 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 
-;GUYENEMY_GUY0_ID
+;GUYENEMY_GUY0_ID	;2
 	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
 	dw	LogicGuy0
 	dw	EnemyGuy0Killed
@@ -795,7 +814,7 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 	
 
-;ACTOR_DYING_ID
+;ACTOR_DYING_ID	;3
 	db	0, 10, 00000000b, SCENE_ACTOR_DYING_RIGHT_0
 	dw	LogicActorDying
 	dw	DismissActor
@@ -808,7 +827,7 @@ ActorSetupInfoTable:
 
 
 
-;ENEMY_GUNGUY_ID
+;ENEMY_GUNGUY_ID	;4
 	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
 	dw	LogicGunGuy
 	dw	EnemyRegularKill
@@ -916,9 +935,27 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 
+;ENEMY_LANDMINE
+	db	1, 10, 01100000b, SCENE_MINE_0
+	dw	LogicLandmine
+	dw	LandmineKill
+	dw	EmptyClippingStrategy
+	dw	LandmineShape
+	dw	UpdateLandmineScene
+	dw	RestoringBackgrounStrategy1x1
+	db  -4								;XCenterOffset
+	db  -2								;YCenterOffset	
 
-
-
+;HARMLESS_EXPLOSION
+	db	1, 10, 00000000b, SCENE_EXPLOSION_0
+	dw	LogicGranadeExplosion
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
 
 
 
@@ -940,6 +977,8 @@ InitEnemyByIdTable:
 		dw		InitBazookaBullet			;BAZOOKA_BULLET_ID
 		dw		InitProtaGranadeLaunched	;PROTA_GRANADE_LAUNCHED
 		dw		InitGranadeExplosion		;PROTA_GRANADE_EXPLOSION
+		dw		InitLandmine				;ENEMY_LANDMINE
+		dw		InitGranadeExplosion		;HARMLESS_EXPLOSION
 
 
 
@@ -958,6 +997,8 @@ BazookaBulletShape:
 		db		0,16,0,18
 GranadeExplosionShape:
 		db		0,18,0,24	;wide
+LandmineShape:
+		db		0,20,0,6
 
 ;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 

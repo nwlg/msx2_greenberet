@@ -202,6 +202,7 @@ ProtaActionDown:
         add             SCENE_PLAYER_DUCKING_LEFT_0
         ld              [ix+ACTOR.SpriteId],a
         ret
+        
 ProtaActionLeft:
                 ld              a,LEFT_DIRECTION
                 ld              b,SCENE_PLAYER_LEFT_0

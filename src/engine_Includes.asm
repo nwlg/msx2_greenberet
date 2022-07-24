@@ -21,3 +21,4 @@
     include     "logic/LogicActorBazookaBullet.asm"
     include     "logic/LogicActorGranadeExplosion.asm"
     include     "logic/LogicActorProtaGranadeLaunched.asm"
+    include     "logic/LogicActorLandmine.asm"

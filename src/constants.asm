@@ -69,7 +69,7 @@ ENEMY_RADIOUS_EXIT_SCREEN   equ     110
 ON_SCREEN_Y_FLOOR           equ     88+16
 ON_SCREEN_Y_FLOOR_2         equ     88+16-24-8
 ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
-ON_SCREEN_START_X_FROM_LEFT      equ     #00e8
+ON_SCREEN_START_X_FROM_LEFT      equ     #00e8 + 4 + 2
 
 TOKEN_END                   equ     254
 TOKEN_LADDER_LEFT           equ     14;12;17
