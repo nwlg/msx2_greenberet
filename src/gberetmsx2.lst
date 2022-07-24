@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.07.24 - 21:26:54]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.07.24 - 21:34:34]
 
 gberetmsx2.asm
 Errors: 0
@@ -771,7 +771,7 @@ Errors: 0
      530   00:423B  CD B8 44                    call	        line_interrupt_Set_Line
      531   00:423E                              
      532   00:423E                              ;play music/sfx
-     533   00:423E  CD 00 5D                    call	        play_frame
+     533   00:423E  CD 04 5D                    call	        play_frame
      534   00:4241                      
      535   00:4241  3A 05 C0                    ld              a,[GameEngineStarted]
      536   00:4244  B7                          or              a
@@ -1927,7 +1927,7 @@ Errors: 0
      110:  00:469B                              
      111:  00:469B                              
      112:  00:469B                              ;init vars
-     113:  00:469B  21 14 5E                    ld	hl,map
+     113:  00:469B  21 18 5E                    ld	hl,map
      114:  00:469E  22 1A C0                    ld	[topleft_map_pivote],hl
      115:  00:46A1  21 69 4B            		ld	hl,MapActors
      116:  00:46A4  22 17 C0            		ld	[actor_spawner_ptr],hl
@@ -2055,7 +2055,7 @@ Errors: 0
      238:  00:4776  CD B8 44            		call	line_interrupt_Set_Line
      239:  00:4779                      
      240:  00:4779  AF                  		xor		a
-     241:  00:477A  CD D2 5D            		call	start_music_number
+     241:  00:477A  CD D6 5D            		call	start_music_number
      242:  00:477D                      
      243:  00:477D  FB                  		ei
      244:  00:477E                      
@@ -2257,7 +2257,7 @@ Errors: 0
      440:  00:4885  D1                  		pop		de			;
      441:  00:4886  19                  		add		hl,de		;+*2
      442:  00:4887                      	
-     443:  00:4887  11 14 5E            		ld		de,map
+     443:  00:4887  11 18 5E            		ld		de,map
      444:  00:488A  19                  		add		hl,de
      445:  00:488B  22 1A C0            		ld		[topleft_map_pivote],hl
      446:  00:488E                      
@@ -2384,7 +2384,7 @@ Errors: 0
      566:  00:4905  6F                  		ld		l,a
      567:  00:4906  29                  		add		hl,hl		;x2
      568:  00:4907  29                  		add		hl,hl		;x4
-     569:  00:4908  11 44 75            		ld		de,tiles2copycoordsTable	
+     569:  00:4908  11 48 75            		ld		de,tiles2copycoordsTable	
      570:  00:490B  19                  		add		hl,de
      571:  00:490C  C9                  		ret
      572:  00:490D                      
@@ -2446,7 +2446,7 @@ Errors: 0
      628:  00:4938  06 00               		ld		b,0
      629:  00:493A                      		;c has the right value
      630:  00:493A  09                  		add		hl,bc
-     631:  00:493B  01 14 5E            		ld		bc,map
+     631:  00:493B  01 18 5E            		ld		bc,map
      632:  00:493E  09                  		add		hl,bc
      633:  00:493F  7E                  		ld		a,[hl]
      634:  00:4940  C9                  		ret
@@ -4282,7 +4282,7 @@ Errors: 0
      961:  00:5193                      
      962:  00:5193                      ;ENEMY_ARTILLERY_GUY
      963:  00:5193  01 0A 40 40         	db	1, 10, 01000000b, SCENE_ARTILLERY_GUY_0
-     964:  00:5197  F3 5C               	dw	LogicArtilleryGuy
+     964:  00:5197  F7 5C               	dw	LogicArtilleryGuy
      965:  00:5199  D0 4D               	dw	EnemyRegularKill
      966:  00:519B  D8 4C               	dw	EmptyClippingStrategy
      967:  00:519D  C5 51               	dw	RegularEnemyShape
@@ -6244,288 +6244,289 @@ Errors: 0
        3:  00:5CEE                      
        4:  00:5CEE                      InitArtilleryGuy:
        5:  00:5CEE  DD 36 21 64                     ld      (ix+ACTOR.Counter), ARTILLERY_GUY_SHOOT_MAX_COUNTER
-       6:  00:5CF2  C9                              ret
-       7:  00:5CF3                      
-       8:  00:5CF3                      
-       9:  00:5CF3                      
-      10:  00:5CF3                      LogicArtilleryGuy:
-      11:  00:5CF3  DD 35 21                        dec     (ix+ACTOR.Counter)
-      12:  00:5CF6  C0                              ret     nz
-      13:  00:5CF7  DD 36 21 64                     ld      (ix+ACTOR.Counter), ARTILLERY_GUY_SHOOT_MAX_COUNTER
-      14:  00:5CFB  C9                              ret
-     651   00:5CFC                              include         "sound.asm"
-       1.  00:5CFC                      
-       2.  00:5CFC  (00:0002)           SONG0_START_PAGE    equ    2
-       3.  00:5CFC  (00:B01A)           SONG0_START_OFFSET  equ    music
-       4.  00:5CFC                      
-       5.  00:5CFC                      tabla_musica:			; db pagina,flags (b0=1 -> repeticion)
-       6.  00:5CFC                      						; dw offset					
-       7.  00:5CFC  02 01               		db	SONG0_START_PAGE, 1
-       8.  00:5CFE  1A B0               		dw	SONG0_START_OFFSET
-       9.  00:5D00                      
-      10.  00:5D00                      
-      11.  00:5D00                      
-      12.  00:5D00                      
-      13.  00:5D00                      
-      14.  00:5D00                      
-      15.  00:5D00                      tabla_sfx:
-      16.  00:5D00                      
-      17.  00:5D00                      
-      18.  00:5D00                      
-      19.  00:5D00                      
-      20.  00:5D00                      play_frame:
-      21.  00:5D00  3A 0F C0            		ld		a,[music_current_song]
-      22.  00:5D03  3C                  		inc		a
-      23.  00:5D04  CA 3F 5D            		jp		z,.play_sfx
-      24.  00:5D07                      		;para megarom		
-      25.  00:5D07  3A 0D C0            		ld		a,[music_current_page]
-      26.  00:5D0A  32 FF 77            		ld		[#77FF],a
-      27.  00:5D0D                      
-      28.  00:5D0D  AF                  		xor		a
-      29.  00:5D0E  32 10 C0            		ld		[frame_over],a
-      30.  00:5D11                      
-      31.  00:5D11                      .loop:
-      32.  00:5D11  3A 10 C0            		ld		a,[frame_over]
-      33.  00:5D14  B7                  		or		a
-      34.  00:5D15  C2 3F 5D            		jp		nz,.play_sfx
-      35.  00:5D18                      		
-      36.  00:5D18  2A 0B C0            		ld		hl,[replayer_current_index]
-      37.  00:5D1B  7E                  		ld		a,[hl]
-      38.  00:5D1C                      		
-      39.  00:5D1C  23                  		inc		hl
-      40.  00:5D1D  22 0B C0            		ld		[replayer_current_index],hl
-      41.  00:5D20                      		
-      42.  00:5D20  FE 40               		cp		#40					;command if >#40
-      43.  00:5D22  30 0C               		jr		nc,.command
-      44.  00:5D24                      		;no command, just port/value pair
-      45.  00:5D24                      		
-      46.  00:5D24  D3 A0               		out		[#a0],a
-      47.  00:5D26  7E                  		ld		a,[hl]					
-      48.  00:5D27  D3 A1               		out		[#a1],a			;pair sent
-      49.  00:5D29  23                  		inc		hl
-      50.  00:5D2A  22 0B C0            		ld		[replayer_current_index],hl		
-      51.  00:5D2D  C3 11 5D            		jp		.loop
-      52.  00:5D30                      		
-      53.  00:5D30                      .command:
-      54.  00:5D30  3C                  		inc		a		;#ff? wait next frame
-      55.  00:5D31  CA 7D 5D            		jp		z,command_wait_frame
-      56.  00:5D34  3C                  		inc		a		;#fe ? means end
-      57.  00:5D35  CA 8D 5D            		jp		z,command_end
-      58.  00:5D38  3C                  		inc		a		;;fd? new block
-      59.  00:5D39  CA AC 5D            		jp		z,command_new_block
-      60.  00:5D3C  C3 A9 5D            		jp		command_no_implemented
-      61.  00:5D3F                      
-      62.  00:5D3F                      
-      63.  00:5D3F                      
-      64.  00:5D3F                      
-      65.  00:5D3F                      ;;;; now SFXs
-      66.  00:5D3F                      .play_sfx:
-      67.  00:5D3F  3A 14 C0            		ld		a,[sfx_current_sfx]
-      68.  00:5D42  3C                  		inc		a
-      69.  00:5D43  C8                  		ret		z
-      70.  00:5D44                      
-      71.  00:5D44  3A 13 C0            		ld		a,[sfx_current_page]
-      72.  00:5D47  32 FF 77            		ld		[#77FF],a
-      73.  00:5D4A                      
-      74.  00:5D4A  AF                  		xor		a
-      75.  00:5D4B  32 10 C0            		ld		[frame_over],a
-      76.  00:5D4E                      
-      77.  00:5D4E                      .loop_sfx:
-      78.  00:5D4E  3A 10 C0            		ld		a,[frame_over]
-      79.  00:5D51  B7                  		or		a
-      80.  00:5D52  C2 7C 5D            		jp		nz,.done
-      81.  00:5D55                      		
-      82.  00:5D55  2A 11 C0            		ld		hl,[replayer_sfx_current_index]
-      83.  00:5D58  7E                  		ld		a,[hl]
-      84.  00:5D59                      		
-      85.  00:5D59  23                  		inc		hl
-      86.  00:5D5A  22 11 C0            		ld		[replayer_sfx_current_index],hl
-      87.  00:5D5D                      		
-      88.  00:5D5D  FE 40               		cp		#40					;command if >#40
-      89.  00:5D5F  30 0C               		jr		nc,.command_sfx
-      90.  00:5D61                      		;no command, just port/value pair
-      91.  00:5D61                      		
-      92.  00:5D61  D3 A0               		out		[#a0],a
-      93.  00:5D63  7E                  		ld		a,[hl]			
-      94.  00:5D64  D3 A1               		out		[#a1],a			;pair sent
-      95.  00:5D66  23                  		inc		hl
-      96.  00:5D67  22 11 C0            		ld		[replayer_sfx_current_index],hl		
-      97.  00:5D6A  C3 4E 5D            		jp		.loop_sfx
-      98.  00:5D6D                      		
-      99.  00:5D6D                      .command_sfx:
-     100.  00:5D6D  3C                  		inc		a		;#ff? wait next frame
-     101.  00:5D6E  CA 85 5D            		jp		z,command_wait_frame_sfx
-     102.  00:5D71  3C                  		inc		a		;#fe ? means end
-     103.  00:5D72  CA A3 5D            		jp		z,command_end_sfx
-     104.  00:5D75  3C                  		inc		a		;;fd? new block
-     105.  00:5D76  CA BF 5D            		jp		z,command_new_block_sfx
-     106.  00:5D79  C3 A9 5D            		jp		command_no_implemented
-     107.  00:5D7C                      
-     108.  00:5D7C                      
-     109.  00:5D7C                      .done:
-     110.  00:5D7C                      		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
-     111.  00:5D7C                      		;ld		a,1
-     112.  00:5D7C                      		;ld		[#77FF],a		
-     113.  00:5D7C                      
-     114.  00:5D7C                      
-     115.  00:5D7C  C9                  		ret
-     116.  00:5D7D                      
-     117.  00:5D7D                      
-     118.  00:5D7D                      		
-     119.  00:5D7D                      
-     120.  00:5D7D                      
-     121.  00:5D7D                      
-     122.  00:5D7D                      
-     123.  00:5D7D                      
-     124.  00:5D7D                      command_wait_frame:
-     125.  00:5D7D  3E 01               			ld		a,1
-     126.  00:5D7F  32 10 C0            			ld		[frame_over],a		;!=0
-     127.  00:5D82  C3 11 5D            			jp		play_frame.loop
-     128.  00:5D85                      
-     129.  00:5D85                      
-     130.  00:5D85                      command_wait_frame_sfx:
-     131.  00:5D85  3E 01               			ld		a,1
-     132.  00:5D87  32 10 C0            			ld		[frame_over],a		;!=0
-     133.  00:5D8A  C3 4E 5D            			jp		play_frame.loop_sfx
-     134.  00:5D8D                      
-     135.  00:5D8D                      
-     136.  00:5D8D                      
-     137.  00:5D8D                      
-     138.  00:5D8D                      
-     139.  00:5D8D                      command_end:
-     140.  00:5D8D  3A 0E C0            			ld		a,[music_loop]
-     141.  00:5D90  A7                  			and		a
-     142.  00:5D91  C2 9A 5D            			jp		nz,.skip
-     143.  00:5D94  3E FF               			ld		a,255
-     144.  00:5D96  32 0F C0            			ld		[music_current_song],a		
-     145.  00:5D99  C9                  			ret				
-     146.  00:5D9A                      .skip			
-     147.  00:5D9A  3A 0F C0            			ld		a,[music_current_song]
-     148.  00:5D9D  CD D2 5D            			call	start_music_number			
-     149.  00:5DA0  C3 11 5D            			jp		play_frame.loop
-     150.  00:5DA3                      
-     151.  00:5DA3                      command_end_sfx:
-     152.  00:5DA3  3E FF               			ld		a,255
-     153.  00:5DA5  32 14 C0            			ld		[sfx_current_sfx],a		
-     154.  00:5DA8  C9                  			ret
-     155.  00:5DA9                      
-     156.  00:5DA9                      
-     157.  00:5DA9                      
-     158.  00:5DA9                      
-     159.  00:5DA9                      
-     160.  00:5DA9                      command_no_implemented:
-     161.  00:5DA9  C3 A9 5D            			jp		$
-     162.  00:5DAC                      
-     163.  00:5DAC                      
-     164.  00:5DAC                      
-     165.  00:5DAC                      command_new_block:
-     166.  00:5DAC                      			;para megarom
-     167.  00:5DAC  21 00 80            			ld		hl,#8000
-     168.  00:5DAF  22 0B C0            			ld		[replayer_current_index],hl
-     169.  00:5DB2  3A 0D C0            			ld		a,[music_current_page]
-     170.  00:5DB5  3C                  			inc		a
-     171.  00:5DB6  32 0D C0            			ld		[music_current_page],a
-     172.  00:5DB9  32 FF 77            			ld		[#77FF],a			
-     173.  00:5DBC  C3 11 5D            			jp		play_frame.loop
-     174.  00:5DBF                      command_new_block_sfx:
-     175.  00:5DBF                      			;para megarom
-     176.  00:5DBF  21 00 80            			ld		hl,#8000
-     177.  00:5DC2  22 11 C0            			ld		[replayer_sfx_current_index],hl
-     178.  00:5DC5  3A 13 C0            			ld		a,[sfx_current_page]
-     179.  00:5DC8  3C                  			inc		a
-     180.  00:5DC9  32 13 C0            			ld		[sfx_current_page],a
-     181.  00:5DCC  32 FF 77            			ld		[#77FF],a			
-     182.  00:5DCF  C3 4E 5D            			jp		play_frame.loop_sfx
-     183.  00:5DD2                      
-     184.  00:5DD2                      
-     185.  00:5DD2                      
-     186.  00:5DD2                      
-     187.  00:5DD2                      
-     188.  00:5DD2                      
-     189.  00:5DD2                      
-     190.  00:5DD2                      
-     191.  00:5DD2                      
-     192.  00:5DD2                      
-     193.  00:5DD2                      
-     194.  00:5DD2                      
-     195.  00:5DD2                      ; a - music number		
-     196.  00:5DD2                      start_music_number:	
-     197.  00:5DD2                      	; todo : se puede optimizar, para no guardar todo el rato la cancion por la que vamos
-     198.  00:5DD2  32 0F C0            	ld		[music_current_song],a
-     199.  00:5DD5                      
-     200.  00:5DD5                      	;a*4
-     201.  00:5DD5  07 07               [2]	rlca
-     202.  00:5DD7  4F                  	ld		c,a
-     203.  00:5DD8  06 00               	ld		b,0
-     204.  00:5DDA  21 FC 5C            	ld		hl,tabla_musica
-     205.  00:5DDD  09                  	add		hl,bc
-     206.  00:5DDE                      	;Esto es para MEGAROM 
-     207.  00:5DDE  7E                  	ld		a,[hl]
-     208.  00:5DDF  32 0D C0            	ld		[music_current_page],a
-     209.  00:5DE2  32 FF 77            	ld		[#77FF],a				; para el banco  Bank 2: 7000h - 77FFh (7000h and 77FFh used) - 77FF -> Por el OpenMSX
-     210.  00:5DE5                      	
-     211.  00:5DE5  23                  	inc		hl
-     212.  00:5DE6  7E                  	ld		a,[hl]
-     213.  00:5DE7  32 0E C0            	ld		[music_loop],a
-     214.  00:5DEA                      	
-     215.  00:5DEA  23                  	inc		hl
-     216.  00:5DEB                      	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	
-     217.  00:5DEB  7E                  	ld		a,[hl]
-     218.  00:5DEC  32 0B C0            	ld		[replayer_current_index+0],a
-     219.  00:5DEF  23                  	inc		hl
-     220.  00:5DF0  7E                  	ld		a,[hl]
-     221.  00:5DF1  32 0C C0            	ld		[replayer_current_index+1],a
-     222.  00:5DF4                      	
-     223.  00:5DF4  C9                  	ret
-     224.  00:5DF5                      
-     225.  00:5DF5                      
-     226.  00:5DF5                      
-     227.  00:5DF5                      
-     228.  00:5DF5                      
-     229.  00:5DF5                      
-     230.  00:5DF5                      ; a - music number
-     231.  00:5DF5                      start_sfx_number:
-     232.  00:5DF5  32 14 C0            	ld		[sfx_current_sfx],a
-     233.  00:5DF8                      	
-     234.  00:5DF8                      	;a*4
-     235.  00:5DF8  07 07               [2]	rlca
-     236.  00:5DFA  4F                  	ld		c,a
-     237.  00:5DFB  06 00               	ld		b,0
-     238.  00:5DFD  21 00 5D            	ld		hl,tabla_sfx
-     239.  00:5E00  09                  	add		hl,bc
-     240.  00:5E01                      	;Esto es para MEGAROM 
-     241.  00:5E01  7E                  	ld		a,[hl]
-     242.  00:5E02  32 13 C0            	ld		[sfx_current_page],a
-     243.  00:5E05  32 FF 77            	ld		[#77FF],a		
-     244.  00:5E08                      
-     245.  00:5E08  23 23               [2]	inc		hl
-     246.  00:5E0A                      	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	
-     247.  00:5E0A  7E                  	ld		a,[hl]
-     248.  00:5E0B  32 11 C0            	ld		[replayer_sfx_current_index+0],a
-     249.  00:5E0E  23                  	inc		hl
-     250.  00:5E0F  7E                  	ld		a,[hl]
-     251.  00:5E10  32 12 C0            	ld		[replayer_sfx_current_index+1],a
-     252.  00:5E13                      
-     253.  00:5E13  C9                  	ret
-     254.  00:5E14                      
-     255.  00:5E14                      
-     256.  00:5E14                      
-     652   00:5E14                      
-     653   00:5E14                      
-     654   00:5E14                      
-     655   00:5E14                      
-     656   00:5E14                      
-     657   00:5E14                      
-     658   00:5E14                      
-     659   00:5E14                      map:		
-     660   00:5E14  (1730)              		incbin	"../resources/GB_map4.dat_424X14_transposed.dat";"../resources/GB_map1.dat_256X14_transposed.dat"
-     661   00:7544                      tiles2copycoordsTable:
-     662   00:7544  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     663   00:7944                      
-     664   00:7944                      
-     665   00:7944                      
-     666   00:7944                      
-     667   00:7944  00 (1724)                   ds  #8000-$
+       6:  00:5CF2  DD 36 25 01                     ld      (ix+ACTOR.Direction), LEFT_DIRECTION
+       7:  00:5CF6  C9                              ret
+       8:  00:5CF7                      
+       9:  00:5CF7                      
+      10:  00:5CF7                      
+      11:  00:5CF7                      LogicArtilleryGuy:
+      12:  00:5CF7  DD 35 21                        dec     (ix+ACTOR.Counter)
+      13:  00:5CFA  C0                              ret     nz
+      14:  00:5CFB  DD 36 21 64                     ld      (ix+ACTOR.Counter), ARTILLERY_GUY_SHOOT_MAX_COUNTER
+      15:  00:5CFF  C9                              ret
+     651   00:5D00                              include         "sound.asm"
+       1.  00:5D00                      
+       2.  00:5D00  (00:0002)           SONG0_START_PAGE    equ    2
+       3.  00:5D00  (00:B01A)           SONG0_START_OFFSET  equ    music
+       4.  00:5D00                      
+       5.  00:5D00                      tabla_musica:			; db pagina,flags (b0=1 -> repeticion)
+       6.  00:5D00                      						; dw offset					
+       7.  00:5D00  02 01               		db	SONG0_START_PAGE, 1
+       8.  00:5D02  1A B0               		dw	SONG0_START_OFFSET
+       9.  00:5D04                      
+      10.  00:5D04                      
+      11.  00:5D04                      
+      12.  00:5D04                      
+      13.  00:5D04                      
+      14.  00:5D04                      
+      15.  00:5D04                      tabla_sfx:
+      16.  00:5D04                      
+      17.  00:5D04                      
+      18.  00:5D04                      
+      19.  00:5D04                      
+      20.  00:5D04                      play_frame:
+      21.  00:5D04  3A 0F C0            		ld		a,[music_current_song]
+      22.  00:5D07  3C                  		inc		a
+      23.  00:5D08  CA 43 5D            		jp		z,.play_sfx
+      24.  00:5D0B                      		;para megarom		
+      25.  00:5D0B  3A 0D C0            		ld		a,[music_current_page]
+      26.  00:5D0E  32 FF 77            		ld		[#77FF],a
+      27.  00:5D11                      
+      28.  00:5D11  AF                  		xor		a
+      29.  00:5D12  32 10 C0            		ld		[frame_over],a
+      30.  00:5D15                      
+      31.  00:5D15                      .loop:
+      32.  00:5D15  3A 10 C0            		ld		a,[frame_over]
+      33.  00:5D18  B7                  		or		a
+      34.  00:5D19  C2 43 5D            		jp		nz,.play_sfx
+      35.  00:5D1C                      		
+      36.  00:5D1C  2A 0B C0            		ld		hl,[replayer_current_index]
+      37.  00:5D1F  7E                  		ld		a,[hl]
+      38.  00:5D20                      		
+      39.  00:5D20  23                  		inc		hl
+      40.  00:5D21  22 0B C0            		ld		[replayer_current_index],hl
+      41.  00:5D24                      		
+      42.  00:5D24  FE 40               		cp		#40					;command if >#40
+      43.  00:5D26  30 0C               		jr		nc,.command
+      44.  00:5D28                      		;no command, just port/value pair
+      45.  00:5D28                      		
+      46.  00:5D28  D3 A0               		out		[#a0],a
+      47.  00:5D2A  7E                  		ld		a,[hl]					
+      48.  00:5D2B  D3 A1               		out		[#a1],a			;pair sent
+      49.  00:5D2D  23                  		inc		hl
+      50.  00:5D2E  22 0B C0            		ld		[replayer_current_index],hl		
+      51.  00:5D31  C3 15 5D            		jp		.loop
+      52.  00:5D34                      		
+      53.  00:5D34                      .command:
+      54.  00:5D34  3C                  		inc		a		;#ff? wait next frame
+      55.  00:5D35  CA 81 5D            		jp		z,command_wait_frame
+      56.  00:5D38  3C                  		inc		a		;#fe ? means end
+      57.  00:5D39  CA 91 5D            		jp		z,command_end
+      58.  00:5D3C  3C                  		inc		a		;;fd? new block
+      59.  00:5D3D  CA B0 5D            		jp		z,command_new_block
+      60.  00:5D40  C3 AD 5D            		jp		command_no_implemented
+      61.  00:5D43                      
+      62.  00:5D43                      
+      63.  00:5D43                      
+      64.  00:5D43                      
+      65.  00:5D43                      ;;;; now SFXs
+      66.  00:5D43                      .play_sfx:
+      67.  00:5D43  3A 14 C0            		ld		a,[sfx_current_sfx]
+      68.  00:5D46  3C                  		inc		a
+      69.  00:5D47  C8                  		ret		z
+      70.  00:5D48                      
+      71.  00:5D48  3A 13 C0            		ld		a,[sfx_current_page]
+      72.  00:5D4B  32 FF 77            		ld		[#77FF],a
+      73.  00:5D4E                      
+      74.  00:5D4E  AF                  		xor		a
+      75.  00:5D4F  32 10 C0            		ld		[frame_over],a
+      76.  00:5D52                      
+      77.  00:5D52                      .loop_sfx:
+      78.  00:5D52  3A 10 C0            		ld		a,[frame_over]
+      79.  00:5D55  B7                  		or		a
+      80.  00:5D56  C2 80 5D            		jp		nz,.done
+      81.  00:5D59                      		
+      82.  00:5D59  2A 11 C0            		ld		hl,[replayer_sfx_current_index]
+      83.  00:5D5C  7E                  		ld		a,[hl]
+      84.  00:5D5D                      		
+      85.  00:5D5D  23                  		inc		hl
+      86.  00:5D5E  22 11 C0            		ld		[replayer_sfx_current_index],hl
+      87.  00:5D61                      		
+      88.  00:5D61  FE 40               		cp		#40					;command if >#40
+      89.  00:5D63  30 0C               		jr		nc,.command_sfx
+      90.  00:5D65                      		;no command, just port/value pair
+      91.  00:5D65                      		
+      92.  00:5D65  D3 A0               		out		[#a0],a
+      93.  00:5D67  7E                  		ld		a,[hl]			
+      94.  00:5D68  D3 A1               		out		[#a1],a			;pair sent
+      95.  00:5D6A  23                  		inc		hl
+      96.  00:5D6B  22 11 C0            		ld		[replayer_sfx_current_index],hl		
+      97.  00:5D6E  C3 52 5D            		jp		.loop_sfx
+      98.  00:5D71                      		
+      99.  00:5D71                      .command_sfx:
+     100.  00:5D71  3C                  		inc		a		;#ff? wait next frame
+     101.  00:5D72  CA 89 5D            		jp		z,command_wait_frame_sfx
+     102.  00:5D75  3C                  		inc		a		;#fe ? means end
+     103.  00:5D76  CA A7 5D            		jp		z,command_end_sfx
+     104.  00:5D79  3C                  		inc		a		;;fd? new block
+     105.  00:5D7A  CA C3 5D            		jp		z,command_new_block_sfx
+     106.  00:5D7D  C3 AD 5D            		jp		command_no_implemented
+     107.  00:5D80                      
+     108.  00:5D80                      
+     109.  00:5D80                      .done:
+     110.  00:5D80                      		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
+     111.  00:5D80                      		;ld		a,1
+     112.  00:5D80                      		;ld		[#77FF],a		
+     113.  00:5D80                      
+     114.  00:5D80                      
+     115.  00:5D80  C9                  		ret
+     116.  00:5D81                      
+     117.  00:5D81                      
+     118.  00:5D81                      		
+     119.  00:5D81                      
+     120.  00:5D81                      
+     121.  00:5D81                      
+     122.  00:5D81                      
+     123.  00:5D81                      
+     124.  00:5D81                      command_wait_frame:
+     125.  00:5D81  3E 01               			ld		a,1
+     126.  00:5D83  32 10 C0            			ld		[frame_over],a		;!=0
+     127.  00:5D86  C3 15 5D            			jp		play_frame.loop
+     128.  00:5D89                      
+     129.  00:5D89                      
+     130.  00:5D89                      command_wait_frame_sfx:
+     131.  00:5D89  3E 01               			ld		a,1
+     132.  00:5D8B  32 10 C0            			ld		[frame_over],a		;!=0
+     133.  00:5D8E  C3 52 5D            			jp		play_frame.loop_sfx
+     134.  00:5D91                      
+     135.  00:5D91                      
+     136.  00:5D91                      
+     137.  00:5D91                      
+     138.  00:5D91                      
+     139.  00:5D91                      command_end:
+     140.  00:5D91  3A 0E C0            			ld		a,[music_loop]
+     141.  00:5D94  A7                  			and		a
+     142.  00:5D95  C2 9E 5D            			jp		nz,.skip
+     143.  00:5D98  3E FF               			ld		a,255
+     144.  00:5D9A  32 0F C0            			ld		[music_current_song],a		
+     145.  00:5D9D  C9                  			ret				
+     146.  00:5D9E                      .skip			
+     147.  00:5D9E  3A 0F C0            			ld		a,[music_current_song]
+     148.  00:5DA1  CD D6 5D            			call	start_music_number			
+     149.  00:5DA4  C3 15 5D            			jp		play_frame.loop
+     150.  00:5DA7                      
+     151.  00:5DA7                      command_end_sfx:
+     152.  00:5DA7  3E FF               			ld		a,255
+     153.  00:5DA9  32 14 C0            			ld		[sfx_current_sfx],a		
+     154.  00:5DAC  C9                  			ret
+     155.  00:5DAD                      
+     156.  00:5DAD                      
+     157.  00:5DAD                      
+     158.  00:5DAD                      
+     159.  00:5DAD                      
+     160.  00:5DAD                      command_no_implemented:
+     161.  00:5DAD  C3 AD 5D            			jp		$
+     162.  00:5DB0                      
+     163.  00:5DB0                      
+     164.  00:5DB0                      
+     165.  00:5DB0                      command_new_block:
+     166.  00:5DB0                      			;para megarom
+     167.  00:5DB0  21 00 80            			ld		hl,#8000
+     168.  00:5DB3  22 0B C0            			ld		[replayer_current_index],hl
+     169.  00:5DB6  3A 0D C0            			ld		a,[music_current_page]
+     170.  00:5DB9  3C                  			inc		a
+     171.  00:5DBA  32 0D C0            			ld		[music_current_page],a
+     172.  00:5DBD  32 FF 77            			ld		[#77FF],a			
+     173.  00:5DC0  C3 15 5D            			jp		play_frame.loop
+     174.  00:5DC3                      command_new_block_sfx:
+     175.  00:5DC3                      			;para megarom
+     176.  00:5DC3  21 00 80            			ld		hl,#8000
+     177.  00:5DC6  22 11 C0            			ld		[replayer_sfx_current_index],hl
+     178.  00:5DC9  3A 13 C0            			ld		a,[sfx_current_page]
+     179.  00:5DCC  3C                  			inc		a
+     180.  00:5DCD  32 13 C0            			ld		[sfx_current_page],a
+     181.  00:5DD0  32 FF 77            			ld		[#77FF],a			
+     182.  00:5DD3  C3 52 5D            			jp		play_frame.loop_sfx
+     183.  00:5DD6                      
+     184.  00:5DD6                      
+     185.  00:5DD6                      
+     186.  00:5DD6                      
+     187.  00:5DD6                      
+     188.  00:5DD6                      
+     189.  00:5DD6                      
+     190.  00:5DD6                      
+     191.  00:5DD6                      
+     192.  00:5DD6                      
+     193.  00:5DD6                      
+     194.  00:5DD6                      
+     195.  00:5DD6                      ; a - music number		
+     196.  00:5DD6                      start_music_number:	
+     197.  00:5DD6                      	; todo : se puede optimizar, para no guardar todo el rato la cancion por la que vamos
+     198.  00:5DD6  32 0F C0            	ld		[music_current_song],a
+     199.  00:5DD9                      
+     200.  00:5DD9                      	;a*4
+     201.  00:5DD9  07 07               [2]	rlca
+     202.  00:5DDB  4F                  	ld		c,a
+     203.  00:5DDC  06 00               	ld		b,0
+     204.  00:5DDE  21 00 5D            	ld		hl,tabla_musica
+     205.  00:5DE1  09                  	add		hl,bc
+     206.  00:5DE2                      	;Esto es para MEGAROM 
+     207.  00:5DE2  7E                  	ld		a,[hl]
+     208.  00:5DE3  32 0D C0            	ld		[music_current_page],a
+     209.  00:5DE6  32 FF 77            	ld		[#77FF],a				; para el banco  Bank 2: 7000h - 77FFh (7000h and 77FFh used) - 77FF -> Por el OpenMSX
+     210.  00:5DE9                      	
+     211.  00:5DE9  23                  	inc		hl
+     212.  00:5DEA  7E                  	ld		a,[hl]
+     213.  00:5DEB  32 0E C0            	ld		[music_loop],a
+     214.  00:5DEE                      	
+     215.  00:5DEE  23                  	inc		hl
+     216.  00:5DEF                      	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	
+     217.  00:5DEF  7E                  	ld		a,[hl]
+     218.  00:5DF0  32 0B C0            	ld		[replayer_current_index+0],a
+     219.  00:5DF3  23                  	inc		hl
+     220.  00:5DF4  7E                  	ld		a,[hl]
+     221.  00:5DF5  32 0C C0            	ld		[replayer_current_index+1],a
+     222.  00:5DF8                      	
+     223.  00:5DF8  C9                  	ret
+     224.  00:5DF9                      
+     225.  00:5DF9                      
+     226.  00:5DF9                      
+     227.  00:5DF9                      
+     228.  00:5DF9                      
+     229.  00:5DF9                      
+     230.  00:5DF9                      ; a - music number
+     231.  00:5DF9                      start_sfx_number:
+     232.  00:5DF9  32 14 C0            	ld		[sfx_current_sfx],a
+     233.  00:5DFC                      	
+     234.  00:5DFC                      	;a*4
+     235.  00:5DFC  07 07               [2]	rlca
+     236.  00:5DFE  4F                  	ld		c,a
+     237.  00:5DFF  06 00               	ld		b,0
+     238.  00:5E01  21 04 5D            	ld		hl,tabla_sfx
+     239.  00:5E04  09                  	add		hl,bc
+     240.  00:5E05                      	;Esto es para MEGAROM 
+     241.  00:5E05  7E                  	ld		a,[hl]
+     242.  00:5E06  32 13 C0            	ld		[sfx_current_page],a
+     243.  00:5E09  32 FF 77            	ld		[#77FF],a		
+     244.  00:5E0C                      
+     245.  00:5E0C  23 23               [2]	inc		hl
+     246.  00:5E0E                      	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	
+     247.  00:5E0E  7E                  	ld		a,[hl]
+     248.  00:5E0F  32 11 C0            	ld		[replayer_sfx_current_index+0],a
+     249.  00:5E12  23                  	inc		hl
+     250.  00:5E13  7E                  	ld		a,[hl]
+     251.  00:5E14  32 12 C0            	ld		[replayer_sfx_current_index+1],a
+     252.  00:5E17                      
+     253.  00:5E17  C9                  	ret
+     254.  00:5E18                      
+     255.  00:5E18                      
+     256.  00:5E18                      
+     652   00:5E18                      
+     653   00:5E18                      
+     654   00:5E18                      
+     655   00:5E18                      
+     656   00:5E18                      
+     657   00:5E18                      
+     658   00:5E18                      
+     659   00:5E18                      map:		
+     660   00:5E18  (1730)              		incbin	"../resources/GB_map4.dat_424X14_transposed.dat";"../resources/GB_map1.dat_256X14_transposed.dat"
+     661   00:7548                      tiles2copycoordsTable:
+     662   00:7548  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     663   00:7948                      
+     664   00:7948                      
+     665   00:7948                      
+     666   00:7948                      
+     667   00:7948  00 (1720)                   ds  #8000-$
      668   00:8000                      ;megarom page 0	END
      669   00:8000                      
      670   00:8000                      ;megarom page 1
@@ -7273,30 +7274,30 @@ Errors: 0
 00:00005CE9   UpdateLandmineScene
 00:00000064   ARTILLERY_GUY_SHOOT_MAX_COUNTER
 00:00005CEE   InitArtilleryGuy
-00:00005CF3   LogicArtilleryGuy
+00:00005CF7   LogicArtilleryGuy
 00:00000002   SONG0_START_PAGE
 00:0000B01A   SONG0_START_OFFSET
-00:00005CFC   tabla_musica
-00:00005D00   tabla_sfx
-00:00005D00   play_frame
-00:00005D11   play_frame.loop
-00:00005D30   play_frame.command
-00:00005D3F   play_frame.play_sfx
-00:00005D4E   play_frame.loop_sfx
-00:00005D6D   play_frame.command_sfx
-00:00005D7C   play_frame.done
-00:00005D7D   command_wait_frame
-00:00005D85   command_wait_frame_sfx
-00:00005D8D   command_end
-00:00005D9A   command_end.skip
-00:00005DA3   command_end_sfx
-00:00005DA9   command_no_implemented
-00:00005DAC   command_new_block
-00:00005DBF   command_new_block_sfx
-00:00005DD2   start_music_number
-00:00005DF5 X start_sfx_number
-00:00005E14   map
-00:00007544   tiles2copycoordsTable
+00:00005D00   tabla_musica
+00:00005D04   tabla_sfx
+00:00005D04   play_frame
+00:00005D15   play_frame.loop
+00:00005D34   play_frame.command
+00:00005D43   play_frame.play_sfx
+00:00005D52   play_frame.loop_sfx
+00:00005D71   play_frame.command_sfx
+00:00005D80   play_frame.done
+00:00005D81   command_wait_frame
+00:00005D89   command_wait_frame_sfx
+00:00005D91   command_end
+00:00005D9E   command_end.skip
+00:00005DA7   command_end_sfx
+00:00005DAD   command_no_implemented
+00:00005DB0   command_new_block
+00:00005DC3   command_new_block_sfx
+00:00005DD6   start_music_number
+00:00005DF9 X start_sfx_number
+00:00005E18   map
+00:00007548   tiles2copycoordsTable
 00:00008006   memory_initial_values
 00:0000866A X memory_initial_values_end
 00:0000866A   bitmap_tileset
