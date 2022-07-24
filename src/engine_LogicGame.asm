@@ -133,8 +133,8 @@ GameNewRoom:
 		ld	[bazooka_load],a
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
-    	ld	[bazooka_type],a
-		ld	[bazooka_load],a
+    	
+		
 	
 	ld	[displaying_page],a
         inc	a
@@ -142,7 +142,8 @@ GameNewRoom:
 		
 		
 		inc	a
-		
+		ld	[bazooka_load],a
+		ld	[bazooka_type],a
 		
 		;clean actors table
 		ld		hl,actors
@@ -915,6 +916,9 @@ CheckBazookaBulletCollision:
 					;if enemy landmine and it's low, check if explode (collision)
 					cp		ENEMY_LANDMINE
 					jr		nz,1f
+					ld		a,[bazooka_type]
+					cp		2					;granade?
+					jr		z,2f
 					ld		a,(iy+ACTOR.Y)
 					cp		#74	
 					jr		z,2f			
