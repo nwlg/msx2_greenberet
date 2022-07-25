@@ -775,8 +775,8 @@ PROTA_GRANADE_EXPLOSION		equ		12
 ENEMY_LANDMINE				equ		13
 HARMLESS_EXPLOSION			equ		14
 ENEMY_ARTILLERY_GUY			equ		15
-
-
+ENEMY_ARTILLERY_SHELL		equ		16
+ENEMY_ARTILLERY_SHELL_EXPLOSION			equ		17
 
 ;Moving									byte	; 0 not moving
 ;Life									byte
@@ -970,6 +970,29 @@ ActorSetupInfoTable:
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
 
+;ENEMY_ARTILLERY_SHELL
+	db	1, 10, 01100000b, SCENE_GRANADE_0
+	dw	LogicArtilleryShell
+	dw	#ffff
+	dw	EmptyClippingStrategy
+	dw	ArtilleryShellShape
+	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	RestoringBackgrounStrategy2x3JumpingGuy;RestoringBackgroun2x1	;RestoringBackgrounStrategyPtr
+	db  -4								;XCenterOffset
+	db  -4								;YCenterOffset	
+
+
+;ENEMY_ARTILLERY_SHELL_EXPLOSION
+	db	1, 10, 01100000b, SCENE_EXPLOSION_0
+	dw	LogicGranadeExplosion
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	GranadeExplosionShape
+	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	RestoringBackgrounStrategy2x3	;RestoringBackgrounStrategyPtr
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+
 
 
 
@@ -991,7 +1014,8 @@ InitEnemyByIdTable:
 		dw		InitLandmine				;ENEMY_LANDMINE
 		dw		InitGranadeExplosion		;HARMLESS_EXPLOSION
 		dw		InitArtilleryGuy			;ENEMY_ARTILLERY_GUY
-
+		dw		InitArtilleryShell			;ENEMY_ARTILLERY_SHELL
+		dw		InitGranadeExplosion		;ENEMY_ARTILLERY_SHELL_EXPLOSION
 
 
 ;Collision shapes
@@ -1009,8 +1033,11 @@ BazookaBulletShape:
 		db		0,16,0,18
 GranadeExplosionShape:
 		db		0,18,0,24	;wide
+ArtilleryShellShape:
+		db		0,5,0,5	;wide
 LandmineShape:
 		db		0,20,0,6
+
 
 ;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 
