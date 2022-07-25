@@ -971,7 +971,7 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 ;ENEMY_ARTILLERY_SHELL
-	db	1, 10, 01100000b, SCENE_GRANADE_0
+	db	1, 10, 01100000b, SCENE_ARTILLERY_BULLET_0
 	dw	LogicArtilleryShell
 	dw	#ffff
 	dw	EmptyClippingStrategy
@@ -1034,7 +1034,7 @@ BazookaBulletShape:
 GranadeExplosionShape:
 		db		0,18,0,24	;wide
 ArtilleryShellShape:
-		db		0,5,0,5	;wide
+		db		0,9,0,9	;wide
 LandmineShape:
 		db		0,20,0,6
 
@@ -1589,7 +1589,7 @@ mine_1:
 
 artillery_bullet_0:
 	dw ISO_SPRITES_X_BASE_0 + 200,ISO_SPRITES_Y_BASE_0 + 0
-	dw 8,3
+	dw 8,8
 
 artillery_guy_0:
 	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 128
