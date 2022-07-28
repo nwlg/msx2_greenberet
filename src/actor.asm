@@ -175,6 +175,11 @@ AddFixedActor:
 		ret
 
 
+
+EnemyParachuteGuyKill:
+
+
+
 EnemyGuy0Killed:
 		;release bazooka
 		call	ThrowGranade
@@ -697,6 +702,101 @@ RestoringBackgroun2x1:
 					ret	
 
 
+
+ParachutePreBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
+					ld		a,(ix+ACTOR.X)
+					push	af
+[3]					srl		a
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x
+
+					
+					ld		a,(ix+ACTOR.Y)
+					sub		16+8				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0
+
+					add		hl,bc					
+					ex		de,hl
+										
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+					ld		[iy+0-32],#ff
+					ld		[iy+1-32],#ff
+					ld		[iy+0-16],#ff
+					ld		[iy+1-16],#ff
+					ld		[iy+0],#ff
+					ld		[iy+1],#ff
+					ld		[iy+0+16],#ff
+					ld		[iy+1+16],#ff
+					pop		af
+					cp		#e2
+					ret		nc
+					ld		[iy+0+32],#ff
+					ld		[iy+1+32],#ff
+					ret
+
+
+
+
+
+ParachuteBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
+					ld		a,(ix+ACTOR.X)
+[3]					srl		a
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x
+
+					
+					ld		a,(ix+ACTOR.Y)
+					sub		16+8				;screen offset
+[3]					srl		a
+					ld		c,a
+					ld		b,0
+
+					add		hl,bc					
+					ex		de,hl
+										
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+
+					ld		[iy-1-48],#ff
+					ld		[iy+0-48],#ff
+					ld		[iy+1-48],#ff
+					ld		[iy+2-48],#ff
+
+					ld		[iy-1-32],#ff
+					ld		[iy+0-32],#ff
+					ld		[iy+1-32],#ff
+					ld		[iy+2-32],#ff
+
+					ld		[iy-1-16],#ff
+					ld		[iy+0-16],#ff
+					ld		[iy+1-16],#ff
+					ld		[iy+2-16],#ff
+
+					ld		[iy-1],#ff
+					ld		[iy+0],#ff
+					ld		[iy+1],#ff
+					ld		[iy+2],#ff
+
+					ld		[iy-1+16],#ff
+					ld		[iy+0+16],#ff
+					ld		[iy+1+16],#ff
+					ld		[iy+2+16],#ff
+
+					ld		[iy-1+32],#ff
+					ld		[iy+0+32],#ff
+					ld		[iy+1+32],#ff
+					ld		[iy+2+32],#ff
+					ret
+
+
+
 /*			
 
 
@@ -777,6 +877,9 @@ HARMLESS_EXPLOSION			equ		14
 ENEMY_ARTILLERY_GUY			equ		15
 ENEMY_ARTILLERY_SHELL		equ		16
 ENEMY_ARTILLERY_SHELL_EXPLOSION			equ		17
+ENEMY_PARACHUTE_PRE_ID		equ		18
+ENEMY_PARACHUTE_ID			equ		19
+ENEMY_PARACHUTE_GUY_ID		equ		20
 
 ;Moving									byte	; 0 not moving
 ;Life									byte
@@ -864,7 +967,7 @@ ActorSetupInfoTable:
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
 	
-
+.JumpinGuy:
 ;ENEMY_JUMPINGGUY_ID
 	db	1, 10, 01000000b, SCENE_JUMPINGGUY_RIGHT_0
 	dw	LogicJumpingGuy
@@ -994,6 +1097,39 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 
+;ENEMY_PARACHUTE_PRE_ID
+	db	0, 10, 00000000b, SCENE_PARACHUTE_0
+	dw	LogicParachutePre
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	JumpingGuyEnemyShape
+	dw	NoSceneChange
+	dw	ParachutePreBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+
+;ENEMY_PARACHUTE_ID
+	db	1, 10, 00000000b, SCENE_PARACHUTE_1
+	dw	LogicParachute
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	JumpingGuyEnemyShape
+	dw	NoSceneChange
+	dw	ParachuteBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	db  -16								;XCenterOffset
+	db  -16								;YCenterOffset	
+
+;ENEMY_PARACHUTE_GUY_ID
+	db	0, 10, 01000000b, SCENE_JUMPINGGUY_LEFT_0
+	dw	LogicParachuteGuy
+	dw	EnemyRegularKill
+	dw	EmptyClippingStrategy
+	dw	JumpingGuyEnemyShape
+	dw	NoSceneChange
+	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
+	db  -8								;XCenterOffset
+	db  -8								;YCenterOffset	
+
 
 
 
@@ -1016,6 +1152,9 @@ InitEnemyByIdTable:
 		dw		InitArtilleryGuy			;ENEMY_ARTILLERY_GUY
 		dw		InitArtilleryShell			;ENEMY_ARTILLERY_SHELL
 		dw		InitGranadeExplosion		;ENEMY_ARTILLERY_SHELL_EXPLOSION
+		dw		InitParachutePre			;ENEMY_PARACHUTE_PRE_ID
+		dw		InitParachute				;ENEMY_PARACHUTE_ID
+		dw		InitParachuteGuy			;ENEMY_PARACHUTE_GUY_ID
 
 
 ;Collision shapes
@@ -1207,8 +1346,8 @@ SCENE_EXPLOSION_1				equ		SPRITE_ID_BASE+63
 SCENE_ARTILLERY_GUY_0			equ		SPRITE_ID_BASE+64
 		dw	artillery_guy_0	
 
-SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+65
-		dw	parachute_0
+SCENE_PARACHUTE_1				equ		SPRITE_ID_BASE+65
+		dw	parachute_1
 
 
 SCENE_DOG_RIGHT_0				equ		SPRITE_ID_BASE+66
@@ -1277,7 +1416,8 @@ SCENE_ARTILLERY_BULLET_0	equ		SPRITE_ID_BASE+88
 SCENE_GRANADE_0				equ		SPRITE_ID_BASE+89
 		dw	granade_0
 
-
+SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+90
+		dw	parachute_0
 
 
 
@@ -1596,6 +1736,10 @@ artillery_guy_0:
 	dw 16,24
 
 parachute_0:
+	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 136
+	dw 8*4,8*2
+
+parachute_1:
 	dw ISO_SPRITES_X_BASE_0 + 224,ISO_SPRITES_Y_BASE_0 + 128
 	dw 8*4,8*3
 

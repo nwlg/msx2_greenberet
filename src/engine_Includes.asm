@@ -24,4 +24,6 @@
     include     "logic/LogicActorLandmine.asm"
     include     "logic/LogicActorArtilleryGuy.asm"
     include     "logic/LogicActorArtilleryShell.asm"
-    
+    include     "logic/LogicParachutePre.asm"
+    include     "logic/LogicParachute.asm"
+    include     "logic/LogicParachuteGuy.asm"    

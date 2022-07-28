@@ -62,10 +62,11 @@ framePainted				db	0			;0 no , 1 yes
 
 current_cache_ptr			dw	0
 							ds	6	;TODO remove
-						;## 16
+						## 16
+						ds	3
 cache0						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
 							ds	16	;TODO remove
-						;## 16
+						## 16
 cache1						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
 hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0

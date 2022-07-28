@@ -135,15 +135,15 @@ GameNewRoom:
 		ld	[bazooka_bullet_in_action],a
     	
 		
-	
-	ld	[displaying_page],a
+		ld	[bazooka_load],a
+		ld	[bazooka_type],a
+		ld	[displaying_page],a
         inc	a
         
 		
 		
 		inc	a
-		ld	[bazooka_load],a
-		ld	[bazooka_type],a
+
 		
 		;clean actors table
 		ld		hl,actors
@@ -1164,6 +1164,14 @@ MapActors:
 	;		(1 byte)	#03-scroll on	
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
+	
+	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
+	
+	db	#00,64,		#01,ENEMY_PARACHUTE_PRE_ID,#00, 224, 24
+	db				#01,ENEMY_PARACHUTE_GUY_ID,#00, 224+8, 32+4
+
+	db	#05
+	
 	db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
 	
 	db	#00,16,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR
