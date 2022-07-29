@@ -797,56 +797,6 @@ ParachuteBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
 
 
 
-/*			
-
-
-					push	af						;(*)(if X is too left, careful with cache)
-[3]					srl		a					;/8
-
-					ld		h,0
-					ld		l,a
-[4]					add		hl,hl				;16*x
-
-					
-					ld		a,(ix+ACTOR.Y)
-					sub		16				;screen offset
-[3]					srl		a
-					ld		c,a
-					ld		b,0
-
-					add		hl,bc					
-					ex		de,hl
-										
-					ld		iy,[current_cache_ptr]
-					add		iy,de
-					pop		af
-					;C-> less ...careful with left side edge
-					;NC->regular operation
-					jr.     c,.carefulwithleft
-					;regular operation
-					;TODO: optimize
-					ld		[iy+0],#ff
-					ld		[iy-16],#ff
-					ld		[iy+16],#ff
-					ld		[iy-32],#ff	
-					ld		[iy+32],#ff	
-					ret
-.carefulwithleft:					
-					ld		[iy+0],#ff
-					ld		[iy+16],#ff
-					ld		[iy+32],#ff	
-					ret
-
-
-*/
-
-
-
-
-
-
-
-
 
 
 
@@ -1126,7 +1076,7 @@ ActorSetupInfoTable:
 	dw	EmptyClippingStrategy
 	dw	JumpingGuyEnemyShape
 	dw	NoSceneChange
-	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
+	dw	RestoringBackgrounStrategy2x3JumpingGuy.common	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
 

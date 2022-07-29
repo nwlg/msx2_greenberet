@@ -13,8 +13,19 @@ LogicParachutePre:
         ret     nz
         ;;;ld      (ix+ACTOR.Life),0
         ;ret
-        ld		c,ENEMY_PARACHUTE_ID
-		;ld		b,(ix+ACTOR.Direction)
+
+
+        ;we don't spawn another actor... we convert this in in jumping guy
+        ;current ix is iy
+;C -  Actor ID
+;B -  Parameter
+;DE - WorldX
+;H  - Y
+;iy - ptr struct
+        push    ix
+        pop     iy
+        ld      c,ENEMY_PARACHUTE_ID
+        ;ld      b,LEFT_DIRECTION
 		ld		e,(ix+ACTOR.XWorld+0)
 		ld		d,(ix+ACTOR.XWorld+1)
         ld      hl,8
@@ -23,7 +34,6 @@ LogicParachutePre:
 		ld		a,(ix+ACTOR.Y)
         add     8
         ld      h,a
-		call  	AddEnemy
-        jp      DismissActor
+        jp    AddFixedActor
 
         
