@@ -1,5 +1,5 @@
 
-SONG0_START_PAGE    equ    2
+SONG0_START_PAGE    equ    4
 SONG0_START_OFFSET  equ    music
 
 tabla_musica:			; db pagina,flags (b0=1 -> repeticion)
@@ -23,7 +23,9 @@ play_frame:
 		jp		z,.play_sfx
 		;para megarom		
 		ld		a,[music_current_page]
-		ld		[#77FF],a
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a
 
 		xor		a
 		ld		[frame_over],a
@@ -69,7 +71,9 @@ play_frame:
 		ret		z
 
 		ld		a,[sfx_current_page]
-		ld		[#77FF],a
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a
 
 		xor		a
 		ld		[frame_over],a
@@ -169,7 +173,9 @@ command_new_block:
 			ld		a,[music_current_page]
 			inc		a
 			ld		[music_current_page],a
-			ld		[#77FF],a			
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a			
 			jp		play_frame.loop
 command_new_block_sfx:
 			;para megarom
@@ -178,7 +184,9 @@ command_new_block_sfx:
 			ld		a,[sfx_current_page]
 			inc		a
 			ld		[sfx_current_page],a
-			ld		[#77FF],a			
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a			
 			jp		play_frame.loop_sfx
 
 
@@ -206,7 +214,9 @@ start_music_number:
 	;Esto es para MEGAROM 
 	ld		a,[hl]
 	ld		[music_current_page],a
-	ld		[#77FF],a				; para el banco  Bank 2: 7000h - 77FFh (7000h and 77FFh used) - 77FF -> Por el OpenMSX
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a
 	
 	inc		hl
 	ld		a,[hl]
@@ -240,7 +250,9 @@ start_sfx_number:
 	;Esto es para MEGAROM 
 	ld		a,[hl]
 	ld		[sfx_current_page],a
-	ld		[#77FF],a		
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a		
 
 [2]	inc		hl
 	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	

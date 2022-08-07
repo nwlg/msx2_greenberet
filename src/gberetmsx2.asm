@@ -5,7 +5,7 @@
 	include		"macros.asm"
 	include     "memory.sym"
 
-
+;MEGAROM MAPPER K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 K5 !!!!
     	org	#4000
 	
 ;megarom page 0	
@@ -307,12 +307,12 @@ setIM2tableAndHook:
 
 
 init_mem:
-		SetASCII16Bank2 2
+		SetK5Bank34 4
         ld      hl,memory_initial_values
         ld      de,mem_start
         ld      bc,mem_end - mem_start
         ldir    
-		SetASCII16Bank2 1
+		SetK5Bank34 2
         ret
 
 
@@ -338,9 +338,9 @@ BEGIN:
 ;clean memory
 
         xor     a
-        ld      (#6000),a
+        ld      (#5000),a
         inc     a
-        ld      (#77FF),a			;openMSX to autodetect ASCII16 needs to see many accesses to #6000 and #77FF
+        ld      (#7000),a			;K5
 
         xor     a
         ld      (CLIKSW),a          ;keyboard click sound off
@@ -418,8 +418,10 @@ no_r800:
         ;ldir
 
 
-        ld      a,1
-        ld      (#77FF),a			;openMSX to autodetect ASCII16 needs to see many accesses to #6000 and #77FF
+        ld      a,2
+        ld      (#9000),a			
+        inc     a
+        ld      (#B000),a			
 
         dec     a       ;a=0
         ld      [GameEngineStarted],a
@@ -665,17 +667,17 @@ tiles2copycoordsTable:
 
 
         ds  #8000-$
-;megarom page 0	END
+;megarom page 0,1 END
 
-;megarom page 1
+;megarom page 2,3
         org #8000
-        db  "PAGE 1"
+        db  "PAGE 2 3"
         ds  #C000-$
-;megarom page 1 END
+;megarom page 2,3 END
 
-;megarom page 2
+;megarom page 4,5
         org #8000
-        db  "PAGE 2"
+        db  "PAGE 4 5"
 memory_initial_values:
 	incbin		"memory.out"
 memory_initial_values_end:
@@ -690,21 +692,21 @@ music:
                 incbin  "../resources/music_psg_block.dat__0"
 music_end:
         ds  #C000-$
-;megarom page 2 END
+;megarom page 4,5 END
 
 
-;megarom page 3
+;megarom page 6,7
         org #8000
 sprites:
 		incbin	"../resources/test_sprites_256x152.raw_0"
         ds  #C000-$
-;megarom page 3 END
+;megarom page 6,7 END
 
 
-;megarom page 4
+;megarom page 8,9
         org #8000
 sprites2:
 		incbin	"../resources/test_sprites_256x152.raw_1"
 sprites2_end:                
         ds  #C000-$
-;megarom page 4 END
+;megarom page 8,9 END

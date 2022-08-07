@@ -6,11 +6,13 @@
 ;#     # #     # #     # #    #  #     # #     # 
 ;#     # #     #  #####  #     # #######  ##### 
 
-		MACRO SetASCII16Bank2 megaromPage
+		MACRO SetK5Bank34 megaromPage
 ; Write gfx9000 register
 ; modifies: A
 		LD	A,megaromPage
-		ld	(#77FF), A
+		ld	(#9000), A
+		inc	a
+		ld	(#B000), A
 		ENDM
 
 

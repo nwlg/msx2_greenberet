@@ -39,8 +39,10 @@ GameInit:
 
 GameNewRoom:
         di
-        ld		a,2
-        ld		[#7700],a
+        ld		a,4
+        ld		[#9000],a
+        inc		a
+        ld		[#B000],a
 
         ;load tileset patterns and colors        
         ld		a,1
@@ -60,8 +62,10 @@ GameNewRoom:
 		call	render_hmmc
 		ei
 
-		ld		a,3
-		ld		[#7700],a
+		ld		a,6
+        ld		[#9000],a
+        inc		a
+        ld		[#B000],a
 
         ld		a,1
         ld		hl,#8000
@@ -70,8 +74,10 @@ GameNewRoom:
         ld		de,128*128
         call	myldirvm
 
-		ld		a,4
-		ld		[#7700],a
+		ld		a,8
+        ld		[#9000],a
+        inc		a
+        ld		[#B000],a
 
         ld		a,1
         ld		hl,#8000+(128*128)
@@ -80,8 +86,10 @@ GameNewRoom:
         ld		de,sprites2_end-sprites2
         call	myldirvm
         
-        ld		a,1
-        ld		[#7700],a
+        ld		a,2
+        ld		[#9000],a
+        inc		a
+        ld		[#B000],a
 
 	;RAM init stuff
 
