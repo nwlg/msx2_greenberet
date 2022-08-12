@@ -14,8 +14,32 @@ LogicGame:
         dw      GameInit
         dw      GameNewRoom
         dw      GameMain
+		dw		GameBoss
         dw      GameNextStage
+		dw		GameDeathSubStatus
+		dw		GameOver
 
+
+GameDeathSubStatus:
+		ld		hl,MainLogicCounter
+		dec		(hl)
+		ret		nz
+		ld		a,(Lives)
+		or		a
+		jr.		z,nextSubStatus
+		xor		a
+		ld		(SubStatus),a
+		ret
+
+
+
+
+GameOver:
+		;xor		a
+		;ld		(GameEngineStarted),a
+		ld		hl,#0001		;SubStatus=0 and Status=LogicMenu
+		ld		(GameStatus),hl
+		ret
 
 
 
@@ -29,7 +53,7 @@ GameInit:
 
 
         ;Clean VRAM
-        ld	hl,hmmv_clean_all		
+        ld		hl,hmmv_clean_all		
         call	DoCopy_plain_short
         call	WaitCopyToFinish
 
@@ -38,58 +62,90 @@ GameInit:
         jp      nextSubStatus
 
 GameNewRoom:
+
+		ld		a,(CurrentStage)
+		ld		l,a
+		ld		h,0
+		add		hl,hl
+		ld		de,StageResources
+		add		hl,de
+		ld		a,(hl)
+		ld		(CurrentStageMapMegaromPage),a
+[2]		inc		hl
+		ld		e,(hl)
+		inc		hl
+		ld		d,(hl)	;de pointer at stage tilemap
+
         di
-        ld		a,4
+;        ld		a,4
         ld		[#9000],a
         inc		a
         ld		[#B000],a
 
-        ;load tileset patterns and colors        
+        ;
+		;load tileset patterns and colors        
+		;
         ld		a,1
         ld		hl,#0000
         call	SetVdp_Write
-        ld		hl,bitmap_tileset
+		ex		de,hl
+        ;ld		hl,bitmap_tileset
         ld		de,#2000
         call	myldirvm
         
+
+		SetK5Bank34 4
         ld		hl,bitmap_tileset_pal
         call	SetPalet
 
+		;
 		;dashboard
+		;
 		ld		hl,dashboard_hmmc_str
 		ld		de,dashboard
 		di
+		SetK5Bank34 4
 		call	render_hmmc
 		ei
 
-		ld		a,6
-        ld		[#9000],a
-        inc		a
-        ld		[#B000],a
-
-        ld		a,1
+		
+		;ld		a,6
+        ;ld		[#9000],a
+        ;inc		a
+        ;ld		[#B000],a
+		
+		;
+		;Sprites
+        ;
+		ld		a,1
         ld		hl,#8000
         call	SetVdp_Write
         ld		hl,sprites
         ld		de,128*128
-        call	myldirvm
+        di
+		SetK5Bank34 6
+		call	myldirvm
 
-		ld		a,8
-        ld		[#9000],a
-        inc		a
-        ld		[#B000],a
+		
+		;ld		a,8
+        ;ld		[#9000],a
+        ;inc		a
+        ;ld		[#B000],a
 
         ld		a,1
         ld		hl,#8000+(128*128)
         call	SetVdp_Write
         ld		hl,sprites
         ld		de,sprites2_end-sprites2
-        call	myldirvm
+        di
+		SetK5Bank34 8
+		call	myldirvm
         
-        ld		a,2
-        ld		[#9000],a
-        inc		a
-        ld		[#B000],a
+        SetK5Bank34 2 	;TODO: is this really needed?!
+		;ld		a,2
+        ;ld		[#9000],a
+        ;inc		a
+        ;ld		[#B000],a
 
 	;RAM init stuff
 
@@ -118,7 +174,7 @@ GameNewRoom:
         
         
         ;init vars
-        ld	hl,map
+        ld	hl,#8000;map				;always fixed
         ld	[topleft_map_pivote],hl
 		ld	hl,MapActors
 		ld	[actor_spawner_ptr],hl
@@ -247,7 +303,8 @@ GameNewRoom:
 
 		xor		a
 		call	start_music_number
-
+		ld		hl,replayer_flags
+		set		7,(hl)				;replayer on
 		ei
 
         jp      nextSubStatus
@@ -341,7 +398,7 @@ GameMain:
 
 
 
-
+GameBoss:
 
 
 
@@ -448,7 +505,7 @@ UpdateScrollIfRequest:
 		pop		de			;
 		add		hl,de		;+*2
 	
-		ld		de,map
+		ld		de,#8000;map
 		add		hl,de
 		ld		[topleft_map_pivote],hl
 
@@ -471,6 +528,11 @@ UpdateScrollIfRequest:
 
 ;de - cache0 or cache1 ptr
 PaintBackground: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
+		;ld		a,(CurrentStageMapMegaromPage)		
+		;ld	(#9000), A
+		;inc	a
+		;ld	(#B000), A	
+		
 		ld		hl,[topleft_map_pivote]
 		;de		cache0 or cache1
 		
@@ -492,7 +554,7 @@ PaintBackground: ;so CACHE_COLUMNS-1 x CACHE_ROWS-2
 		push	de
 		push	hl
 		
-		
+		;TODO: speed improvement if get a from hl and then you use it if it's needed (other way round)
 		ld		a,[de]
 		cp		[hl]				;cache hit?
 		jr.		z,.cache_hit		;true-> don't draw, don't update cache
@@ -636,8 +698,14 @@ getMapIdAtWorldXY:
 		ld		b,0
 		;c has the right value
 		add		hl,bc
-		ld		bc,map
+		ld		bc,#8000;map
 		add		hl,bc
+
+		ld		a,(CurrentStageMapMegaromPage)
+		ld	(#9000), A
+		inc	a
+		ld	(#B000), A
+
 		ld		a,[hl]
 		ret
 
@@ -864,7 +932,7 @@ CheckActorCollision:
 .killActorIX:
 					;kill prota
 					call	KillProta
-					jr		$
+					;;;jr		$
 					ld		(ix+ACTOR.Life),0
 					ret
 .killActorIY:
@@ -899,6 +967,13 @@ KillProta:
 					ld		a,1
 					ld		b,7
 					call	VDPWriteReg
+
+					ld		hl,Lives
+					dec		(hl)
+					ld		a,5 				;Death substatus		
+					ld		(GameStatus),a
+					ld		a,100
+					ld		(MainLogicCounter),a
 					ret
 
 

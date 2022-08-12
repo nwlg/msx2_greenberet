@@ -2,7 +2,7 @@
     include     "engine_Main.asm"
     include     "engine_LogicOpening.asm"
     include     "engine_LogicMenu.asm"
-    include     "engine_LogicStartChapter.asm"    
+    include     "engine_LogicStartNewGame.asm"    
     include     "engine_LogicGame.asm"
     include     "engine_LogicBeforeGameOver.asm"
     include     "engine_LogicGameOver.asm"

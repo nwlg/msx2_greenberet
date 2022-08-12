@@ -424,6 +424,7 @@ no_r800:
         ld      (#B000),a			
 
         dec     a       ;a=0
+        ld      [replayer_flags],a
         ld      [GameEngineStarted],a
         call	setIM2tableAndHook		;disables interrupts
 
@@ -532,7 +533,9 @@ vertical_retrace:
         call	        line_interrupt_Set_Line
         
         ;play music/sfx
-        call	        play_frame
+        ld              hl,replayer_flags
+        bit             7,(hl)
+        call	        nz,play_frame
 
         ld              a,[GameEngineStarted]
         or              a
@@ -658,16 +661,30 @@ line_interrupt:
 
 
 
-map:		
-		incbin	"../resources/GB_map4.dat_424X14_transposed.dat";"../resources/GB_map1.dat_256X14_transposed.dat"
 tiles2copycoordsTable:
 		incbin	"../resources/maplookuptable8x8.dat"
-
-
+StageResources:
+        ;byte   K5 megarom start page, not used
+        ;word   pointer at tileset bitmap
+        ; be aware stage map always starts at #8000
+        ;Stage 1
+        db      10,0
+        dw      bitmap_tileset_map_0
+        ;Stage 2
+        db      12,0
+        dw      bitmap_tileset_map_1
+        ;Stage 3
+        db      14,0
+        dw      bitmap_tileset_map_2
+        ;Stage 4
+        db      16,0
+        dw      bitmap_tileset_map_3
 
 
         ds  #8000-$
 ;megarom page 0,1 END
+
+
 
 ;megarom page 2,3
         org #8000
@@ -681,8 +698,10 @@ tiles2copycoordsTable:
 memory_initial_values:
 	incbin		"memory.out"
 memory_initial_values_end:
-bitmap_tileset:
-		incbin	"../resources/GB_tileset4_256x56.raw";"../resources/GB_tileset1_256x56.raw"
+bitmap_GBeretMenu_pal:
+                incbin	"../resources/GBeretMenu.pal"
+bitmap_GBeretOpening_pal:
+                incbin	"../resources/GBeretOpening.pal"
 bitmap_tileset_pal:
 		incbin	"../resources/palette.pal"
 dashboard:
@@ -710,3 +729,54 @@ sprites2:
 sprites2_end:                
         ds  #C000-$
 ;megarom page 8,9 END
+
+;megarom page 10,11
+        org #8000
+map_0:		
+		incbin	"../resources/GB_map1.dat_256X14_transposed.dat"
+bitmap_tileset_map_0:
+		incbin	"../resources/GB_tileset1_256x56.raw"                
+        ds  #C000-$
+;megarom page 10,11 END
+;megarom page 12,13
+        org #8000
+map_1:		
+		incbin	"../resources/GB_map1.dat_256X14_transposed.dat"
+bitmap_tileset_map_1:
+		incbin	"../resources/GB_tileset1_256x56.raw"        
+        ds  #C000-$
+;megarom page 12,13 END
+;megarom page 14,15
+        org #8000
+map_2:		
+		incbin	"../resources/GB_map1.dat_256X14_transposed.dat"
+bitmap_tileset_map_2:
+		incbin	"../resources/GB_tileset1_256x56.raw"        
+        ds  #C000-$
+;megarom page 14,15 END
+;megarom page 16,17
+        org #8000
+map_3:		
+		incbin	"../resources/GB_map4.dat_424X14_transposed.dat"
+bitmap_tileset_map_3:
+		incbin	"../resources/GB_tileset4_256x56.raw"
+        ds  #C000-$
+;megarom page 16,17 END
+
+;megarom page 18,19
+        org #8000
+                incbin	"../resources/GBeretMenu_256x192.raw_0"
+        ds  #C000-$              
+;megarom page 18,19 END
+;megarom page 20,21
+        org #8000
+                incbin	"../resources/GBeretOpening_256x192.raw_0"
+        ds  #C000-$
+;megarom page 20,21 END
+;megarom page 22,23
+        org #8000
+                incbin	"../resources/GBeretMenu_256x192.raw_1"
+opening_second_half:                
+                incbin	"../resources/GBeretOpening_256x192.raw_1"
+        ds  #C000-$
+;megarom page 22,23 END

@@ -27,6 +27,9 @@ PreviousControlStatus		db	0
 GameEngineStarted			db	0
 
 ;----------------------
+CurrentStage				db	0		;0-3
+Lives						db	0		;0-3
+CurrentStageMapMegaromPage	db	0
 
 vblank_flag					db	0
 ticks						db	0
@@ -34,7 +37,7 @@ hline						db	0
 hline_map_step_counter		db	0
 hline_displaying_page		db	0
 
-
+replayer_flags				db	0		;b7 - 1 on , 0 off
 replayer_current_index		dw	0
 music_current_page			db	0
 music_loop					db	0
@@ -83,6 +86,7 @@ requests					db	0	;bit0 ->1 scroll request
 current_number_of_actors:	db	0
 TempData					dw	0
 TempData2					dw	0
+MainLogicCounter			db	0
 new_actor_ptr				dw	0
 
 bazooka_load				db	0

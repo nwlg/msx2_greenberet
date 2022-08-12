@@ -68,7 +68,7 @@ play_frame:
 .play_sfx:
 		ld		a,[sfx_current_sfx]
 		inc		a
-		ret		z
+		jr.		z,.done
 
 		ld		a,[sfx_current_page]
 		ld		[#9000],a
@@ -114,8 +114,10 @@ play_frame:
 		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
 		;ld		a,1
 		;ld		[#77FF],a		
-
-
+		ld		a,(CurrentStageMapMegaromPage)
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a		
 		ret
 
 

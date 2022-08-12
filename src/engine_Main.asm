@@ -23,9 +23,11 @@ GameStatusLogic:
         call    jumpIndex
 
 		dw		LogicOpening
+		dw		LogicWait
         dw      LogicMenu
-        dw      LogicStartChapter
-        dw      LogicGame
+		dw		LogicWait
+        dw      LogicStartNewGame
+        dw      LogicGame			;main stuff
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
 
@@ -38,9 +40,12 @@ GameStatusLogic:
 
 
 
-
-
-
+; return
+;	Zflag-> not pressed, NZ-> pressed
+CheckIfFireIsPressed:
+		ld		a,(ControlStatus)			;1s2TRLDU
+		and		00110000b
+		ret
 
 
 /*
