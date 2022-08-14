@@ -518,11 +518,7 @@ isr:
 ;   #    ####### #     #    #    ###  #####  #     # #######         #     # #######    #    #     # #     #  #####  ####### 
 vertical_retrace:
 
-        xor             a
-        ld	        [hline],a
-        ld		a,134
-        call	        line_interrupt_Set_Line
-        
+ 
         ;play music/sfx
         ld              hl,replayer_flags
         bit             7,(hl)
@@ -532,6 +528,11 @@ vertical_retrace:
         or              a
         jr.             z,.end
 
+        xor             a
+        ld	        [hline],a
+        ld		a,134
+        call	        line_interrupt_Set_Line
+       
 
         ld		hl,vblank_flag
         ld		(hl),1

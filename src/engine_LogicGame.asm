@@ -970,8 +970,8 @@ KillProta:
 					ld		b,7
 					call	VDPWriteReg
 
-					;xor		a
-					;ld		[GameEngineStarted],a
+					xor		a
+					ld		[GameEngineStarted],a
 					call	DisableScreen
 					ld		hl,Lives
 					dec		(hl)

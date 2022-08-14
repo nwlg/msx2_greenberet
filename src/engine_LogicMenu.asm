@@ -9,6 +9,7 @@
 
 LogicMenu:
             call    DisableScreen
+
             SetK5Bank34 4
             ld		hl,bitmap_GBeretMenu_pal
             call	SetPalet
