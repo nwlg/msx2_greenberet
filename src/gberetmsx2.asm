@@ -392,10 +392,7 @@ no_r800:
         ld      sp,STACK_POINTER
 
         di
-		;call	start_v9990_ints_stop_vdp_ints
-		;in		a,[#99]					;clean classic msx vdp int
 
-        ;call    G9kDisplayDisable
         call    init_mem   
 
         ;sets myEnaslt routine at the end of top MEM
@@ -411,19 +408,12 @@ no_r800:
 
         ;BIOS is not needed from here!!!!!
 
-        ;set default cpu page0 contents
-        ;ld      hl,#8000
-        ;ld      de,#0000
-        ;ld      bc,#4000
-        ;ldir
-
-
         ld      a,2
         ld      (#9000),a			
         inc     a
         ld      (#B000),a			
 
-        dec     a       ;a=0
+        xor     a
         ld      [replayer_flags],a
         ld      [GameEngineStarted],a
         call	setIM2tableAndHook		;disables interrupts
@@ -432,6 +422,7 @@ no_r800:
         ld      [music_current_song],a
         ld      [sfx_current_sfx],a
 
+        call    DisableScreen ; it's done above
         ei
 
 

@@ -342,3 +342,16 @@ line_interrupt_Set_Line:
 		ld 		a,19+128
 		out 	(#99),a
 		ret
+
+
+DisableScreen:
+	ld		a,#22
+	ld		b,1
+	;a - Value, b - Reg
+	jp		VDPWriteReg
+
+EnableScreen:
+	ld		a,#62
+	ld		b,1
+	;a - Value, b - Reg
+	jp		VDPWriteReg

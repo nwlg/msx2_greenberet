@@ -8,6 +8,7 @@
 
 
 LogicMenu:
+            call    DisableScreen
             SetK5Bank34 4
             ld		hl,bitmap_GBeretMenu_pal
             call	SetPalet
@@ -35,4 +36,5 @@ LogicMenu:
             ld      hl,#8000
             di
             call	myldirvm
+            call    EnableScreen
             jp      nextStatus

@@ -36,11 +36,13 @@ LogicOpening:
             ld      hl,opening_second_half
             di
             call	myldirvm
+            call    EnableScreen
             jp      nextStatus
 
 
 LogicWait:
             call    CheckIfFireIsPressed ;	Zflag-> not pressed, NZ-> pressed
             ret     z
+            call    DisableScreen
             jp      nextStatus
 

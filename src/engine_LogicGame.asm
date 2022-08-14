@@ -12,7 +12,8 @@ LogicGame:
         call	jumpIndex
 
         dw      GameInit
-        dw      GameNewRoom
+        dw      GameNewRoom				;Load resources
+        dw      GameResetRoom			;Setup variables
         dw      GameMain
 		dw		GameBoss
         dw      GameNextStage
@@ -27,7 +28,7 @@ GameDeathSubStatus:
 		ld		a,(Lives)
 		or		a
 		jr.		z,nextSubStatus
-		xor		a
+		ld		a,2						;reset room
 		ld		(SubStatus),a
 		ret
 
@@ -61,7 +62,10 @@ GameInit:
 
         jp      nextSubStatus
 
-GameNewRoom:
+
+
+
+GameNewRoom:	;load new stage resources
 
 		ld		a,(CurrentStage)
 		ld		l,a
@@ -85,12 +89,14 @@ GameNewRoom:
         ;
 		;load tileset patterns and colors        
 		;
+		
         ld		a,1
         ld		hl,#0000
         call	SetVdp_Write
 		ex		de,hl
         ;ld		hl,bitmap_tileset
-        ld		de,#2000
+        ld		de,#2000	
+		di	
         call	myldirvm
         
 
@@ -108,12 +114,6 @@ GameNewRoom:
 		call	render_hmmc
 		ei
 
-		
-		;ld		a,6
-        ;ld		[#9000],a
-        ;inc		a
-        ;ld		[#B000],a
-		
 		;
 		;Sprites
         ;
@@ -126,12 +126,6 @@ GameNewRoom:
 		SetK5Bank34 6
 		call	myldirvm
 
-		
-		;ld		a,8
-        ;ld		[#9000],a
-        ;inc		a
-        ;ld		[#B000],a
-
         ld		a,1
         ld		hl,#8000+(128*128)
         call	SetVdp_Write
@@ -141,116 +135,8 @@ GameNewRoom:
 		SetK5Bank34 8
 		call	myldirvm
         
-        SetK5Bank34 2 	;TODO: is this really needed?!
-		;ld		a,2
-        ;ld		[#9000],a
-        ;inc		a
-        ;ld		[#B000],a
-
-	;RAM init stuff
-
-        ;screen 26x14, caches CACHE_COLUMNS x CACHE_ROWS
-        ; init caches to #ff (cache failure)
-        call	reset_cache_0
-        call	reset_cache_1
-        
-        ;init copy structures
-        ld	hl,hmmm_str_init
-        ld	de,hmmm_str+8
-        ld	bc,7		
-        ldir
-        ld	hl,hmmm_small_str_init
-        ld	de,hmmm_small_str+8
-        ld	bc,7		
-        ldir
-
-        ld	hl,lmmm_str_init
-        ld	de,lmmm_str+8
-        ld	bc,7		
-        ldir		
-        ;srcy for lmmm_str is always 8+512+256
-        ld	hl,8+512+256
-        ld	(lmmm_str+2),hl
-        
-        
-        ;init vars
-        ld	hl,#8000;map				;always fixed
-        ld	[topleft_map_pivote],hl
-		ld	hl,MapActors
-		ld	[actor_spawner_ptr],hl
-        ld	hl,0
-        ld	[map_step_counter],hl
-        ld	[actor_spawner_next],hl		; 0 read first command
-		xor	a		
-		ld	[ProtaStabCounter],a
-		ld	[requests],a
-		ld	[hline],a
-		ld	[actor_spawner_stop],a
-        ld	[map_step_counter+2],a
-        ld	[last_offset_buffer_0],a
-        ld	[last_offset_buffer_1],a
-        ld	[current_offset],a
-        ld	[drawing_page],a
-        ld	[vblank_flag],a
-        ld	[ticks],a
-        ld	(framePainted),a
-		ld	[bazooka_load],a
-		ld	[bazooka_sprite_offset],a
-		ld	[bazooka_bullet_in_action],a
-    	
-		
-		ld	[bazooka_load],a
-		ld	[bazooka_type],a
-		ld	[displaying_page],a
-        inc	a
-        
-		
-		
-		inc	a
-
-		
-		;clean actors table
-		ld		hl,actors
-		ld		de,actors+1
-		ld		(hl),0
-		ld		bc,ACTOR*10-1
-		ldir
- 
-        
-        xor	a
-        ;a already set
-        call	setpage
-
-
-        ld      a,1
-        ld      [GameEngineStarted],a
-
-		call	EraseAllActors
-
-		ld		iy,prota
-		ld		c,PROTA_ID
-		ld		b,0		;parameter
-		ld		de,#0014
-		ld		h,ON_SCREEN_Y_FLOOR
-		call	AddFixedActor
-
-
         ei
 
-		;enable hardware sprites
-		ld	a,8					;value
-		di
-		out	(#99),a
-		ld	A,8+128				;port
-		ei
-		out	(#99),a
-		;sprites 16x16
-		ld	a,#62					;value
-		di
-		out	(#99),a
-		ld	A,1+128				;port
-		ei
-		out	(#99),a
 
 /*
 
@@ -296,22 +182,138 @@ GameNewRoom:
 
 		call	dump_sprites_attribs_on_vram	;ram->vram
 
-		di
-		call	enable_line_interrupt
-		ld		a,160-4
-		call	line_interrupt_Set_Line
-
-		xor		a
-		call	start_music_number
-		ld		hl,replayer_flags
-		set		7,(hl)				;replayer on
-		ei
-
         jp      nextSubStatus
 
 
 sprites_initial_attribs:
 		incbin	"../resources/sprites_attribs_init.dat"
+
+
+
+
+GameResetRoom:
+
+
+	;RAM init stuff
+	
+        ;screen 26x14, caches CACHE_COLUMNS x CACHE_ROWS
+        ; init caches to #ff (cache failure)
+        call	reset_cache_0
+        call	reset_cache_1
+        
+        
+        ;init vars
+        ld	hl,#8000;map				;always fixed
+        ld	[topleft_map_pivote],hl
+		ld	hl,MapActors
+		ld	[actor_spawner_ptr],hl
+        ld	hl,0
+        ld	[map_step_counter],hl
+        ld	[actor_spawner_next],hl		; 0 read first command
+		xor	a		
+		ld	[ProtaStabCounter],a
+		ld	[requests],a
+		ld	[hline],a
+		ld	[actor_spawner_stop],a
+        ld	[map_step_counter+2],a
+        ld	[last_offset_buffer_0],a
+        ld	[last_offset_buffer_1],a
+        ld	[current_offset],a
+        ld	[drawing_page],a
+        ld	[vblank_flag],a
+        ld	[ticks],a
+        ld	(framePainted),a
+		ld	[bazooka_load],a
+		ld	[bazooka_sprite_offset],a
+		ld	[bazooka_bullet_in_action],a
+    	
+		
+		ld	[bazooka_load],a
+		ld	[bazooka_type],a
+		ld	[displaying_page],a
+        inc	a
+		inc	a
+		
+		
+
+
+
+
+		;clean actors table
+		ld		hl,actors
+		ld		de,actors+1
+		ld		(hl),0
+		ld		bc,ACTOR*10-1
+		ldir
+ 
+        call	EraseAllActors
+        
+        xor	a
+        ;a already set
+        call	setpage
+        
+        
+		ld		iy,prota
+		ld		c,PROTA_ID
+		ld		b,0		;parameter
+		ld		de,#0014
+		ld		h,ON_SCREEN_Y_FLOOR
+		call	AddFixedActor
+		
+		
+		di
+		call	enable_line_interrupt
+		ld		a,160-4
+		call	line_interrupt_Set_Line
+
+
+
+;TODO: Reduce this code ******************************************
+		ld			a,(CurrentStageMapMegaromPage)
+		SetK5Bank34 a 	;TODO: is this really needed?!
+		;select cache
+		ld	a,[drawing_page]
+		or	a
+		jr	nz,1f
+
+		ld	de,cache0	
+		jr.	2f
+1:
+		ld	de,cache1
+		
+2:		
+		call	PaintBackground
+		call	flip_drawing_displaying_pages
+		ld	a,[drawing_page]
+		or	a
+		jr	nz,1f
+
+		ld	de,cache0	
+		jr.	2f
+1:
+		ld	de,cache1
+		
+2:		
+		call	PaintBackground
+
+		call    EnableScreen
+
+;TODO: Reduce this code ****************************************** END
+
+
+;;;
+        ld      a,1
+        ld      [GameEngineStarted],a	
+
+		xor		a
+		call	start_music_number
+		ld		hl,replayer_flags			;replayer ON
+		set		7,(hl)
+	
+		ei
+
+        jp      nextSubStatus
+
 
 
 
@@ -946,13 +948,13 @@ CheckActorCollision:
 
 KillProta:
 ;advance 1 frame more
-		call	WaitCopyToFinish
-		call	flip_drawing_displaying_pages
-		ld	a,1
-		ld	(framePainted),a
+		;call	WaitCopyToFinish
+		;call	flip_drawing_displaying_pages
+		;ld	a,1
+		;ld	(framePainted),a
 ;;regular operation
 					xor		a
-					ld		b,20
+					ld		b,40
 .loop:
 					push	bc
 					ld		b,7
@@ -968,12 +970,17 @@ KillProta:
 					ld		b,7
 					call	VDPWriteReg
 
+					;xor		a
+					;ld		[GameEngineStarted],a
+					call	DisableScreen
 					ld		hl,Lives
 					dec		(hl)
-					ld		a,5 				;Death substatus		
-					ld		(GameStatus),a
-					ld		a,100
+					ld		a,6 				;Death substatus		
+					ld		(SubStatus),a
+					ld		a,10
 					ld		(MainLogicCounter),a
+					ld		hl,replayer_flags
+					res		7,(hl)
 					ret
 
 
