@@ -38,7 +38,7 @@ GameDeathSubStatus:
 GameOver:
 		;xor		a
 		;ld		(GameEngineStarted),a
-		ld		hl,#0001		;SubStatus=0 and Status=LogicMenu
+		ld		hl,#0002		;SubStatus=0 and Status=LogicMenu
 		ld		(GameStatus),hl
 		ret
 
@@ -950,10 +950,20 @@ CheckActorCollision:
 
 KillProta:
 ;advance 1 frame more
-		;call	WaitCopyToFinish
-		;call	flip_drawing_displaying_pages
-		;ld	a,1
-		;ld	(framePainted),a
+		call	WaitCopyToFinish
+		call	flip_drawing_displaying_pages
+		ld	a,1
+		ld	(framePainted),a
+
+		;no music!
+		ld		a,#ff
+		ld		[music_current_song],a
+		ld		hl,replayer_flags
+		res		7,(hl)
+		call	cleanSCCandPSGregs
+		call	new_out
+
+
 ;;regular operation
 					xor		a
 					ld		b,40
