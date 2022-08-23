@@ -1,6 +1,5 @@
 #!/bin/sh
-java -jar ../../tools/psgPacker-1.0-SNAPSHOT-jar-with-dependencies.jar ./list.lst music_psg_block.dat_ 1 60
-cd replayer_test
-sjasm -s psgbtv.asm
-cd ..
-cp music_psg_block.dat__0 ../
+rm -rf basename_*
+java -jar ../../tools/PSG_SCC_VGM_packer.jar ./filelist.lst basename 24 60
+rm -rf ../basename_*
+cp basename_* ../

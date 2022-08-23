@@ -47,6 +47,14 @@ replayer_sfx_current_index	dw	0
 sfx_current_page			db	0
 sfx_current_sfx				db	0
 
+SCCSLOT					db	0
+PSG_REGS					ds 15
+SCC_REGS					ds 16
+current_music_made_of_chunks_pattern_list_ptr		ds 2
+first_current_music_made_of_chunks_pattern_list_ptr	ds 2
+current_song_made_of_chunks							db 0
+
+
 actor_spawner_next			dw	0	;next map_step_counter
 actor_spawner_ptr			dw	0
 actor_spawner_stop			db	0	;0 false 1 true

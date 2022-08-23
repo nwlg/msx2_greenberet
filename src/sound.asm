@@ -1,31 +1,106 @@
 
-SONG0_START_PAGE    equ    4
-SONG0_START_OFFSET  equ    music
 
-tabla_musica:			; db pagina,flags (b0=1 -> repeticion)
-						; dw offset					
-		db	SONG0_START_PAGE, 1
-		dw	SONG0_START_OFFSET
+
+SCC_SWITCH	EQU	$988F;          ON/OFF SWITCH CHANNEL 1 TO 5 	
+SCC_CHIP	EQU	$9880		;'PUERTOS' RAM DE LOS REGISTROS SCC EN EL CHIP
+SCC_WAV_MEM		EQU		#9800
 
 
 
 
+init_sound_system:
+		call	KDETECTSCC
+		;scc megarom page is already selected and stored at SCCSLOT
+		call	UNMUTE_SCC
+
+		;jp	    cleanSCCandPSGregs
+
+cleanSCCandPSGregs:
+		;clean mem regs copy
+		ld		hl,PSG_REGS
+		ld		de,PSG_REGS+1
+		ld		(hl),0
+		ld		bc,15+16-1
+		ldir
+		ret        
 
 
-tabla_sfx:
+;call per interrupt
+play_soundsystem_frame:
+		call	new_out
+		call  	play_frame
+
+		ld		a,[CurrentStageMapMegaromPage]
+		ld		[#9000],a
+		inc		a
+		ld		[#B000],a
+		ret
+
+
+
+
+
+new_out:
+
+			ld		h,#80		;mem page 2
+			ld		a,[SCCSLOT]
+			call	myEnaslt
+			
+		ld		a,#3f
+		ld		[#9000],a		
+
+		ld		hl,SCC_REGS
+		ld		de,SCC_CHIP
+		ld		bc,15;16
+		ldir
+
+			ld		h,#80		;mem page 2
+			ld		a,[ROMSLOT]
+			call	myEnaslt
+
+
+;psg
+
+				;port 7 ... let's be safe!
+				ld		hl,PSG_REGS+7
+				ld		a,[hl]
+				or		10000000b
+				and		10111111b				;force bits 7-6 to 1-0
+				ld		[hl],a
+
+				XOR     A
+LOUT_PSG_PORT:				
+				LD      C,$A0
+                LD      HL,PSG_REGS
+LOUT:			OUT     [C],A
+                INC     C
+                OUTI 
+                DEC     C
+                INC     A
+                CP      13
+                JR      NZ,LOUT
+                OUT     [C],A
+                LD      A,[HL]
+                AND     A
+                RET     Z
+                INC     C
+                OUT     [C],A
+                XOR     A
+                LD      [PSG_REGS+13],A	
+			ret
+
+
 
 
 
 
 play_frame:
-		ld		a,[music_current_song]
+		ld		a,[current_song_made_of_chunks]
 		inc		a
 		jp		z,.play_sfx
 		;para megarom		
 		ld		a,[music_current_page]
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a
+		ld		[#b000],a
 
 		xor		a
 		ld		[frame_over],a
@@ -41,16 +116,155 @@ play_frame:
 		inc		hl
 		ld		[replayer_current_index],hl
 		
-		cp		#40					;command if >#40
-		jr		nc,.command
-		;no command, just port/value pair
+        /*
+        BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel A Volumen, MIXER, NOISE freq, PSG Channel A Freq bit1 high byte, PSG Channel A  Freq bit0 lowbyte
+        8 bits:         _           _           _       _       _           _                       _                       _
+        Commands (2 bits):
+            00       - no command: there is not PSG info
+            01       - no command: there is PSG info
+            11111101 - command: block end
+            11111110 - command: tune end
+            11111111 - command: end of frame
+
+        next bytes if there is PSG according previous bit flags ... beware of mixer!
+        next byte if there is SCC
+        2 BYTES , useful 14 bits
+
+        ....
+
+        */
+
+        /*
+        The idea is populate & update PSGPerInt and SCCPerInt per frame and then save changes
+
+         VGM commands for PSG & SCC are
+         PSG:  #A0 #REGISTER #VALUE
+         SCC:  #D2
+                #0x00 - waveform                                            ;I won't use this ... skip and warning!
+                #0x01 - frequency
+                #0x02 - volume
+                #0x03 - key on/off
+                #0x04 - waveform (0x00 used to do SCC access, 0x04 SCC+)
+                #0x05 - test register
+
+                next byte offset into category
+                next byte value
+
+        From OpenMSX's VGM recorder
+        variable music_data
+        if       {0x9800 <= $::wp_last_address && $::wp_last_address < 0x9880} {
+            append music_data [binary format cccc 0xD2 0x0 [expr {$::wp_last_address - 0x9800}] $::wp_last_value]
+        } elseif {0x9880 <= $::wp_last_address && $::wp_last_address < 0x988A} {
+            append music_data [binary format cccc 0xD2 0x1 [expr {$::wp_last_address - 0x9880}] $::wp_last_value]
+        } elseif {0x988A <= $::wp_last_address && $::wp_last_address < 0x988F} {
+            append music_data [binary format cccc 0xD2 0x2 [expr {$::wp_last_address - 0x988A}] $::wp_last_value]
+        } elseif {$::wp_last_address == 0x988F} {
+            append music_data [binary format cccc 0xD2 0x3 0x0 $::wp_last_value]
+        }
+
+
+        reminder
+        # if 9800h is written, waveform channel 1   is set in 9800h - 981fh, 32 bytes
+        # if 9820h is written, waveform channel 2   is set in 9820h - 983fh, 32 bytes
+        # if 9840h is written, waveform channel 3   is set in 9840h - 985fh, 32 bytes
+        # if 9860h is written, waveform channel 4,5 is set in 9860h - 987fh, 32 bytes
+        # if 9880h is written, frequency channel 1 is set in 9880h - 9881h, 12 bits
+        # if 9882h is written, frequency channel 2 is set in 9882h - 9883h, 12 bits
+        # if 9884h is written, frequency channel 3 is set in 9884h - 9885h, 12 bits
+        # if 9886h is written, frequency channel 4 is set in 9886h - 9887h, 12 bits
+        # if 9888h is written, frequency channel 5 is set in 9888h - 9889h, 12 bits
+        # if 988ah is written, volume channel 1 is set, 4 bits
+        # if 988bh is written, volume channel 2 is set, 4 bits
+        # if 988ch is written, volume channel 3 is set, 4 bits
+        # if 988dh is written, volume channel 4 is set, 4 bits
+        # if 988eh is written, volume channel 5 is set, 4 bits
+        # if 988fh is written, channels 1-5 on/off, 1 bit
+
+         */		
 		
-		out		[#a0],a
-		ld		a,[hl]					
-		out		[#a1],a			;pair sent
-		inc		hl
+		bit		7,a		;1 command, 0 no command
+		jr.		z,.nocommand
+;command
+		inc		a		;#ff? wait next frame
+		jp		z,command_wait_frame
+		inc		a		;#fe ? means end
+		jp		z,command_end
+		inc		a		;;fd? new block
+		jp		z,command_new_block
+		jp		command_no_implemented
+		
+.nocommand:
+		bit		6,a
+		jr.		z,.scc
+		;consume control/psg byte
+		;BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel A Volumen, MIXER, NOISE freq, PSG Channel A Freq bit1 high byte, PSG Channel A  Freq bit0 lowbyte
+		ld		de,PSG_REGS+0				;starts at psg channel A freq lowbyte		
+		rrca		;PSG Channel A freq low byte?
+		;call	c,psg_set_freq_channelA_low
+		SETMUSICREGVAL
+		inc		de
+		
+		rrca		;PSG Channel A freq high byte?
+		;call	c,psg_set_freq_channelA_high
+		SETMUSICREGVAL
+		
+		ld		de,PSG_REGS+6				;noise freq	
+		rrca	
+		;call	c,psg_set_freq_noise
+		SETMUSICREGVAL
+		inc		de
+		
+		rrca								;Channel A mixer
+		call	c,psg_set_mixer				
+		inc		de
+		
+		rrca									;channel A vol
+		;call	c,psg_set_vol_channelA
+		SETMUSICREGVAL
+		
+		;PSG done
+		rrca				;SCC data?
+		jr.		nc,.frame_end
+.scc:
+		ld		a,(hl)			;first SCC byte header (scc from 0-7)
+		inc		hl				;skipping second scc header byte (previously pushed)
+		push	hl			;(*)
+		inc		hl				;pointing at first scc data item
+		ld		de,SCC_REGS
+
+		repeat 8
+		rrca					;next bit
+		;call	c,scc_set_value
+		SETMUSICREGVAL
+		inc		de				;next dest (regardless current was used)
+		endrepeat		
+
+		ex		de,hl		;save current hl on de
+		pop		hl			;(*)
+		ld		a,(hl)		;second scc header byte
+		ex		de,hl		;right hl for scc data
+		ld		de,SCC_REGS+8
+
+		repeat 7
+		rrca					;next bit
+		;call	c,scc_set_value
+		SETMUSICREGVAL
+		inc		de				;next dest (regardless current was used)
+		endrepeat		
+		;one more but without "inc de"
+		rrca					;next bit
+		;call	c,scc_set_value
+		SETMUSICREGVAL
+		
+		;ends with hl pointing at next frame
+
+.frame_end:
 		ld		[replayer_current_index],hl		
+		ld		a,1
+		ld		(frame_over),a		
 		jp		.loop
+		
+		
 		
 .command:
 		inc		a		;#ff? wait next frame
@@ -68,12 +282,10 @@ play_frame:
 .play_sfx:
 		ld		a,[sfx_current_sfx]
 		inc		a
-		jr.		z,.done
+		ret		z
 
 		ld		a,[sfx_current_page]
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a
+		ld		[#77FF],a
 
 		xor		a
 		ld		[frame_over],a
@@ -114,14 +326,26 @@ play_frame:
 		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
 		;ld		a,1
 		;ld		[#77FF],a		
-		ld		a,(CurrentStageMapMegaromPage)
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a		
+
+
 		ret
 
 
+psg_set_mixer:
+		push	af
+		ld		b,(hl)				;7
+		ld		a,(de)
+		and		11110110b
+		or		b
+		ex		de,hl				;4
+		ld		(hl),a
+		ex		de,hl				;4
+		inc		hl					;6
+		pop		af
+		ret							;10
+
 		
+	
 
 
 
@@ -143,16 +367,10 @@ command_wait_frame_sfx:
 
 
 command_end:
-			ld		a,[music_loop]
-			and		a
-			jp		nz,.skip
-			ld		a,255
-			ld		[music_current_song],a		
-			ret				
-.skip			
-			ld		a,[music_current_song]
-			call	start_music_number			
-			jp		play_frame.loop
+			call	cleanSCCandPSGregs
+			jp		play_next_chunk
+
+
 
 command_end_sfx:
 			ld		a,255
@@ -170,101 +388,278 @@ command_no_implemented:
 
 command_new_block:
 			;para megarom
-			ld		hl,#8000
+			ld		hl,#A000
 			ld		[replayer_current_index],hl
 			ld		a,[music_current_page]
 			inc		a
 			ld		[music_current_page],a
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a			
+			ld		[#B000],a			
 			jp		play_frame.loop
 command_new_block_sfx:
 			;para megarom
-			ld		hl,#8000
+			ld		hl,#A000
 			ld		[replayer_sfx_current_index],hl
 			ld		a,[sfx_current_page]
 			inc		a
 			ld		[sfx_current_page],a
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a			
+			ld		[#B000],a			
 			jp		play_frame.loop_sfx
 
 
 
 
 
-
-
-
-
-
-
-
 ; a - music number		
-start_music_number:	
-	; todo : se puede optimizar, para no guardar todo el rato la cancion por la que vamos
-	ld		[music_current_song],a
+play_song:	
+        ld              [current_song_made_of_chunks],a
+        ld              de,songs_list
+        ld              h,0
+        ld              l,a
+        add             hl,hl   ;x2
+        add             hl,de
+        ld              e,[hl]
+        inc             hl
+        ld              d,[hl]       
+        ld              [first_current_music_made_of_chunks_pattern_list_ptr],de
+        push			de
+        call            .init_sound_vars
+        pop				de
+.restart_from_offset:
+        ld              [current_music_made_of_chunks_pattern_list_ptr],de
+        ld              a,[de]                          ;chunk number
+        jp            	setup_new_chunk
 
-	;a*4
-[2]	rlca
-	ld		c,a
-	ld		b,0
-	ld		hl,tabla_musica
-	add		hl,bc
-	;Esto es para MEGAROM 
-	ld		a,[hl]
-	ld		[music_current_page],a
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a
+
+
+.init_sound_vars:	
+	;load SCC waves
+	ld		a,[current_song_made_of_chunks]
+	rlca						;x2
+	ld		e,a
+	ld		d,0
+	ld		ix,TABLA_SCC_WAVES
+	add		ix,de
+	ld		l,[ix+0]
+	ld		h,[ix+1]
 	
-	inc		hl
-	ld		a,[hl]
-	ld		[music_loop],a
+	;ld		a,55				;sfxs & waves
+	;ld		[#B000],a			;they start at #A000
 	
-	inc		hl
-	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	
-	ld		a,[hl]
-	ld		[replayer_current_index+0],a
-	inc		hl
-	ld		a,[hl]
-	ld		[replayer_current_index+1],a
 	
-	ret
+	ld		a,#3f
+	ld		[#9000],a
 
+	;unmute 5 scc channels			
+	ld		a,#1f
+	LD		[SCC_SWITCH],A		;activates all channels on SCC			
 
-
-
-
-
-; a - music number
-start_sfx_number:
-	ld		[sfx_current_sfx],a
+	;hl set
+	LD      DE,SCC_WAV_MEM
+	LD      BC,$20*4
+	LDIR			
 	
-	;a*4
-[2]	rlca
-	ld		c,a
-	ld		b,0
-	ld		hl,tabla_sfx
-	add		hl,bc
-	;Esto es para MEGAROM 
-	ld		a,[hl]
-	ld		[sfx_current_page],a
-		ld		[#9000],a
-		inc		a
-		ld		[#B000],a		
+	
+	jp		cleanSCCandPSGregs
 
-[2]	inc		hl
-	;Saltamos al registro bajo del offset (ej: 00 80 <-- #8000)	
-	ld		a,[hl]
-	ld		[replayer_sfx_current_index+0],a
-	inc		hl
-	ld		a,[hl]
-	ld		[replayer_sfx_current_index+1],a
 
-	ret
 
+;a - chunk number
+setup_new_chunk:       
+        ld              de,music_chunks_offsets_table
+        ld              h,0
+        ld              l,a
+        add             hl,hl
+        add             hl,de
+        ld              e,[hl]
+        inc             hl
+        ld              d,[hl]
+        ld		[replayer_current_index],de
+
+        ld              hl,music_chunks_rompage_table
+        call            ADD_A_HL
+        ld              a,[hl]
+        ld		[music_current_page],a
+        ret
+
+
+play_next_chunk:
+        ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
+        inc             hl
+        ld              a,[hl]
+        cp              128
+        jr              nc,.restart_song
+        ld              [current_music_made_of_chunks_pattern_list_ptr],hl
+;        dec             a       ;current new chunk
+        jp              setup_new_chunk
+.restart_song:
+        inc             a       ;#ff? -> repeat song from begining
+        jr              z,.restart_song_from_begining
+        ;dec             a
+        sub             129;128         ;chunk position on SONGX chunks list 128=0,129=1,...       
+        ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
+        call            ADD_DE_A
+        jp              play_song.restart_from_offset
+
+
+.restart_song_from_begining:
+        ld              a,[current_song_made_of_chunks]
+        jp              play_song
+
+
+
+
+
+
+
+
+
+
+;DETECCION DEL SCC - KONAMI
+
+KDETECTSCC:     LD     	BC,$0400
+                LD     	HL,$FCC1
+JC3B8:          PUSH   	BC
+                PUSH   	HL
+                LD     	A,[HL]
+                BIT    	7,A
+                JR     	NZ,JC3C5
+                LD     	A,C
+                CALL   	JC3E5
+                JR     	JC3C8
+JC3C5:          CALL   	JC3D5
+JC3C8:          POP    	 HL
+                POP    	 BC
+
+                RET    	 C
+                INC    	 HL
+                INC    	 C
+                DJNZ   	 JC3B8
+                LD     	 A,$FF
+                LD     	 [SCCSLOT],A
+                RET
+JC3D5:          AND    	 $80
+                OR     	 C
+
+                LD     	 B,04
+JC3DA:          PUSH   	 BC
+                CALL   	 JC3E5
+                POP    	 BC
+                RET    	 C
+                ADD    	 A,$04
+                DJNZ   	 JC3DA
+                RET
+
+JC3E5:          LD     	 [SCCSLOT],A
+                CALL   	 JC401
+                ;PUSH  	  AF
+                ;LD    	  A,[$F342]
+                ;LD    	  H,$80
+                ;CALL  	  $0024
+                ;POP   	  AF
+                JR     	 NC,JC3FC
+                LD     	 A,[SCCSLOT]
+                SCF
+                RET
+
+JC3FC:          LD     	 A,[SCCSLOT]
+                AND    	 A
+                RET
+
+JC401:          LD     	 H,$80
+                CALL   	 $0024 ; enaslt_mio
+                LD     	 A,02
+                LD     	 [$9000],A
+                CALL   	 JC415
+                JR     	 C,JC420
+                LD     	 A,$3F
+                LD     	 [$9000],A
+
+JC415:          LD     	 HL,$9800
+                LD      A,[HL]
+                CPL
+                LD      [HL],A
+                CP      [HL]
+                JR      NZ,JC420
+                SCF
+                RET
+JC420:          OR      A
+                RET
+
+
+
+UNMUTE_SCC:		LD	A,00011111B
+				LD	[SCC_SWITCH],A
+				RET
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;alarm_chunk.vgm
+CHUNK0_START_PAGE    equ    24
+CHUNK0_START_OFFSET  equ    #A000 
+
+;music1_chunk0.vgm
+CHUNK1_START_PAGE    equ    24
+CHUNK1_START_OFFSET  equ    #B744 
+
+;music1_chunk1.vgm
+CHUNK2_START_PAGE    equ    26
+CHUNK2_START_OFFSET  equ    #AD03 
+
+;music2_chunk0.vgm
+CHUNK3_START_PAGE    equ    46
+CHUNK3_START_OFFSET  equ    #AF61 
+
+;music2_chunk1.vgm
+CHUNK4_START_PAGE    equ    48
+CHUNK4_START_OFFSET  equ    #BA90 
+
+
+
+
+music_chunks_offsets_table:
+        dw      CHUNK0_START_OFFSET
+        dw      CHUNK1_START_OFFSET
+        dw      CHUNK2_START_OFFSET
+        dw      CHUNK3_START_OFFSET
+        dw      CHUNK4_START_OFFSET        
+
+music_chunks_rompage_table:
+        db      CHUNK0_START_PAGE
+        db      CHUNK1_START_PAGE
+        db      CHUNK2_START_PAGE
+        db      CHUNK3_START_PAGE
+        db      CHUNK4_START_PAGE                        
+
+REPEAT_TOKEN                    equ     255
+REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
+REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
+REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
+
+
+SONG0:   db      0, 1, 2, REPEAT_FROM_CHUNK_SLOT_2
+SONG1:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
+
+
+songs_list:     dw      SONG0
+                dw      SONG1
+    
+TABLA_SCC_WAVES:
+	dw	WAVES_PACK_0 
+	dw	WAVES_PACK_0
+
+
+WAVES_PACK_0:
+				incbin	"../resources/waves.dat"
 
 

@@ -71,6 +71,7 @@ GameNewRoom:	;load new stage resources
 		ld		l,a
 		ld		h,0
 		add		hl,hl
+		add		hl,hl
 		ld		de,StageResources
 		add		hl,de
 		ld		a,(hl)
@@ -306,7 +307,8 @@ GameResetRoom:
         ld      [GameEngineStarted],a	
 
 		xor		a
-		call	start_music_number
+		inc		a
+		call	play_song
 		ld		hl,replayer_flags			;replayer ON
 		set		7,(hl)
 	

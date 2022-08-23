@@ -395,6 +395,8 @@ no_r800:
 
         call    init_mem   
 
+        call    init_sound_system
+
         ;sets myEnaslt routine at the end of top MEM
         ld      hl,myEnaslt_before_phase
         ld      de,myEnaslt
@@ -522,7 +524,7 @@ vertical_retrace:
         ;play music/sfx
         ld              hl,replayer_flags
         bit             7,(hl)
-        call	        nz,play_frame
+        call	        nz,play_soundsystem_frame
 
         ld              a,[GameEngineStarted]
         or              a
@@ -673,6 +675,10 @@ StageResources:
         dw      bitmap_tileset_map_3
 
 
+
+
+
+
         ds  #8000-$
 ;megarom page 0,1 END
 
@@ -699,9 +705,9 @@ bitmap_tileset_pal:
 dashboard:
                 incbin  "../resources/dashboard_224x31.raw"
 dashboard_end:
-music:
-                incbin  "../resources/music_psg_block.dat__0"
-music_end:
+;music:
+;                incbin  "../resources/music_psg_block.dat__0"
+;music_end:
         ds  #C000-$
 ;megarom page 4,5 END
 
@@ -733,17 +739,17 @@ bitmap_tileset_map_0:
 ;megarom page 12,13
         org #8000
 map_1:		
-		incbin	"../resources/GB_map1.dat_256X14_transposed.dat"
+		incbin	"../resources/GB_map2.dat_408X14_transposed.dat"
 bitmap_tileset_map_1:
-		incbin	"../resources/GB_tileset1_256x56.raw"        
+		incbin	"../resources/GB_tileset2_256x64.raw"        
         ds  #C000-$
 ;megarom page 12,13 END
 ;megarom page 14,15
         org #8000
 map_2:		
-		incbin	"../resources/GB_map1.dat_256X14_transposed.dat"
+		incbin	"../resources/GB_map3.dat_344X14_transposed.dat"
 bitmap_tileset_map_2:
-		incbin	"../resources/GB_tileset1_256x56.raw"        
+		incbin	"../resources/GB_tileset3_256x64.raw"        
         ds  #C000-$
 ;megarom page 14,15 END
 ;megarom page 16,17
@@ -772,3 +778,46 @@ opening_second_half:
                 incbin	"../resources/GBeretOpening_256x192.raw_1"
         ds  #C000-$
 ;megarom page 22,23 END
+
+;megarom page 24 ...
+	block 	0			;page 24
+	block 	1			;page 25
+	block 	2			;page 26
+	block 	3			;page 27
+	block 	4			;page 28
+	block 	5			;page 29
+	block 	6			;page 30
+	block 	7			;page 31
+	block 	8			;page 32
+	block 	9			;page 33
+	block 	10			;page 34
+	block 	11			;page 35
+	block 	12			;page 36
+	block 	13			;page 37
+	block 	14			;page 38
+	block 	15			;page 39
+	block 	16			;page 40
+	block 	17			;page 41
+	block 	18			;page 42
+	block 	19			;page 43
+	block 	20			;page 44
+	block 	21			;page 45
+	block 	22			;page 46
+	block 	23			;page 47
+	block 	24			;page 48
+	block 	25			;page 49
+	block 	26			;page 50
+	block 	27			;page 51
+	block 	28			;page 52
+	block 	29			;page 53
+	block 	30			;page 54
+	block 	31			;page 55
+	block 	32			;page 56
+	block 	33			;page 57
+	block 	34			;page 58
+	block 	35			;page 59
+	block 	36			;page 60
+	block 	37			;page 61
+	block 	38			;page 62
+	block 	39			;page 63
+	block 	40			;page 64

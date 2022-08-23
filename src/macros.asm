@@ -16,6 +16,23 @@
 		ENDM
 
 
+macro	block	1
+;	page	@1
+	org		0xA000
+	incbin	@"../resources/basename_@1"
+	DEFS	#c000-$	
+endmacro
+
+
+macro	SETMUSICREGVAL
+		jr		nc,1f
+		ld		b,(hl)				;7
+		ex		de,hl				;4
+		ld		(hl),b				;7
+		ex		de,hl				;4
+		inc		hl					;6
+1:		
+endmacro
 
 
 ;;;;;;;;;;;;;;;;;;;; G9K MACROS BEGIN
