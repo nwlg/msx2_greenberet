@@ -9,7 +9,7 @@
 LogicStartNewGame:
             call    DisableScreen
             ;xor     a
-            ld      a,2
+            ld      a,3
             ld      (CurrentStage),a
             ld      a,3
             ld      (Lives),a

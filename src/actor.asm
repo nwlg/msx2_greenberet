@@ -344,7 +344,8 @@ CheckActorStepOnAnyLadder:
 					;add		8
 					ld		c,a
 					call	getMapIdAtWorldXY
-					cp		TOKEN_LADDER_LEFT
+					ld		hl,CurrentMaxWalkingTileIdLadderLeft
+					cp		(hl);TOKEN_LADDER_LEFT
 					ret		nz					;bye!
 					ld		l,[ix+ACTOR.XWorld+0]
 					ld		h,[ix+ACTOR.XWorld+1]
@@ -355,7 +356,9 @@ CheckActorStepOnAnyLadder:
 					;add		8
 					ld		c,a
 					call	getMapIdAtWorldXY
-					cp		TOKEN_LADDER_RIGHT
+					ld		hl,CurrentMaxWalkingTileIdLadderRight
+					cp		(hl)
+					;cp		TOKEN_LADDER_RIGHT
 					ret
 
 
@@ -371,7 +374,9 @@ CheckActorStepOnFloor:
 				;hl-WorldX
 				;c-Y
 					call	getMapIdAtWorldXY
-					cp		MAX_FLOOR_ID+1
+					ld		hl,CurrentMaxWalkingTileId
+					cp		(hl)				
+					;cp		MAX_FLOOR_ID+1
 					ret
 
 

@@ -658,20 +658,20 @@ line_interrupt:
 tiles2copycoordsTable:
 		incbin	"../resources/maplookuptable8x8.dat"
 StageResources:
-        ;byte   K5 megarom start page, not used
+        ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
         ;word   pointer at tileset bitmap
         ; be aware stage map always starts at #8000
         ;Stage 1
-        db      10,0
+        db      10,12
         dw      bitmap_tileset_map_0
         ;Stage 2
-        db      12,0
+        db      12,7
         dw      bitmap_tileset_map_1
         ;Stage 3
-        db      14,0
+        db      14,7
         dw      bitmap_tileset_map_2
         ;Stage 4
-        db      16,0
+        db      16,14
         dw      bitmap_tileset_map_3
 
 

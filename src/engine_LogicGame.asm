@@ -76,11 +76,23 @@ GameNewRoom:	;load new stage resources
 		add		hl,de
 		ld		a,(hl)
 		ld		(CurrentStageMapMegaromPage),a
-[2]		inc		hl
+		push	af
+		inc		hl
+
+		;CurrentMaxWalkingTileId
+		ld		a,(hl)
+		ld		(CurrentMaxWalkingTileIdLadderLeft),a
+		inc		a
+		ld		(CurrentMaxWalkingTileIdLadderRight),a
+		inc		a
+		ld		(CurrentMaxWalkingTileId),a
+
+		inc		hl
 		ld		e,(hl)
 		inc		hl
 		ld		d,(hl)	;de pointer at stage tilemap
 
+		pop		af
         di
 ;        ld		a,4
         ld		[#9000],a
@@ -306,8 +318,8 @@ GameResetRoom:
         ld      a,1
         ld      [GameEngineStarted],a	
 
-		xor		a
-		inc		a
+        ld      a,(CurrentStage)
+		and		#01
 		call	play_song
 		ld		hl,replayer_flags			;replayer ON
 		set		7,(hl)

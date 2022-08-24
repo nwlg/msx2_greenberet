@@ -30,7 +30,9 @@ GameEngineStarted			db	0
 CurrentStage				db	0		;0-3
 Lives						db	0		;0-3
 CurrentStageMapMegaromPage	db	0
-
+CurrentMaxWalkingTileIdLadderLeft		db	0
+CurrentMaxWalkingTileIdLadderRight		db	0
+CurrentMaxWalkingTileId		db	0
 vblank_flag					db	0
 ticks						db	0
 hline						db	0
