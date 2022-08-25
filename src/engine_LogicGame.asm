@@ -69,11 +69,15 @@ GameNewRoom:	;load new stage resources
 
 		ld		a,(CurrentStage)
 		ld		hl,StageMaxXWorld
-        add     a,a
+[2]     rlca	;x4
 		ADD_HL_A        
 		ld		de,CurrentStageMaxXWorld
 		ldi
 		ldi
+		ld		de,TempData
+		ldi
+		ldi						;used below at "Rectangles around game action area"
+
 
 		ld		a,(CurrentStage)
 		ld		l,a
@@ -156,6 +160,40 @@ GameNewRoom:	;load new stage resources
 		SetK5Bank34 8
 		call	myldirvm
         
+		;
+		;Rectangles around game action area
+		;
+
+		;top page 0
+        ld		hl,hmmv_top_rectangle
+		ld		de,short_copy_str
+		ld		bc,11
+		ldir
+		ld		a,[TempData+0]				;stored color
+		ld		[short_copy_str+8],a
+		ld		hl,short_copy_str		
+        call	DoCopy_plain_short
+		;top page 1
+		ld		a,1
+		ld		[short_copy_str+3],a	;y+256
+		ld		hl,short_copy_str		
+        call	DoCopy_plain_short
+
+		;bottom page 0
+        ld		hl,hmmv_bottom_rectangle
+		ld		de,short_copy_str
+		ld		bc,11
+		ldir
+		ld		a,[TempData+1]				;stored color
+		ld		[short_copy_str+8],a
+		ld		hl,short_copy_str		
+        call	DoCopy_plain_short
+		;bottom page 1
+		ld		a,1
+		ld		[short_copy_str+3],a	;y+256
+		ld		hl,short_copy_str		
+        call	DoCopy_plain_short
+
         ei
 
 
@@ -188,16 +226,16 @@ GameNewRoom:	;load new stage resources
 		ld		hl,#f400
 		call	SetVdp_Write		
 		ld		b,#81			;change to #8X to change left edges to X color
-		ld		de,16*7
+		ld		de,16*9
 		call	VramFill
 		ld		b,#01			;change to #0X to change right edges to X color
-		ld		de,16*7
+		ld		de,16*9
 		call	VramFill
 
 
 		ld		hl,sprites_initial_attribs		;rom
 		ld		de,sprites_attribs_buffer		;ram
-		ld		bc,14*4
+		ld		bc,18*4
 		ldir
 
 
@@ -411,7 +449,7 @@ GameMain:
 
 		;update and paint the remaining actors
 		call	UpdateAllActors
-		call	CheckActorCollision
+		//call	CheckActorCollision
 		call	CheckBazookaBulletCollision
 
 		call	WaitCopyToFinish
@@ -1535,7 +1573,7 @@ update_sprites_offsets:
 		ld		hl,sprites_attribs_buffer+1	;x attrib
 		ld		iy,sprites_initial_attribs+1;x attrib org
 		ld		de,4
-		ld		b,14
+		ld		b,18
 .loop:
 		ld		a,(iy)
 		add		a,c
@@ -1551,7 +1589,7 @@ dump_sprites_attribs_on_vram:	;ram->vram
 		ld		hl,#f600
 		call	SetVdp_Write
 		ld		hl,sprites_attribs_buffer
-		ld		de,14*4
+		ld		de,18*4
 		jp		myldirvm
 
 
@@ -1561,8 +1599,14 @@ dump_sprites_attribs_on_vram:	;ram->vram
 
 
 
-
-
+hmmv_top_rectangle:				
+			DW  0	,8	                					;dx,dy
+			DW  254	,8	 									;nx,ny
+			DB  #00	,0	,#C0		
+hmmv_bottom_rectangle:				
+			DW  0	,128                					;dx,dy
+			DW  254	,8	 									;nx,ny
+			DB  #00	,0	,#C0					
 
 hmmv_clean_all:				
 			DW  0	,255                					;dx,dy

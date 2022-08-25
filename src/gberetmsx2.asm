@@ -677,9 +677,17 @@ StageResources:
 
 StageMaxXWorld:
         dw      1815+1-2
+        db      #ee,#ee; 14,14
+        
         dw      3030+1-2
+        db      #ee,#ee; 14,14
+        
         dw      2520+1-2
+        db      #ff,#ee; 15,14
+        
         dw      3159+1-2
+        db      #77,#88; 7,8
+
 
 
         ds  #8000-$

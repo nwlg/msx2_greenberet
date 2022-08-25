@@ -85,6 +85,7 @@ cache1						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
 hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
+short_copy_str				ds 11
 
 prota						ds ACTOR
 bazookaBullet				ds ACTOR
@@ -104,6 +105,7 @@ bazooka_load				db	0
 bazooka_sprite_offset		db	0
 bazooka_bullet_in_action	db	0
 bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
+
 
 sprites_attribs_buffer		ds	14*4
 mem_end:

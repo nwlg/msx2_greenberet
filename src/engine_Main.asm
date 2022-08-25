@@ -37,8 +37,10 @@ GameStatusLogic:
 
 
 
-
-
+;hl - structure
+;
+PaintRectangleByColor:
+		ret
 
 ; return
 ;	Zflag-> not pressed, NZ-> pressed
