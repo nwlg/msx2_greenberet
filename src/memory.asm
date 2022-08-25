@@ -33,6 +33,7 @@ CurrentStageMapMegaromPage	db	0
 CurrentMaxWalkingTileIdLadderLeft		db	0
 CurrentMaxWalkingTileIdLadderRight		db	0
 CurrentMaxWalkingTileId		db	0
+CurrentStageMaxXWorld		dw	0
 vblank_flag					db	0
 ticks						db	0
 hline						db	0

@@ -675,8 +675,11 @@ StageResources:
         dw      bitmap_tileset_map_3
 
 
-
-
+StageMaxXWorld:
+        dw      1815+1-2
+        dw      3030+1-2
+        dw      2520+1-2
+        dw      3159+1-2
 
 
         ds  #8000-$

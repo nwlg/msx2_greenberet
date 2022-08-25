@@ -68,6 +68,14 @@ GameInit:
 GameNewRoom:	;load new stage resources
 
 		ld		a,(CurrentStage)
+		ld		hl,StageMaxXWorld
+        add     a,a
+		ADD_HL_A        
+		ld		de,CurrentStageMaxXWorld
+		ldi
+		ldi
+
+		ld		a,(CurrentStage)
 		ld		l,a
 		ld		h,0
 		add		hl,hl
@@ -435,12 +443,13 @@ EngineMoveProta:
 
 					ld		a,h
 					cp		Y_ACTOR_LIMIT
-					jp		c,addSpeedXonWorldX				; skip if too high
+					;jp		c,addSpeedXonWorldX				; skip if too high
+					jp		c,protaAddSpeedXonWorldX
 
                     ld      (ix+ACTOR.Ydec), l
                     ld      (ix+ACTOR.Y), h                 ; Update X or Y
-					jp		addSpeedXonWorldX
-
+					;jp		addSpeedXonWorldX
+					jp		protaAddSpeedXonWorldX
 
 	
 
@@ -458,10 +467,17 @@ UpdateJustProtaBeforePaintingBackground:
 
 
 DecideIfWeNeedScrollRequest:
+		ld		hl,(CurrentStageMaxXWorld)
+		ld		de,(map_step_counter+1)
+		xor		a
+		sbc		hl,de
+		jr.		c,.norequest
+		ex		de,hl		;hl has got [map_step_counter+1][map_step_counter+2]
+
 		;prota.XWorld - (map_step_counter+128)
 		;		si C, no scroll
 		;		si NC scroll
-		ld		hl,[map_step_counter+1]
+		;;;;ld		hl,[map_step_counter+1]
 		ld		de,128
 		add		hl,de
 		ex		de,hl
@@ -473,7 +489,10 @@ DecideIfWeNeedScrollRequest:
 		and		#01
 		ld		[requests],a
 		ret	
-
+.norequest:
+		xor		a
+		ld		[requests],a
+		ret
 
 
 
@@ -808,7 +827,7 @@ UpdateAllActors:
 ;#       #   ## #    # # #   ## #      #     # #    #  #  #  #      #     # #    #   #   #    # #   #  
 ;####### #    #  ####  # #    # ###### #     #  ####    ##   ###### #     #  ####    #    ####  #    #
 EngineMoveActor:
-					ld      a, (ix+ACTOR.Id)
+					ld      a, (ix+ACTOR.Id)				;TODO: really needed?
 					or		a
 					ret		z
                     ld      a, (ix+ACTOR.Moving)            ; 0=Does not move
@@ -1080,6 +1099,70 @@ addSpeedXonWorldX:
 				ld		(ix+ACTOR.XWorlddec),l
 				ret
 
+
+
+protaAddSpeedXonWorldX:
+				ld		l,(ix+ACTOR.XWorlddec)
+				ld		h,(ix+ACTOR.XWorld+0)
+				ld		c,(ix+ACTOR.SpeedXdec)
+				ld		b,(ix+ACTOR.SpeedX)
+				ld		e,b
+	;extend sign
+	;https://wikiti.brandonw.net/index.php?title=Z80_Routines:Math:Signed_Math
+	ld 		a, e
+	rlca		; move sign bit into carry flag
+	sbc 	a, a	; a is now 0 or 11111111, depending on the carry
+	ld 		d, a
+				add		hl,bc
+				ld		a,(ix+ACTOR.XWorld+1)
+				adc		d
+				;result AHL
+
+				push	af
+				push	hl
+
+				;minX	<	ah	<	maxX
+				;[map_step_counter+1][map_step_counter+2]
+				ld		de,(map_step_counter+1)	;->d=[map_step_counter+2], e=[map_step_counter+1]
+				ld		l,h
+				ld		h,a	;hl=integer number
+				push	hl	;save for right X checking (*)
+
+				;hl>de always
+				xor		a
+				sbc		hl,de
+				;now we've got hl, how close prota is to the left screen edge 
+				ld		de,PROTA_X_CLOSE_SCREEN_EDGE_RADIO+4
+				xor		a
+				sbc		hl,de	;let's see if it's close. C-> too close, NC-> it's ok!
+				jr.		c,.dontmove
+				;ok, X left is ok, let's check on X right
+
+
+				ld		de,(map_step_counter+1)
+				ld		hl,255-16
+				add		hl,de				;hl-world screen right limit
+				pop		de					;(*);prota xworld
+				xor		a
+				sbc		hl,de				;how close is prota from right screen edge
+				ld		de,PROTA_X_CLOSE_SCREEN_EDGE_RADIO-6
+				xor		a
+				sbc		hl,de
+				jr.		c,.dontmove2
+
+				pop		hl
+				pop		af
+
+				ld		(ix+ACTOR.XWorld+1),a
+				ld		(ix+ACTOR.XWorld+0),h
+				ld		(ix+ACTOR.XWorlddec),l
+				ret
+.dontmove:
+				pop		hl
+.dontmove2:				
+				pop		hl
+				pop		af
+				ret				;doesn't update X
 
 
 
