@@ -15,10 +15,45 @@ LogicGame:
         dw      GameNewRoom				;Load resources
         dw      GameResetRoom			;Setup variables
         dw      GameMain
+		dw		GamePreBoss
 		dw		GameBoss
         dw      GameNextStage
 		dw		GameDeathSubStatus
 		dw		GameOver
+
+
+GamePreBoss:		
+		call	BossEngine
+		ld		hl,TempData2
+		dec		(hl)
+		ret		nz
+		ld		a,1
+		call	play_song
+		call	UnMuteSound
+
+		;spawn boss manager by stage
+
+
+        ld		de,(map_step_counter+1)
+        ld      hl,128
+        add     hl,de                       ;X middle screen (it doesn't matter... it's invisible)
+        ex      de,hl
+		;de ready
+		ld      c,ENEMY_BOSS_1_MASTER_ID
+        ld		h,ON_SCREEN_Y_FLOOR
+        call   	AddEnemy
+
+
+		jp		nextSubStatus
+
+	
+
+GameBoss:
+		call	BossEngine
+		ret
+
+
+
 
 
 GameDeathSubStatus:
@@ -388,25 +423,25 @@ GameResetRoom:
 ; #####  #    # #    # ###### #     # #    # # #    #
 
 GameMain:
-		di
-		xor 	a
-		ei
-		ld 		(vblank_flag),a
+;		di
+;		xor 	a
+;		ei
+;		ld 		(vblank_flag),a
 
-.loop:
+;.loop:
 		;ld 		a,(vblank_flag)
 		;or		a
 		;jr 		z, .loop
 
-		xor 	a
-		ld 		(vblank_flag),a
+		;xor 	a
+		;ld 		(vblank_flag),a
 
 		;ld		a,[ticks]
 		;cp		NUMBER_OF_TICKS_PER_FRAME
 		;jr 		c, .loop
 
 		xor 	a
-		ld 		(vblank_flag),a
+		;;;ld 		(vblank_flag),a
 		;ld 		(ticks),a
         ;xor		a
         ld		(framePainted),a	
@@ -460,11 +495,11 @@ GameMain:
 
 
 
-GameBoss:
 
 
 
 GameNextStage:
+		;end of game?
 
                 ret
 
@@ -530,7 +565,18 @@ DecideIfWeNeedScrollRequest:
 .norequest:
 		xor		a
 		ld		[requests],a
-		ret
+		ld		a,COUNTER_PREBOSS_TIME
+		ld		[TempData2],a
+		call	MuteSound
+		;leaves megarom page wrong
+
+		ld		a,(CurrentStageMapMegaromPage)
+		ld	(#9000), A
+		inc	a
+		ld	(#B000), A		
+		
+		jr.		nextSubStatus
+
 
 
 
@@ -1023,14 +1069,8 @@ KillProta:
 		call	flip_drawing_displaying_pages
 		ld	a,1
 		ld	(framePainted),a
+		call	MuteSound
 
-		;no music!
-		ld		a,#ff
-		ld		[music_current_song],a
-		ld		hl,replayer_flags
-		res		7,(hl)
-		call	cleanSCCandPSGregs
-		call	new_out
 
 
 ;;regular operation

@@ -707,7 +707,7 @@ RestoringBackgroun2x1:
 					ret	
 
 
-
+;TODO: remove!!! not used anymore!!!
 ParachutePreBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
 					ld		a,(ix+ACTOR.X)
 					push	af
@@ -745,7 +745,24 @@ ParachutePreBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
 					ret
 
 
+Boss1TruckBackgroundStrategy:
 
+					ld		iy,[current_cache_ptr]
+					ld		bc,8
+					add		iy,bc
+
+					ld		de,16
+					ld		b,30
+.loop:
+					;ld		[iy+0],#ff
+					ld		[iy+1],#ff
+					ld		[iy+2],#ff
+					ld		[iy+3],#ff
+					ld		[iy+4],#ff
+					add		iy,de
+					djnz	.loop
+
+					ret
 
 
 ParachuteBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
@@ -835,6 +852,8 @@ ENEMY_ARTILLERY_SHELL_EXPLOSION			equ		17
 ENEMY_PARACHUTE_PRE_ID		equ		18
 ENEMY_PARACHUTE_ID			equ		19
 ENEMY_PARACHUTE_GUY_ID		equ		20
+ENEMY_BOSS_1_MASTER_ID		equ		21
+ENEMY_BOSS_1_TRUCK_ID		equ		22
 
 ;Moving									byte	; 0 not moving
 ;Life									byte
@@ -1086,6 +1105,31 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 
+;ENEMY_BOSS_1_MASTER_ID
+	db	0, 10, 00010000b, 0	;no scene , no drawable
+	dw	LogicBoss1Master
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange
+	dw	#ffff							;RestoringBackgrounStrategyPtr
+	db  0								;XCenterOffset
+	db  0								;YCenterOffset
+
+
+
+;ENEMY_BOSS_1_TRUCK_ID
+	db	0, 10, 00000000b, SCENE_BOSS1_TUCK
+	dw	LogicBoss1Truck
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange
+	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	db  -28+16							;XCenterOffset
+	db  -16								;YCenterOffset	
+
+
 
 
 InitEnemyByIdTable:
@@ -1110,6 +1154,8 @@ InitEnemyByIdTable:
 		dw		InitParachutePre			;ENEMY_PARACHUTE_PRE_ID
 		dw		InitParachute				;ENEMY_PARACHUTE_ID
 		dw		InitParachuteGuy			;ENEMY_PARACHUTE_GUY_ID
+		dw		InitBoss1Master				;ENEMY_BOSS_1_MASTER_ID
+		dw		InitBoss1Truck				;ENEMY_BOSS_1_TRUCK_ID
 
 
 ;Collision shapes
@@ -1375,7 +1421,8 @@ SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+90
 		dw	parachute_0
 
 
-
+SCENE_BOSS1_TUCK			equ		SPRITE_ID_BASE+91
+		dw	boss1_truck
 
 
 
@@ -1709,3 +1756,7 @@ explosion_1:
 	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 112
 	dw 16,16
 
+boss1_truck:
+	dw ISO_SPRITES_X_BASE_0 + 16,ISO_SPRITES_Y_BASE_0 + 96
+	dw 56,32
+	

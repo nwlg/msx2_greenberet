@@ -25,6 +25,9 @@ cleanSCCandPSGregs:
 		ret        
 
 
+
+
+
 ;call per interrupt
 play_soundsystem_frame:
 		call	new_out
@@ -37,7 +40,19 @@ play_soundsystem_frame:
 		ret
 
 
+UnMuteSound:
+		ld		hl,replayer_flags
+		set		7,(hl)
+		ret
 
+MuteSound:
+		;no music!
+		ld		a,#ff
+		ld		[music_current_song],a
+		ld		hl,replayer_flags
+		res		7,(hl)
+		call	cleanSCCandPSGregs
+		;jp	new_out
 
 
 new_out:

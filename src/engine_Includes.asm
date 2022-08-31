@@ -6,6 +6,7 @@
     include     "engine_LogicGame.asm"
     include     "engine_LogicBeforeGameOver.asm"
     include     "engine_LogicGameOver.asm"
+    include     "engine_Boss.asm"
 
     include     "actor.asm"
 
@@ -27,3 +28,6 @@
     include     "logic/LogicParachutePre.asm"
     include     "logic/LogicParachute.asm"
     include     "logic/LogicParachuteGuy.asm"    
+    include     "logic/LogicActorBoss1Master.asm"    
+    include     "logic/LogicActorBoss1Truck.asm"
+    

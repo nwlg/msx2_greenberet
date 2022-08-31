@@ -1,5 +1,5 @@
 
-PARACHUTE_PRE_STAY_TIME     equ     4
+PARACHUTE_PRE_STAY_TIME     equ     1;4 ;actually removing this first step!
 
 
 InitParachutePre:
