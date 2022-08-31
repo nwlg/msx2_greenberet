@@ -322,7 +322,7 @@ CheckActorStepOnTokenEnd:
 					ld		h,[ix+ACTOR.XWorld+1]
 					add		hl,de
 					ld		a,[ix+ACTOR.Y]
-					add		8
+					add		8+4
 					ld		c,a
 					call	getMapIdAtWorldXY
 					cp		TOKEN_END

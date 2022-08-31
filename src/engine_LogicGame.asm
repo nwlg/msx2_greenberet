@@ -484,7 +484,7 @@ GameMain:
 
 		;update and paint the remaining actors
 		call	UpdateAllActors
-		//call	CheckActorCollision
+		call	CheckActorCollision
 		call	CheckBazookaBulletCollision
 
 		call	WaitCopyToFinish

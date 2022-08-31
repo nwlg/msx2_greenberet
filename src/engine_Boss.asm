@@ -34,16 +34,23 @@ BossEngine:
 		ld	[current_cache_ptr],de
 		;paint background
 		call	PaintBackground
-		;paint prota
-		ld		ix,prota
-		call	PaintActorOnScreen
+
 
 
 		call	ActorSpawner
 
 		;update and paint the remaining actors
-		call	UpdateAllActors
-		//call	CheckActorCollision
+		ld		ix,actors
+		call	UpdateAllActors.loop
+		
+		;Special weapon and prota must be the last to be painted
+		ld		ix,bazookaBullet
+		call	UpdateJustOneActor
+		;paint prota
+		ld		ix,prota
+		call	PaintActorOnScreen
+
+		call	CheckActorCollision
 		call	CheckBazookaBulletCollision
 
 		call	WaitCopyToFinish
@@ -55,3 +62,50 @@ BossEngine:
 
 
 
+
+;ix - Actor str
+UpdateJustOneActor:
+		ld		a,(ix)
+		inc		a
+		ret		z			;#FF? -> end
+		dec		a			
+		jr		z,.next		;#00 -> not in use
+
+		;;;;;common tasks
+		inc     (ix+ACTOR.ANIM_CNT)
+
+		ld		a,(ix+ACTOR.Life)
+		or		a
+		jr		nz,.stillAlive
+		ld		hl,.next
+		push	hl			;skip logic because is going to be killed
+		ld		l,(ix+ACTOR.KillLogicPtr+0)
+		ld		h,(ix+ACTOR.KillLogicPtr+1)
+		jp		(hl)
+
+.stillAlive:
+		ld		hl,.backFromLogicUpdate
+		push	hl
+		
+		ld		l,(ix+ACTOR.LogicUpdatePtr+0)
+		ld		h,(ix+ACTOR.LogicUpdatePtr+1)
+		jp		(hl)
+
+.backFromLogicUpdate:
+		call	EngineMoveActor
+
+		ld		hl,.backFromUpdateScene
+		push	hl
+		
+		ld		l,(ix+ACTOR.UpdateScenesPtr+0)
+		ld		h,(ix+ACTOR.UpdateScenesPtr+1)
+		jp		(hl)
+
+.backFromUpdateScene:
+
+		call	ChkActorExitRoom
+
+		jp		PaintActorOnScreen
+
+.next:
+		ret

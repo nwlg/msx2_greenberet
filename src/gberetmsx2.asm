@@ -744,7 +744,7 @@ sprites2_end:
 map_0:		
 		incbin	"../resources/GB_map1.dat_256X14_transposed.dat"
 bitmap_tileset_map_0:
-		incbin	"../resources/GB_tileset1_256x56.raw"                
+		incbin	"../resources/GB_tileset1_256x64.raw"                
         ds  #C000-$
 ;megarom page 10,11 END
 ;megarom page 12,13

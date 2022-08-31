@@ -6,20 +6,24 @@
 BOSS1MASTER_STATUS_START_TRUCK              equ     0
 BOSS1MASTER_STATUS_TRUCK_RUNNING            equ     1
 BOSS1MASTER_STATUS_TRUCK_STOPPED            equ     2
-BOSS1MASTER_STATUS_FIRST_WAVE               equ     3
-BOSS1MASTER_STATUS_WAVE_REST_0              equ     4
-BOSS1MASTER_STATUS_SECOND_WAVE              equ     5
-BOSS1MASTER_STATUS_WAVE_REST_1              equ     6
-BOSS1MASTER_STATUS_THIRD_WAVE               equ     7
-BOSS1MASTER_STATUS_END                      equ     8
+BOSS1MASTER_STATUS_WAVE_REST_0              equ     3
+BOSS1MASTER_STATUS_FIRST_WAVE               equ     4
+BOSS1MASTER_STATUS_WAVE_REST_1              equ     5
+BOSS1MASTER_STATUS_SECOND_WAVE              equ     6
+BOSS1MASTER_STATUS_WAVE_REST_2              equ     7
+BOSS1MASTER_STATUS_THIRD_WAVE               equ     8
+BOSS1MASTER_STATUS_WAVE_REST_3              equ     9
+BOSS1MASTER_STATUS_END                      equ     10
 
 
 
 
 BOSS1MASTER_TRUCK_RUNNING_TIME              equ     BOSS1TRUCK_RUNNING_TIME+20
-
+BOSS1MASTER_DELAY_0                         equ     20
 
 InitBoss1Master:
+        ld      hl,Boss1MasterEnemies
+        ld      (TempData2),hl
         ld      (ix+ACTOR.Status), BOSS1MASTER_STATUS_START_TRUCK
         ret
 
@@ -28,9 +32,15 @@ LogicBoss1Master:
         call    jumpIndex
         dw      .status_start_truck
         dw      .status_truck_running
-        dw      .status_truck_stopped              
-
-
+        dw      .status_truck_stopped    
+        dw      .status_delay_0  
+        dw      .status_first_wave        
+        dw      .status_delay_0 
+        dw      .status_first_wave
+        dw      .status_delay_0 
+        dw      .status_first_wave
+        dw      .status_delay_0
+        dw      .status_end
 
 .status_start_truck:
 ;C -  Actor ID
@@ -58,4 +68,70 @@ LogicBoss1Master:
         ret
 
 .status_truck_stopped:
+        ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0
+        inc     (ix+ACTOR.Status)
         ret    
+
+
+.status_delay_0:
+        dec     (ix+ACTOR.Counter)
+        ret     nz        
+        inc     (ix+ACTOR.Status)
+        ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0/2
+        ld      (ix+ACTOR.Direction),3
+        ret
+
+.status_first_wave:
+        dec     (ix+ACTOR.Counter)
+        ret     nz 
+        ld      a,(ix+ACTOR.Direction)
+        call    jumpIndex
+        dw      .status_first_wave_end
+        dw      .status_first_wave_ene_0
+        dw      .status_first_wave_ene_1
+        dw      .status_first_wave_ene_2
+.status_first_wave_end:
+        jr.     .status_truck_stopped
+
+.status_first_wave_ene_0:
+        call    .getNextEnemy
+        jr.     1f        
+.status_first_wave_ene_1:
+        call    .getNextEnemy
+        jr.     1f        
+.status_first_wave_ene_2:
+        call    .getNextEnemy
+1:      
+        ld      c,a
+        ld		de,(map_step_counter+1)
+        ld      hl,128+64-8
+        add     hl,de                       ;X left edge of the screen 
+        ex      de,hl
+        ;de ready
+        ld      b,LEFT_DIRECTION
+        ld		h,ON_SCREEN_Y_FLOOR
+        call   	AddEnemy
+
+        dec     (ix+ACTOR.Direction)
+        ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0/2
+        ret        
+        
+
+.status_end:
+        ret
+        jr      $        
+
+
+.getNextEnemy:
+         ld     hl,(TempData2)
+         ld     a,(hl)
+         inc    hl
+         ld     (TempData2),hl
+         ret
+
+
+
+Boss1MasterEnemies:
+        db      ENEMY_REGULARGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID
+        db      ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID, ENEMY_JUMPINGGUY_ID
+        db      ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID                
