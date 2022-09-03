@@ -1,14 +1,21 @@
 DYING_COUNTER_MAX       equ     15
 
 InitActorDying:
+        ld      b,SCENE_ACTOR_DYING_RIGHT_0
+
+InitActorDyingCommon:        
         ld	a,[ix+ACTOR.Parameter]
         ld      [ix+ACTOR.Direction],a
-        ld      b,SCENE_ACTOR_DYING_RIGHT_0
+        ;b set
         add     b
         ld      [ix+ACTOR.SpriteId],a
         ld      [ix+ACTOR.Counter],DYING_COUNTER_MAX
         ret
 
+
+InitActorDogDying:
+        ld      b,SCENE_ACTOR_DOG_DYING_RIGHT_0
+        jr.     InitActorDyingCommon
 
 LogicActorDying:
         dec     (ix+ACTOR.Counter)

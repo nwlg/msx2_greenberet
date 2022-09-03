@@ -30,4 +30,6 @@
     include     "logic/LogicParachuteGuy.asm"    
     include     "logic/LogicActorBoss1Master.asm"    
     include     "logic/LogicActorBoss1Truck.asm"
+    include     "logic/LogicActorBoss2Master.asm"
+    include     "logic/LogicActorBoss2Dog.asm"
     

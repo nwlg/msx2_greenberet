@@ -6,8 +6,6 @@ InitBoss1Truck:
         ld      (ix+ACTOR.Counter), BOSS1TRUCK_RUNNING_TIME
         ld      (ix+ACTOR.Status),0
 
-        ld      (ix+ACTOR.Moving),1
-
         ;   DE = SpeedX
         ;   HL = SpeedY
         ld      de,BOSS1TRUCK_SPEED

@@ -32,14 +32,27 @@ GamePreBoss:
 		call	UnMuteSound
 
 		;spawn boss manager by stage
+		ld		a,(CurrentStage)
+		call	jumpIndex
+		dw		.stage0
+		dw		.stage1
+		dw		.stage0
+		dw		.stage0
+
+.stage0:
+		ld      c,ENEMY_BOSS_1_MASTER_ID
+		jr		1f
+.stage1:
+		ld		c,ENEMY_BOSS_2_MASTER_ID
 
 
+1:
         ld		de,(map_step_counter+1)
         ld      hl,128
         add     hl,de                       ;X middle screen (it doesn't matter... it's invisible)
         ex      de,hl
 		;de ready
-		ld      c,ENEMY_BOSS_1_MASTER_ID
+;		ld      c,ENEMY_BOSS_2_MASTER_ID;ENEMY_BOSS_1_MASTER_ID
         ld		h,ON_SCREEN_Y_FLOOR
         call   	AddEnemy
 
@@ -484,7 +497,9 @@ GameMain:
 
 		;update and paint the remaining actors
 		call	UpdateAllActors
+		IF CHEAT_NO_HARM==0
 		call	CheckActorCollision
+		ENDIF
 		call	CheckBazookaBulletCollision
 
 		call	WaitCopyToFinish
@@ -1442,6 +1457,10 @@ MapActors:
 	
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	
+	IF CHEAT_NO_REGULAR_ENEMIES==1
+	db	#05
+	ENDIF
+
 	db	#00,64,		#01,ENEMY_PARACHUTE_PRE_ID,#00, 224, 24
 	db				#01,ENEMY_PARACHUTE_GUY_ID,#00, 224+8, 32+4
 
@@ -1502,7 +1521,7 @@ MapActors:
 	db	#00,64,		#01,ENEMY_REGULARGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 
 ;//
-	db	#00,64,		#01,ENEMY_GUNGUY_ID,RIGHT_DIRECTION,ON_SCREEN_START_X_FROM_RIGHT,ON_SCREEN_Y_FLOOR_2
+	db	#00,32+64,		#01,ENEMY_GUNGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR_2
 
 	db	#00,64,		#01,ENEMY_REGULARGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 

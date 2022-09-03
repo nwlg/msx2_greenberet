@@ -203,6 +203,17 @@ EnemyRegularKill:
 		jp		DismissActor
 
 
+DogRegularKill:
+		ld		c,ACTOR_DOG_DYING_ID
+		ld		b,(ix+ACTOR.Direction)
+		ld		e,(ix+ACTOR.XWorld+0)
+		ld		d,(ix+ACTOR.XWorld+1)
+		ld		h,(ix+ACTOR.Y)
+		call	AddEnemy
+		jp		DismissActor
+
+
+
 GetItemBazookaActorKilled:
 		ld		a,(bazooka_load)
 		ld		b,a
@@ -854,6 +865,9 @@ ENEMY_PARACHUTE_ID			equ		19
 ENEMY_PARACHUTE_GUY_ID		equ		20
 ENEMY_BOSS_1_MASTER_ID		equ		21
 ENEMY_BOSS_1_TRUCK_ID		equ		22
+ENEMY_BOSS_2_MASTER_ID		equ		23
+ENEMY_BOSS_2_DOG_ID			equ		24
+ACTOR_DOG_DYING_ID			equ		25
 
 ;Moving									byte	; 0 not moving
 ;Life									byte
@@ -1119,7 +1133,7 @@ ActorSetupInfoTable:
 
 
 ;ENEMY_BOSS_1_TRUCK_ID
-	db	0, 10, 00000000b, SCENE_BOSS1_TUCK
+	db	1, 10, 00000000b, SCENE_BOSS1_TUCK
 	dw	LogicBoss1Truck
 	dw	DismissActor
 	dw	EmptyClippingStrategy
@@ -1130,6 +1144,40 @@ ActorSetupInfoTable:
 	db  -16								;YCenterOffset	
 
 
+;ENEMY_BOSS_2_MASTER_ID
+	db	0, 10, 00010000b, 0	;no scene , no drawable
+	dw	LogicBoss2Master
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange
+	dw	#ffff							;RestoringBackgrounStrategyPtr
+	db  0								;XCenterOffset
+	db  0								;YCenterOffset	
+
+
+;ENEMY_BOSS_2_DOG_ID
+	db	1, 10, 01000000b, SCENE_DOG_LEFT_0
+	dw	LogicBoss2Dog
+	dw	DogRegularKill
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	UpdateBoss2DogScene
+	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	db  -12								;XCenterOffset
+	db  -8								;YCenterOffset	
+
+
+;ACTOR_DOG_DYING_ID
+	db	0, 10, 00000000b, SCENE_ACTOR_DOG_DYING_RIGHT_0
+	dw	LogicActorDying
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	UpdateDyingScene
+	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	db  -12								;XCenterOffset
+	db  -8								;YCenterOffset	
 
 
 InitEnemyByIdTable:
@@ -1156,6 +1204,9 @@ InitEnemyByIdTable:
 		dw		InitParachuteGuy			;ENEMY_PARACHUTE_GUY_ID
 		dw		InitBoss1Master				;ENEMY_BOSS_1_MASTER_ID
 		dw		InitBoss1Truck				;ENEMY_BOSS_1_TRUCK_ID
+		dw		InitBoss2Master				;ENEMY_BOSS_2_MASTER_ID
+		dw		InitBoss2Dog				;ENEMY_BOSS_2_DOG_ID
+		dw		InitActorDogDying			;ACTOR_DOG_DYING_ID
 
 
 ;Collision shapes
@@ -1424,6 +1475,12 @@ SCENE_PARACHUTE_0				equ		SPRITE_ID_BASE+90
 SCENE_BOSS1_TUCK			equ		SPRITE_ID_BASE+91
 		dw	boss1_truck
 
+SCENE_ACTOR_DOG_DYING_RIGHT_0		equ			SPRITE_ID_BASE+92
+SCENE_ACTOR_DOG_DYING_LEFT_0		equ			SPRITE_ID_BASE+93
+		dw	dog_dying_right
+		dw	dog_dying_left
+
+
 
 
 
@@ -1610,20 +1667,6 @@ landmine_scene_1:
 	dw ISO_SPRITES_X_BASE_0 + 15*16,ISO_SPRITES_Y_BASE_0 + 0*24 + 8
 	dw 8,8	
 
-dog_scene_right_0:
-	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 4*24
-	dw 16,16
-dog_scene_right_1:
-	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 4*24 + 16
-	dw 16,16
-
-dog_scene_left_0:
-	dw ISO_SPRITES_X_BASE_0 + 240,ISO_SPRITES_Y_BASE_0 + 112
-	dw 16,16
-dog_scene_left_1:
-	dw ISO_SPRITES_X_BASE_0 + 240,ISO_SPRITES_Y_BASE_0 + 112 + 16
-	dw 16,16
-
 heli_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 128,ISO_SPRITES_Y_BASE_0 + 96
 	dw 64,24
@@ -1760,3 +1803,23 @@ boss1_truck:
 	dw ISO_SPRITES_X_BASE_0 + 16,ISO_SPRITES_Y_BASE_0 + 96
 	dw 56,32
 	
+dog_scene_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 232,ISO_SPRITES_Y_BASE_0 + 96
+	dw 24,16
+dog_scene_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 232,ISO_SPRITES_Y_BASE_0 + 112
+	dw 24,16
+dog_scene_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 16,ISO_SPRITES_Y_BASE_0 + 128
+	dw 24,16
+dog_scene_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 40,ISO_SPRITES_Y_BASE_0 + 128
+	dw 24,16
+
+dog_dying_right:
+	dw ISO_SPRITES_X_BASE_0 + 72,ISO_SPRITES_Y_BASE_0 + 112
+	dw 24,16
+dog_dying_left:
+	dw ISO_SPRITES_X_BASE_0 + 72,ISO_SPRITES_Y_BASE_0 + 128
+	dw 24,16
+

@@ -35,7 +35,9 @@ RG9SAV			equ	#FFE8
 SNSMAT		    equ #0141
 
 
-
+;------------------------------
+CHEAT_NO_HARM                   equ     0
+CHEAT_NO_REGULAR_ENEMIES        equ     1
 ;------------------------------
 
 

@@ -49,10 +49,11 @@ BossEngine:
 		;paint prota
 		ld		ix,prota
 		call	PaintActorOnScreen
-
+		IF CHEAT_NO_HARM==0
 		call	CheckActorCollision
+		ENDIF
 		call	CheckBazookaBulletCollision
-
+		
 		call	WaitCopyToFinish
 		call	flip_drawing_displaying_pages
 		ld	    a,1
