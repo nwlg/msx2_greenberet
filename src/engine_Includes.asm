@@ -32,4 +32,8 @@
     include     "logic/LogicActorBoss1Truck.asm"
     include     "logic/LogicActorBoss2Master.asm"
     include     "logic/LogicActorBoss2Dog.asm"
+    include     "logic/LogicActorBoss3Master.asm"
+    include     "logic/LogicActorBoss3Gyrocopter.asm"
+    include     "logic/LogicActorBoss4Master.asm"
+    include     "logic/LogicActorBoss4Burner.asm"
     

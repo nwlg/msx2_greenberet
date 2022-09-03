@@ -868,7 +868,10 @@ ENEMY_BOSS_1_TRUCK_ID		equ		22
 ENEMY_BOSS_2_MASTER_ID		equ		23
 ENEMY_BOSS_2_DOG_ID			equ		24
 ACTOR_DOG_DYING_ID			equ		25
-
+ENEMY_BOSS_3_MASTER_ID		equ		26
+ENEMY_BOSS_3_GYROCOPTER_ID	equ		27
+ENEMY_BOSS_4_MASTER_ID		equ		28
+ENEMY_BOSS_4_BURNER_ID		equ		29
 ;Moving									byte	; 0 not moving
 ;Life									byte
 ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
@@ -1180,6 +1183,55 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 
+;ENEMY_BOSS_3_MASTER_ID		
+	db	0, 10, 00010000b, 0	;no scene , no drawable
+	dw	LogicBoss3Master
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange
+	dw	#ffff							;RestoringBackgrounStrategyPtr
+	db  0								;XCenterOffset
+	db  0								;YCenterOffset	
+
+;ENEMY_BOSS_3_GYROCOPTER_ID	
+	db	1, 10, 01000000b, SCENE_DOG_LEFT_0
+	dw	LogicBoss3Gyrocopter
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	UpdateBoss2DogScene
+	dw	NoSceneChange					;RestoringBackgrounStrategyPtr
+	db  -32								;XCenterOffset
+	db  -12								;YCenterOffset	
+
+;ENEMY_BOSS_4_MASTER_ID		
+	db	0, 10, 00010000b, 0	;no scene , no drawable
+	dw	LogicBoss4Master
+	dw	DismissActor
+	dw	EmptyClippingStrategy
+	dw	#ffff
+	dw	NoSceneChange
+	dw	#ffff							;RestoringBackgrounStrategyPtr
+	db  0								;XCenterOffset
+	db  0								;YCenterOffset	
+
+;ENEMY_BOSS_4_BURNER_ID		
+	db	1, 10, 01000000b, SCENE_DOG_LEFT_0
+	dw	LogicBoss4Burner
+	dw	DogRegularKill
+	dw	EmptyClippingStrategy
+	dw	RegularEnemyShape
+	dw	UpdateBoss2DogScene
+	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	db  -12								;XCenterOffset
+	db  -8								;YCenterOffset	
+
+
+
+
+
+
 InitEnemyByIdTable:
         dw      #ffff           	 		;empty  0
 		dw		InitProta	            	;PROTA_ID
@@ -1207,7 +1259,10 @@ InitEnemyByIdTable:
 		dw		InitBoss2Master				;ENEMY_BOSS_2_MASTER_ID
 		dw		InitBoss2Dog				;ENEMY_BOSS_2_DOG_ID
 		dw		InitActorDogDying			;ACTOR_DOG_DYING_ID
-
+		dw		InitBoss3Master				;ENEMY_BOSS_3_MASTER_ID
+		dw		InitBoss3Gyrocopter			;ENEMY_BOSS_3_GYROCOPTER_ID
+		dw		InitBoss4Master				;ENEMY_BOSS_4_MASTER_ID
+		dw		InitBoss4Burner				;ENEMY_BOSS_4_BURNER_ID
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
