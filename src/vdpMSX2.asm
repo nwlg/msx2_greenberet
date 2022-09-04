@@ -247,6 +247,7 @@ setup_vdp_sprites_bit:
 ; HL = vdp command data
 ; DE = graphic buffer
 render_hmmc:
+;;;;;;;;;;;;BEWARE!!!! IT'S WRITTING ON THE STRUCTURE!!!!!
 	;ld hl,COMMAND_HMMC ; vdp command data
 	;ld de,GRAPHIC ; graphic to dump
 
@@ -261,7 +262,7 @@ render_hmmc:
 	pop		ix
 	ld a,[de]
 [4]	sra	a
-	ld [ix+8],a ; sets first byte
+	ld [ix+8],a ; sets first byte ... BEWARE!!!! IT'S WRITTING ON THE STRUCTURE!!!!!
 	ld a,36 ; first register to write
 	out ($99),a
 	ld a,17+128 ; autoincrement mode

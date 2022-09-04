@@ -32,7 +32,7 @@ ControlFlags							byte		;b7 =
 													;b4 = 1->don't draw sprite
 													;b3 = Collidable with enemies (firethrower fire, granade explosion, bazooka bullet)
 													;b2 = Pickable. Prota may pick this actor up
-													;b1 = 
+													;b1 = Stabbable by prota if 1
 													;b0 = 
 										;ControlFlags
 SpriteId								byte		;from 0 to N

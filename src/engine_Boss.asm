@@ -49,6 +49,7 @@ BossEngine:
 		;paint prota
 		ld		ix,prota
 		call	PaintActorOnScreen
+		call	CheckProtaStabbing
 		IF CHEAT_NO_HARM==0
 		call	CheckActorCollision
 		ENDIF

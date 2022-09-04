@@ -181,6 +181,11 @@ GameNewRoom:	;load new stage resources
 		;dashboard
 		;
 		ld		hl,dashboard_hmmc_str
+		ld		de,hmmm_small_str
+		ld		bc,15
+		ldir
+
+		ld		hl,hmmm_small_str
 		ld		de,dashboard
 		di
 		SetK5Bank34 4
@@ -497,6 +502,7 @@ GameMain:
 
 		;update and paint the remaining actors
 		call	UpdateAllActors
+		call	CheckProtaStabbing		
 		IF CHEAT_NO_HARM==0
 		call	CheckActorCollision
 		ENDIF
@@ -1055,6 +1061,7 @@ CheckActorCollision:
 1:
 					bit     5, (iy+ACTOR.ControlFlags) ;if shot
 					jr		nz,.killActorIX
+					/*
 					ld		a,(ProtaStabCounter)			;stabbing?
 					or		a
 					jr		z,.killActorIX
@@ -1063,6 +1070,8 @@ CheckActorCollision:
 					dec		a	;1?
 					jr.		z,.killActorIY
 					;stabbing staring at wrong side ... prota dead
+					*/
+
 .killActorIX:
 					;kill prota
 					call	KillProta
@@ -1118,6 +1127,108 @@ KillProta:
 					ld		hl,replayer_flags
 					res		7,(hl)
 					ret
+
+
+
+CheckProtaStabbing:
+					ld		a,(ProtaStabCounter)			;stabbing?
+					or		a
+					ret		z			;end if not stabbing
+
+					ld		iy,actors					
+					ld		ix,prota
+.loop:
+					ld		a,(iy+ACTOR.Id)
+					inc		a							;#ff?
+					ret		z
+					dec		a							;0?
+					jr		z,.next
+					bit     1, (iy+ACTOR.ControlFlags) 	;bit1, stabbable by prota?
+					jr		z,.next
+
+					;facing same direction?
+					call    ActorOppositeActor
+					dec		a	;1?
+					jr.		nz,.next	;facing wrong direction
+
+					;how close are they?
+
+					call	ChkIXCenterHitByIYShapeForStabbing
+					jr		nc,.next
+					;ok, stabbing but ... is it JumpingGuy and prota is jumping?
+					ld		a,(iy+ACTOR.Id)
+					cp		ENEMY_JUMPINGGUY_ID
+					jr		nz,.killActorIY
+					ld		a,(ix+ACTOR.Status)
+					cp		PROTA_STATUS_JUMPING
+					jr		z,.killActorIY
+
+.next:
+					ld		de,ACTOR
+					add		iy,de
+					jr		.loop
+
+.killActorIY:
+					ld		(iy+ACTOR.Life),0
+					jr.		.next
+					
+
+
+
+
+;----------------------------------------------------------------------------
+;
+; Check if a actor on IX center is hit by actor on IY structe shape
+;
+; In:
+;   IX = Pointer to actor structure
+;   IY = Pointer to actor structure
+; Out:
+;	NC = no collision , C = collision
+;----------------------------------------------------------------------------
+ChkIXCenterHitByIYShapeForStabbing:
+					ld		l,(iy+ACTOR.ShapeInfoPtr+0)
+					ld		h,(iy+ACTOR.ShapeInfoPtr+1)
+					;out if #ffff, actually if just h==#ff
+					inc		h
+					ret		z			;out if h==#ff	and NC no collision
+					dec		h
+
+                    ld      a, (iy+ACTOR.Y)                 ; Actor iy Y
+                    add     a, (hl)                         ; Actor shape offsetY
+                    inc     hl
+                    sub     (ix+ACTOR.Y)              		; Actor ix Y
+                    jr      nc, .ChkIXCenterHitByIYShape2
+                    neg
+.ChkIXCenterHitByIYShape2: 
+                    cp      (hl)                            ; Detection area radious Y (NY / 2)
+                    ret     nc                              ; Different Y range
+															; C means collision, NC no collision
+
+                    inc     hl
+					
+                    ld      a, (iy+ACTOR.X)                 ; Actor iy X
+                    add     a, (hl)                         ; Add shape/size offset X
+					inc     hl
+                    sub     (ix+ACTOR.X)					; Actor ix X
+                    jr      nc, .ChkIXCenterHitByIYShape3
+
+                    neg
+
+.ChkIXCenterHitByIYShape3: 
+					push	af
+					ld		a,(hl)
+					add		8
+					ld		b,a
+					pop		af
+                    cp      b                            ; Shape radious X + constante
+                    ret										; C means collision, NC no collision
+
+
+
+
+
+
 
 
 /*
@@ -1676,9 +1787,9 @@ hmmv_clean_all:
 hmmm_str_init:	
 			DW	8,8							;nx,ny
 			DB	0,0,#D0
-hmmm_small_str_init:	
-			DW	4,8						;nx,ny
-			DB	0,0,#D0
+;hmmm_small_str_init:	
+;			DW	4,8						;nx,ny
+;			DB	0,0,#D0
 
 lmmm_str_init:	
 			DW  16,16+8           								;nx,ny

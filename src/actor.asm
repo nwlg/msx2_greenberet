@@ -284,30 +284,10 @@ ChkIXCenterHitByIYShape:
                     cp      (hl)                            ; Detection area radious Y (NY / 2)
                     ret     nc                              ; Different Y range
 															; C means collision, NC no collision
-
                     inc     hl
-					;;;
-					;prota.direction 0->add negative 1->add positive
-					ld		a,(ProtaStabCounter)
-					or		a
-					jr		z,1f
-					ld		a,(prota+ACTOR.Direction)
-					or		a
-					ld		a,4
-					jr		nz,.pos
-					neg
-.pos:					
-					ld		b,a
-					jr		2f
-1:
-					ld		b,0
-2:
-					;;;
+			
                     ld      a, (iy+ACTOR.X)                 ; Actor iy X
                     add     a, (hl)                         ; Add shape/size offset X
-                    ;;;
-					add		b		;;;
-					;;;
 					inc     hl
                     sub     (ix+ACTOR.X)					; Actor ix X
                     jr      nc, .ChkIXCenterHitByIYShape3
@@ -899,7 +879,7 @@ ActorSetupInfoTable:
 
 
 ;GUYENEMY_GUY0_ID	;2
-	db	1, 10, 01000000b, SCENE_GUY0_RIGHT_0
+	db	1, 10, 01000010b, SCENE_GUY0_RIGHT_0
 	dw	LogicGuy0
 	dw	EnemyGuy0Killed
 	dw	EmptyClippingStrategy
@@ -924,7 +904,7 @@ ActorSetupInfoTable:
 
 
 ;ENEMY_GUNGUY_ID	;4
-	db	1, 10, 01000000b, SCENE_GUNGUY_RIGHT_0
+	db	1, 10, 01000010b, SCENE_GUNGUY_RIGHT_0
 	dw	LogicGunGuy
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
@@ -948,7 +928,7 @@ ActorSetupInfoTable:
 	
 
 ;ENEMY_REGULARGUY_ID
-	db	1, 10, 01000000b, SCENE_REGULARGUY_RIGHT_0
+	db	1, 10, 01000010b, SCENE_REGULARGUY_RIGHT_0
 	dw	LogicRegularGuy
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
@@ -960,7 +940,7 @@ ActorSetupInfoTable:
 	
 .JumpinGuy:
 ;ENEMY_JUMPINGGUY_ID
-	db	1, 10, 01000000b, SCENE_JUMPINGGUY_RIGHT_0
+	db	1, 10, 01000010b, SCENE_JUMPINGGUY_RIGHT_0
 	dw	LogicJumpingGuy
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
@@ -1054,7 +1034,7 @@ ActorSetupInfoTable:
 	db  -8								;YCenterOffset	
 
 ;ENEMY_ARTILLERY_GUY
-	db	1, 10, 01000000b, SCENE_ARTILLERY_GUY_0
+	db	1, 10, 01000010b, SCENE_ARTILLERY_GUY_0
 	dw	LogicArtilleryGuy
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
@@ -1111,7 +1091,7 @@ ActorSetupInfoTable:
 	db  -16								;YCenterOffset	
 
 ;ENEMY_PARACHUTE_GUY_ID
-	db	0, 10, 01000000b, SCENE_JUMPINGGUY_LEFT_0
+	db	0, 10, 01000010b, SCENE_JUMPINGGUY_LEFT_0
 	dw	LogicParachuteGuy
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
@@ -1160,11 +1140,11 @@ ActorSetupInfoTable:
 
 
 ;ENEMY_BOSS_2_DOG_ID
-	db	1, 10, 01000000b, SCENE_DOG_LEFT_0
+	db	1, 10, 01000010b, SCENE_DOG_LEFT_0
 	dw	LogicBoss2Dog
 	dw	DogRegularKill
 	dw	EmptyClippingStrategy
-	dw	RegularEnemyShape
+	dw	DogEnemyShape
 	dw	UpdateBoss2DogScene
 	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
 	db  -12								;XCenterOffset
@@ -1195,7 +1175,7 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_3_GYROCOPTER_ID	
-	db	1, 10, 01000000b, SCENE_DOG_LEFT_0
+	db	1, 10, 01000010b, SCENE_DOG_LEFT_0
 	dw	LogicBoss3Gyrocopter
 	dw	DismissActor
 	dw	EmptyClippingStrategy
@@ -1217,7 +1197,7 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_4_BURNER_ID		
-	db	1, 10, 01000000b, SCENE_DOG_LEFT_0
+	db	1, 10, 01000010b, SCENE_DOG_LEFT_0
 	dw	LogicBoss4Burner
 	dw	DogRegularKill
 	dw	EmptyClippingStrategy
@@ -1283,7 +1263,8 @@ ArtilleryShellShape:
 		db		0,9,0,9	;wide
 LandmineShape:
 		db		0,20,0,6
-
+DogEnemyShape:
+		db		0,14,0,12
 
 ;o hacemos dos shapes o a esta le restamos sumamos en funcion de matar ene o ene mata prota
 
