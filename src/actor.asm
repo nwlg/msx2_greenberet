@@ -227,6 +227,11 @@ GetItemBazookaActorKilled:
 		cp		2					;granade?
 		jr.		z,DismissActor
 
+
+		ld		a,[bazooka_sprite_offset]
+		or		a	;0?
+		jr.		nz,DismissActor		;offset already set
+
 		ld		a,PLAYER_SCENES_BAZOOKA_OFFSET
 		ld		[bazooka_sprite_offset],a
 		ld		hl,prota+ACTOR.SpriteId

@@ -1,5 +1,5 @@
-BOSS1TRUCK_SPEED            equ     #0400
-BOSS1TRUCK_RUNNING_TIME     equ     40+1+3+2+1
+BOSS1TRUCK_SPEED            equ     #0500
+BOSS1TRUCK_RUNNING_TIME     equ     40+1+3
 
 
 InitBoss1Truck:

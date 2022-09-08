@@ -1091,8 +1091,8 @@ KillProta:
 ;advance 1 frame more
 		call	WaitCopyToFinish
 		call	flip_drawing_displaying_pages
-		ld	a,1
-		ld	(framePainted),a
+		ld		a,1
+		ld		(framePainted),a
 		call	MuteSound
 
 
@@ -1120,7 +1120,7 @@ KillProta:
 					call	DisableScreen
 					ld		hl,Lives
 					dec		(hl)
-					ld		a,6 				;Death substatus		
+					ld		a,7 				;Death substatus	;TODO: create constants for those statuses 	
 					ld		(SubStatus),a
 					ld		a,10
 					ld		(MainLogicCounter),a
@@ -1153,8 +1153,12 @@ CheckProtaStabbing:
 
 					;how close are they?
 
-					call	ChkIXCenterHitByIYShapeForStabbing
-					jr		nc,.next
+
+					call	ChkIXCenterHitByIYShapeForStabbing ;first we check if stabbing far
+					jr		c,1f		
+					call	ChkIXCenterHitByIYShape	;close stabbing
+					jr		nc,.next					
+1:
 					;ok, stabbing but ... is it JumpingGuy and prota is jumping?
 					ld		a,(iy+ACTOR.Id)
 					cp		ENEMY_JUMPINGGUY_ID
@@ -1218,7 +1222,7 @@ ChkIXCenterHitByIYShapeForStabbing:
 .ChkIXCenterHitByIYShape3: 
 					push	af
 					ld		a,(hl)
-					add		8
+					add		PROTA_STABBING_EXTRA_RADIO
 					ld		b,a
 					pop		af
                     cp      b                            ; Shape radious X + constante
@@ -1775,7 +1779,7 @@ hmmv_top_rectangle:
 			DB  #00	,0	,#C0		
 hmmv_bottom_rectangle:				
 			DW  0	,128                					;dx,dy
-			DW  254	,8	 									;nx,ny
+			DW  254	,4	 									;nx,ny
 			DB  #00	,0	,#C0					
 
 hmmv_clean_all:				

@@ -104,7 +104,7 @@ LogicBoss1Master:
 1:      
         ld      c,a
         ld		de,(map_step_counter+1)
-        ld      hl,128+64-8
+        ld      hl,128+64+16+6
         add     hl,de                       ;X left edge of the screen 
         ex      de,hl
         ;de ready

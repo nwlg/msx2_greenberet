@@ -726,7 +726,7 @@ dashboard_end:
 ;megarom page 6,7
         org #8000
 sprites:
-		incbin	"../resources/test_sprites_256x152.raw_0"
+		incbin	"../resources/test_sprites_256x168.raw_0"
         ds  #C000-$
 ;megarom page 6,7 END
 
@@ -734,7 +734,7 @@ sprites:
 ;megarom page 8,9
         org #8000
 sprites2:
-		incbin	"../resources/test_sprites_256x152.raw_1"
+		incbin	"../resources/test_sprites_256x168.raw_1"
 sprites2_end:                
         ds  #C000-$
 ;megarom page 8,9 END
