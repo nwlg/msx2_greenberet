@@ -676,13 +676,15 @@ StageResources:
 
 
 StageMaxXWorld:
+                ;word max  map_step_counter
+                ;bytes upper rect color, lower rect color
         dw      1815+1-2
         db      #ee,#ee; 14,14
         
         dw      3030+1-2
         db      #ee,#ee; 14,14
         
-        dw      2520+1-2
+        dw      2520+1-2-3
         db      #ff,#ee; 15,14
         
         dw      3159+1-2
@@ -827,8 +829,8 @@ opening_second_half:
 	block 	33			;page 57
 	block 	34			;page 58
 	block 	35			;page 59
-	block 	36			;page 60
+	/*block 	36			;page 60
 	block 	37			;page 61
 	block 	38			;page 62
 	block 	39			;page 63
-	block 	40			;page 64
+	block 	40			;page 64*/

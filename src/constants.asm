@@ -36,9 +36,9 @@ SNSMAT		    equ #0141
 
 
 ;------------------------------
-CHEAT_NO_HARM                   equ     0   ;1-on
+CHEAT_NO_HARM                   equ     1   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-CHEAT_START_STAGE               equ     1   ;0-3
+CHEAT_START_STAGE               equ     2   ;0-3
 ;------------------------------
 
 
@@ -58,7 +58,7 @@ OFFSET_FLAMETHROWER_FROM_PROTA  equ 14-4
 ;OFFSET_BAZOOKABULLET_FROM_PROTA  equ 8
 Y_ACTOR_LIMIT               equ     24
 PROTA_X_CLOSE_SCREEN_EDGE_RADIO equ 12
-COUNTER_PREBOSS_TIME        equ     40
+COUNTER_PREBOSS_TIME        equ     20
 PROTA_STABBING_EXTRA_RADIO  equ     10
 
 PLAYER_SCENES_BAZOOKA_OFFSET    equ 12

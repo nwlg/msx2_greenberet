@@ -619,25 +619,55 @@ UNMUTE_SCC:		LD	A,00011111B
 
 
 
+; ;alarm_chunk.vgm
+; CHUNK0_START_PAGE    equ    24
+; CHUNK0_START_OFFSET  equ    #A000 
+
+; ;music1_chunk0.vgm
+; CHUNK1_START_PAGE    equ    24
+; CHUNK1_START_OFFSET  equ    #B744 
+
+; ;music1_chunk1.vgm
+; CHUNK2_START_PAGE    equ    26
+; CHUNK2_START_OFFSET  equ    #AD03 
+
+; ;music2_chunk0.vgm
+; CHUNK3_START_PAGE    equ    46
+; CHUNK3_START_OFFSET  equ    #AF61 
+
+; ;music2_chunk1.vgm
+; CHUNK4_START_PAGE    equ    48
+; CHUNK4_START_OFFSET  equ    #BA90 
+
+
 ;alarm_chunk.vgm
-CHUNK0_START_PAGE    equ    24
+CHUNK0_START_PAGE    equ    2-2+24
 CHUNK0_START_OFFSET  equ    #A000 
 
-;music1_chunk0.vgm
-CHUNK1_START_PAGE    equ    24
-CHUNK1_START_OFFSET  equ    #B744 
+;tune0_chunk0.vgm
+CHUNK1_START_PAGE    equ    2-2+24
+CHUNK1_START_OFFSET  equ    #ACD1 
 
-;music1_chunk1.vgm
-CHUNK2_START_PAGE    equ    26
-CHUNK2_START_OFFSET  equ    #AD03 
+;tune0_chunk1.vgm
+CHUNK2_START_PAGE    equ    3-2+24
+CHUNK2_START_OFFSET  equ    #B39B 
 
-;music2_chunk0.vgm
-CHUNK3_START_PAGE    equ    46
-CHUNK3_START_OFFSET  equ    #AF61 
+;tune1_chunk0.vgm
+CHUNK3_START_PAGE    equ    17-2+24
+CHUNK3_START_OFFSET  equ    #B7C1 
 
-;music2_chunk1.vgm
-CHUNK4_START_PAGE    equ    48
-CHUNK4_START_OFFSET  equ    #BA90 
+;tune1_chunk1.vgm
+CHUNK4_START_PAGE    equ    19-2+24
+CHUNK4_START_OFFSET  equ    #B341 
+
+;tune2_chunk0.vgm
+CHUNK5_START_PAGE    equ    33-2+24
+CHUNK5_START_OFFSET  equ    #A274 
+
+;tune2_chunk1.vgm
+CHUNK6_START_PAGE    equ    33-2+24
+CHUNK6_START_OFFSET  equ    #BBC7 
+
 
 
 
@@ -648,6 +678,8 @@ music_chunks_offsets_table:
         dw      CHUNK2_START_OFFSET
         dw      CHUNK3_START_OFFSET
         dw      CHUNK4_START_OFFSET        
+		dw      CHUNK5_START_OFFSET
+		dw      CHUNK6_START_OFFSET
 
 music_chunks_rompage_table:
         db      CHUNK0_START_PAGE
@@ -655,6 +687,8 @@ music_chunks_rompage_table:
         db      CHUNK2_START_PAGE
         db      CHUNK3_START_PAGE
         db      CHUNK4_START_PAGE                        
+		db      CHUNK5_START_PAGE                        
+		db      CHUNK6_START_PAGE                        
 
 REPEAT_TOKEN                    equ     255
 REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
@@ -664,13 +698,16 @@ REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
 
 SONG0:   db      0, 1, 2, REPEAT_FROM_CHUNK_SLOT_2
 SONG1:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
+SONG2:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
 
 
 songs_list:     dw      SONG0
                 dw      SONG1
+                dw      SONG2
     
 TABLA_SCC_WAVES:
 	dw	WAVES_PACK_0 
+	dw	WAVES_PACK_0
 	dw	WAVES_PACK_0
 
 

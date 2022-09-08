@@ -27,7 +27,7 @@ GamePreBoss:
 		ld		hl,TempData2
 		dec		(hl)
 		ret		nz
-		ld		a,1
+		ld		a,2
 		call	play_song
 		call	UnMuteSound
 
@@ -36,7 +36,7 @@ GamePreBoss:
 		call	jumpIndex
 		dw		.stage0
 		dw		.stage1
-		dw		.stage0
+		dw		.stage2
 		dw		.stage0
 
 .stage0:
@@ -44,7 +44,9 @@ GamePreBoss:
 		jr		1f
 .stage1:
 		ld		c,ENEMY_BOSS_2_MASTER_ID
-
+		jr		1f
+.stage2:
+		ld		c,ENEMY_BOSS_3_MASTER_ID
 
 1:
         ld		de,(map_step_counter+1)
@@ -341,11 +343,12 @@ GameResetRoom:
     	
 		
 		ld	[bazooka_load],a
-		ld	[bazooka_type],a
+		
 		ld	[displaying_page],a
         inc	a
-		inc	a
 		
+		inc	a
+		ld	[bazooka_type],a
 		
 
 

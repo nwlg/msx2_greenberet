@@ -760,6 +760,69 @@ Boss1TruckBackgroundStrategy:
 
 					ret
 
+/*
+Boss3GyrocopterBackgroundStrategy:
+					ld		a,(ix+ACTOR.Y)
+					sub		16+8				;screen offset
+[3]					srl		a
+					ld		e,a
+					ld		d,0
+
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+
+					ld		de,16
+					ld		b,30
+.loop:
+
+					ld		[iy-1],#ff
+					ld		[iy+0],#ff
+					ld		[iy+1],#ff
+					ld		[iy+2],#ff
+					ld		[iy+3],#ff
+
+					add		iy,de
+					djnz	.loop
+
+					ret
+*/
+Boss3GyrocopterBackgroundStrategy:
+					ld		a,(ix+ACTOR.X)
+[3]					srl		a		;x coord / 8 -> grid x
+
+					sub		5
+
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x		;every cache column
+
+					ld		a,(ix+ACTOR.Y)
+					sub		16+8				;screen offset
+[3]					srl		a
+					ld		e,a
+					ld		d,0
+					add		hl,de
+					ex		de,hl
+
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+
+					ld		de,16
+					ld		b,9
+.loop:
+
+					ld		[iy-1],#ff
+					ld		[iy+0],#ff
+					ld		[iy+1],#ff
+					ld		[iy+2],#ff
+					ld		[iy+3],#ff
+
+					add		iy,de
+					djnz	.loop
+
+					ret
+
 
 ParachuteBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
 					ld		a,(ix+ACTOR.X)
@@ -1180,13 +1243,13 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_3_GYROCOPTER_ID	
-	db	1, 10, 01000010b, SCENE_DOG_LEFT_0
+	db	1, 10, 01000010b, SCENE_HELI_RIGHT_0
 	dw	LogicBoss3Gyrocopter
 	dw	DismissActor
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
 	dw	UpdateBoss2DogScene
-	dw	NoSceneChange					;RestoringBackgrounStrategyPtr
+	dw	Boss3GyrocopterBackgroundStrategy					;RestoringBackgrounStrategyPtr
 	db  -32								;XCenterOffset
 	db  -12								;YCenterOffset	
 
@@ -1709,16 +1772,16 @@ landmine_scene_1:
 	dw 8,8	
 
 heli_scene_right_0:
-	dw ISO_SPRITES_X_BASE_0 + 128,ISO_SPRITES_Y_BASE_0 + 96
+	dw ISO_SPRITES_X_BASE_0 + 160,ISO_SPRITES_Y_BASE_0 + 96
 	dw 64,24
 heli_scene_right_1:
-	dw ISO_SPRITES_X_BASE_0 + 64,ISO_SPRITES_Y_BASE_0 + 120
+	dw ISO_SPRITES_X_BASE_0 + 160,ISO_SPRITES_Y_BASE_0 + 120
 	dw 64,24
 heli_scene_left_0:
-	dw ISO_SPRITES_X_BASE_0 + 0,ISO_SPRITES_Y_BASE_0 + 128
+	dw ISO_SPRITES_X_BASE_0 + 96,ISO_SPRITES_Y_BASE_0 + 96
 	dw 64,24
 heli_scene_left_1:
-	dw ISO_SPRITES_X_BASE_0 + 64,ISO_SPRITES_Y_BASE_0 + 96
+	dw ISO_SPRITES_X_BASE_0 + 96,ISO_SPRITES_Y_BASE_0 + 120
 	dw 64,24
 
 player_bazooka_scene_right_0:
