@@ -2,6 +2,8 @@ BOSS3MASTER_DELAY_BETWEEN_COPTERS       equ         30
 BOSS3MASTER_NUMBER_COPTERS              equ         4       ;number + 1
 
 InitBoss3Master:
+        ;xor     a
+        ;ld      (MainLogicCounter),a
         ld      (ix+ACTOR.Counter),BOSS3MASTER_DELAY_BETWEEN_COPTERS
         ld      (ix+ACTOR.YLevel),BOSS3MASTER_NUMBER_COPTERS
         ret

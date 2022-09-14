@@ -665,8 +665,32 @@ RestoringBackgroun4x1:
 					ret	
 
 RestoringBackgroun2x1:
-					ld		iy,[current_cache_ptr]
+					ld		a,(ix+ACTOR.X)
+[3]					srl		a		;x coord / 8 -> grid x
 
+;					sub		5
+
+
+					ld		h,0
+					ld		l,a
+[4]					add		hl,hl	;16*x		;every cache column
+
+					ld		a,(ix+ACTOR.Y)
+					sub		16+8				;screen offset
+[3]					srl		a
+					ld		e,a
+					ld		d,0
+					add		hl,de
+					ex		de,hl
+
+					ld		iy,[current_cache_ptr]
+					add		iy,de
+					
+					ld		[iy+0],#ff
+
+
+/*
+					ld		iy,[current_cache_ptr]
 					ld		a,(ix+ACTOR.Y)
 					sub		16				;screen offset
 [3]					srl		a
@@ -687,21 +711,23 @@ RestoringBackgroun2x1:
 					ex		de,hl
 										
 					add		iy,de
+					;ld		[iy-1],#ff
 					ld		[iy+0],#ff
-					ld		[iy-16],#ff
-					ld		[iy-16-16],#ff	
-					ld		[iy+16],#ff
+					;ld		[iy-16],#ff
+					;ld		[iy-16-16],#ff	
+					;ld		[iy+16],#ff
 					ret
 
 .carefulwithleft:
 					;invalidate from (0,Y) to (4,Y)
 					add		iy,bc
-					ld		[iy+0],#ff
-					ld		[iy+16],#ff
-					ld		[iy+16+16],#ff	
-					ld		[iy+16+16+16],#ff						
+					;ld		[iy-1],#ff
+					;ld		[iy+0],#ff
+					;ld		[iy+16],#ff
+					;ld		[iy+16+16],#ff	
+					;ld		[iy+16+16+16],#ff						
 					ret	
-
+*/
 
 ;TODO: remove!!! not used anymore!!!
 ParachutePreBackgroundStrategy:	//this guys is a fixed 4x2 behemoth
@@ -920,6 +946,7 @@ ENEMY_BOSS_3_MASTER_ID		equ		26
 ENEMY_BOSS_3_GYROCOPTER_ID	equ		27
 ENEMY_BOSS_4_MASTER_ID		equ		28
 ENEMY_BOSS_4_BURNER_ID		equ		29
+ENEMY_BOSS_3_FALLING_SHELL	equ		30
 ;Moving									byte	; 0 not moving
 ;Life									byte
 ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
@@ -1243,7 +1270,7 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_3_GYROCOPTER_ID	
-	db	1, 10, 01000010b, SCENE_HELI_RIGHT_0
+	db	1, 10, 01000010b, SCENE_HELI_RIGHT_0  ;.... todo: bit6 helis me matan pero les puedo dar con bazoka
 	dw	LogicBoss3Gyrocopter
 	dw	DismissActor
 	dw	EmptyClippingStrategy
@@ -1275,8 +1302,16 @@ ActorSetupInfoTable:
 	db  -12								;XCenterOffset
 	db  -8								;YCenterOffset	
 
-
-
+;ENEMY_BOSS_3_FALLING_SHELL
+	db	1, 10, 01100000b, SCENE_ARTILLERY_BULLET_0
+	dw	LogicBoss3FallingShell
+	dw	#ffff
+	dw	EmptyClippingStrategy
+	dw	ArtilleryShellShape
+	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	RestoringBackgrounStrategy2x3JumpingGuy;RestoringBackgroun2x1	;RestoringBackgrounStrategyPtr
+	db  -4								;XCenterOffset
+	db  -4								;YCenterOffset	
 
 
 
@@ -1311,6 +1346,7 @@ InitEnemyByIdTable:
 		dw		InitBoss3Gyrocopter			;ENEMY_BOSS_3_GYROCOPTER_ID
 		dw		InitBoss4Master				;ENEMY_BOSS_4_MASTER_ID
 		dw		InitBoss4Burner				;ENEMY_BOSS_4_BURNER_ID
+		dw		InitBoss3FallingShell		;ENEMY_BOSS_3_FALLING_SHELL
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -1324,7 +1360,7 @@ JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 BazookaFireShape:
 		db		0,16,0,16
 BazookaBulletShape:
-		db		0,16,0,18
+		db		0,16,0,18 ;0,12,0,16 
 GranadeExplosionShape:
 		db		0,18,0,24	;wide
 ArtilleryShellShape:

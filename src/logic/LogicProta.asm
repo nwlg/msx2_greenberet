@@ -438,6 +438,11 @@ ProtaStatusJumping:
         call            ProtaActionStab.common          ;sets stabbing scene
 
 1:
+        ;;;;;;bit             5,a                           ;estas dos lineas permite saltar y disparar bazoka                  
+        ;;;;;;call            nz,ProtaActionFireBazooka     ;el bazoka tiene que mejorar repintado background
+
+
+
                 ld		de,JUMPINGGUY_JUMP_STEP
                 call	        AddActorSpeedY
                 dec		(ix+ACTOR.Counter)

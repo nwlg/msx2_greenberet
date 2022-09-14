@@ -36,8 +36,8 @@ SNSMAT		    equ #0141
 
 
 ;------------------------------
-CHEAT_NO_HARM                   equ     1   ;1-on
-CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
+CHEAT_NO_HARM                   equ     0   ;1-on
+CHEAT_NO_REGULAR_ENEMIES        equ     1   ;1-on
 CHEAT_START_STAGE               equ     2   ;0-3
 ;------------------------------
 
@@ -63,6 +63,7 @@ PROTA_STABBING_EXTRA_RADIO  equ     10
 
 PLAYER_SCENES_BAZOOKA_OFFSET    equ 12
 
+;GYROCOPTER_MAX_BOMBS        equ     4
 
 INITIALSATION_ACTOR_BLOCK_SIZE  equ 18
 

@@ -36,4 +36,5 @@
     include     "logic/LogicActorBoss3Gyrocopter.asm"
     include     "logic/LogicActorBoss4Master.asm"
     include     "logic/LogicActorBoss4Burner.asm"
+    include     "logic/LogicActorBoss3FallingShell.asm"    
     
