@@ -770,7 +770,7 @@ bitmap_tileset_map_2:
 map_3:		
 		incbin	"../resources/GB_map4.dat_424X14_transposed.dat"
 bitmap_tileset_map_3:
-		incbin	"../resources/GB_tileset4_256x56.raw"
+		incbin	"../resources/GB_tileset4_256x64.raw"
         ds  #C000-$
 ;megarom page 16,17 END
 

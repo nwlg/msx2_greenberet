@@ -37,7 +37,7 @@ BossEngine:
 
 
 
-		call	ActorSpawner
+		;call	ActorSpawner
 
 		;update and paint the remaining actors
 		ld		ix,actors

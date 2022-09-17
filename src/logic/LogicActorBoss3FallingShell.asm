@@ -29,7 +29,7 @@ InitBoss3FallingShell:
         ld      (ix+ACTOR.Direction+1),(BOSS3FALLINGSHELL_X_BACKFORCE_SPEED>>8) & #FF
         
 2:       
-        ld      hl,BOSS3FALLINGSHELL_Y_SPEED
+        ld      hl,BOSS3FALLINGSHELL_Y_SPEED/2      ;starts softly falling 
         jp      SetActorSpeed
 
 
@@ -46,7 +46,7 @@ LogicBoss3FallingShell:
         inc     (ix+ACTOR.Status)
         ;ld      de,0
         ;jp      SetActorSpeedX
-        ld      hl,BOSS3FALLINGSHELL_Y_SPEED
+        ld      hl,BOSS3FALLINGSHELL_Y_SPEED            ;falling faster
         bit     7,(ix+ACTOR.Direction+1)
         jr      z,.setXa
 

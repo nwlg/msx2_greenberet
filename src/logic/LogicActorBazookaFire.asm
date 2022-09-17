@@ -1,10 +1,17 @@
 
 
 
+InitBazookaFireBoss4:
+            ld      a,(ix+ACTOR.Parameter)
+            jr.     InitBazookaFire.common
+
+
+
 InitBazookaFire:
 			call	SetActorLevel
 
             ld      a,(prota+ACTOR.Direction)
+.common:            
             ld      (ix+ACTOR.Direction), a
 
 			call	jumpIndex

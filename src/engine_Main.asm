@@ -11,8 +11,8 @@
 
 GameStatusLogic:
 
-        ;ld      hl, TickCounter
-        ;inc     (hl)                    ; Incrementa contador de interaciones
+        ld      hl, TickCounter
+        inc     (hl)                    ; Incrementa contador de interaciones
                 
 
         call    UpdateControls

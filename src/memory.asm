@@ -17,7 +17,7 @@ mem_start:
 
 ;slotvar                 db  0
 GameTickFlag                db  0
-
+TickCounter					db	0
 ControlStatus               db  0	;1s2TRLDU
 GameStatus                  db	0
 SubStatus                   db	0

@@ -37,7 +37,7 @@ GamePreBoss:
 		dw		.stage0
 		dw		.stage1
 		dw		.stage2
-		dw		.stage0
+		dw		.stage3
 
 .stage0:
 		ld      c,ENEMY_BOSS_1_MASTER_ID
@@ -47,6 +47,9 @@ GamePreBoss:
 		jr		1f
 .stage2:
 		ld		c,ENEMY_BOSS_3_MASTER_ID
+		jr		1f
+.stage3:
+		ld		c,ENEMY_BOSS_4_MASTER_ID
 
 1:
         ld		de,(map_step_counter+1)

@@ -3,7 +3,7 @@ java -jar ../../tools/BMP16ToRaw.jar dashboard.bmp
 
 java -jar ../../tools/BMP16ToRaw.jar test_sprites.bmp
 dd if=test_sprites_256x168.raw of=test_sprites_256x168.raw_0 bs=1024 count=16
-dd if=test_sprites_256x168.raw of=test_sprites_256x168.raw_1 skip=16 bs=1024 count=3
+dd if=test_sprites_256x168.raw of=test_sprites_256x168.raw_1 skip=16 bs=1024 count=5
 
 java -jar ../../tools/BMP16ToRaw.jar ./tilesets/GB_tileset1.bmp
 java -jar ../../tools/Csv2bin.jar ./tilesets/GB_map1.csv GB_map1.dat
@@ -38,7 +38,7 @@ cp GB_map2.dat_408X14_transposed.dat ../
 cp GB_tileset3_256x64.raw ../
 cp GB_map3.dat_344X14_transposed.dat ../
 
-cp GB_tileset4_256x56.raw ../
+cp GB_tileset4_256x64.raw ../
 cp GB_map4.dat_424X14_transposed.dat ../
 
 cp test_sprites_256x168.raw_0 ../

@@ -379,6 +379,7 @@ CheckActorStepOnFloor:
 
 
 ;ix, iy - ptr ACTOR str
+;ix.direction must be updated
 ;	return
 ;		a==1 if ix direction is facing iy
 ActorOppositeActor:
@@ -392,6 +393,7 @@ ActorOppositeActor:
 					cp		(iy+ACTOR.X)
 					ld		a,(ix+ACTOR.Direction)
 					adc		0				;C+Direction
+					and		#01
 					ret
 
 ;ix - actor ptr
@@ -947,6 +949,8 @@ ENEMY_BOSS_3_GYROCOPTER_ID	equ		27
 ENEMY_BOSS_4_MASTER_ID		equ		28
 ENEMY_BOSS_4_BURNER_ID		equ		29
 ENEMY_BOSS_3_FALLING_SHELL	equ		30
+ENEMY_BOSS_4_BAZOOKA_FIRE_ID	equ		31
+
 ;Moving									byte	; 0 not moving
 ;Life									byte
 ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
@@ -1292,13 +1296,13 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_4_BURNER_ID		
-	db	1, 10, 01000010b, SCENE_DOG_LEFT_0
+	db	1, 10, 01000010b, SCENE_BOSS4_WALKING_RIGHT_0
 	dw	LogicBoss4Burner
-	dw	DogRegularKill
+	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
-	dw	UpdateBoss2DogScene
-	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
+	dw	UpdateGeneralActorScene
+	dw	NoSceneChange	;RestoringBackgrounStrategyPtr
 	db  -12								;XCenterOffset
 	db  -8								;YCenterOffset	
 
@@ -1308,9 +1312,22 @@ ActorSetupInfoTable:
 	dw	#ffff
 	dw	EmptyClippingStrategy
 	dw	ArtilleryShellShape
-	dw	NoSceneChange					;1 frame; actually 2 but engine is not managing those
+	dw	NoSceneChange					;4 frames
 	dw	RestoringBackgrounStrategy2x3JumpingGuy;RestoringBackgroun2x1	;RestoringBackgrounStrategyPtr
 	db  -4								;XCenterOffset
+	db  -4								;YCenterOffset	
+
+
+
+;ENEMY_BOSS_4_BAZOOKA_FIRE_ID
+	db	1, 10, 01100000b, SCENE_BAZOOKA_FIRE_RIGHT_0
+	dw	LogicBazookaFire
+	dw	#ffff
+	dw	EmptyClippingStrategy
+	dw	BazookaFireShape
+	dw	UpdateProtaSceneStairs	;2 frames
+	dw	EmptyClippingStrategy	;RestoringBackgrounStrategyPtr
+	db  -16								;XCenterOffset
 	db  -4								;YCenterOffset	
 
 
@@ -1347,6 +1364,7 @@ InitEnemyByIdTable:
 		dw		InitBoss4Master				;ENEMY_BOSS_4_MASTER_ID
 		dw		InitBoss4Burner				;ENEMY_BOSS_4_BURNER_ID
 		dw		InitBoss3FallingShell		;ENEMY_BOSS_3_FALLING_SHELL
+		dw		InitBazookaFireBoss4		;ENEMY_BOSS_4_BAZOOKA_FIRE_ID
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
@@ -1619,6 +1637,34 @@ SCENE_ACTOR_DOG_DYING_RIGHT_0		equ			SPRITE_ID_BASE+92
 SCENE_ACTOR_DOG_DYING_LEFT_0		equ			SPRITE_ID_BASE+93
 		dw	dog_dying_right
 		dw	dog_dying_left
+
+
+SCENE_BOSS4_DUCKING_RIGHT			equ			SPRITE_ID_BASE+94
+SCENE_BOSS4_DUCKING_LEFT			equ			SPRITE_ID_BASE+95
+		dw	boss4_ducking_right
+		dw	boss4_ducking_left
+
+SCENE_BOSS4_WALKING_RIGHT_0			equ			SPRITE_ID_BASE+96
+SCENE_BOSS4_WALKING_RIGHT_1			equ			SPRITE_ID_BASE+97
+SCENE_BOSS4_WALKING_RIGHT_2			equ			SPRITE_ID_BASE+98
+SCENE_BOSS4_WALKING_RIGHT_3			equ			SPRITE_ID_BASE+99
+		dw	boss4_right_0
+		dw	boss4_right_1
+		dw	boss4_right_2
+		dw	boss4_right_3
+
+SCENE_BOSS4_WALKING_LEFT_0			equ			SPRITE_ID_BASE+100
+SCENE_BOSS4_WALKING_LEFT_1			equ			SPRITE_ID_BASE+101
+SCENE_BOSS4_WALKING_LEFT_2			equ			SPRITE_ID_BASE+102
+SCENE_BOSS4_WALKING_LEFT_3			equ			SPRITE_ID_BASE+103
+		dw	boss4_left_0
+		dw	boss4_left_1
+		dw	boss4_left_2
+		dw	boss4_left_3
+
+
+
+
 
 
 
@@ -1963,3 +2009,35 @@ dog_dying_left:
 	dw ISO_SPRITES_X_BASE_0 + 72,ISO_SPRITES_Y_BASE_0 + 128
 	dw 24,16
 
+boss4_right_0:
+	dw ISO_SPRITES_X_BASE_0 + 16,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_right_1:
+	dw ISO_SPRITES_X_BASE_0 + 32,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_right_2:
+	dw ISO_SPRITES_X_BASE_0 + 48,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_right_3:
+	dw ISO_SPRITES_X_BASE_0 + 64,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+
+boss4_left_0:
+	dw ISO_SPRITES_X_BASE_0 + 80,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_left_1:
+	dw ISO_SPRITES_X_BASE_0 + 96,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_left_2:
+	dw ISO_SPRITES_X_BASE_0 + 112,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_left_3:
+	dw ISO_SPRITES_X_BASE_0 + 128,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+
+boss4_ducking_right:
+	dw ISO_SPRITES_X_BASE_0 + 144,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
+boss4_ducking_left:
+	dw ISO_SPRITES_X_BASE_0 + 160,ISO_SPRITES_Y_BASE_0 + 144
+	dw 16,24
