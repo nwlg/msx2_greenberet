@@ -40,7 +40,7 @@ LogicBoss1Master:
         dw      .status_delay_0 
         dw      .status_first_wave
         dw      .status_delay_0
-        dw      .status_end
+        dw      LogicBoss2Master.status_raining_end
 
 .status_start_truck:
 ;C -  Actor ID
@@ -108,18 +108,23 @@ LogicBoss1Master:
         add     hl,de                       ;X left edge of the screen 
         ex      de,hl
         ;de ready
+
+        ld      hl,BossHelperGenericVar
+        inc     [hl]
+
         ld      b,LEFT_DIRECTION
         ld		h,ON_SCREEN_Y_FLOOR
         call   	AddEnemy
+
+        ld      iy,[new_actor_ptr]
+        set     0,[iy+ACTOR.ControlFlags]       ;setting ready for boss child death callback
 
         dec     (ix+ACTOR.Direction)
         ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0/2
         ret        
         
 
-.status_end:
-        ret
-        jr      $        
+      
 
 
 .getNextEnemy:

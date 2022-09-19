@@ -70,7 +70,7 @@ ACTOR.ControlFlags: equ 00000010h
 ACTOR.SpriteId: equ 00000011h
 ACTOR.LogicUpdatePtr: equ 00000012h
 ACTOR.KillLogicPtr: equ 00000014h
-ACTOR.ClippingStrateyPtr: equ 00000016h
+ACTOR.CallbackIfKillOutScreenOrByProtaPtr: equ 00000016h
 ACTOR.ShapeInfoPtr: equ 00000018h
 ACTOR.UpdateScenesPtr: equ 0000001Ah
 ACTOR.RestoringBackgrounStrategyPtr: equ 0000001Ch
@@ -146,10 +146,11 @@ current_number_of_actors: equ 0000C685h
 TempData: equ 0000C686h
 TempData2: equ 0000C688h
 MainLogicCounter: equ 0000C68Ah
-new_actor_ptr: equ 0000C68Bh
-bazooka_load: equ 0000C68Dh
-bazooka_sprite_offset: equ 0000C68Eh
-bazooka_bullet_in_action: equ 0000C68Fh
-bazooka_type: equ 0000C690h
-sprites_attribs_buffer: equ 0000C691h
-mem_end: equ 0000C6C9h
+BossHelperGenericVar: equ 0000C68Bh
+new_actor_ptr: equ 0000C68Ch
+bazooka_load: equ 0000C68Eh
+bazooka_sprite_offset: equ 0000C68Fh
+bazooka_bullet_in_action: equ 0000C690h
+bazooka_type: equ 0000C691h
+sprites_attribs_buffer: equ 0000C692h
+mem_end: equ 0000C6CAh

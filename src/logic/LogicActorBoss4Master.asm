@@ -1,20 +1,29 @@
     
-BOSS4MASTER_NUMBER_BURNERS              equ         2       ;number + 1
+BOSS4MASTER_NUMBER_BURNERS              equ         4       ;number + 1
+
+
+
+BOSS4MASTER_STATUS_
 
 
 InitBoss4Master:
         ld      (ix+ACTOR.YLevel),BOSS4MASTER_NUMBER_BURNERS
-
+        xor     a
+        ld      [BossHelperGenericVar],a
+        ret
 
 
 
 LogicBoss4Master:
         call    Boss1TruckBackgroundStrategy
-        
 
-        ld      a,(ix+ACTOR.YLevel)
+        ld      a,[BossHelperGenericVar]
+        or      a
+        ret     nz
+
+        ld      a,(ix+ACTOR.YLevel)     
         dec     a
-        ret     z
+        jr      z,$                             ;next stage (game last scene)
         ld      (ix+ACTOR.YLevel),a
 
         
@@ -28,6 +37,10 @@ LogicBoss4Master:
         add     hl,de                       ;X left edge of the screen 
         ex      de,hl
         ld      b,RIGHT_DIRECTION           ;facing at
+
+        ld      hl,BossHelperGenericVar
+        inc     [hl]
+
         ld      h,ON_SCREEN_Y_FLOOR
         ld      c,ENEMY_BOSS_4_BURNER_ID
         jp   	AddEnemy        

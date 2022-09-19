@@ -1458,6 +1458,7 @@ ChkActorExitRoom:
 					ret		nc		
 					;actor too right
 
+
 ;######                                     #                               
 ;#     # #  ####  #    # #  ####   ####    # #    ####  #####  ####  #####  
 ;#     # # #      ##  ## # #      #       #   #  #    #   #   #    # #    # 
@@ -1466,6 +1467,10 @@ ChkActorExitRoom:
 ;#     # # #    # #    # # #    # #    # #     # #    #   #   #    # #   #  
 ;######  #  ####  #    # #  ####   ####  #     #  ####    #    ####  #    #
 DismissActor:
+
+
+
+
 					;ld		a, BAZOOKA_FIRE_ID
 					;cp		(ix+ACTOR.Id)
 					bit		3,(ix+ACTOR.ControlFlags)
@@ -1475,6 +1480,16 @@ DismissActor:
 		ld		[bazooka_bullet_in_action],a
 
 1:
+
+					bit		0,(ix+ACTOR.ControlFlags)
+					jr		z,.setlifeto0
+					ld		hl,.setlifeto0
+					push	hl					;come back after next call
+					ld		l,(ix+ACTOR.CallbackIfKillOutScreenOrByProtaPtr+0)
+					ld		h,(ix+ACTOR.CallbackIfKillOutScreenOrByProtaPtr+1)					
+					jp		(hl)
+
+.setlifeto0:
 					ld		(ix+ACTOR.Id),0
 					ret
 

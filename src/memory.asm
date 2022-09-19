@@ -99,7 +99,7 @@ current_number_of_actors:	db	0
 TempData					dw	0
 TempData2					dw	0
 MainLogicCounter			db	0
-;BossHelperGenericVar		db	0
+BossHelperGenericVar		db	0
 new_actor_ptr				dw	0
 
 bazooka_load				db	0

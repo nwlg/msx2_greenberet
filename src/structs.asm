@@ -33,12 +33,12 @@ ControlFlags							byte		;b7 =
 													;b3 = Collidable with enemies (firethrower fire, granade explosion, bazooka bullet)
 													;b2 = Pickable. Prota may pick this actor up
 													;b1 = Stabbable by prota if 1
-													;b0 = 
+													;b0 = Use callback routine when this actor is killed exiting screen or by prota
 										;ControlFlags
 SpriteId								byte		;from 0 to N
 LogicUpdatePtr							word
 KillLogicPtr							word		;called when life is 0 (at UpdateAllActors)
-ClippingStrateyPtr 						word
+CallbackIfKillOutScreenOrByProtaPtr 	word		;this is mainly for child final bosses
 ShapeInfoPtr							word
 UpdateScenesPtr							word
 RestoringBackgrounStrategyPtr			word

@@ -12,6 +12,8 @@ InitBoss2Master:
         ld      (TempData2),hl
         ld      (ix+ACTOR.Status), BOSS2MASTER_STATUS_RAINING_DOGS
         ld      (ix+ACTOR.Counter), 60  ;first delay
+        xor     a
+        ld      [BossHelperGenericVar],a
         ret
 
 LogicBoss2Master:
@@ -34,6 +36,9 @@ LogicBoss2Master:
         inc     hl
         ld      (TempData2),hl
 
+        ld      hl,BossHelperGenericVar
+        inc     [hl]
+
         ;b parameter set
         ld      c,ENEMY_BOSS_2_DOG_ID
         ld		h,ON_SCREEN_Y_FLOOR+8
@@ -48,7 +53,10 @@ LogicBoss2Master:
 
 .status_raining_end:
         ;do nothing at the moment
-        ret
+        ld      a,[BossHelperGenericVar]
+        or      a        
+        ret     nz
+        jr      $
 
 
 

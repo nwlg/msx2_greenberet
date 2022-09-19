@@ -1,14 +1,24 @@
 BOSS3MASTER_DELAY_BETWEEN_COPTERS       equ         30
 BOSS3MASTER_NUMBER_COPTERS              equ         4       ;number + 1
 
+BOSS3MASTER_STATUS_REGULAR_OPERATION    equ             0
+BOSS3MASTER_STATUS_WAITING_TO_FINISH    equ             1
+
+
 InitBoss3Master:
-        ;xor     a
-        ;ld      (MainLogicCounter),a
+        ld      [ix+ACTOR.Status],BOSS3MASTER_STATUS_REGULAR_OPERATION
+
         ld      (ix+ACTOR.Counter),BOSS3MASTER_DELAY_BETWEEN_COPTERS
         ld      (ix+ACTOR.YLevel),BOSS3MASTER_NUMBER_COPTERS
+        xor     a
+        ld      [BossHelperGenericVar],a
         ret
 
 LogicBoss3Master:
+        ld      a,[ix+ACTOR.Status]
+        or      a
+        jr.     nz,LogicBoss2Master.status_raining_end
+
         dec     (ix+ACTOR.Counter)
         ret     nz
 
@@ -16,7 +26,7 @@ LogicBoss3Master:
 
         ld      a,(ix+ACTOR.YLevel)
         dec     a
-        ret     z
+        jp      z,.next
         ld      (ix+ACTOR.YLevel),a
 
         
@@ -29,9 +39,15 @@ LogicBoss3Master:
         ld      hl,32+16
         add     hl,de                       ;X left edge of the screen 
         ex      de,hl
+
+        ld      hl,BossHelperGenericVar
+        inc     [hl]
+
         ld      h,16+16
         ld      c,ENEMY_BOSS_3_GYROCOPTER_ID
         jp   	AddEnemy        
 
 
-  
+.next:
+        inc     [ix+ACTOR.Status]
+        ret

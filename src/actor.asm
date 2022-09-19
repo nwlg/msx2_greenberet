@@ -259,6 +259,20 @@ LandmineKill:
 		call	AddEnemy
 		jp		DismissActor
 
+
+
+
+;any kill boss (Controlflags bit0) routines
+;decreases BossHelperGenericVar
+DecreaseBossHelperGenericVar:
+		ld		hl,BossHelperGenericVar
+		dec		[hl]
+		ret
+
+
+
+
+
 ;----------------------------------------------------------------------------
 ;
 ; Check if a actor on IX center is hit by actor on IY structe shape
@@ -1030,19 +1044,19 @@ ActorSetupInfoTable:
 	db	1, 10, 01000010b, SCENE_REGULARGUY_RIGHT_0
 	dw	LogicRegularGuy
 	dw	EnemyRegularKill
-	dw	EmptyClippingStrategy
+	dw	DecreaseBossHelperGenericVar
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
 	
-.JumpinGuy:
+
 ;ENEMY_JUMPINGGUY_ID
 	db	1, 10, 01000010b, SCENE_JUMPINGGUY_RIGHT_0
 	dw	LogicJumpingGuy
 	dw	EnemyRegularKill
-	dw	EmptyClippingStrategy
+	dw	DecreaseBossHelperGenericVar
 	dw	JumpingGuyEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
@@ -1239,10 +1253,10 @@ ActorSetupInfoTable:
 
 
 ;ENEMY_BOSS_2_DOG_ID
-	db	1, 10, 01000010b, SCENE_DOG_LEFT_0
+	db	1, 10, 01000011b, SCENE_DOG_LEFT_0
 	dw	LogicBoss2Dog
 	dw	DogRegularKill
-	dw	EmptyClippingStrategy
+	dw	DecreaseBossHelperGenericVar
 	dw	DogEnemyShape
 	dw	UpdateBoss2DogScene
 	dw	Boss1TruckBackgroundStrategy	;RestoringBackgrounStrategyPtr
@@ -1274,10 +1288,10 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_3_GYROCOPTER_ID	
-	db	1, 10, 01000010b, SCENE_HELI_RIGHT_0  ;.... todo: bit6 helis me matan pero les puedo dar con bazoka
+	db	1, 10, 01000011b, SCENE_HELI_RIGHT_0  ;.... todo: bit6 helis me matan pero les puedo dar con bazoka
 	dw	LogicBoss3Gyrocopter
 	dw	DismissActor
-	dw	EmptyClippingStrategy
+	dw	DecreaseBossHelperGenericVar
 	dw	RegularEnemyShape
 	dw	UpdateBoss2DogScene
 	dw	Boss3GyrocopterBackgroundStrategy					;RestoringBackgrounStrategyPtr
@@ -1296,10 +1310,10 @@ ActorSetupInfoTable:
 	db  0								;YCenterOffset	
 
 ;ENEMY_BOSS_4_BURNER_ID		
-	db	1, 10, 01000010b, SCENE_BOSS4_WALKING_RIGHT_0
+	db	1, 10, 01000011b, SCENE_BOSS4_WALKING_RIGHT_0
 	dw	LogicBoss4Burner
 	dw	EnemyRegularKill
-	dw	EmptyClippingStrategy
+	dw	DecreaseBossHelperGenericVar
 	dw	RegularEnemyShape
 	dw	UpdateGeneralActorScene
 	dw	NoSceneChange	;RestoringBackgrounStrategyPtr
