@@ -16,10 +16,7 @@ LogicStartNewGame:
 
 
         ;init copy structures
-        ld	hl,hmmm_str_init
-        ld	de,hmmm_str+8
-        ld	bc,7		
-        ldir
+        
         ;ld	hl,hmmm_small_str_init
         ;ld	de,hmmm_small_str+8
         ;ld	bc,7		

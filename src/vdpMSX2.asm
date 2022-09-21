@@ -62,10 +62,10 @@ VramFill:
 ;Changes: AF, BC, HL (=updated)
 ;
 SetPalet:     xor     a             ;Set p#pointer to zero.
-              di
+              ;di
               out     (#99),a
               ld      a,16+128
-              ei
+              ;ei
               out     (#99),a
               ld      c,#9A
               DW      #A3ED,#A3ED,#A3ED,#A3ED   ;32x OUTI instruction

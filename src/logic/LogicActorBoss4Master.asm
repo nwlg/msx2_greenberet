@@ -1,13 +1,13 @@
     
 BOSS4MASTER_NUMBER_BURNERS              equ         4       ;number + 1
+BOSS4MASTER_DELAY_FINISHING             equ         40  
 
 
-
-BOSS4MASTER_STATUS_
 
 
 InitBoss4Master:
         ld      (ix+ACTOR.YLevel),BOSS4MASTER_NUMBER_BURNERS
+        ld      [ix+ACTOR.Counter],BOSS4MASTER_DELAY_FINISHING
         xor     a
         ld      [BossHelperGenericVar],a
         ret
@@ -23,7 +23,7 @@ LogicBoss4Master:
 
         ld      a,(ix+ACTOR.YLevel)     
         dec     a
-        jr      z,$                             ;next stage (game last scene)
+        jr.     z,.aboutToFinish                     ;next sub status!!
         ld      (ix+ACTOR.YLevel),a
 
         
@@ -45,3 +45,11 @@ LogicBoss4Master:
         ld      c,ENEMY_BOSS_4_BURNER_ID
         jp   	AddEnemy        
 
+.aboutToFinish:
+        dec     [ix+ACTOR.Counter]
+        ret     nz
+
+        xor      a
+        ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
+
+        jr.     nextSubStatus

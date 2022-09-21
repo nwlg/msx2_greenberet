@@ -718,9 +718,13 @@ bitmap_tileset_pal:
 dashboard:
                 incbin  "../resources/dashboard_224x31.raw"
 dashboard_end:
-;music:
-;                incbin  "../resources/music_psg_block.dat__0"
-;music_end:
+intermission_all_bitmap:
+                incbin  "../resources/intermissions_196x64.raw"
+intermission_all_bitmap_end:
+intermission_pal:
+                incbin  "../resources/intermissions.pal"
+intermission_pal_end:
+
         ds  #C000-$
 ;megarom page 4,5 END
 

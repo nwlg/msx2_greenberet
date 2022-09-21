@@ -38,7 +38,7 @@ SNSMAT		    equ #0141
 ;------------------------------
 CHEAT_NO_HARM                   equ     0   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     1   ;1-on
-CHEAT_START_STAGE               equ     3   ;0-3
+CHEAT_START_STAGE               equ     0   ;0-3
 ;------------------------------
 
 
@@ -69,6 +69,10 @@ INITIALSATION_ACTOR_BLOCK_SIZE  equ 18
 
 ISO_SPRITES_X_BASE_0        equ     0
 ISO_SPRITES_Y_BASE_0        equ     768
+
+INTERMISSION_BITMAP_Y_BASE  equ     256
+INTERMISSION_BITMAP_ON_SCREEN_X_BASE    equ     100  
+INTERMISSION_BITMAP_ON_SCREEN_Y_BASE    equ     83
 
 RIGHT_DIRECTION             equ     0
 LEFT_DIRECTION              equ     1

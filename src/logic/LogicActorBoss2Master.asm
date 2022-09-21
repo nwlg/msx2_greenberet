@@ -56,7 +56,10 @@ LogicBoss2Master:
         ld      a,[BossHelperGenericVar]
         or      a        
         ret     nz
-        jr      $
+        
+        xor      a
+        ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
+        jr.     nextSubStatus
 
 
 

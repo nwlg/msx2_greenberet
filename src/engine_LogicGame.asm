@@ -177,7 +177,7 @@ GameNewRoom:	;load new stage resources
 		di	
         call	myldirvm
         
-
+		
 		SetK5Bank34 4
         ld		hl,bitmap_tileset_pal
         call	SetPalet
@@ -355,6 +355,11 @@ GameResetRoom:
 		
 
 
+        ;init copy structures
+        ld	hl,hmmm_str_init
+        ld	de,hmmm_str+8
+        ld	bc,7		
+        ldir
 
 
 		;clean actors table
@@ -526,9 +531,42 @@ GameMain:
 
 
 GameNextStage:
-		;end of game?
 
+				ld		a,[new_actor_ptr]		;first time MASTER set it to 0
+				call	jumpIndex
+				dw		.start
+				dw		.bau
+				dw		.nextStage
+
+.start:
+		;end of game?
+				xor		a
+        		ld      [GameEngineStarted],a
+				ld		[drawing_page],a
+				call	intermission_init
+				
+				ld		hl,new_actor_ptr		;subsubstatus
+				inc		[hl]
+				ld		a,1	
+				ld		[TempData],a			;minimun counter
+				
+				ld		hl,INTERMISSION_SCENES_BY_INTERSTAGE
+				ld		a,[CurrentStage]
+				call	getPointerHL2A
+				;ld		hl,INTERMISSION_SCENES_TABLE.3_4	;TODO: depends on stage
+				ld		[TempData2],hl
+				ret
+.bau:
+				jp		intermission_bau
+
+.nextStage:
+				ld		hl,CurrentStage
+				inc		[hl]
+				ld      hl, SubStatus
+				ld		[hl],0
                 ret
+
+
 
 
 EngineMoveProta:
@@ -1794,6 +1832,9 @@ dump_sprites_attribs_on_vram:	;ram->vram
 
 
 
+
+
+
 hmmv_top_rectangle:				
 			DW  0	,8	                					;dx,dy
 			DW  254	,8	 									;nx,ny
@@ -1808,13 +1849,14 @@ hmmv_clean_all:
 			DW  256	,256*4 									;nx,ny
 			DB  #11	,0	,#C0		
 
+hmmv_clean_page0:				
+			DW  0	,0                					;dx,dy
+			DW  256	,192 									;nx,ny
+			DB  #11	,0	,#C0		
 
 hmmm_str_init:	
 			DW	8,8							;nx,ny
 			DB	0,0,#D0
-;hmmm_small_str_init:	
-;			DW	4,8						;nx,ny
-;			DB	0,0,#D0
 
 lmmm_str_init:	
 			DW  16,16+8           								;nx,ny
@@ -1825,57 +1867,203 @@ dashboard_hmmc_str:
 			DW	224,31											;w,h
 			db	0,0,10110000b									;HMMC
 
+intermission_allbitmaps_hmmc_str
+			DW	0,256
+			DW	196,64											;w,h
+			db	0,0,10110000b									;HMMC
+
+
+;========================== Intermission routines
+intermission_init:
+			;clean page 0, load bitmap on page 1
+            call    DisableScreen
+
+			;Clean VRAM
+			ld		hl,hmmv_clean_page0
+			call	DoCopy_plain_short
+			call	WaitCopyToFinish
+
+
+            call    disable_line_interrupt
+
+            SetK5Bank34 4
+            ld		hl,intermission_pal
+            call	SetPalet
+
+			;
+			;intermission
+			;
+            di
+            ld      a,4            
+			;SetK5Bank34 a
+            ld      (CurrentStageMapMegaromPage),a          
 /*
-character0:
-			;	  St   Y     X	M				Sp
-			db 	1,0, 0,88+16, 0,64+8, 1, 0,0, 0,2, 	0, SCENE_CHANGE_COUNTER
-			dw	LogicGuy0
-                        db      0,0,0
-;characters_init_end:	
-character1:       
-			db 	2,1, 0,88+16, 0,196+8, 1, 0,0, 10,-2, 12, SCENE_CHANGE_COUNTER
-			dw	LogicGuy1
-                        db      0,0,0
-
-character2:
-			;	  St   Y     X	M				Sp
-			db 	2,0, 0,56+16, 0,8+8, 1, 0,0, 0,2, 	8, SCENE_CHANGE_COUNTER
-			dw	LogicGuy1
-                        db      0,0,0
-character3:       
-			db 	1,1, 0,56+16, 0,196+8, 1, 0,0, 0,-2, 4, SCENE_CHANGE_COUNTER
-			dw	LogicGuy0
-                        db      0,0,0
-
-
-character4:
-			;	  St   Y     X	M				Sp
-			db 	2,0, 0,24+16, 0,32+8, 1, 0,0, 0,2, 	8, SCENE_CHANGE_COUNTER
-			dw	LogicGuy1
-                        db      0,0,0
-character5:       
-			db 	1,1, 0,24+16, 0,164+8, 1, 0,0, 0,-2, 4, SCENE_CHANGE_COUNTER
-			dw	LogicGuy0
-                        db      0,0,0
-
-
-
-character6:
-			;	  St   Y     X	M				Sp
-			db 	2,0, 0,88+16, 0,100+8, 1, 0,0, 30,2, 	8, SCENE_CHANGE_COUNTER
-			dw	LogicGuy1
-                        db      0,0,0
-
-character7:       
-			db 	1,1, 0,56+16, 0,180+8, 1, 0,0, 20,-2, 4, SCENE_CHANGE_COUNTER
-			dw	LogicGuy0
-                        db      0,0,0
-
-
-character8:       
-			db 	2,0, 0,24+16, 0,128+8, 1, 0,0, 0,3, 8, SCENE_CHANGE_COUNTER
-			dw	LogicGuy1
-                        db      0,0,0
-
-characters_init_end:			
+            xor     a
+            ld		hl,#0000
+            call	SetVdp_Write    ;ends EI
+            ld		de,#4000
+            ld      hl,#8000
+            di
+            call	myldirvm
 */
+			ld		hl,intermission_allbitmaps_hmmc_str
+			ld		de,hmmm_small_str
+			ld		bc,15
+			ldir
+
+			ld		hl,hmmm_small_str
+			ld		de,intermission_all_bitmap
+			di
+			call	render_hmmc
+
+
+
+
+            ;di
+            ;ld      a,22
+      
+            ;ld      (CurrentStageMapMegaromPage),a
+;            xor     a
+;            ld		hl,#8000
+;            call	SetVdp_Write                ;ends EI
+;            ld		de,intermission_all_bitmap_end-intermission_all_bitmap
+;            ld      hl,intermission_all_bitmap
+;            di
+;            call	myldirvm
+
+            xor     a
+            call    setpage
+            jp    EnableScreen
+
+
+
+;TempData is counter
+;TempData2 is ptr to next scene pair
+intermission_bau:
+			ld		hl,TempData
+			dec		(hl)
+			ret		nz				;delay
+			;consume next item
+			ld		hl,(TempData2)
+			ld		b,(hl)			;INTERMISSION_BITMAPS_TABLE index		
+			inc		b				
+			jr.		z,.end			;#FF?
+			dec		b
+			inc		hl
+			ld		a,(hl)			;next delay counter
+			inc		hl
+			ld		(TempData2),hl	;save for later ptr
+			ld		(TempData),a	;save delay
+			;let's got for b index
+
+;example 36 = 12*3 = 8*3 + 4*3 = 24+12=36
+			ld		l,b
+			ld		h,0
+[2]			add		hl,hl		;x*4
+			push	hl
+			add		hl,hl		;x*8
+			pop		bc
+			add		hl,bc		;x*4 + x*8 = *12
+			ld		bc,INTERMISSION_BITMAPS_TABLE
+			add		hl,bc		;ptr to partial vram command
+			;hmmm_str+14 has already #D0 because is reloaded every single time a stage is loaded (hmmm_str_init)
+			ld		de,hmmm_str
+			ld		bc,12
+			ldir	;command ready!
+			ld		hl,hmmm_str
+			jp		DoCopy
+
+
+.end:
+			ld		hl,new_actor_ptr		;subsubstatus
+			inc		[hl]
+			ret
+
+
+
+
+
+INTERMISSION_SCENES_BY_INTERSTAGE:
+			dw	INTERMISSION_SCENES_TABLE.1_2
+			dw	INTERMISSION_SCENES_TABLE.2_3
+			dw	INTERMISSION_SCENES_TABLE.3_4						
+
+INTERMISSION_SCENES_TABLE:
+			;byte scene, delay
+			;#FF ends
+.1_2:
+			db		0,50, 2,50, 3,50 
+			db		1,50, 2,50, 3,50
+			db		1,50, 2,50, 3,50,    #ff
+
+.2_3:
+			db		6,50, 8,50, 9,50, 8,50
+			db		7,50, 8,50, 9,50, 8,50
+			db		7,50, 8,50, 9,50, 8,50,		   #ff
+
+.3_4:
+			db		10,50, 12,50, 13,50, 12,50
+			db		11,50, 12,50, 13,50, 12,50
+			db		11,50, 12,50, 13,50, 12,50,	   #ff
+
+
+
+INTERMISSION_BITMAPS_TABLE:
+;soldier smoking main		;0
+			dw		0,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		50,64
+;soldier smoking extra base	;1
+			dw		12,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		12,20
+;soldier smoking extra 0	;2
+			dw		50,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		12,20
+;soldier smoking extra 1	;3
+			dw		62,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		12,20
+;soldier smoking extra 2	;4
+			dw		74,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		12,20
+;soldier smoking extra 3	;5
+			dw		86,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		12,20	
+
+;soldier drinking main		;6
+			dw		100,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		38,62
+;soldier drinking extra base;7
+			dw		100,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		26,27
+;soldier drinking extra 0	;8
+			dw		138,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		26,27
+;soldier drinking extra 1	;9
+			dw		138,INTERMISSION_BITMAP_Y_BASE + 27
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		26,27			
+
+;soldier eating main		;10
+			dw		164,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		32,52
+;soldier eating extra base	;11
+			dw		164,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		24,25
+;soldier eating extra 0		;12
+			dw		50,INTERMISSION_BITMAP_Y_BASE + 20
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		24,25
+;soldier eating extra 1		;13
+			dw		74,INTERMISSION_BITMAP_Y_BASE + 20
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
+			dw		24,25

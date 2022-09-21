@@ -1,6 +1,9 @@
 #!/bin/bash
 java -jar ../../tools/BMP16ToRaw.jar dashboard.bmp
 
+java -jar ../../tools/BMP16ToRaw.jar intermissions.bmp
+
+
 java -jar ../../tools/BMP16ToRaw.jar test_sprites.bmp
 dd if=test_sprites_256x168.raw of=test_sprites_256x168.raw_0 bs=1024 count=16
 dd if=test_sprites_256x168.raw of=test_sprites_256x168.raw_1 skip=16 bs=1024 count=5
@@ -25,6 +28,9 @@ java -cp ../../tools/ UtilTransposeByteData GB_map4.dat 14
 
 
 cp dashboard_224x31.raw ../
+
+cp intermissions_196x64.raw ../
+cp intermissions.pal ../
 
 cp maplookuptable8x8.dat ../
 cp sprites_attribs_init.dat ../
