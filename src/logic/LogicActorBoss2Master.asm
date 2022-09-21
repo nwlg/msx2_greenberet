@@ -57,6 +57,8 @@ LogicBoss2Master:
         or      a        
         ret     nz
         
+        call    MuteSound
+
         xor      a
         ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
         jr.     nextSubStatus

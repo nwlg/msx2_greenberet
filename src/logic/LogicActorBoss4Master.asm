@@ -52,4 +52,6 @@ LogicBoss4Master:
         xor      a
         ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
 
+        call    MuteSound
+
         jr.     nextSubStatus

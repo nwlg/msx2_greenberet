@@ -815,8 +815,8 @@ opening_second_half:
 	block 	15			;page 39
 	block 	16			;page 40
 	block 	17			;page 41
-	block 	18			;page 42
-	block 	19			;page 43
+	block 	18			;page 42	
+        block 	19			;page 43
 	block 	20			;page 44
 	block 	21			;page 45
 	block 	22			;page 46
@@ -829,11 +829,12 @@ opening_second_half:
 	block 	29			;page 53
 	block 	30			;page 54
 	block 	31			;page 55
+        /*
 	block 	32			;page 56
 	block 	33			;page 57
 	block 	34			;page 58
 	block 	35			;page 59
-	/*block 	36			;page 60
+	block 	36			;page 60
 	block 	37			;page 61
 	block 	38			;page 62
 	block 	39			;page 63

@@ -501,8 +501,12 @@ play_next_chunk:
         ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
         inc             hl
         ld              a,[hl]
-        cp              128
-        jr              nc,.restart_song
+		inc				a		;255?	REPEAT_TOKEN
+		jr              z,.restart_song
+		inc				a		;254?	STOP_TOKEN
+		jr              z,.stop_song
+		sub				2
+        ;cp              128
         ld              [current_music_made_of_chunks_pattern_list_ptr],hl
 ;        dec             a       ;current new chunk
         jp              setup_new_chunk
@@ -520,8 +524,8 @@ play_next_chunk:
         ld              a,[current_song_made_of_chunks]
         jp              play_song
 
-
-
+.stop_song:
+		jp				MuteSound			
 
 
 
@@ -640,33 +644,38 @@ UNMUTE_SCC:		LD	A,00011111B
 ; CHUNK4_START_OFFSET  equ    #BA90 
 
 
+
 ;alarm_chunk.vgm
-CHUNK0_START_PAGE    equ    2-2+24
+CHUNK0_START_PAGE    equ    24
 CHUNK0_START_OFFSET  equ    #A000 
 
 ;tune0_chunk0.vgm
-CHUNK1_START_PAGE    equ    2-2+24
+CHUNK1_START_PAGE    equ    24
 CHUNK1_START_OFFSET  equ    #ACD1 
 
 ;tune0_chunk1.vgm
-CHUNK2_START_PAGE    equ    3-2+24
+CHUNK2_START_PAGE    equ    25
 CHUNK2_START_OFFSET  equ    #B39B 
 
 ;tune1_chunk0.vgm
-CHUNK3_START_PAGE    equ    17-2+24
+CHUNK3_START_PAGE    equ    39
 CHUNK3_START_OFFSET  equ    #B7C1 
 
 ;tune1_chunk1.vgm
-CHUNK4_START_PAGE    equ    19-2+24
-CHUNK4_START_OFFSET  equ    #B341 
+CHUNK4_START_PAGE    equ    40
+CHUNK4_START_OFFSET  equ    #BEAF 
 
 ;tune2_chunk0.vgm
-CHUNK5_START_PAGE    equ    33-2+24
-CHUNK5_START_OFFSET  equ    #A274 
+CHUNK5_START_PAGE    equ    54
+CHUNK5_START_OFFSET  equ    #AD83 
 
 ;tune2_chunk1.vgm
-CHUNK6_START_PAGE    equ    33-2+24
-CHUNK6_START_OFFSET  equ    #BBC7 
+CHUNK6_START_PAGE    equ    54
+CHUNK6_START_OFFSET  equ    #AF18 
+
+;intermission.vgm
+CHUNK7_START_PAGE    equ    54
+CHUNK7_START_OFFSET  equ    #BE99 
 
 
 
@@ -680,6 +689,7 @@ music_chunks_offsets_table:
         dw      CHUNK4_START_OFFSET        
 		dw      CHUNK5_START_OFFSET
 		dw      CHUNK6_START_OFFSET
+		dw      CHUNK7_START_OFFSET
 
 music_chunks_rompage_table:
         db      CHUNK0_START_PAGE
@@ -689,8 +699,10 @@ music_chunks_rompage_table:
         db      CHUNK4_START_PAGE                        
 		db      CHUNK5_START_PAGE                        
 		db      CHUNK6_START_PAGE                        
+		db      CHUNK7_START_PAGE
 
 REPEAT_TOKEN                    equ     255
+STOP_TOKEN						equ		254		;mutes and stops replayer
 REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
 REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
 REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
@@ -699,14 +711,16 @@ REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
 SONG0:   db      0, 1, 2, REPEAT_FROM_CHUNK_SLOT_2
 SONG1:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
 SONG2:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
-
+SONG3:   db      7, STOP_TOKEN
 
 songs_list:     dw      SONG0
                 dw      SONG1
                 dw      SONG2
+				dw      SONG3
     
 TABLA_SCC_WAVES:
 	dw	WAVES_PACK_0 
+	dw	WAVES_PACK_0
 	dw	WAVES_PACK_0
 	dw	WAVES_PACK_0
 

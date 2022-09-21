@@ -560,6 +560,8 @@ GameNextStage:
 				jp		intermission_bau
 
 .nextStage:
+				call	DisableScreen
+
 				ld		hl,CurrentStage
 				inc		[hl]
 				ld      hl, SubStatus
@@ -1916,6 +1918,10 @@ intermission_init:
 			di
 			call	render_hmmc
 
+
+			call	UnMuteSound
+			ld		a,3
+			call	play_song
 
 
 
