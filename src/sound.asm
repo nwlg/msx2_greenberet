@@ -502,19 +502,16 @@ play_next_chunk:
         inc             hl
         ld              a,[hl]
 		inc				a		;255?	REPEAT_TOKEN
-		jr              z,.restart_song
+		jr              z,.restart_song_from_begining
 		inc				a		;254?	STOP_TOKEN
 		jr              z,.stop_song
+		
+		ld              [current_music_made_of_chunks_pattern_list_ptr],hl		
 		sub				2
-        ;cp              128
-        ld              [current_music_made_of_chunks_pattern_list_ptr],hl
-;        dec             a       ;current new chunk
-        jp              setup_new_chunk
-.restart_song:
-        inc             a       ;#ff? -> repeat song from begining
-        jr              z,.restart_song_from_begining
-        ;dec             a
-        sub             129;128         ;chunk position on SONGX chunks list 128=0,129=1,...       
+		cp				128
+		jr.				c,setup_new_chunk
+		sub				128 ;chunk position on SONGX chunks list 128=0,129=1,...
+		            
         ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
         call            ADD_DE_A
         jp              play_song.restart_from_offset
@@ -645,37 +642,42 @@ UNMUTE_SCC:		LD	A,00011111B
 
 
 
-;alarm_chunk.vgm
-CHUNK0_START_PAGE    equ    24
+
+;alarm
+CHUNK0_START_PAGE    equ    22+2
 CHUNK0_START_OFFSET  equ    #A000 
 
-;tune0_chunk0.vgm
-CHUNK1_START_PAGE    equ    24
+;intermission
+CHUNK1_START_PAGE    equ    22+2
 CHUNK1_START_OFFSET  equ    #ACD1 
 
-;tune0_chunk1.vgm
-CHUNK2_START_PAGE    equ    25
-CHUNK2_START_OFFSET  equ    #B39B 
+;menu
+CHUNK2_START_PAGE    equ    22+3
+CHUNK2_START_OFFSET  equ    #B2C8 
 
-;tune1_chunk0.vgm
-CHUNK3_START_PAGE    equ    39
-CHUNK3_START_OFFSET  equ    #B7C1 
+;tune0_chunk0
+CHUNK3_START_PAGE    equ    22+5
+CHUNK3_START_OFFSET  equ    #A2C7 
 
-;tune1_chunk1.vgm
-CHUNK4_START_PAGE    equ    40
-CHUNK4_START_OFFSET  equ    #BEAF 
+;tune0_chunk1
+CHUNK4_START_PAGE    equ    22+6
+CHUNK4_START_OFFSET  equ    #A9A7 
 
-;tune2_chunk0.vgm
-CHUNK5_START_PAGE    equ    54
-CHUNK5_START_OFFSET  equ    #AD83 
+;tune1_chunk0
+CHUNK5_START_PAGE    equ    22+13
+CHUNK5_START_OFFSET  equ    #A302 
 
-;tune2_chunk1.vgm
-CHUNK6_START_PAGE    equ    54
-CHUNK6_START_OFFSET  equ    #AF18 
+;tune1_chunk1
+CHUNK6_START_PAGE    equ    22+14
+CHUNK6_START_OFFSET  equ    #AAB1 
 
-;intermission.vgm
-CHUNK7_START_PAGE    equ    54
-CHUNK7_START_OFFSET  equ    #BE99 
+;tune2_chunk0
+CHUNK7_START_PAGE    equ    22+24
+CHUNK7_START_OFFSET  equ    #AACD 
+
+;tune2_chunk1
+CHUNK8_START_PAGE    equ    22+24
+CHUNK8_START_OFFSET  equ    #BB62
 
 
 
@@ -690,6 +692,7 @@ music_chunks_offsets_table:
 		dw      CHUNK5_START_OFFSET
 		dw      CHUNK6_START_OFFSET
 		dw      CHUNK7_START_OFFSET
+		dw      CHUNK8_START_OFFSET
 
 music_chunks_rompage_table:
         db      CHUNK0_START_PAGE
@@ -700,6 +703,7 @@ music_chunks_rompage_table:
 		db      CHUNK5_START_PAGE                        
 		db      CHUNK6_START_PAGE                        
 		db      CHUNK7_START_PAGE
+		db      CHUNK8_START_PAGE
 
 REPEAT_TOKEN                    equ     255
 STOP_TOKEN						equ		254		;mutes and stops replayer
@@ -708,10 +712,10 @@ REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
 REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
 
 
-SONG0:   db      0, 1, 2, REPEAT_FROM_CHUNK_SLOT_2
-SONG1:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
-SONG2:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
-SONG3:   db      7, STOP_TOKEN
+SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
+SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
+SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
+SONG3:   db      1, STOP_TOKEN
 
 songs_list:     dw      SONG0
                 dw      SONG1

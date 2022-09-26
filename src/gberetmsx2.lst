@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.09.21 - 14:20:52]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.09.26 - 08:48:23]
 
 gberetmsx2.asm
 Errors: 0
@@ -2144,7 +2144,7 @@ Errors: 0
      121:  00:4788                      GameNewRoom:	;load new stage resources
      122:  00:4788                      
      123:  00:4788  3A 07 C0            		ld		a,(CurrentStage)
-     124:  00:478B  21 E9 72            		ld		hl,StageMaxXWorld
+     124:  00:478B  21 EA 72            		ld		hl,StageMaxXWorld
      125:  00:478E  07 07               [2]     rlca	;x4
      126:  00:4790                      		ADD_HL_A        
      126:  00:4790  85                >   add a,l
@@ -2165,7 +2165,7 @@ Errors: 0
      137:  00:47A7  26 00               		ld		h,0
      138:  00:47A9  29                  		add		hl,hl
      139:  00:47AA  29                  		add		hl,hl
-     140:  00:47AB  11 D9 72            		ld		de,StageResources
+     140:  00:47AB  11 DA 72            		ld		de,StageResources
      141:  00:47AE  19                  		add		hl,de
      142:  00:47AF  7E                  		ld		a,(hl)
      143:  00:47B0  32 09 C0            		ld		(CurrentStageMapMegaromPage),a
@@ -2881,7 +2881,7 @@ Errors: 0
      822:  00:4B90  6F                  		ld		l,a
      823:  00:4B91  29                  		add		hl,hl		;x2
      824:  00:4B92  29                  		add		hl,hl		;x4
-     825:  00:4B93  11 D9 6E            		ld		de,tiles2copycoordsTable	
+     825:  00:4B93  11 DA 6E            		ld		de,tiles2copycoordsTable	
      826:  00:4B96  19                  		add		hl,de
      827:  00:4B97  C9                  		ret
      828:  00:4B98                      
@@ -8815,9 +8815,9 @@ Errors: 0
        9.  00:6AFE                      
       10.  00:6AFE                      
       11.  00:6AFE                      init_sound_system:
-      12.  00:6AFE  CD B7 6D            		call	KDETECTSCC
+      12.  00:6AFE  CD B5 6D            		call	KDETECTSCC
       13.  00:6B01                      		;scc megarom page is already selected and stored at SCCSLOT
-      14.  00:6B01  CD 1D 6E            		call	UNMUTE_SCC
+      14.  00:6B01  CD 1B 6E            		call	UNMUTE_SCC
       15.  00:6B04                      
       16.  00:6B04                      		;jp	    cleanSCCandPSGregs
       17.  00:6B04                      
@@ -9277,7 +9277,7 @@ Errors: 0
      427.  00:6D2B                      ; a - music number		
      428.  00:6D2B                      play_song:	
      429.  00:6D2B  32 43 C0                    ld              [current_song_made_of_chunks],a
-     430.  00:6D2E  11 49 6E                    ld              de,songs_list
+     430.  00:6D2E  11 4A 6E                    ld              de,songs_list
      431.  00:6D31  26 00                       ld              h,0
      432.  00:6D33  6F                          ld              l,a
      433.  00:6D34  29                          add             hl,hl   ;x2
@@ -9302,7 +9302,7 @@ Errors: 0
      452.  00:6D4D  07                  	rlca						;x2
      453.  00:6D4E  5F                  	ld		e,a
      454.  00:6D4F  16 00               	ld		d,0
-     455.  00:6D51  DD 21 51 6E         	ld		ix,TABLA_SCC_WAVES
+     455.  00:6D51  DD 21 52 6E         	ld		ix,TABLA_SCC_WAVES
      456.  00:6D55  DD 19               	add		ix,de
      457.  00:6D57  DD 6E 00            	ld		l,[ix+0]
      458.  00:6D5A  DD 66 01            	ld		h,[ix+1]
@@ -9330,7 +9330,7 @@ Errors: 0
      480.  00:6D72                      
      481.  00:6D72                      ;a - chunk number
      482.  00:6D72                      setup_new_chunk:       
-     483.  00:6D72  11 23 6E                    ld              de,music_chunks_offsets_table
+     483.  00:6D72  11 21 6E                    ld              de,music_chunks_offsets_table
      484.  00:6D75  26 00                       ld              h,0
      485.  00:6D77  6F                          ld              l,a
      486.  00:6D78  29                          add             hl,hl
@@ -9352,278 +9352,291 @@ Errors: 0
      502.  00:6D8F  23                          inc             hl
      503.  00:6D90  7E                          ld              a,[hl]
      504.  00:6D91  3C                  		inc				a		;255?	REPEAT_TOKEN
-     505.  00:6D92  28 0B               		jr              z,.restart_song
+     505.  00:6D92  28 18               		jr              z,.restart_song_from_begining
      506.  00:6D94  3C                  		inc				a		;254?	STOP_TOKEN
-     507.  00:6D95  28 1D               		jr              z,.stop_song
-     508.  00:6D97  D6 02               		sub				2
-     509.  00:6D99                              ;cp              128
-     510.  00:6D99  22 3F C0                    ld              [current_music_made_of_chunks_pattern_list_ptr],hl
-     511.  00:6D9C                      ;        dec             a       ;current new chunk
-     512.  00:6D9C  C3 72 6D                    jp              setup_new_chunk
-     513.  00:6D9F                      .restart_song:
-     514.  00:6D9F  3C                          inc             a       ;#ff? -> repeat song from begining
-     515.  00:6DA0  28 0C                       jr              z,.restart_song_from_begining
-     516.  00:6DA2                              ;dec             a
-     517.  00:6DA2  D6 81                       sub             129;128         ;chunk position on SONGX chunks list 128=0,129=1,...       
-     518.  00:6DA4  ED 5B 41 C0                 ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
-     519.  00:6DA8  CD 8E 45                    call            ADD_DE_A
-     520.  00:6DAB  C3 42 6D                    jp              play_song.restart_from_offset
-     521.  00:6DAE                      
-     522.  00:6DAE                      
-     523.  00:6DAE                      .restart_song_from_begining:
-     524.  00:6DAE  3A 43 C0                    ld              a,[current_song_made_of_chunks]
-     525.  00:6DB1  C3 2B 6D                    jp              play_song
-     526.  00:6DB4                      
-     527.  00:6DB4                      .stop_song:
-     528.  00:6DB4  C3 29 6B            		jp				MuteSound			
-     529.  00:6DB7                      
-     530.  00:6DB7                      
-     531.  00:6DB7                      
-     532.  00:6DB7                      
-     533.  00:6DB7                      
-     534.  00:6DB7                      
-     535.  00:6DB7                      
-     536.  00:6DB7                      ;DETECCION DEL SCC - KONAMI
-     537.  00:6DB7                      
-     538.  00:6DB7  01 00 04            KDETECTSCC:     LD     	BC,$0400
-     539.  00:6DBA  21 C1 FC                            LD     	HL,$FCC1
-     540.  00:6DBD  C5                  JC3B8:          PUSH   	BC
-     541.  00:6DBE  E5                                  PUSH   	HL
-     542.  00:6DBF  7E                                  LD     	A,[HL]
-     543.  00:6DC0  CB 7F                               BIT    	7,A
-     544.  00:6DC2  20 06                               JR     	NZ,JC3C5
-     545.  00:6DC4  79                                  LD     	A,C
-     546.  00:6DC5  CD EA 6D                            CALL   	JC3E5
-     547.  00:6DC8  18 03                               JR     	JC3C8
-     548.  00:6DCA  CD DA 6D            JC3C5:          CALL   	JC3D5
-     549.  00:6DCD  E1                  JC3C8:          POP    	 HL
-     550.  00:6DCE  C1                                  POP    	 BC
-     551.  00:6DCF                      
-     552.  00:6DCF  D8                                  RET    	 C
-     553.  00:6DD0  23                                  INC    	 HL
-     554.  00:6DD1  0C                                  INC    	 C
-     555.  00:6DD2  10 E9                               DJNZ   	 JC3B8
-     556.  00:6DD4  3E FF                               LD     	 A,$FF
-     557.  00:6DD6  32 1F C0                            LD     	 [SCCSLOT],A
-     558.  00:6DD9  C9                                  RET
-     559.  00:6DDA  E6 80               JC3D5:          AND    	 $80
-     560.  00:6DDC  B1                                  OR     	 C
-     561.  00:6DDD                      
-     562.  00:6DDD  06 04                               LD     	 B,04
-     563.  00:6DDF  C5                  JC3DA:          PUSH   	 BC
-     564.  00:6DE0  CD EA 6D                            CALL   	 JC3E5
-     565.  00:6DE3  C1                                  POP    	 BC
-     566.  00:6DE4  D8                                  RET    	 C
-     567.  00:6DE5  C6 04                               ADD    	 A,$04
-     568.  00:6DE7  10 F6                               DJNZ   	 JC3DA
-     569.  00:6DE9  C9                                  RET
-     570.  00:6DEA                      
-     571.  00:6DEA  32 1F C0            JC3E5:          LD     	 [SCCSLOT],A
-     572.  00:6DED  CD FC 6D                            CALL   	 JC401
-     573.  00:6DF0                                      ;PUSH  	  AF
-     574.  00:6DF0                                      ;LD    	  A,[$F342]
-     575.  00:6DF0                                      ;LD    	  H,$80
-     576.  00:6DF0                                      ;CALL  	  $0024
-     577.  00:6DF0                                      ;POP   	  AF
-     578.  00:6DF0  30 05                               JR     	 NC,JC3FC
-     579.  00:6DF2  3A 1F C0                            LD     	 A,[SCCSLOT]
-     580.  00:6DF5  37                                  SCF
-     581.  00:6DF6  C9                                  RET
-     582.  00:6DF7                      
-     583.  00:6DF7  3A 1F C0            JC3FC:          LD     	 A,[SCCSLOT]
-     584.  00:6DFA  A7                                  AND    	 A
-     585.  00:6DFB  C9                                  RET
-     586.  00:6DFC                      
-     587.  00:6DFC  26 80               JC401:          LD     	 H,$80
-     588.  00:6DFE  CD 24 00                            CALL   	 $0024 ; enaslt_mio
-     589.  00:6E01  3E 02                               LD     	 A,02
-     590.  00:6E03  32 00 90                            LD     	 [$9000],A
-     591.  00:6E06  CD 10 6E                            CALL   	 JC415
-     592.  00:6E09  38 10                               JR     	 C,JC420
-     593.  00:6E0B  3E 3F                               LD     	 A,$3F
-     594.  00:6E0D  32 00 90                            LD     	 [$9000],A
-     595.  00:6E10                      
-     596.  00:6E10  21 00 98            JC415:          LD     	 HL,$9800
-     597.  00:6E13  7E                                  LD      A,[HL]
-     598.  00:6E14  2F                                  CPL
-     599.  00:6E15  77                                  LD      [HL],A
-     600.  00:6E16  BE                                  CP      [HL]
-     601.  00:6E17  20 02                               JR      NZ,JC420
-     602.  00:6E19  37                                  SCF
-     603.  00:6E1A  C9                                  RET
-     604.  00:6E1B  B7                  JC420:          OR      A
-     605.  00:6E1C  C9                                  RET
-     606.  00:6E1D                      
-     607.  00:6E1D                      
-     608.  00:6E1D                      
-     609.  00:6E1D  3E 1F               UNMUTE_SCC:		LD	A,00011111B
-     610.  00:6E1F  32 8F 98            				LD	[SCC_SWITCH],A
-     611.  00:6E22  C9                  				RET
-     612.  00:6E23                      
-     613.  00:6E23                      
-     614.  00:6E23                      
-     615.  00:6E23                      
-     616.  00:6E23                      
-     617.  00:6E23                      
-     618.  00:6E23                      
-     619.  00:6E23                      
-     620.  00:6E23                      
-     621.  00:6E23                      
-     622.  00:6E23                      
-     623.  00:6E23                      
-     624.  00:6E23                      
-     625.  00:6E23                      
-     626.  00:6E23                      ; ;alarm_chunk.vgm
-     627.  00:6E23                      ; CHUNK0_START_PAGE    equ    24
-     628.  00:6E23                      ; CHUNK0_START_OFFSET  equ    #A000 
-     629.  00:6E23                      
-     630.  00:6E23                      ; ;music1_chunk0.vgm
-     631.  00:6E23                      ; CHUNK1_START_PAGE    equ    24
-     632.  00:6E23                      ; CHUNK1_START_OFFSET  equ    #B744 
-     633.  00:6E23                      
-     634.  00:6E23                      ; ;music1_chunk1.vgm
-     635.  00:6E23                      ; CHUNK2_START_PAGE    equ    26
-     636.  00:6E23                      ; CHUNK2_START_OFFSET  equ    #AD03 
-     637.  00:6E23                      
-     638.  00:6E23                      ; ;music2_chunk0.vgm
-     639.  00:6E23                      ; CHUNK3_START_PAGE    equ    46
-     640.  00:6E23                      ; CHUNK3_START_OFFSET  equ    #AF61 
-     641.  00:6E23                      
-     642.  00:6E23                      ; ;music2_chunk1.vgm
-     643.  00:6E23                      ; CHUNK4_START_PAGE    equ    48
-     644.  00:6E23                      ; CHUNK4_START_OFFSET  equ    #BA90 
-     645.  00:6E23                      
-     646.  00:6E23                      
-     647.  00:6E23                      
-     648.  00:6E23                      ;alarm_chunk.vgm
-     649.  00:6E23  (00:0018)           CHUNK0_START_PAGE    equ    24
-     650.  00:6E23  (00:A000)           CHUNK0_START_OFFSET  equ    #A000 
-     651.  00:6E23                      
-     652.  00:6E23                      ;tune0_chunk0.vgm
-     653.  00:6E23  (00:0018)           CHUNK1_START_PAGE    equ    24
-     654.  00:6E23  (00:ACD1)           CHUNK1_START_OFFSET  equ    #ACD1 
-     655.  00:6E23                      
-     656.  00:6E23                      ;tune0_chunk1.vgm
-     657.  00:6E23  (00:0019)           CHUNK2_START_PAGE    equ    25
-     658.  00:6E23  (00:B39B)           CHUNK2_START_OFFSET  equ    #B39B 
-     659.  00:6E23                      
-     660.  00:6E23                      ;tune1_chunk0.vgm
-     661.  00:6E23  (00:0027)           CHUNK3_START_PAGE    equ    39
-     662.  00:6E23  (00:B7C1)           CHUNK3_START_OFFSET  equ    #B7C1 
-     663.  00:6E23                      
-     664.  00:6E23                      ;tune1_chunk1.vgm
-     665.  00:6E23  (00:0028)           CHUNK4_START_PAGE    equ    40
-     666.  00:6E23  (00:BEAF)           CHUNK4_START_OFFSET  equ    #BEAF 
-     667.  00:6E23                      
-     668.  00:6E23                      ;tune2_chunk0.vgm
-     669.  00:6E23  (00:0036)           CHUNK5_START_PAGE    equ    54
-     670.  00:6E23  (00:AD83)           CHUNK5_START_OFFSET  equ    #AD83 
-     671.  00:6E23                      
-     672.  00:6E23                      ;tune2_chunk1.vgm
-     673.  00:6E23  (00:0036)           CHUNK6_START_PAGE    equ    54
-     674.  00:6E23  (00:AF18)           CHUNK6_START_OFFSET  equ    #AF18 
-     675.  00:6E23                      
-     676.  00:6E23                      ;intermission.vgm
-     677.  00:6E23  (00:0036)           CHUNK7_START_PAGE    equ    54
-     678.  00:6E23  (00:BE99)           CHUNK7_START_OFFSET  equ    #BE99 
-     679.  00:6E23                      
-     680.  00:6E23                      
-     681.  00:6E23                      
-     682.  00:6E23                      
-     683.  00:6E23                      
-     684.  00:6E23                      music_chunks_offsets_table:
-     685.  00:6E23  00 A0                       dw      CHUNK0_START_OFFSET
-     686.  00:6E25  D1 AC                       dw      CHUNK1_START_OFFSET
-     687.  00:6E27  9B B3                       dw      CHUNK2_START_OFFSET
-     688.  00:6E29  C1 B7                       dw      CHUNK3_START_OFFSET
-     689.  00:6E2B  AF BE                       dw      CHUNK4_START_OFFSET        
-     690.  00:6E2D  83 AD               		dw      CHUNK5_START_OFFSET
-     691.  00:6E2F  18 AF               		dw      CHUNK6_START_OFFSET
-     692.  00:6E31  99 BE               		dw      CHUNK7_START_OFFSET
-     693.  00:6E33                      
-     694.  00:6E33                      music_chunks_rompage_table:
-     695.  00:6E33  18                          db      CHUNK0_START_PAGE
-     696.  00:6E34  18                          db      CHUNK1_START_PAGE
-     697.  00:6E35  19                          db      CHUNK2_START_PAGE
-     698.  00:6E36  27                          db      CHUNK3_START_PAGE
-     699.  00:6E37  28                          db      CHUNK4_START_PAGE                        
-     700.  00:6E38  36                  		db      CHUNK5_START_PAGE                        
-     701.  00:6E39  36                  		db      CHUNK6_START_PAGE                        
-     702.  00:6E3A  36                  		db      CHUNK7_START_PAGE
-     703.  00:6E3B                      
-     704.  00:6E3B  (00:00FF)           REPEAT_TOKEN                    equ     255
-     705.  00:6E3B  (00:00FE)           STOP_TOKEN						equ		254		;mutes and stops replayer
-     706.  00:6E3B  (00:0081)           REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
-     707.  00:6E3B  (00:0082)           REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
-     708.  00:6E3B  (00:0083)           REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
-     709.  00:6E3B                      
-     710.  00:6E3B                      
-     711.  00:6E3B  00 01 02 82         SONG0:   db      0, 1, 2, REPEAT_FROM_CHUNK_SLOT_2
-     712.  00:6E3F  00 03 04 82         SONG1:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
-     713.  00:6E43  00 05 06 82         SONG2:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
-     714.  00:6E47  07 FE               SONG3:   db      7, STOP_TOKEN
-     715.  00:6E49                      
-     716.  00:6E49  3B 6E               songs_list:     dw      SONG0
-     717.  00:6E4B  3F 6E                               dw      SONG1
-     718.  00:6E4D  43 6E                               dw      SONG2
-     719.  00:6E4F  47 6E               				dw      SONG3
-     720.  00:6E51                          
-     721.  00:6E51                      TABLA_SCC_WAVES:
-     722.  00:6E51  59 6E               	dw	WAVES_PACK_0 
-     723.  00:6E53  59 6E               	dw	WAVES_PACK_0
-     724.  00:6E55  59 6E               	dw	WAVES_PACK_0
-     725.  00:6E57  59 6E               	dw	WAVES_PACK_0
-     726.  00:6E59                      
-     727.  00:6E59                      
-     728.  00:6E59                      WAVES_PACK_0:
-     729.  00:6E59  (0080)              				incbin	"../resources/waves.dat"
-     730.  00:6ED9                      
-     731.  00:6ED9                      
-     651   00:6ED9                      
-     652   00:6ED9                      
-     653   00:6ED9                      
-     654   00:6ED9                      
-     655   00:6ED9                      
-     656   00:6ED9                      
-     657   00:6ED9                      
-     658   00:6ED9                      tiles2copycoordsTable:
-     659   00:6ED9  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     660   00:72D9                      StageResources:
-     661   00:72D9                              ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
-     662   00:72D9                              ;word   pointer at tileset bitmap
-     663   00:72D9                              ; be aware stage map always starts at #8000
-     664   00:72D9                              ;Stage 1
-     665   00:72D9  0A 0C                       db      10,12
-     666   00:72DB  00 8E                       dw      bitmap_tileset_map_0
-     667   00:72DD                              ;Stage 2
-     668   00:72DD  0C 07                       db      12,7
-     669   00:72DF  50 96                       dw      bitmap_tileset_map_1
-     670   00:72E1                              ;Stage 3
-     671   00:72E1  0E 07                       db      14,7
-     672   00:72E3  D0 92                       dw      bitmap_tileset_map_2
-     673   00:72E5                              ;Stage 4
-     674   00:72E5  10 0E                       db      16,14
-     675   00:72E7  30 97                       dw      bitmap_tileset_map_3
-     676   00:72E9                      
-     677   00:72E9                      
-     678   00:72E9                      StageMaxXWorld:
-     679   00:72E9                                      ;word max  map_step_counter
-     680   00:72E9                                      ;bytes upper rect color, lower rect color
-     681   00:72E9  16 07                       dw      1815+1-2
-     682   00:72EB  EE EE                       db      #ee,#ee; 14,14
-     683   00:72ED                              
-     684   00:72ED  D5 0B                       dw      3030+1-2
-     685   00:72EF  EE EE                       db      #ee,#ee; 14,14
-     686   00:72F1                              
-     687   00:72F1  D4 09                       dw      2520+1-2-3
-     688   00:72F3  FF EE                       db      #ff,#ee; 15,14
-     689   00:72F5                              
-     690   00:72F5  56 0C                       dw      3159+1-2
-     691   00:72F7  77 88                       db      #77,#88; 7,8
-     692   00:72F9                      
-     693   00:72F9                      
-     694   00:72F9                      
-     695   00:72F9  00 (3335)                   ds  #8000-$
+     507.  00:6D95  28 1B               		jr              z,.stop_song
+     508.  00:6D97                      		
+     509.  00:6D97  22 3F C0            		ld              [current_music_made_of_chunks_pattern_list_ptr],hl		
+     510.  00:6D9A  D6 02               		sub				2
+     511.  00:6D9C  FE 80               		cp				128
+     512.  00:6D9E  38 D2               		jr.				c,setup_new_chunk
+     513.  00:6DA0  D6 80               		sub				128
+     514.  00:6DA2                      		
+     515.  00:6DA2                              ;cp              128
+     516.  00:6DA2                      ;;        ld              [current_music_made_of_chunks_pattern_list_ptr],hl
+     517.  00:6DA2                      ;        dec             a       ;current new chunk
+     518.  00:6DA2                      ;;        jp              setup_new_chunk
+     519.  00:6DA2                      ;;.restart_song:
+     520.  00:6DA2                       ;;       inc             a       ;#ff? -> repeat song from begining
+     521.  00:6DA2                        ;;      jr              z,.
+     522.  00:6DA2                              ;dec             a
+     523.  00:6DA2                         ;;     sub             129;128         ;chunk position on SONGX chunks list 128=0,129=1,...       
+     524.  00:6DA2  ED 5B 41 C0                 ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
+     525.  00:6DA6  CD 8E 45                    call            ADD_DE_A
+     526.  00:6DA9  C3 42 6D                    jp              play_song.restart_from_offset
+     527.  00:6DAC                      
+     528.  00:6DAC                      
+     529.  00:6DAC                      .restart_song_from_begining:
+     530.  00:6DAC  3A 43 C0                    ld              a,[current_song_made_of_chunks]
+     531.  00:6DAF  C3 2B 6D                    jp              play_song
+     532.  00:6DB2                      
+     533.  00:6DB2                      .stop_song:
+     534.  00:6DB2  C3 29 6B            		jp				MuteSound			
+     535.  00:6DB5                      
+     536.  00:6DB5                      
+     537.  00:6DB5                      
+     538.  00:6DB5                      
+     539.  00:6DB5                      
+     540.  00:6DB5                      
+     541.  00:6DB5                      
+     542.  00:6DB5                      ;DETECCION DEL SCC - KONAMI
+     543.  00:6DB5                      
+     544.  00:6DB5  01 00 04            KDETECTSCC:     LD     	BC,$0400
+     545.  00:6DB8  21 C1 FC                            LD     	HL,$FCC1
+     546.  00:6DBB  C5                  JC3B8:          PUSH   	BC
+     547.  00:6DBC  E5                                  PUSH   	HL
+     548.  00:6DBD  7E                                  LD     	A,[HL]
+     549.  00:6DBE  CB 7F                               BIT    	7,A
+     550.  00:6DC0  20 06                               JR     	NZ,JC3C5
+     551.  00:6DC2  79                                  LD     	A,C
+     552.  00:6DC3  CD E8 6D                            CALL   	JC3E5
+     553.  00:6DC6  18 03                               JR     	JC3C8
+     554.  00:6DC8  CD D8 6D            JC3C5:          CALL   	JC3D5
+     555.  00:6DCB  E1                  JC3C8:          POP    	 HL
+     556.  00:6DCC  C1                                  POP    	 BC
+     557.  00:6DCD                      
+     558.  00:6DCD  D8                                  RET    	 C
+     559.  00:6DCE  23                                  INC    	 HL
+     560.  00:6DCF  0C                                  INC    	 C
+     561.  00:6DD0  10 E9                               DJNZ   	 JC3B8
+     562.  00:6DD2  3E FF                               LD     	 A,$FF
+     563.  00:6DD4  32 1F C0                            LD     	 [SCCSLOT],A
+     564.  00:6DD7  C9                                  RET
+     565.  00:6DD8  E6 80               JC3D5:          AND    	 $80
+     566.  00:6DDA  B1                                  OR     	 C
+     567.  00:6DDB                      
+     568.  00:6DDB  06 04                               LD     	 B,04
+     569.  00:6DDD  C5                  JC3DA:          PUSH   	 BC
+     570.  00:6DDE  CD E8 6D                            CALL   	 JC3E5
+     571.  00:6DE1  C1                                  POP    	 BC
+     572.  00:6DE2  D8                                  RET    	 C
+     573.  00:6DE3  C6 04                               ADD    	 A,$04
+     574.  00:6DE5  10 F6                               DJNZ   	 JC3DA
+     575.  00:6DE7  C9                                  RET
+     576.  00:6DE8                      
+     577.  00:6DE8  32 1F C0            JC3E5:          LD     	 [SCCSLOT],A
+     578.  00:6DEB  CD FA 6D                            CALL   	 JC401
+     579.  00:6DEE                                      ;PUSH  	  AF
+     580.  00:6DEE                                      ;LD    	  A,[$F342]
+     581.  00:6DEE                                      ;LD    	  H,$80
+     582.  00:6DEE                                      ;CALL  	  $0024
+     583.  00:6DEE                                      ;POP   	  AF
+     584.  00:6DEE  30 05                               JR     	 NC,JC3FC
+     585.  00:6DF0  3A 1F C0                            LD     	 A,[SCCSLOT]
+     586.  00:6DF3  37                                  SCF
+     587.  00:6DF4  C9                                  RET
+     588.  00:6DF5                      
+     589.  00:6DF5  3A 1F C0            JC3FC:          LD     	 A,[SCCSLOT]
+     590.  00:6DF8  A7                                  AND    	 A
+     591.  00:6DF9  C9                                  RET
+     592.  00:6DFA                      
+     593.  00:6DFA  26 80               JC401:          LD     	 H,$80
+     594.  00:6DFC  CD 24 00                            CALL   	 $0024 ; enaslt_mio
+     595.  00:6DFF  3E 02                               LD     	 A,02
+     596.  00:6E01  32 00 90                            LD     	 [$9000],A
+     597.  00:6E04  CD 0E 6E                            CALL   	 JC415
+     598.  00:6E07  38 10                               JR     	 C,JC420
+     599.  00:6E09  3E 3F                               LD     	 A,$3F
+     600.  00:6E0B  32 00 90                            LD     	 [$9000],A
+     601.  00:6E0E                      
+     602.  00:6E0E  21 00 98            JC415:          LD     	 HL,$9800
+     603.  00:6E11  7E                                  LD      A,[HL]
+     604.  00:6E12  2F                                  CPL
+     605.  00:6E13  77                                  LD      [HL],A
+     606.  00:6E14  BE                                  CP      [HL]
+     607.  00:6E15  20 02                               JR      NZ,JC420
+     608.  00:6E17  37                                  SCF
+     609.  00:6E18  C9                                  RET
+     610.  00:6E19  B7                  JC420:          OR      A
+     611.  00:6E1A  C9                                  RET
+     612.  00:6E1B                      
+     613.  00:6E1B                      
+     614.  00:6E1B                      
+     615.  00:6E1B  3E 1F               UNMUTE_SCC:		LD	A,00011111B
+     616.  00:6E1D  32 8F 98            				LD	[SCC_SWITCH],A
+     617.  00:6E20  C9                  				RET
+     618.  00:6E21                      
+     619.  00:6E21                      
+     620.  00:6E21                      
+     621.  00:6E21                      
+     622.  00:6E21                      
+     623.  00:6E21                      
+     624.  00:6E21                      
+     625.  00:6E21                      
+     626.  00:6E21                      
+     627.  00:6E21                      
+     628.  00:6E21                      
+     629.  00:6E21                      
+     630.  00:6E21                      
+     631.  00:6E21                      
+     632.  00:6E21                      ; ;alarm_chunk.vgm
+     633.  00:6E21                      ; CHUNK0_START_PAGE    equ    24
+     634.  00:6E21                      ; CHUNK0_START_OFFSET  equ    #A000 
+     635.  00:6E21                      
+     636.  00:6E21                      ; ;music1_chunk0.vgm
+     637.  00:6E21                      ; CHUNK1_START_PAGE    equ    24
+     638.  00:6E21                      ; CHUNK1_START_OFFSET  equ    #B744 
+     639.  00:6E21                      
+     640.  00:6E21                      ; ;music1_chunk1.vgm
+     641.  00:6E21                      ; CHUNK2_START_PAGE    equ    26
+     642.  00:6E21                      ; CHUNK2_START_OFFSET  equ    #AD03 
+     643.  00:6E21                      
+     644.  00:6E21                      ; ;music2_chunk0.vgm
+     645.  00:6E21                      ; CHUNK3_START_PAGE    equ    46
+     646.  00:6E21                      ; CHUNK3_START_OFFSET  equ    #AF61 
+     647.  00:6E21                      
+     648.  00:6E21                      ; ;music2_chunk1.vgm
+     649.  00:6E21                      ; CHUNK4_START_PAGE    equ    48
+     650.  00:6E21                      ; CHUNK4_START_OFFSET  equ    #BA90 
+     651.  00:6E21                      
+     652.  00:6E21                      
+     653.  00:6E21                      
+     654.  00:6E21                      
+     655.  00:6E21                      ;alarm
+     656.  00:6E21  (00:0018)           CHUNK0_START_PAGE    equ    22+2
+     657.  00:6E21  (00:A000)           CHUNK0_START_OFFSET  equ    #A000 
+     658.  00:6E21                      
+     659.  00:6E21                      ;intermission
+     660.  00:6E21  (00:0018)           CHUNK1_START_PAGE    equ    22+2
+     661.  00:6E21  (00:ACD1)           CHUNK1_START_OFFSET  equ    #ACD1 
+     662.  00:6E21                      
+     663.  00:6E21                      ;menu
+     664.  00:6E21  (00:0019)           CHUNK2_START_PAGE    equ    22+3
+     665.  00:6E21  (00:B2C8)           CHUNK2_START_OFFSET  equ    #B2C8 
+     666.  00:6E21                      
+     667.  00:6E21                      ;tune0_chunk0
+     668.  00:6E21  (00:001B)           CHUNK3_START_PAGE    equ    22+5
+     669.  00:6E21  (00:A2C7)           CHUNK3_START_OFFSET  equ    #A2C7 
+     670.  00:6E21                      
+     671.  00:6E21                      ;tune0_chunk1
+     672.  00:6E21  (00:001C)           CHUNK4_START_PAGE    equ    22+6
+     673.  00:6E21  (00:A9A7)           CHUNK4_START_OFFSET  equ    #A9A7 
+     674.  00:6E21                      
+     675.  00:6E21                      ;tune1_chunk0
+     676.  00:6E21  (00:0023)           CHUNK5_START_PAGE    equ    22+13
+     677.  00:6E21  (00:A302)           CHUNK5_START_OFFSET  equ    #A302 
+     678.  00:6E21                      
+     679.  00:6E21                      ;tune1_chunk1
+     680.  00:6E21  (00:0024)           CHUNK6_START_PAGE    equ    22+14
+     681.  00:6E21  (00:AAB1)           CHUNK6_START_OFFSET  equ    #AAB1 
+     682.  00:6E21                      
+     683.  00:6E21                      ;tune2_chunk0
+     684.  00:6E21  (00:002E)           CHUNK7_START_PAGE    equ    22+24
+     685.  00:6E21  (00:AACD)           CHUNK7_START_OFFSET  equ    #AACD 
+     686.  00:6E21                      
+     687.  00:6E21                      ;tune2_chunk1
+     688.  00:6E21  (00:002E)           CHUNK8_START_PAGE    equ    22+24
+     689.  00:6E21  (00:BB62)           CHUNK8_START_OFFSET  equ    #BB62
+     690.  00:6E21                      
+     691.  00:6E21                      
+     692.  00:6E21                      
+     693.  00:6E21                      
+     694.  00:6E21                      
+     695.  00:6E21                      music_chunks_offsets_table:
+     696.  00:6E21  00 A0                       dw      CHUNK0_START_OFFSET
+     697.  00:6E23  D1 AC                       dw      CHUNK1_START_OFFSET
+     698.  00:6E25  C8 B2                       dw      CHUNK2_START_OFFSET
+     699.  00:6E27  C7 A2                       dw      CHUNK3_START_OFFSET
+     700.  00:6E29  A7 A9                       dw      CHUNK4_START_OFFSET        
+     701.  00:6E2B  02 A3               		dw      CHUNK5_START_OFFSET
+     702.  00:6E2D  B1 AA               		dw      CHUNK6_START_OFFSET
+     703.  00:6E2F  CD AA               		dw      CHUNK7_START_OFFSET
+     704.  00:6E31  62 BB               		dw      CHUNK8_START_OFFSET
+     705.  00:6E33                      
+     706.  00:6E33                      music_chunks_rompage_table:
+     707.  00:6E33  18                          db      CHUNK0_START_PAGE
+     708.  00:6E34  18                          db      CHUNK1_START_PAGE
+     709.  00:6E35  19                          db      CHUNK2_START_PAGE
+     710.  00:6E36  1B                          db      CHUNK3_START_PAGE
+     711.  00:6E37  1C                          db      CHUNK4_START_PAGE                        
+     712.  00:6E38  23                  		db      CHUNK5_START_PAGE                        
+     713.  00:6E39  24                  		db      CHUNK6_START_PAGE                        
+     714.  00:6E3A  2E                  		db      CHUNK7_START_PAGE
+     715.  00:6E3B  2E                  		db      CHUNK8_START_PAGE
+     716.  00:6E3C                      
+     717.  00:6E3C  (00:00FF)           REPEAT_TOKEN                    equ     255
+     718.  00:6E3C  (00:00FE)           STOP_TOKEN						equ		254		;mutes and stops replayer
+     719.  00:6E3C  (00:0081)           REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
+     720.  00:6E3C  (00:0082)           REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
+     721.  00:6E3C  (00:0083)           REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
+     722.  00:6E3C                      
+     723.  00:6E3C                      
+     724.  00:6E3C  00 03 04 82         SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
+     725.  00:6E40  00 05 06 82         SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
+     726.  00:6E44  00 07 08 82         SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
+     727.  00:6E48  01 FE               SONG3:   db      1, STOP_TOKEN
+     728.  00:6E4A                      
+     729.  00:6E4A  3C 6E               songs_list:     dw      SONG0
+     730.  00:6E4C  40 6E                               dw      SONG1
+     731.  00:6E4E  44 6E                               dw      SONG2
+     732.  00:6E50  48 6E               				dw      SONG3
+     733.  00:6E52                          
+     734.  00:6E52                      TABLA_SCC_WAVES:
+     735.  00:6E52  5A 6E               	dw	WAVES_PACK_0 
+     736.  00:6E54  5A 6E               	dw	WAVES_PACK_0
+     737.  00:6E56  5A 6E               	dw	WAVES_PACK_0
+     738.  00:6E58  5A 6E               	dw	WAVES_PACK_0
+     739.  00:6E5A                      
+     740.  00:6E5A                      
+     741.  00:6E5A                      WAVES_PACK_0:
+     742.  00:6E5A  (0080)              				incbin	"../resources/waves.dat"
+     743.  00:6EDA                      
+     744.  00:6EDA                      
+     651   00:6EDA                      
+     652   00:6EDA                      
+     653   00:6EDA                      
+     654   00:6EDA                      
+     655   00:6EDA                      
+     656   00:6EDA                      
+     657   00:6EDA                      
+     658   00:6EDA                      tiles2copycoordsTable:
+     659   00:6EDA  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     660   00:72DA                      StageResources:
+     661   00:72DA                              ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
+     662   00:72DA                              ;word   pointer at tileset bitmap
+     663   00:72DA                              ; be aware stage map always starts at #8000
+     664   00:72DA                              ;Stage 1
+     665   00:72DA  0A 0C                       db      10,12
+     666   00:72DC  00 8E                       dw      bitmap_tileset_map_0
+     667   00:72DE                              ;Stage 2
+     668   00:72DE  0C 07                       db      12,7
+     669   00:72E0  50 96                       dw      bitmap_tileset_map_1
+     670   00:72E2                              ;Stage 3
+     671   00:72E2  0E 07                       db      14,7
+     672   00:72E4  D0 92                       dw      bitmap_tileset_map_2
+     673   00:72E6                              ;Stage 4
+     674   00:72E6  10 0E                       db      16,14
+     675   00:72E8  30 97                       dw      bitmap_tileset_map_3
+     676   00:72EA                      
+     677   00:72EA                      
+     678   00:72EA                      StageMaxXWorld:
+     679   00:72EA                                      ;word max  map_step_counter
+     680   00:72EA                                      ;bytes upper rect color, lower rect color
+     681   00:72EA  16 07                       dw      1815+1-2
+     682   00:72EC  EE EE                       db      #ee,#ee; 14,14
+     683   00:72EE                              
+     684   00:72EE  D5 0B                       dw      3030+1-2
+     685   00:72F0  EE EE                       db      #ee,#ee; 14,14
+     686   00:72F2                              
+     687   00:72F2  D4 09                       dw      2520+1-2-3
+     688   00:72F4  FF EE                       db      #ff,#ee; 15,14
+     689   00:72F6                              
+     690   00:72F6  56 0C                       dw      3159+1-2
+     691   00:72F8  77 88                       db      #77,#88; 7,8
+     692   00:72FA                      
+     693   00:72FA                      
+     694   00:72FA                      
+     695   00:72FA  00 (3334)                   ds  #8000-$
      696   00:8000                      ;megarom page 0,1 END
      697   00:8000                      
      698   00:8000                      
@@ -9858,48 +9871,25 @@ Errors: 0
      825   00:C000                      	block 	25			;page 49
      825   00:C000                    > 
      825   00:C000                    >  org  0xA000
-     825   00:A000  (2000)            >  incbin @"../resources/basename_@1"
-     825   00:C000  00 (0)            >  DEFS #c000-$
-     826   00:C000                      	block 	26			;page 50
-     826   00:C000                    > 
-     826   00:C000                    >  org  0xA000
-     826   00:A000  (2000)            >  incbin @"../resources/basename_@1"
-     826   00:C000  00 (0)            >  DEFS #c000-$
-     827   00:C000                      	block 	27			;page 51
-     827   00:C000                    > 
-     827   00:C000                    >  org  0xA000
-     827   00:A000  (2000)            >  incbin @"../resources/basename_@1"
-     827   00:C000  00 (0)            >  DEFS #c000-$
-     828   00:C000                      	block 	28			;page 52
-     828   00:C000                    > 
-     828   00:C000                    >  org  0xA000
-     828   00:A000  (2000)            >  incbin @"../resources/basename_@1"
-     828   00:C000  00 (0)            >  DEFS #c000-$
-     829   00:C000                      	block 	29			;page 53
-     829   00:C000                    > 
-     829   00:C000                    >  org  0xA000
-     829   00:A000  (2000)            >  incbin @"../resources/basename_@1"
-     829   00:C000  00 (0)            >  DEFS #c000-$
-     830   00:C000                      	block 	30			;page 54
-     830   00:C000                    > 
-     830   00:C000                    >  org  0xA000
-     830   00:A000  (2000)            >  incbin @"../resources/basename_@1"
-     830   00:C000  00 (0)            >  DEFS #c000-$
-     831   00:C000                      	block 	31			;page 55
-     831   00:C000                    > 
-     831   00:C000                    >  org  0xA000
-     831   00:A000  (180D)            >  incbin @"../resources/basename_@1"
-     831   00:B80D  00 (2035)         >  DEFS #c000-$
-     832   00:C000                              /*
-     833   00:C000                    ~ 	block 	32			;page 56
-     834   00:C000                    ~ 	block 	33			;page 57
-     835   00:C000                    ~ 	block 	34			;page 58
-     836   00:C000                    ~ 	block 	35			;page 59
-     837   00:C000                    ~ 	block 	36			;page 60
-     838   00:C000                    ~ 	block 	37			;page 61
-     839   00:C000                    ~ 	block 	38			;page 62
-     840   00:C000                    ~ 	block 	39			;page 63
-     841   00:C000                    ~ 	block 	40			;page 64*/
+     825   00:A000  (0BED)            >  incbin @"../resources/basename_@1"
+     825   00:ABED  00 (5139)         >  DEFS #c000-$
+     826   00:C000                      	/*
+     827   00:C000                    ~         block 	26			;page 50
+     828   00:C000                    ~ 	block 	27			;page 51
+     829   00:C000                    ~ 	block 	28			;page 52
+     830   00:C000                    ~ 	block 	29			;page 53
+     831   00:C000                    ~ 	block 	30			;page 54
+     832   00:C000                    ~ 	block 	31			;page 55
+     833   00:C000                    ~         
+     834   00:C000                    ~ 	block 	32			;page 56
+     835   00:C000                    ~ 	block 	33			;page 57
+     836   00:C000                    ~ 	block 	34			;page 58
+     837   00:C000                    ~ 	block 	35			;page 59
+     838   00:C000                    ~ 	block 	36			;page 60
+     839   00:C000                    ~ 	block 	37			;page 61
+     840   00:C000                    ~ 	block 	38			;page 62
+     841   00:C000                    ~ 	block 	39			;page 63
+     842   00:C000                    ~ 	block 	40			;page 64*/
 
     LABELS
 -------------------------------------------------
@@ -10879,54 +10869,55 @@ Errors: 0
 00:00006D4A   play_song.init_sound_vars
 00:00006D72   setup_new_chunk
 00:00006D8C   play_next_chunk
-00:00006D9F   play_next_chunk.restart_song
-00:00006DAE   play_next_chunk.restart_song_from_begining
-00:00006DB4   play_next_chunk.stop_song
-00:00006DB7   KDETECTSCC
-00:00006DBD   JC3B8
-00:00006DCA   JC3C5
-00:00006DCD   JC3C8
-00:00006DDA   JC3D5
-00:00006DDF   JC3DA
-00:00006DEA   JC3E5
-00:00006DF7   JC3FC
-00:00006DFC   JC401
-00:00006E10   JC415
-00:00006E1B   JC420
-00:00006E1D   UNMUTE_SCC
+00:00006DAC   play_next_chunk.restart_song_from_begining
+00:00006DB2   play_next_chunk.stop_song
+00:00006DB5   KDETECTSCC
+00:00006DBB   JC3B8
+00:00006DC8   JC3C5
+00:00006DCB   JC3C8
+00:00006DD8   JC3D5
+00:00006DDD   JC3DA
+00:00006DE8   JC3E5
+00:00006DF5   JC3FC
+00:00006DFA   JC401
+00:00006E0E   JC415
+00:00006E19   JC420
+00:00006E1B   UNMUTE_SCC
 00:00000018   CHUNK0_START_PAGE
 00:0000A000   CHUNK0_START_OFFSET
 00:00000018   CHUNK1_START_PAGE
 00:0000ACD1   CHUNK1_START_OFFSET
 00:00000019   CHUNK2_START_PAGE
-00:0000B39B   CHUNK2_START_OFFSET
-00:00000027   CHUNK3_START_PAGE
-00:0000B7C1   CHUNK3_START_OFFSET
-00:00000028   CHUNK4_START_PAGE
-00:0000BEAF   CHUNK4_START_OFFSET
-00:00000036   CHUNK5_START_PAGE
-00:0000AD83   CHUNK5_START_OFFSET
-00:00000036   CHUNK6_START_PAGE
-00:0000AF18   CHUNK6_START_OFFSET
-00:00000036   CHUNK7_START_PAGE
-00:0000BE99   CHUNK7_START_OFFSET
-00:00006E23   music_chunks_offsets_table
+00:0000B2C8   CHUNK2_START_OFFSET
+00:0000001B   CHUNK3_START_PAGE
+00:0000A2C7   CHUNK3_START_OFFSET
+00:0000001C   CHUNK4_START_PAGE
+00:0000A9A7   CHUNK4_START_OFFSET
+00:00000023   CHUNK5_START_PAGE
+00:0000A302   CHUNK5_START_OFFSET
+00:00000024   CHUNK6_START_PAGE
+00:0000AAB1   CHUNK6_START_OFFSET
+00:0000002E   CHUNK7_START_PAGE
+00:0000AACD   CHUNK7_START_OFFSET
+00:0000002E   CHUNK8_START_PAGE
+00:0000BB62   CHUNK8_START_OFFSET
+00:00006E21   music_chunks_offsets_table
 00:00006E33   music_chunks_rompage_table
 00:000000FF X REPEAT_TOKEN
 00:000000FE   STOP_TOKEN
 00:00000081 X REPEAT_FROM_CHUNK_SLOT_1
 00:00000082   REPEAT_FROM_CHUNK_SLOT_2
 00:00000083 X REPEAT_FROM_CHUNK_SLOT_3
-00:00006E3B   SONG0
-00:00006E3F   SONG1
-00:00006E43   SONG2
-00:00006E47   SONG3
-00:00006E49   songs_list
-00:00006E51   TABLA_SCC_WAVES
-00:00006E59   WAVES_PACK_0
-00:00006ED9   tiles2copycoordsTable
-00:000072D9   StageResources
-00:000072E9   StageMaxXWorld
+00:00006E3C   SONG0
+00:00006E40   SONG1
+00:00006E44   SONG2
+00:00006E48   SONG3
+00:00006E4A   songs_list
+00:00006E52   TABLA_SCC_WAVES
+00:00006E5A   WAVES_PACK_0
+00:00006EDA   tiles2copycoordsTable
+00:000072DA   StageResources
+00:000072EA   StageMaxXWorld
 00:00008008   memory_initial_values
 00:000086D2 X memory_initial_values_end
 00:000086D2   bitmap_GBeretMenu_pal
@@ -10964,7 +10955,7 @@ Errors: 0
 -------------------------------------------------
 
  Page: 00
-  Org: 00004000  Size: *  Used: 00070000
+  Org: 00004000  Size: *  Used: 00064000
 
    Address   Length Align   Label
-   00004000  458752         romheader
+   00004000  409600         romheader

@@ -823,13 +823,14 @@ opening_second_half:
 	block 	23			;page 47
 	block 	24			;page 48
 	block 	25			;page 49
-	block 	26			;page 50
+	/*
+        block 	26			;page 50
 	block 	27			;page 51
 	block 	28			;page 52
 	block 	29			;page 53
 	block 	30			;page 54
 	block 	31			;page 55
-        /*
+        
 	block 	32			;page 56
 	block 	33			;page 57
 	block 	34			;page 58
