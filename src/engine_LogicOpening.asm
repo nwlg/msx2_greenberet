@@ -43,6 +43,7 @@ LogicOpening:
 LogicWait:
             call    CheckIfFireIsPressed ;	Zflag-> not pressed, NZ-> pressed
             ret     z
+            call    MuteSound
             call    DisableScreen
             jp      nextStatus
 

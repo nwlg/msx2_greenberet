@@ -40,5 +40,9 @@ LogicMenu:
 
             xor     a
             call    setpage
+            
+            ld      a,4
+            call    play_song
+            call    UnMuteSound
             call    EnableScreen
             jp      nextStatus

@@ -382,7 +382,7 @@ command_wait_frame_sfx:
 
 
 command_end:
-			call	cleanSCCandPSGregs
+			;call	cleanSCCandPSGregs
 			jp		play_next_chunk
 
 
@@ -442,8 +442,8 @@ play_song:
 .restart_from_offset:
         ld              [current_music_made_of_chunks_pattern_list_ptr],de
         ld              a,[de]                          ;chunk number
-        jp            	setup_new_chunk
-
+        call           	setup_new_chunk
+		jp				play_frame
 
 
 .init_sound_vars:	
@@ -620,64 +620,43 @@ UNMUTE_SCC:		LD	A,00011111B
 
 
 
-; ;alarm_chunk.vgm
-; CHUNK0_START_PAGE    equ    24
-; CHUNK0_START_OFFSET  equ    #A000 
-
-; ;music1_chunk0.vgm
-; CHUNK1_START_PAGE    equ    24
-; CHUNK1_START_OFFSET  equ    #B744 
-
-; ;music1_chunk1.vgm
-; CHUNK2_START_PAGE    equ    26
-; CHUNK2_START_OFFSET  equ    #AD03 
-
-; ;music2_chunk0.vgm
-; CHUNK3_START_PAGE    equ    46
-; CHUNK3_START_OFFSET  equ    #AF61 
-
-; ;music2_chunk1.vgm
-; CHUNK4_START_PAGE    equ    48
-; CHUNK4_START_OFFSET  equ    #BA90 
-
-
-
 
 ;alarm
-CHUNK0_START_PAGE    equ    22+2
+CHUNK0_START_PAGE    equ    2+22
 CHUNK0_START_OFFSET  equ    #A000 
 
 ;intermission
-CHUNK1_START_PAGE    equ    22+2
+CHUNK1_START_PAGE    equ    2+22
 CHUNK1_START_OFFSET  equ    #ACD1 
 
 ;menu
-CHUNK2_START_PAGE    equ    22+3
+CHUNK2_START_PAGE    equ    3+22
 CHUNK2_START_OFFSET  equ    #B2C8 
 
 ;tune0_chunk0
-CHUNK3_START_PAGE    equ    22+5
+CHUNK3_START_PAGE    equ    5+22
 CHUNK3_START_OFFSET  equ    #A2C7 
 
 ;tune0_chunk1
-CHUNK4_START_PAGE    equ    22+6
+CHUNK4_START_PAGE    equ    6+22
 CHUNK4_START_OFFSET  equ    #A9A7 
 
 ;tune1_chunk0
-CHUNK5_START_PAGE    equ    22+13
+CHUNK5_START_PAGE    equ    13+22
 CHUNK5_START_OFFSET  equ    #A302 
 
 ;tune1_chunk1
-CHUNK6_START_PAGE    equ    22+14
+CHUNK6_START_PAGE    equ    14+22
 CHUNK6_START_OFFSET  equ    #AAB1 
 
 ;tune2_chunk0
-CHUNK7_START_PAGE    equ    22+24
-CHUNK7_START_OFFSET  equ    #AACD 
+CHUNK7_START_PAGE    equ    24+22
+CHUNK7_START_OFFSET  equ    #AB50 
 
 ;tune2_chunk1
-CHUNK8_START_PAGE    equ    22+24
-CHUNK8_START_OFFSET  equ    #BB62
+CHUNK8_START_PAGE    equ    24+22
+CHUNK8_START_OFFSET  equ    #BBE5  
+
 
 
 
@@ -716,18 +695,20 @@ SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
 SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
 SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
 SONG3:   db      1, STOP_TOKEN
+SONG4:   db      2, REPEAT_TOKEN
 
 songs_list:     dw      SONG0
                 dw      SONG1
                 dw      SONG2
 				dw      SONG3
+				dw      SONG4
     
 TABLA_SCC_WAVES:
 	dw	WAVES_PACK_0 
 	dw	WAVES_PACK_0
 	dw	WAVES_PACK_0
 	dw	WAVES_PACK_0
-
+	dw	WAVES_PACK_0
 
 WAVES_PACK_0:
 				incbin	"../resources/waves.dat"
