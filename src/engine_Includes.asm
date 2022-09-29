@@ -9,6 +9,7 @@
     include     "engine_Boss.asm"
 
     include     "actor.asm"
+    include     "score.asm"
 
     include     "logic/LogicProta.asm"
     include     "logic/LogicActorGuy0.asm"

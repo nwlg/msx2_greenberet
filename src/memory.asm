@@ -49,6 +49,8 @@ frame_over					db	0
 replayer_sfx_current_index	dw	0
 sfx_current_page			db	0
 sfx_current_sfx				db	0
+score_0000					ds	4
+prev_score_0000				ds	4
 
 SCCSLOT					db	0
 PSG_REGS					ds 15
@@ -115,3 +117,5 @@ bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
 
 sprites_attribs_buffer		ds	14*4
 mem_end:
+
+record_0000:          	ds 4

@@ -385,6 +385,22 @@ GameResetRoom:
 		ld		bc,14
 		ldir
 
+		;last bit score str
+		ld		hl,dashboard_stage_dst_size_command_hmmm_init+7
+		ld		de,hmmm_score_str+8
+		ld		bc,7
+		ldir
+		;src Y is fixed
+		ld		hl,NUMBERS_FIRST_DIGIT_SRC_Y
+		ld		(hmmm_score_str+2),hl
+		xor		a
+		ld		(hmmm_score_str+1),a	;hi srcX always 0
+		ld		(hmmm_score_str+5),a	;hi dstX always 0
+		;dst Y is fixed
+		ld		hl,SCORE_LAST_DIGIT_DST_Y
+		ld		(hmmm_score_str+6),hl
+
+
 
         ;init copy structures
         ld	hl,hmmm_str_init
@@ -459,6 +475,19 @@ GameResetRoom:
 		ld		a,(CurrentStage)
 		inc		a
 		call	paint_one_number
+
+;invalidate old score
+		;first have same copy old and new
+		ld		de,#0000
+		call	add_score
+		ld		b,4		
+		ld		hl,prev_score_0000
+.miniloop:
+		inc		(hl)
+		inc		hl
+		djnz	.miniloop
+
+		call	paint_score
 
 		call    EnableScreen
 
@@ -1261,6 +1290,9 @@ CheckProtaStabbing:
 
 .killActorIY:
 					ld		(iy+ACTOR.Life),0
+					ld		bc,#0103
+					call	add_score
+					call	paint_score
 					jr.		.next
 					
 
@@ -1874,15 +1906,7 @@ dump_sprites_attribs_on_vram:	;ram->vram
 		jp		myldirvm
 
 
-;hl - initiated str
-;a  - number
-paint_one_number:
-[3]		rlca		;numberx8
-		add			NUMBERS_FIRST_DIGIT_SRC_X
-		;we need to update just src X first byte (lower byte)
-		ld		(hl),a
-		;hl ready
-		jp		DoCopy_plain
+
 
 
 ;depends on [bazooka_type] and [bazooka_load]
