@@ -86,6 +86,11 @@ hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
 lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
 short_copy_str				ds 11
+hmmm_bazooka_str			ds 15
+hmmm_lives_str				ds 15
+hmmm_stage_str				ds 15
+hmmm_score_str				ds 15
+
 
 prota						ds ACTOR
 bazookaBullet				ds ACTOR

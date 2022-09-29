@@ -38,7 +38,7 @@ SNSMAT		    equ #0141
 ;------------------------------
 CHEAT_NO_HARM                   equ     0   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     1   ;1-on
-CHEAT_START_STAGE               equ     1   ;0-3
+CHEAT_START_STAGE               equ     0   ;0-3
 ;------------------------------
 
 
@@ -89,3 +89,8 @@ TOKEN_LADDER_RIGHT           equ    15;13;18
 MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT
 
 ACTOR_FALLING_SPEED         equ     #0400
+
+SCORE_LAST_DIGIT_DST_X            equ  80
+SCORE_LAST_DIGIT_DST_Y            equ  146
+NUMBERS_FIRST_DIGIT_SRC_X         equ  ISO_SPRITES_X_BASE_0+176
+NUMBERS_FIRST_DIGIT_SRC_Y         equ  ISO_SPRITES_Y_BASE_0+160

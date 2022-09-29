@@ -293,8 +293,19 @@ ProtaActionFireBazooka:
                 sub             1
                 adc             0               ;if bazooka_load was zero remains 0
                 ld              [bazooka_load],a
+
+                push            af      ;preserve flags
+                
+                ;delete special weapon icon
+
+                ld              hl,weapon_icon_cleaning_table
+                call            getPointerHL2A
+                ;hl pointer to str
+                call            DoCopy_plain_short
+                pop             af
+
                 ret             nz
-                ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
+                 ld              [bazooka_sprite_offset],a       ;restore original prota sprite without bazooka
 
 ;TODO!! this is not right for certain prota scenes (stabbing etc)
 ;ARREGLALO YA!!!!

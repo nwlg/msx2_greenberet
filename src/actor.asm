@@ -223,6 +223,8 @@ GetItemBazookaActorKilled:
 		adc		3
 		ld		(bazooka_load),a
 		
+		call	paint_special_weapons
+
 		ld		a,[bazooka_type]
 		cp		2					;granade?
 		jr.		z,DismissActor

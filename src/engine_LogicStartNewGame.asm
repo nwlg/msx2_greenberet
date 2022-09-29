@@ -20,7 +20,7 @@ LogicStartNewGame:
         ;ld	hl,hmmm_small_str_init
         ;ld	de,hmmm_small_str+8
         ;ld	bc,7		
-        ;ldir
+        ;ldir      
 
         ld	hl,lmmm_str_init
         ld	de,lmmm_str+8

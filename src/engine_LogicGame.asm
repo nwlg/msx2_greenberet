@@ -32,6 +32,7 @@ GamePreBoss:
 		call	UnMuteSound
 
 		;spawn boss manager by stage
+		;TODO: we can create a small table instead lot of code!
 		ld		a,(CurrentStage)
 		call	jumpIndex
 		dw		.stage0
@@ -344,6 +345,7 @@ GameResetRoom:
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
     	
+		ld	[bazooka_type],a
 		
 		ld	[bazooka_load],a
 		
@@ -351,8 +353,37 @@ GameResetRoom:
         inc	a
 		
 		inc	a
-		ld	[bazooka_type],a
 		
+		
+
+
+
+		ld		de,hmmm_bazooka_str
+		ld		a,[bazooka_type]
+		ld		hl,weapon_icon_vram_src_table
+		call	getPointerHL2A
+		;hl contains src
+[4]		ldi			;copy src to dst str
+[4]		inc		de	;skip dest
+[4]		ldi			;copy width,height to dst
+		
+
+
+        ld      ix,hmmm_bazooka_str+12
+        ld      (ix+0),0
+        ld      (ix+1),0
+        ld      (ix+2),#D0
+
+
+		ld		hl,dashboard_lives_dst_size_command_hmmm_init
+		ld		de,hmmm_lives_str+1
+		ld		bc,14
+		ldir
+
+		ld		hl,dashboard_stage_dst_size_command_hmmm_init
+		ld		de,hmmm_stage_str+1
+		ld		bc,14
+		ldir
 
 
         ;init copy structures
@@ -418,6 +449,16 @@ GameResetRoom:
 		
 2:		
 		call	PaintBackground
+
+		;set lives and stage number on screen
+		ld		hl,hmmm_lives_str
+		ld		a,(Lives)
+		call	paint_one_number
+
+		ld		hl,hmmm_stage_str
+		ld		a,(CurrentStage)
+		inc		a
+		call	paint_one_number
 
 		call    EnableScreen
 
@@ -1630,9 +1671,14 @@ MapActors:
 	;		(1 byte)	#03-scroll on	
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
-	
+
+
+
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	
+
+	db	#00,64,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
+
 	IF CHEAT_NO_REGULAR_ENEMIES==1
 	db	#05
 	ENDIF
@@ -1828,8 +1874,64 @@ dump_sprites_attribs_on_vram:	;ram->vram
 		jp		myldirvm
 
 
+;hl - initiated str
+;a  - number
+paint_one_number:
+[3]		rlca		;numberx8
+		add			NUMBERS_FIRST_DIGIT_SRC_X
+		;we need to update just src X first byte (lower byte)
+		ld		(hl),a
+		;hl ready
+		jp		DoCopy_plain
 
 
+;depends on [bazooka_type] and [bazooka_load]
+paint_special_weapons:
+		;hmmm_bazooka_str just need to set dst from weapon_icon_dst_table
+		
+		
+		;bazooka_load can just be 3 or 4
+		ld		a,[bazooka_load]
+		ld		b,a
+.loop:
+		push	bc
+
+		ld		hl,weapon_icon_dst_table
+		ld		a,b
+		dec		a
+[2]		rlca		;4
+		ld		d,0
+		ld		e,a
+		add		hl,de
+		;hl src set
+		ld		de,hmmm_bazooka_str+4	;dst
+[4]		ldi
+		;done
+		ld		hl,hmmm_bazooka_str
+		call	DoCopy_plain
+		
+		pop		bc
+		djnz	.loop
+
+		ret
+
+weapon_icon_vram_src_table:
+		dw		dashboard_weapons_flamethrower_vram_location
+		dw		dashboard_weapons_bazooka_vram_location
+		dw		dashboard_weapons_granade_vram_location
+
+weapon_icon_dst_table:
+		DW  84	,162	;1	
+		DW  108	,162 
+		DW  132	,162
+		DW  156	,162	;4
+
+weapon_icon_cleaning_table:
+											   ;bazooka_load
+		dw	dashboard_weapons_clean_4_hmmv_str ;0
+		dw	dashboard_weapons_clean_3_hmmv_str ;1
+		dw	dashboard_weapons_clean_2_hmmv_str ;2
+		dw	dashboard_weapons_clean_1_hmmv_str ;3
 
 
 
@@ -1869,10 +1971,61 @@ dashboard_hmmc_str:
 			DW	224,31											;w,h
 			db	0,0,10110000b									;HMMC
 
+dashboard_weapons_clean_1_hmmv_str:
+			DW  156	,162                					;dx,dy
+			DW  18	,7 										;nx,ny
+			DB  #11	,0	,#C0	
+dashboard_weapons_clean_2_hmmv_str:
+			DW  132	,162                					;dx,dy
+			DW  18	,7 										;nx,ny
+			DB  #11	,0	,#C0	
+dashboard_weapons_clean_3_hmmv_str:
+			DW  108	,162                					;dx,dy
+			DW  18	,7 										;nx,ny
+			DB  #11	,0	,#C0	
+dashboard_weapons_clean_4_hmmv_str:
+			DW  84	,162                					;dx,dy
+			DW  18/*90*/	,7 										;nx,ny
+			DB  #11	,0	,#C0	
+
+dashboard_weapons_flamethrower_vram_location:
+			dw	192,150+256*3
+			dw	18,7
+
+dashboard_weapons_bazooka_vram_location:
+			dw	176,152+256*3
+			dw	16,5
+
+dashboard_weapons_granade_vram_location:
+			dw	176,144+256*3
+			dw	8,8
+
+dashboard_lives_dst_size_command_hmmm_init:
+			db	0							;upper src X byte always 0
+			dw	NUMBERS_FIRST_DIGIT_SRC_Y	;we've got the src Y
+			dw	64,162						;fixed dst
+			DW	8,8							;nx,ny
+			DB	0,0,#D0
+
+dashboard_stage_dst_size_command_hmmm_init:	
+			db	0							;upper src X byte always 0	
+			dw	NUMBERS_FIRST_DIGIT_SRC_Y	;we've got the src Y
+			dw	232,162						;fixed dst
+			DW	8,8							;nx,ny
+			DB	0,0,#D0
+
+
+
 intermission_allbitmaps_hmmc_str
 			DW	0,256
 			DW	196,64											;w,h
 			db	0,0,10110000b									;HMMC
+
+
+
+
+
+
 
 
 ;========================== Intermission routines
