@@ -2038,11 +2038,13 @@ dashboard_stage_dst_size_command_hmmm_init:
 
 
 
-intermission_allbitmaps_hmmc_str
+intermission_bitmap_0_hmmc_str
 			DW	0,256
-			DW	196,64											;w,h
+			DW	256,128											;w,h
 			db	0,0,10110000b									;HMMC
-
+intermission_bitmap_1_hmmc_str_partial
+			DW	0,256+128
+			DW	256,144-128											;w,h
 
 
 
@@ -2063,54 +2065,46 @@ intermission_init:
 
             call    disable_line_interrupt
 
-            SetK5Bank34 4
-            ld		hl,intermission_pal
-            call	SetPalet
 
 			;
 			;intermission
 			;
             di
-            ld      a,4            
+            ld      a,2            
 			;SetK5Bank34 a
             ld      (CurrentStageMapMegaromPage),a          
-/*
-            xor     a
-            ld		hl,#0000
-            call	SetVdp_Write    ;ends EI
-            ld		de,#4000
-            ld      hl,#8000
-            di
-            call	myldirvm
-*/
-			ld		hl,intermission_allbitmaps_hmmc_str
-			ld		de,hmmm_small_str
-			ld		bc,15
-			ldir
+            SetK5Bank34 2
 
+			ld		hl,intermission_bitmap_0_hmmc_str
+			ld		de,hmmm_small_str
+			ld		bc,11
+			ldir
 			ld		hl,hmmm_small_str
-			ld		de,intermission_all_bitmap
+			ld		de,intermission_bitmap_0
 			di
 			call	render_hmmc
 
+            SetK5Bank34 4
+            ld      a,4
+			;SetK5Bank34 a
+            ld      (CurrentStageMapMegaromPage),a          
+
+			ld		hl,intermission_bitmap_1_hmmc_str_partial
+			ld		de,hmmm_small_str
+			ld		bc,8
+			ldir
+			ld		hl,hmmm_small_str
+			ld		de,intermission_bitmap_1
+			di
+			call	render_hmmc
+
+            ld		hl,intermission_pal
+            call	SetPalet
 
 			call	UnMuteSound
 			ld		a,3
 			call	play_song
 
-
-
-            ;di
-            ;ld      a,22
-      
-            ;ld      (CurrentStageMapMegaromPage),a
-;            xor     a
-;            ld		hl,#8000
-;            call	SetVdp_Write                ;ends EI
-;            ld		de,intermission_all_bitmap_end-intermission_all_bitmap
-;            ld      hl,intermission_all_bitmap
-;            di
-;            call	myldirvm
 
             xor     a
             call    setpage
@@ -2173,78 +2167,128 @@ INTERMISSION_SCENES_TABLE:
 			;byte scene, delay
 			;#FF ends
 .1_2:
-			db		0,50, 2,50, 3,50 
-			db		1,50, 2,50, 3,50
-			db		1,50, 2,50, 3,50,    #ff
+			db		0,20, 1,20, 2,20 
+			db		1,20, 0,20, 1,20
+			db		2,20, 1,1,    16,19
+			db		0,20, 1,20, 2,20 
+			db		1,20, 0,20, 1,20
+			db		2,20, 1,1,     17,19
+			db		0,20, 1,20, 2,20 
+			db		1,20, 0,20, 1,20
+			db		2,20, 1,20
+			db		#ff
 
 .2_3:
-			db		6,50, 8,50, 9,50, 8,50
-			db		7,50, 8,50, 9,50, 8,50
-			db		7,50, 8,50, 9,50, 8,50,		   #ff
+			db		3,10,   6,10, 7,10,   4,10,  8,10, 9,10,  5,10,  10,10, 6,10,  4,20
+			db		7,10, 8,10,   3,10,   9,10, 10,10
+			db		4,10,  8,10, 9,10,  5,10,  10,10, 6,10,  4,1,        16,19
+
+			db		3,10,   6,10, 7,10,   4,10,  8,10, 9,10,  5,10,  10,10, 6,10,  4,20
+			db		7,10, 8,10,   3,10,   9,10, 10,10
+			db		4,10,  8,10, 9,10,  5,10,  10,10, 6,10,  4,1,     18,19
+
+			db		3,10,   6,10, 7,10,   4,10,  8,10, 9,10,  5,10,  10,10, 6,10,  4,20
+			db		7,10, 8,10,   3,10,   9,10, 10,10
+			db		4,10,  8,10, 9,10,  5,10,  10,10, 6,10,  4,20
+
+			db		#ff
 
 .3_4:
-			db		10,50, 12,50, 13,50, 12,50
-			db		11,50, 12,50, 13,50, 12,50
-			db		11,50, 12,50, 13,50, 12,50,	   #ff
+			db		11,20, 12,20, 13,20, 14,20, 15,20 
+			db		14,20, 13,20, 12,1,    16,19
+			db		11,20, 12,20, 13,20, 14,20, 15,20 
+			db		14,20, 13,20, 12,1,     19,19
+			db		11,20, 12,20, 13,20, 14,20, 15,20 
+			db		14,20, 13,20, 12,20
+
+			db		#ff
 
 
 
 INTERMISSION_BITMAPS_TABLE:
-;soldier smoking main		;0
+;soldier sharping main		;0
 			dw		0,INTERMISSION_BITMAP_Y_BASE + 0
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		50,64
-;soldier smoking extra base	;1
-			dw		12,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		12,20
-;soldier smoking extra 0	;2
-			dw		50,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		12,20
-;soldier smoking extra 1	;3
-			dw		62,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		12,20
-;soldier smoking extra 2	;4
-			dw		74,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		12,20
-;soldier smoking extra 3	;5
-			dw		86,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 12, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		12,20	
+			dw		64,64
+;soldier sharping 1	;1
+			dw		64,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 14, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 21
+			dw		40,28
+;soldier sharping 2	;2
+			dw		64,INTERMISSION_BITMAP_Y_BASE + 28
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 14, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 21
+			dw		40,28
 
-;soldier drinking main		;6
-			dw		100,INTERMISSION_BITMAP_Y_BASE + 0
+;soldier push ups main	;3
+			dw		104,INTERMISSION_BITMAP_Y_BASE + 0
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		38,62
-;soldier drinking extra base;7
-			dw		100,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		26,27
-;soldier drinking extra 0	;8
-			dw		138,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		26,27
-;soldier drinking extra 1	;9
-			dw		138,INTERMISSION_BITMAP_Y_BASE + 27
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		26,27			
+			dw		64,64
+;soldier push ups 1	;4
+			dw		224,INTERMISSION_BITMAP_Y_BASE + 96
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 16, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 30
+			dw		32,24
+;soldier push ups 2	;5
+			dw		224,INTERMISSION_BITMAP_Y_BASE + 120
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 16, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 30
+			dw		32,24
 
-;soldier eating main		;10
-			dw		164,INTERMISSION_BITMAP_Y_BASE + 0
+;soldier push ups fire 1	;6
+			dw		232,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 48, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 42
+			dw		16,16
+;soldier push ups fire 2	;7
+			dw		232,INTERMISSION_BITMAP_Y_BASE + 16
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 48, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 42
+			dw		16,16
+;soldier push ups fire 3	;8
+			dw		232,INTERMISSION_BITMAP_Y_BASE + 32
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 48, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 42
+			dw		16,16
+;soldier push ups fire 4	;9
+			dw		192,INTERMISSION_BITMAP_Y_BASE + 96
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 48, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 42
+			dw		16,16
+;soldier push ups fire 5	;10
+			dw		208,INTERMISSION_BITMAP_Y_BASE + 96
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 48, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 42
+			dw		16,16
+
+
+;soldier shaving main	;11
+			dw		0,INTERMISSION_BITMAP_Y_BASE + 64
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		32,52
-;soldier eating extra base	;11
-			dw		164,INTERMISSION_BITMAP_Y_BASE + 0
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		24,25
-;soldier eating extra 0		;12
-			dw		50,INTERMISSION_BITMAP_Y_BASE + 20
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		24,25
-;soldier eating extra 1		;13
-			dw		74,INTERMISSION_BITMAP_Y_BASE + 20
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 0
-			dw		24,25
+			dw		62,57
+;soldier shaving 1	;12
+			dw		126,INTERMISSION_BITMAP_Y_BASE + 64
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 9
+			dw		62,48			
+;soldier shaving 2	;13
+			dw		188,INTERMISSION_BITMAP_Y_BASE + 48
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 9
+			dw		62,48	
+;soldier shaving 3	;14
+			dw		168,INTERMISSION_BITMAP_Y_BASE + 0
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 9
+			dw		62,48	
+;soldier shaving 4	;15
+			dw		64,INTERMISSION_BITMAP_Y_BASE + 64
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 9
+			dw		62,48										
+
+;text main			;16
+			dw		64,INTERMISSION_BITMAP_Y_BASE + 112
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE -3*8, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 64 + 2*8
+			dw		112,15						
+;text harbour		;17
+			dw		168,INTERMISSION_BITMAP_Y_BASE + 128
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE +0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
+			dw		56,7			
+;text bridge		;18
+			dw		176,INTERMISSION_BITMAP_Y_BASE + 120
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE +8 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
+			dw		48,7			
+;text base			;19
+			dw		176,INTERMISSION_BITMAP_Y_BASE + 112
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 16 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
+			dw		32,7			
+

@@ -698,14 +698,16 @@ StageMaxXWorld:
 
 
 ;megarom page 2,3
-        org #8000
-        db  "PAGE 2 3"
+        org #8000        
+intermission_bitmap_0:
+                incbin  "../resources/intermissions_256x144.raw_0"
+intermission_bitmap_0_end:
         ds  #C000-$
 ;megarom page 2,3 END
 
 ;megarom page 4,5
         org #8000
-        db  "PAGE 4 5"
+        ;db  "PAGE 4 5"
 memory_initial_values:
 	incbin		"memory.out"
 memory_initial_values_end:
@@ -718,9 +720,9 @@ bitmap_tileset_pal:
 dashboard:
                 incbin  "../resources/dashboard_224x31.raw"
 dashboard_end:
-intermission_all_bitmap:
-                incbin  "../resources/intermissions_196x64.raw"
-intermission_all_bitmap_end:
+intermission_bitmap_1:
+                incbin  "../resources/intermissions_256x144.raw_1"
+intermission_bitmap_1_end:
 intermission_pal:
                 incbin  "../resources/intermissions.pal"
 intermission_pal_end:
