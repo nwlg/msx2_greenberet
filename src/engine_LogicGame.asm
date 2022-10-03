@@ -345,13 +345,13 @@ GameResetRoom:
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
     	
-		ld	[bazooka_type],a
+		
 		
 		ld	[bazooka_load],a
 		
 		ld	[displaying_page],a
         inc	a
-		
+		ld	[bazooka_type],a
 		inc	a
 		
 		
