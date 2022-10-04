@@ -100,11 +100,7 @@ GameOver:
 
 
 GameInit:
-        ;default set adjust
-        ;a already 0
-        out	(#99),a
-        ld	A,18+128
-        out	(#99),a			;set offset 
+
 
 
         ;Clean VRAM
@@ -292,14 +288,6 @@ GameNewRoom:	;load new stage resources
 		call	VramFill
 
 
-		ld		hl,sprites_initial_attribs		;rom
-		ld		de,sprites_attribs_buffer		;ram
-		ld		bc,18*4
-		ldir
-
-
-		call	dump_sprites_attribs_on_vram	;ram->vram
-
         jp      nextSubStatus
 
 
@@ -310,6 +298,22 @@ sprites_initial_attribs:
 
 
 GameResetRoom:
+
+        ;default set adjust
+        ;a already 0
+		xor		a
+		ld              [hline_map_step_counter],a
+        out	(#99),a
+        ld	A,18+128
+        out	(#99),a			;set offset 
+
+		ld		hl,sprites_initial_attribs		;rom
+		ld		de,sprites_attribs_buffer		;ram
+		ld		bc,18*4
+		ldir
+
+		call	dump_sprites_attribs_on_vram	;ram->vram
+
 
 
 	;RAM init stuff
