@@ -1,6 +1,10 @@
 #!/bin/bash
 java -jar ../../tools/BMP16ToRaw.jar dashboard.bmp
 
+java -jar ../../tools/BMP16ToRaw.jar branding.bmp
+dd if=branding_256x156.raw of=branding_256x156.raw_0 bs=1024 count=16
+dd if=branding_256x156.raw of=branding_256x156.raw_1 skip=16384 bs=1 count=3584
+
 java -jar ../../tools/BMP16ToRaw.jar intermissions.bmp
 dd if=intermissions_256x144.raw of=intermissions_256x144.raw_0 bs=1024 count=16
 dd if=intermissions_256x144.raw of=intermissions_256x144.raw_1 skip=16384 bs=1 count=2048
@@ -29,6 +33,10 @@ java -cp ../../tools/ UtilTransposeByteData GB_map4.dat 14
 
 
 cp dashboard_224x31.raw ../
+
+cp branding_256x156.raw_0 ../
+cp branding_256x156.raw_1 ../
+cp branding.pal ../
 
 cp intermissions_256x144.raw_0 ../
 cp intermissions_256x144.raw_1 ../

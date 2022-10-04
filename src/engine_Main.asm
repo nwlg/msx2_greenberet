@@ -35,8 +35,6 @@ GameStatusLogic:
 
 
 
-
-
 ;hl - structure
 ;
 PaintRectangleByColor:

@@ -726,6 +726,9 @@ intermission_bitmap_1_end:
 intermission_pal:
                 incbin  "../resources/intermissions.pal"
 intermission_pal_end:
+branding_pal:
+                incbin  "../resources/branding.pal"
+branding_pal_end:
 
         ds  #C000-$
 ;megarom page 4,5 END
@@ -743,7 +746,12 @@ sprites:
         org #8000
 sprites2:
 		incbin	"../resources/test_sprites_256x168.raw_1"
-sprites2_end:                
+sprites2_end:      
+branding_bitmap_1:
+                incbin	"../resources/branding_256x156.raw_1"
+branding_bitmap_1_end:
+
+
         ds  #C000-$
 ;megarom page 8,9 END
 
@@ -825,6 +833,14 @@ opening_second_half:
 	block 	23			;page 47
 	block 	24			;page 48
 	block 	25			;page 49
+
+;megarom page 50,51
+        org #8000
+branding_bitmap_0:        
+                incbin	"../resources/branding_256x156.raw_0"       
+        ds  #C000-$
+;megarom page 50,51 END
+
 	/*
         block 	26			;page 50
 	block 	27			;page 51
