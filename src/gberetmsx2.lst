@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.10.04 - 23:24:52]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.10.05 - 08:51:51]
 
 gberetmsx2.asm
 Errors: 0
@@ -1352,7 +1352,7 @@ Errors: 0
       23:  00:44F1  CD 93 45                    call    jumpIndex
       24:  00:44F4                      
       25:  00:44F4  23 46               		dw		LogicOpening
-      26:  00:44F6  15 47               		dw		LogicWait
+      26:  00:44F6  C1 45               		dw		nextStatus;LogicWait
       27:  00:44F8  2D 47                       dw      LogicMenu
       28:  00:44FA  15 47               		dw		LogicWait
       29:  00:44FC  91 47                       dw      LogicStartNewGame
@@ -1363,168 +1363,168 @@ Errors: 0
       34:  00:4504                      
       35:  00:4504                      
       36:  00:4504                      
-      37:  00:4504                      
-      38:  00:4504                      ;hl - structure
-      39:  00:4504                      ;
-      40:  00:4504                      PaintRectangleByColor:
-      41:  00:4504  C9                  		ret
-      42:  00:4505                      
-      43:  00:4505                      ; return
-      44:  00:4505                      ;	Zflag-> not pressed, NZ-> pressed
-      45:  00:4505                      CheckIfFireIsPressed:
-      46:  00:4505  3A 02 C0            		ld		a,(ControlStatus)			;1s2TRLDU
-      47:  00:4508  E6 30               		and		00110000b
-      48:  00:450A  C9                  		ret
+      37:  00:4504                      ;hl - structure
+      38:  00:4504                      ;
+      39:  00:4504                      PaintRectangleByColor:
+      40:  00:4504  C9                  		ret
+      41:  00:4505                      
+      42:  00:4505                      ; return
+      43:  00:4505                      ;	Zflag-> not pressed, NZ-> pressed
+      44:  00:4505                      CheckIfFireIsPressed:
+      45:  00:4505  3A 02 C0            		ld		a,(ControlStatus)			;1s2TRLDU
+      46:  00:4508  E6 30               		and		00110000b
+      47:  00:450A  C9                  		ret
+      48:  00:450B                      
       49:  00:450B                      
-      50:  00:450B                      
-      51:  00:450B                      /*
-      52:  00:450B                    ~ c current
-      53:  00:450B                    ~ p previous
-      54:  00:450B                    ~ 
-      55:  00:450B                    ~ pc
-      56:  00:450B                    ~ 00	0	
-      57:  00:450B                    ~ 01	1				not p and c
-      58:  00:450B                    ~ 10	0
-      59:  00:450B                    ~ 11	0
-      60:  00:450B                    ~ 
-      61:  00:450B                    ~ 1s2TRLDU
-      62:  00:450B                    ~ 00101010 and 11110000 = 00110000   c
-      63:  00:450B                    ~ 						01010000   p  
-      64:  00:450B                    ~ 						10101111   not p
-      65:  00:450B                    ~ 						00100000   not p and c
-      66:  00:450B                    ~ */
-      67:  00:450B                      
-      68:  00:450B                      UpdateControls:
-      69:  00:450B  CD 22 45                    call    update_controllers_status
-      70:  00:450E  47                  		ld		b,a
-      71:  00:450F  E6 F0               		and		11110000b			;we care just on triggers, no directions
-      72:  00:4511  57                  		ld		d,a					;save for previous_control_status
-      73:  00:4512                              ;A current control status
-      74:  00:4512  21 05 C0            		ld		hl,PreviousControlStatus	;already CPL applied
-      75:  00:4515  A6                  		and		(hl)
-      76:  00:4516  4F                  		ld		c,a					;save to mix/OR with direcctions
-      77:  00:4517  78                  		ld		a,b
-      78:  00:4518  E6 0F               		and		00001111b			;get just directions
-      79:  00:451A  B1                  		or		c
-      80:  00:451B  32 02 C0            		ld      (ControlStatus),a
-      81:  00:451E                      
-      82:  00:451E  7A                  		ld		a,d					;save previous_control_status CPL applied
-      83:  00:451F  2F                  		cpl		
-      84:  00:4520  77                  		ld		(hl),a
-      85:  00:4521  C9                  	    ret
+      50:  00:450B                      /*
+      51:  00:450B                    ~ c current
+      52:  00:450B                    ~ p previous
+      53:  00:450B                    ~ 
+      54:  00:450B                    ~ pc
+      55:  00:450B                    ~ 00	0	
+      56:  00:450B                    ~ 01	1				not p and c
+      57:  00:450B                    ~ 10	0
+      58:  00:450B                    ~ 11	0
+      59:  00:450B                    ~ 
+      60:  00:450B                    ~ 1s2TRLDU
+      61:  00:450B                    ~ 00101010 and 11110000 = 00110000   c
+      62:  00:450B                    ~ 						01010000   p  
+      63:  00:450B                    ~ 						10101111   not p
+      64:  00:450B                    ~ 						00100000   not p and c
+      65:  00:450B                    ~ */
+      66:  00:450B                      
+      67:  00:450B                      UpdateControls:
+      68:  00:450B  CD 22 45                    call    update_controllers_status
+      69:  00:450E  47                  		ld		b,a
+      70:  00:450F  E6 F0               		and		11110000b			;we care just on triggers, no directions
+      71:  00:4511  57                  		ld		d,a					;save for previous_control_status
+      72:  00:4512                              ;A current control status
+      73:  00:4512  21 05 C0            		ld		hl,PreviousControlStatus	;already CPL applied
+      74:  00:4515  A6                  		and		(hl)
+      75:  00:4516  4F                  		ld		c,a					;save to mix/OR with direcctions
+      76:  00:4517  78                  		ld		a,b
+      77:  00:4518  E6 0F               		and		00001111b			;get just directions
+      78:  00:451A  B1                  		or		c
+      79:  00:451B  32 02 C0            		ld      (ControlStatus),a
+      80:  00:451E                      
+      81:  00:451E  7A                  		ld		a,d					;save previous_control_status CPL applied
+      82:  00:451F  2F                  		cpl		
+      83:  00:4520  77                  		ld		(hl),a
+      84:  00:4521  C9                  	    ret
+      85:  00:4522                      
       86:  00:4522                      
       87:  00:4522                      
       88:  00:4522                      
       89:  00:4522                      
-      90:  00:4522                      
-      91:  00:4522                      ;controls
-      92:  00:4522                      ; directions - cursors or joystick directions
-      93:  00:4522                      ; X or joystick Fire 1  - shooting  
-      94:  00:4522                      ; Y or joystick Fire 2  - use
-      95:  00:4522                      ; S						- extra
+      90:  00:4522                      ;controls
+      91:  00:4522                      ; directions - cursors or joystick directions
+      92:  00:4522                      ; X or joystick Fire 1  - shooting  
+      93:  00:4522                      ; Y or joystick Fire 2  - use
+      94:  00:4522                      ; S						- extra
+      95:  00:4522                      ;
       96:  00:4522                      ;
-      97:  00:4522                      ;
+      97:  00:4522                      
       98:  00:4522                      
-      99:  00:4522                      
-     100:  00:4522                      ;depends on the next rountine
-     101:  00:4522                      ;	returns 
-     102:  00:4522                      ;	a - 1s2TRLDU			-T joystick trigger 1 (key z), 2 joystick trigger 2 (key x), s key S, 1 is F1
-     103:  00:4522                      
-     104:  00:4522                      update_controllers_status:
-     105:  00:4522  CD 6C 45            		call	check_8th_keyboard_row					;directions
-     106:  00:4525                      [4]		rrc		a
-     106:  00:4525  CB 0F CB 0F CB 0F CB 0F 
-     107:  00:452D  47                  		ld		b,a		;save for later  xxxTRDUL
-     108:  00:452E                      		
-     109:  00:452E  E6 01               		and		#01		;save L
-     110:  00:4530  CB 27               		sla		a
-     111:  00:4532  CB 27               		sla		a		;now 00000L00
-     112:  00:4534  4F                  		ld		c,a		;save for later
-     113:  00:4535                      		
-     114:  00:4535  78                  		ld		a,b		;again we've got xxxxRDUL. I am interested on leaving 000000DU on a
-     115:  00:4536  CB 3F               		srl		a
-     116:  00:4538  E6 03               		and		00000011b
-     117:  00:453A                      						;we've got 000000DU on a
-     118:  00:453A  B1                  		or		c		;now we've got 00000LDU
-     119:  00:453B  4F                  		ld		c,a		;save for later
-     120:  00:453C                      		
-     121:  00:453C  78                  		ld		a,b
-     122:  00:453D  E6 08               		and		00001000b ;we've got 0000R000
-     123:  00:453F  B1                  		or		c
-     124:  00:4540                      		;finally		0000RLDU    
-     125:  00:4540                      		
-     126:  00:4540                      
-     127:  00:4540                      			
-     128:  00:4540  47                  		ld		b,a		;save for later
-     129:  00:4541  CD 7A 45            		call	check_5th_keyboard_row			;check Z X and S
-     130:  00:4544                      				;1s2T -> f1SZXxxxx
-     131:  00:4544                      												;ZxXxxxxS
-     132:  00:4544  E6 A1               		and		10100001b
-     133:  00:4546  0F                  		rrca									;SZ0X0000		
-     134:  00:4547  4F                  		ld		c,a
-     135:  00:4548  CB A1               		res		4,c								;SZ000000
-     136:  00:454A  CB 09               		rrc		c								;0SZ00000
-     137:  00:454C  E6 10               		and		00010000b						;000X0000
-     138:  00:454E  B1                  		or		c								;0SZX0000
-     139:  00:454F  B0                  		or		b								;0000RLDU || 0SZX0000 = 0SZXRLDU (just keys)
-     140:  00:4550  47                  		ld		b,a								;save for later
-     141:  00:4551                      		
-     142:  00:4551  CD 58 45            		call	read_joy_0
-     143:  00:4554  E6 3F               		and		00111111b	;we want just 002TRLDU  from joystick		(2 is second trigger)
-     144:  00:4556  B0                  		or		b			;added 0SZXRLDU from keyboard
-     145:  00:4557  C9                  		ret
+      99:  00:4522                      ;depends on the next rountine
+     100:  00:4522                      ;	returns 
+     101:  00:4522                      ;	a - 1s2TRLDU			-T joystick trigger 1 (key z), 2 joystick trigger 2 (key x), s key S, 1 is F1
+     102:  00:4522                      
+     103:  00:4522                      update_controllers_status:
+     104:  00:4522  CD 6C 45            		call	check_8th_keyboard_row					;directions
+     105:  00:4525                      [4]		rrc		a
+     105:  00:4525  CB 0F CB 0F CB 0F CB 0F 
+     106:  00:452D  47                  		ld		b,a		;save for later  xxxTRDUL
+     107:  00:452E                      		
+     108:  00:452E  E6 01               		and		#01		;save L
+     109:  00:4530  CB 27               		sla		a
+     110:  00:4532  CB 27               		sla		a		;now 00000L00
+     111:  00:4534  4F                  		ld		c,a		;save for later
+     112:  00:4535                      		
+     113:  00:4535  78                  		ld		a,b		;again we've got xxxxRDUL. I am interested on leaving 000000DU on a
+     114:  00:4536  CB 3F               		srl		a
+     115:  00:4538  E6 03               		and		00000011b
+     116:  00:453A                      						;we've got 000000DU on a
+     117:  00:453A  B1                  		or		c		;now we've got 00000LDU
+     118:  00:453B  4F                  		ld		c,a		;save for later
+     119:  00:453C                      		
+     120:  00:453C  78                  		ld		a,b
+     121:  00:453D  E6 08               		and		00001000b ;we've got 0000R000
+     122:  00:453F  B1                  		or		c
+     123:  00:4540                      		;finally		0000RLDU    
+     124:  00:4540                      		
+     125:  00:4540                      
+     126:  00:4540                      			
+     127:  00:4540  47                  		ld		b,a		;save for later
+     128:  00:4541  CD 7A 45            		call	check_5th_keyboard_row			;check Z X and S
+     129:  00:4544                      				;1s2T -> f1SZXxxxx
+     130:  00:4544                      												;ZxXxxxxS
+     131:  00:4544  E6 A1               		and		10100001b
+     132:  00:4546  0F                  		rrca									;SZ0X0000		
+     133:  00:4547  4F                  		ld		c,a
+     134:  00:4548  CB A1               		res		4,c								;SZ000000
+     135:  00:454A  CB 09               		rrc		c								;0SZ00000
+     136:  00:454C  E6 10               		and		00010000b						;000X0000
+     137:  00:454E  B1                  		or		c								;0SZX0000
+     138:  00:454F  B0                  		or		b								;0000RLDU || 0SZX0000 = 0SZXRLDU (just keys)
+     139:  00:4550  47                  		ld		b,a								;save for later
+     140:  00:4551                      		
+     141:  00:4551  CD 58 45            		call	read_joy_0
+     142:  00:4554  E6 3F               		and		00111111b	;we want just 002TRLDU  from joystick		(2 is second trigger)
+     143:  00:4556  B0                  		or		b			;added 0SZXRLDU from keyboard
+     144:  00:4557  C9                  		ret
+     145:  00:4558                      
      146:  00:4558                      
-     147:  00:4558                      
-     148:  00:4558                      ;ret 
-     149:  00:4558                      ;	a -            xxxTRLDU	
-     150:  00:4558                      read_joy_0:
-     151:  00:4558  F3                  			di
-     152:  00:4559  3E 0F               			ld		a,15
-     153:  00:455B  D3 A0               			out		[PSG_A],a
-     154:  00:455D  DB A2               			in		a,[PSG_R]
-     155:  00:455F  E6 BF               			and		10111111b				;joy0
-     156:  00:4561                      			
-     157:  00:4561  D3 A1               			out		[PSG_W],a				;set joy0
-     158:  00:4563                      		
-     159:  00:4563  3E 0E               			ld		a,14
-     160:  00:4565  D3 A0               			out		[PSG_A],a
-     161:  00:4567  DB A2               			in		a,[PSG_R]
-     162:  00:4569                      			
-     163:  00:4569  FB                  			ei
-     164:  00:456A  2F                  			cpl
-     165:  00:456B                      			
-     166:  00:456B  C9                  			ret	
+     147:  00:4558                      ;ret 
+     148:  00:4558                      ;	a -            xxxTRLDU	
+     149:  00:4558                      read_joy_0:
+     150:  00:4558  F3                  			di
+     151:  00:4559  3E 0F               			ld		a,15
+     152:  00:455B  D3 A0               			out		[PSG_A],a
+     153:  00:455D  DB A2               			in		a,[PSG_R]
+     154:  00:455F  E6 BF               			and		10111111b				;joy0
+     155:  00:4561                      			
+     156:  00:4561  D3 A1               			out		[PSG_W],a				;set joy0
+     157:  00:4563                      		
+     158:  00:4563  3E 0E               			ld		a,14
+     159:  00:4565  D3 A0               			out		[PSG_A],a
+     160:  00:4567  DB A2               			in		a,[PSG_R]
+     161:  00:4569                      			
+     162:  00:4569  FB                  			ei
+     163:  00:456A  2F                  			cpl
+     164:  00:456B                      			
+     165:  00:456B  C9                  			ret	
+     166:  00:456C                      
      167:  00:456C                      
-     168:  00:456C                      
-     169:  00:456C                      ;ret
-     170:  00:456C                      ;	a -			RDULxxxT
-     171:  00:456C                      check_8th_keyboard_row:
-     172:  00:456C  F3                  		di
-     173:  00:456D  DB AA               		in		a,(#aa)
-     174:  00:456F  E6 F0               		and		#f0
-     175:  00:4571  F6 08               		or		8
-     176:  00:4573  D3 AA               		out		(#aa),a
-     177:  00:4575  DB A9               		in		a,(#a9)
-     178:  00:4577  FB                  		ei
-     179:  00:4578  2F                  		cpl		
-     180:  00:4579                      		
-     181:  00:4579  C9                  		ret	
+     168:  00:456C                      ;ret
+     169:  00:456C                      ;	a -			RDULxxxT
+     170:  00:456C                      check_8th_keyboard_row:
+     171:  00:456C  F3                  		di
+     172:  00:456D  DB AA               		in		a,(#aa)
+     173:  00:456F  E6 F0               		and		#f0
+     174:  00:4571  F6 08               		or		8
+     175:  00:4573  D3 AA               		out		(#aa),a
+     176:  00:4575  DB A9               		in		a,(#a9)
+     177:  00:4577  FB                  		ei
+     178:  00:4578  2F                  		cpl		
+     179:  00:4579                      		
+     180:  00:4579  C9                  		ret	
+     181:  00:457A                      
      182:  00:457A                      
-     183:  00:457A                      
-     184:  00:457A                      ;ret
-     185:  00:457A                      ;	a -			ZxXxxxxS
-     186:  00:457A                      check_5th_keyboard_row:
-     187:  00:457A  F3                  		di
-     188:  00:457B  DB AA               		in		a,(#aa)
-     189:  00:457D  E6 F0               		and		#f0
-     190:  00:457F  F6 05               		or		5
-     191:  00:4581  D3 AA               		out		(#aa),a
-     192:  00:4583  DB A9               		in		a,(#a9)
-     193:  00:4585  FB                  		ei
-     194:  00:4586  2F                  		cpl
-     195:  00:4587                      		
-     196:  00:4587  C9                  		ret	
-     197:  00:4588                      	
+     183:  00:457A                      ;ret
+     184:  00:457A                      ;	a -			ZxXxxxxS
+     185:  00:457A                      check_5th_keyboard_row:
+     186:  00:457A  F3                  		di
+     187:  00:457B  DB AA               		in		a,(#aa)
+     188:  00:457D  E6 F0               		and		#f0
+     189:  00:457F  F6 05               		or		5
+     190:  00:4581  D3 AA               		out		(#aa),a
+     191:  00:4583  DB A9               		in		a,(#a9)
+     192:  00:4585  FB                  		ei
+     193:  00:4586  2F                  		cpl
+     194:  00:4587                      		
+     195:  00:4587  C9                  		ret	
+     196:  00:4588                      	
+     197:  00:4588                      
      198:  00:4588                      
      199:  00:4588                      
      200:  00:4588                      
@@ -1541,116 +1541,116 @@ Errors: 0
      211:  00:4588                      
      212:  00:4588                      
      213:  00:4588                      
-     214:  00:4588                      
-     215:  00:4588                      ;----------------------------------------------------------------------------
-     216:  00:4588                      ;
-     217:  00:4588                      ; HL = HL + (A * 2)
-     218:  00:4588                      ;
-     219:  00:4588                      ;----------------------------------------------------------------------------
-     220:  00:4588                      
-     221:  00:4588                      ADD_HL_2A:
-     222:  00:4588  87                                          add         a, a
-     223:  00:4589                      ;---------------------------------------------------------------------------
-     224:  00:4589                      ; Suma HL + A
-     225:  00:4589                      ;---------------------------------------------------------------------------
-     226:  00:4589                      
-     227:  00:4589                      ADD_A_HL:
-     228:  00:4589                      ADD_HL_A:
-     229:  00:4589  85                                          add     a, l
-     230:  00:458A  6F                                          ld      l, a
-     231:  00:458B  D0                                          ret     nc
-     232:  00:458C  24                                          inc     h
-     233:  00:458D  C9                                          ret
-     234:  00:458E                      
-     235:  00:458E                      ;---------------------------------------------------------------------------
-     236:  00:458E                      ; Suma DE + A
-     237:  00:458E                      ;---------------------------------------------------------------------------
-     238:  00:458E                      ADD_A_DE:
-     239:  00:458E                      ADD_DE_A:
-     240:  00:458E  83                                          add     a, e
-     241:  00:458F  5F                                          ld      e, a
-     242:  00:4590  D0                                          ret     nc
-     243:  00:4591  14                                          inc     d
-     244:  00:4592  C9                                          ret
+     214:  00:4588                      ;----------------------------------------------------------------------------
+     215:  00:4588                      ;
+     216:  00:4588                      ; HL = HL + (A * 2)
+     217:  00:4588                      ;
+     218:  00:4588                      ;----------------------------------------------------------------------------
+     219:  00:4588                      
+     220:  00:4588                      ADD_HL_2A:
+     221:  00:4588  87                                          add         a, a
+     222:  00:4589                      ;---------------------------------------------------------------------------
+     223:  00:4589                      ; Suma HL + A
+     224:  00:4589                      ;---------------------------------------------------------------------------
+     225:  00:4589                      
+     226:  00:4589                      ADD_A_HL:
+     227:  00:4589                      ADD_HL_A:
+     228:  00:4589  85                                          add     a, l
+     229:  00:458A  6F                                          ld      l, a
+     230:  00:458B  D0                                          ret     nc
+     231:  00:458C  24                                          inc     h
+     232:  00:458D  C9                                          ret
+     233:  00:458E                      
+     234:  00:458E                      ;---------------------------------------------------------------------------
+     235:  00:458E                      ; Suma DE + A
+     236:  00:458E                      ;---------------------------------------------------------------------------
+     237:  00:458E                      ADD_A_DE:
+     238:  00:458E                      ADD_DE_A:
+     239:  00:458E  83                                          add     a, e
+     240:  00:458F  5F                                          ld      e, a
+     241:  00:4590  D0                                          ret     nc
+     242:  00:4591  14                                          inc     d
+     243:  00:4592  C9                                          ret
+     244:  00:4593                      
      245:  00:4593                      
      246:  00:4593                      
-     247:  00:4593                      
-     248:  00:4593                      ;---------------------------------------------------------------------------
-     249:  00:4593                      ; Jump index
-     250:  00:4593                      ;---------------------------------------------------------------------------
-     251:  00:4593                      jumpIndex:
-     252:  00:4593  87                                          add     a, a
-     253:  00:4594                      jumpIndex2:
-     254:  00:4594  E1                                          pop     hl
-     255:  00:4595  CD 9A 45                                    call    getIndexHL_A
-     256:  00:4598  E9                                          jp      (hl)
+     247:  00:4593                      ;---------------------------------------------------------------------------
+     248:  00:4593                      ; Jump index
+     249:  00:4593                      ;---------------------------------------------------------------------------
+     250:  00:4593                      jumpIndex:
+     251:  00:4593  87                                          add     a, a
+     252:  00:4594                      jumpIndex2:
+     253:  00:4594  E1                                          pop     hl
+     254:  00:4595  CD 9A 45                                    call    getIndexHL_A
+     255:  00:4598  E9                                          jp      (hl)
+     256:  00:4599                      
      257:  00:4599                      
      258:  00:4599                      
-     259:  00:4599                      
-     260:  00:4599                      ;---------------------------------------------------------------------------
-     261:  00:4599                      ; In:   HL = Lista de punteros
-     262:  00:4599                      ;        A = Indice 
-     263:  00:4599                      ; Out:  HL = Puntero indicado por A     
-     264:  00:4599                      ;---------------------------------------------------------------------------
-     265:  00:4599                      getPointerHL2A:
-     266:  00:4599  87                                          add     a,a
-     267:  00:459A                      getIndexHL_A:
-     268:  00:459A                                              ADD_HL_A        ;call    ADD_A_HL
-     268:  00:459A  85                >   add a,l
-     268:  00:459B  6F                >   ld l,a
-     268:  00:459C  30 01             >   jr nc,1f
-     268:  00:459E  24                >   inc h
-     268:  00:459F                    > 1
-     269:  00:459F  7E                                          ld      a, (hl)
-     270:  00:45A0  23                                          inc     hl
-     271:  00:45A1  66                                          ld      h, (hl)
-     272:  00:45A2  6F                                          ld      l, a
-     273:  00:45A3  C9                                          ret     
-     274:  00:45A4                      GetIndexDE:
-     275:  00:45A4                      GetPointerDE2A:
-     276:  00:45A4  6F                                          ld      l, a
-     277:  00:45A5  26 00                                       ld      h, 0
-     278:  00:45A7  29                                          add     hl, hl
-     279:  00:45A8  19                                          add     hl, de
-     280:  00:45A9  5E                                          ld      e, (hl)
-     281:  00:45AA  23                                          inc     hl
-     282:  00:45AB  56                                          ld      d, (hl)
-     283:  00:45AC  C9                                          ret
-     284:  00:45AD                      
-     285:  00:45AD                      ;;;;TODO:
-     286:  00:45AD                      /*
-     287:  00:45AD                    ~ getPointerHL2A & GET_WORD_TABLE are very similar, just 
-     288:  00:45AD                    ~ getPointerHL2A  0<=A<=63
-     289:  00:45AD                    ~ GET_WORD_TABLE	0<=A<=256
-     290:  00:45AD                    ~ */
-     291:  00:45AD                      
-     292:  00:45AD                      ;hl - table
-     293:  00:45AD                      ; a - word index
-     294:  00:45AD                      ; ret 
-     295:  00:45AD                      ;  de - word  table(A) 
-     296:  00:45AD                      GET_WORD_TABLE:
-     297:  00:45AD  5F                  	ld 		e, a
-     298:  00:45AE  16 00               	ld 		d, 0
-     299:  00:45B0  19                  	add 	hl, de
-     300:  00:45B1  19                  	add 	hl, de
-     301:  00:45B2  5E                  	ld 		e, (hl)
-     302:  00:45B3  23                  	inc 	hl
-     303:  00:45B4  56                  	ld 		d, (hl)
-     304:  00:45B5  C9                  	ret
-     305:  00:45B6                      
-     306:  00:45B6                      ;hl - table
-     307:  00:45B6                      ; a - byte index
-     308:  00:45B6                      ;
-     309:  00:45B6                      ; ret 
-     310:  00:45B6                      ; 	a  - value byte table(A)
-     311:  00:45B6                      ; uses 
-     312:  00:45B6                      ;  	de 
-     313:  00:45B6                      GET_BYTE_TABLE:
-     314:  00:45B6  5F                  	ld 		e, a
-     315:  00:45B7  16 00               	ld 		d, 0
-     316:  00:45B9  19                  	add 	hl, de
-     317:  00:45BA  7E                  	ld 		a, [hl]
-     318:  00:45BB  C9                  	ret
+     259:  00:4599                      ;---------------------------------------------------------------------------
+     260:  00:4599                      ; In:   HL = Lista de punteros
+     261:  00:4599                      ;        A = Indice 
+     262:  00:4599                      ; Out:  HL = Puntero indicado por A     
+     263:  00:4599                      ;---------------------------------------------------------------------------
+     264:  00:4599                      getPointerHL2A:
+     265:  00:4599  87                                          add     a,a
+     266:  00:459A                      getIndexHL_A:
+     267:  00:459A                                              ADD_HL_A        ;call    ADD_A_HL
+     267:  00:459A  85                >   add a,l
+     267:  00:459B  6F                >   ld l,a
+     267:  00:459C  30 01             >   jr nc,1f
+     267:  00:459E  24                >   inc h
+     267:  00:459F                    > 1
+     268:  00:459F  7E                                          ld      a, (hl)
+     269:  00:45A0  23                                          inc     hl
+     270:  00:45A1  66                                          ld      h, (hl)
+     271:  00:45A2  6F                                          ld      l, a
+     272:  00:45A3  C9                                          ret     
+     273:  00:45A4                      GetIndexDE:
+     274:  00:45A4                      GetPointerDE2A:
+     275:  00:45A4  6F                                          ld      l, a
+     276:  00:45A5  26 00                                       ld      h, 0
+     277:  00:45A7  29                                          add     hl, hl
+     278:  00:45A8  19                                          add     hl, de
+     279:  00:45A9  5E                                          ld      e, (hl)
+     280:  00:45AA  23                                          inc     hl
+     281:  00:45AB  56                                          ld      d, (hl)
+     282:  00:45AC  C9                                          ret
+     283:  00:45AD                      
+     284:  00:45AD                      ;;;;TODO:
+     285:  00:45AD                      /*
+     286:  00:45AD                    ~ getPointerHL2A & GET_WORD_TABLE are very similar, just 
+     287:  00:45AD                    ~ getPointerHL2A  0<=A<=63
+     288:  00:45AD                    ~ GET_WORD_TABLE	0<=A<=256
+     289:  00:45AD                    ~ */
+     290:  00:45AD                      
+     291:  00:45AD                      ;hl - table
+     292:  00:45AD                      ; a - word index
+     293:  00:45AD                      ; ret 
+     294:  00:45AD                      ;  de - word  table(A) 
+     295:  00:45AD                      GET_WORD_TABLE:
+     296:  00:45AD  5F                  	ld 		e, a
+     297:  00:45AE  16 00               	ld 		d, 0
+     298:  00:45B0  19                  	add 	hl, de
+     299:  00:45B1  19                  	add 	hl, de
+     300:  00:45B2  5E                  	ld 		e, (hl)
+     301:  00:45B3  23                  	inc 	hl
+     302:  00:45B4  56                  	ld 		d, (hl)
+     303:  00:45B5  C9                  	ret
+     304:  00:45B6                      
+     305:  00:45B6                      ;hl - table
+     306:  00:45B6                      ; a - byte index
+     307:  00:45B6                      ;
+     308:  00:45B6                      ; ret 
+     309:  00:45B6                      ; 	a  - value byte table(A)
+     310:  00:45B6                      ; uses 
+     311:  00:45B6                      ;  	de 
+     312:  00:45B6                      GET_BYTE_TABLE:
+     313:  00:45B6  5F                  	ld 		e, a
+     314:  00:45B7  16 00               	ld 		d, 0
+     315:  00:45B9  19                  	add 	hl, de
+     316:  00:45BA  7E                  	ld 		a, [hl]
+     317:  00:45BB  C9                  	ret
+     318:  00:45BC                      
      319:  00:45BC                      
      320:  00:45BC                      
      321:  00:45BC                      
@@ -1659,202 +1659,201 @@ Errors: 0
      324:  00:45BC                      
      325:  00:45BC                      
      326:  00:45BC                      
-     327:  00:45BC                      
-     328:  00:45BC                      ;---------------------------------------------------------------------------
-     329:  00:45BC                      ; Actualiza substatus
-     330:  00:45BC                      ;---------------------------------------------------------------------------
-     331:  00:45BC                      nextSubStatus:
-     332:  00:45BC  21 04 C0                                    ld      hl, SubStatus
-     333:  00:45BF  34                                          inc     (hl)
-     334:  00:45C0  C9                                          ret
-     335:  00:45C1                      
-     336:  00:45C1                      ;setGameStatus:
-     337:  00:45C1                      ;                        dec     a
-     338:  00:45C1                      ;                        ld      (GameStatus),a
-     339:  00:45C1                      
-     340:  00:45C1                      ;---------------------------------------------------------------------------
-     341:  00:45C1                      ; Pasa al siguiente estado
-     342:  00:45C1                      ;---------------------------------------------------------------------------
-     343:  00:45C1                      nextStatus:
-     344:  00:45C1  AF                                          xor     a
-     345:  00:45C2  21 03 C0                                    ld      hl, GameStatus
-     346:  00:45C5  34                                          inc     (hl)                    ; Pasa al siguiente estado
-     347:  00:45C6  23                                          inc     hl
-     348:  00:45C7  77                                          ld      (hl),a                  ; Subestado inicial
-     349:  00:45C8  C9                                          ret             
-     350:  00:45C9                              
+     327:  00:45BC                      ;---------------------------------------------------------------------------
+     328:  00:45BC                      ; Actualiza substatus
+     329:  00:45BC                      ;---------------------------------------------------------------------------
+     330:  00:45BC                      nextSubStatus:
+     331:  00:45BC  21 04 C0                                    ld      hl, SubStatus
+     332:  00:45BF  34                                          inc     (hl)
+     333:  00:45C0  C9                                          ret
+     334:  00:45C1                      
+     335:  00:45C1                      ;setGameStatus:
+     336:  00:45C1                      ;                        dec     a
+     337:  00:45C1                      ;                        ld      (GameStatus),a
+     338:  00:45C1                      
+     339:  00:45C1                      ;---------------------------------------------------------------------------
+     340:  00:45C1                      ; Pasa al siguiente estado
+     341:  00:45C1                      ;---------------------------------------------------------------------------
+     342:  00:45C1                      nextStatus:
+     343:  00:45C1  AF                                          xor     a
+     344:  00:45C2  21 03 C0                                    ld      hl, GameStatus
+     345:  00:45C5  34                                          inc     (hl)                    ; Pasa al siguiente estado
+     346:  00:45C6  23                                          inc     hl
+     347:  00:45C7  77                                          ld      (hl),a                  ; Subestado inicial
+     348:  00:45C8  C9                                          ret             
+     349:  00:45C9                              
+     350:  00:45C9                      
      351:  00:45C9                      
      352:  00:45C9                      
      353:  00:45C9                      
-     354:  00:45C9                      
-     355:  00:45C9                      ;----------------------------------------------------------------------------
-     356:  00:45C9                      ;
-     357:  00:45C9                      ; Increment actor speed Y
-     358:  00:45C9                      ;
-     359:  00:45C9                      ; In:
-     360:  00:45C9                      ;   DE = Speed increment
-     361:  00:45C9                      ;
-     362:  00:45C9                      ;----------------------------------------------------------------------------
-     363:  00:45C9                      AddActorSpeedY:
-     364:  00:45C9  DD 6E 06                                ld      l, (ix+ACTOR.SpeedYdec)
-     365:  00:45CC  DD 66 07                                ld      h, (ix+ACTOR.SpeedY)
-     366:  00:45CF  19                                      add     hl, de
-     367:  00:45D0  EB                                      ex      de, hl
-     368:  00:45D1                      ;----------------------------------------------------------------------------
-     369:  00:45D1                      ;
-     370:  00:45D1                      ; Set actor speed Y
-     371:  00:45D1                      ;
-     372:  00:45D1                      ; In:
-     373:  00:45D1                      ;    E = Speed Y dec
-     374:  00:45D1                      ;    D = Speed Y
-     375:  00:45D1                      ;
-     376:  00:45D1                      ;----------------------------------------------------------------------------
-     377:  00:45D1                      SetActorSpeedY:
-     378:  00:45D1  DD 73 06                                ld      (ix+ACTOR.SpeedYdec), e
-     379:  00:45D4  DD 72 07                                ld      (ix+ACTOR.SpeedY), d
-     380:  00:45D7  C9                                      ret
-     381:  00:45D8                      
-     382:  00:45D8                      ;----------------------------------------------------------------------------
-     383:  00:45D8                      ;
-     384:  00:45D8                      ; Increment actor speed X
-     385:  00:45D8                      ;
-     386:  00:45D8                      ; In:
-     387:  00:45D8                      ;   DE = Speed increment
-     388:  00:45D8                      ;
-     389:  00:45D8                      ;----------------------------------------------------------------------------
-     390:  00:45D8                      AddActorSpeedX:
-     391:  00:45D8  DD 6E 08                                ld      l, (ix+ACTOR.SpeedXdec)
-     392:  00:45DB  DD 66 09                                ld      h, (ix+ACTOR.SpeedX)
-     393:  00:45DE  19                                      add     hl, de
-     394:  00:45DF  EB                                      ex      de, hl
-     395:  00:45E0                      ;----------------------------------------------------------------------------
-     396:  00:45E0                      ;
-     397:  00:45E0                      ; Set actor speed X
-     398:  00:45E0                      ;
-     399:  00:45E0                      ; In:
-     400:  00:45E0                      ;    E = Speed X dec
-     401:  00:45E0                      ;    D = Speed X
-     402:  00:45E0                      ;
-     403:  00:45E0                      ;----------------------------------------------------------------------------
-     404:  00:45E0                      
-     405:  00:45E0                      SetActorSpeedX:
-     406:  00:45E0  DD 73 08                                ld      (ix+ACTOR.SpeedXdec), e
-     407:  00:45E3  DD 72 09                                ld      (ix+ACTOR.SpeedX), d
-     408:  00:45E6  C9                                      ret
-     409:  00:45E7                      
-     410:  00:45E7                      ;----------------------------------------------------------------------------
-     411:  00:45E7                      ;
-     412:  00:45E7                      ; Set actor speed
-     413:  00:45E7                      ;
-     414:  00:45E7                      ; In:
-     415:  00:45E7                      ;   DE = SpeedX
-     416:  00:45E7                      ;   HL = SpeedY
-     417:  00:45E7                      ;
-     418:  00:45E7                      ;----------------------------------------------------------------------------
-     419:  00:45E7                      SetActorSpeed:                                              ; ...
-     420:  00:45E7  CD E0 45                                call    SetActorSpeedX                  ; DE = Speed X, HL = Speed Y
-     421:  00:45EA  EB                                      ex      de, hl
-     422:  00:45EB  18 E4                                   jr      SetActorSpeedY
+     354:  00:45C9                      ;----------------------------------------------------------------------------
+     355:  00:45C9                      ;
+     356:  00:45C9                      ; Increment actor speed Y
+     357:  00:45C9                      ;
+     358:  00:45C9                      ; In:
+     359:  00:45C9                      ;   DE = Speed increment
+     360:  00:45C9                      ;
+     361:  00:45C9                      ;----------------------------------------------------------------------------
+     362:  00:45C9                      AddActorSpeedY:
+     363:  00:45C9  DD 6E 06                                ld      l, (ix+ACTOR.SpeedYdec)
+     364:  00:45CC  DD 66 07                                ld      h, (ix+ACTOR.SpeedY)
+     365:  00:45CF  19                                      add     hl, de
+     366:  00:45D0  EB                                      ex      de, hl
+     367:  00:45D1                      ;----------------------------------------------------------------------------
+     368:  00:45D1                      ;
+     369:  00:45D1                      ; Set actor speed Y
+     370:  00:45D1                      ;
+     371:  00:45D1                      ; In:
+     372:  00:45D1                      ;    E = Speed Y dec
+     373:  00:45D1                      ;    D = Speed Y
+     374:  00:45D1                      ;
+     375:  00:45D1                      ;----------------------------------------------------------------------------
+     376:  00:45D1                      SetActorSpeedY:
+     377:  00:45D1  DD 73 06                                ld      (ix+ACTOR.SpeedYdec), e
+     378:  00:45D4  DD 72 07                                ld      (ix+ACTOR.SpeedY), d
+     379:  00:45D7  C9                                      ret
+     380:  00:45D8                      
+     381:  00:45D8                      ;----------------------------------------------------------------------------
+     382:  00:45D8                      ;
+     383:  00:45D8                      ; Increment actor speed X
+     384:  00:45D8                      ;
+     385:  00:45D8                      ; In:
+     386:  00:45D8                      ;   DE = Speed increment
+     387:  00:45D8                      ;
+     388:  00:45D8                      ;----------------------------------------------------------------------------
+     389:  00:45D8                      AddActorSpeedX:
+     390:  00:45D8  DD 6E 08                                ld      l, (ix+ACTOR.SpeedXdec)
+     391:  00:45DB  DD 66 09                                ld      h, (ix+ACTOR.SpeedX)
+     392:  00:45DE  19                                      add     hl, de
+     393:  00:45DF  EB                                      ex      de, hl
+     394:  00:45E0                      ;----------------------------------------------------------------------------
+     395:  00:45E0                      ;
+     396:  00:45E0                      ; Set actor speed X
+     397:  00:45E0                      ;
+     398:  00:45E0                      ; In:
+     399:  00:45E0                      ;    E = Speed X dec
+     400:  00:45E0                      ;    D = Speed X
+     401:  00:45E0                      ;
+     402:  00:45E0                      ;----------------------------------------------------------------------------
+     403:  00:45E0                      
+     404:  00:45E0                      SetActorSpeedX:
+     405:  00:45E0  DD 73 08                                ld      (ix+ACTOR.SpeedXdec), e
+     406:  00:45E3  DD 72 09                                ld      (ix+ACTOR.SpeedX), d
+     407:  00:45E6  C9                                      ret
+     408:  00:45E7                      
+     409:  00:45E7                      ;----------------------------------------------------------------------------
+     410:  00:45E7                      ;
+     411:  00:45E7                      ; Set actor speed
+     412:  00:45E7                      ;
+     413:  00:45E7                      ; In:
+     414:  00:45E7                      ;   DE = SpeedX
+     415:  00:45E7                      ;   HL = SpeedY
+     416:  00:45E7                      ;
+     417:  00:45E7                      ;----------------------------------------------------------------------------
+     418:  00:45E7                      SetActorSpeed:                                              ; ...
+     419:  00:45E7  CD E0 45                                call    SetActorSpeedX                  ; DE = Speed X, HL = Speed Y
+     420:  00:45EA  EB                                      ex      de, hl
+     421:  00:45EB  18 E4                                   jr      SetActorSpeedY
+     422:  00:45ED                      
      423:  00:45ED                      
      424:  00:45ED                      
      425:  00:45ED                      
      426:  00:45ED                      
-     427:  00:45ED                      
-     428:  00:45ED                      ;----------------------------------------------------------------------------
-     429:  00:45ED                      ;
-     430:  00:45ED                      ; Animate actor
-     431:  00:45ED                      ;
-     432:  00:45ED                      ; Alternates two frames
-     433:  00:45ED                      ;
-     434:  00:45ED                      ; In:
-     435:  00:45ED                      ;    B = Timer mask  
-     436:  00:45ED                      ;
-     437:  00:45ED                      ;----------------------------------------------------------------------------
-     438:  00:45ED                      Anim2FramesActor:                                           ; ...
-     439:  00:45ED  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
-     440:  00:45F0  A0                                      and     b
-     441:  00:45F1  C0                                      ret     nz                              ; Do not animate in this iteration
-     442:  00:45F2                      
-     443:  00:45F2  3E 01                                   ld      a, 1
-     444:  00:45F4  DD AE 11                                xor     (ix+ACTOR.SpriteId)
-     445:  00:45F7  DD 77 11                                ld      (ix+ACTOR.SpriteId), a
-     446:  00:45FA  C9                                      ret
-     447:  00:45FB                      /*
-     448:  00:45FB                    ~ ; Alternate 3 in a row frames
-     449:  00:45FB                    ~ ;   HL - H escena min   L escena max
-     450:  00:45FB                    ~ ;    B = Timer mask
-     451:  00:45FB                    ~ ;
-     452:  00:45FB                    ~ ;----------------------------------------------------------------------------
-     453:  00:45FB                    ~ Anim3FramesActor:                                           ; ...
-     454:  00:45FB                    ~                     ld      a, (ix+ACTOR.ANIM_CNT)
-     455:  00:45FB                    ~                     and     b
-     456:  00:45FB                    ~                     ret     nz                              ; Do not animate in this iteration
-     457:  00:45FB                    ~ 
-     458:  00:45FB                    ~                     ld      a,(ix+ACTOR.SpriteId)
-     459:  00:45FB                    ~                     cp		l
-     460:  00:45FB                    ~                     jr		z,.reset
-     461:  00:45FB                    ~                     inc		(ix+ACTOR.SpriteId)
-     462:  00:45FB                    ~                     ret
-     463:  00:45FB                    ~ .reset:
-     464:  00:45FB                    ~ 					ld      (ix+ACTOR.SpriteId),h
-     465:  00:45FB                    ~ 					ret
-     466:  00:45FB                    ~ */
+     427:  00:45ED                      ;----------------------------------------------------------------------------
+     428:  00:45ED                      ;
+     429:  00:45ED                      ; Animate actor
+     430:  00:45ED                      ;
+     431:  00:45ED                      ; Alternates two frames
+     432:  00:45ED                      ;
+     433:  00:45ED                      ; In:
+     434:  00:45ED                      ;    B = Timer mask  
+     435:  00:45ED                      ;
+     436:  00:45ED                      ;----------------------------------------------------------------------------
+     437:  00:45ED                      Anim2FramesActor:                                           ; ...
+     438:  00:45ED  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
+     439:  00:45F0  A0                                      and     b
+     440:  00:45F1  C0                                      ret     nz                              ; Do not animate in this iteration
+     441:  00:45F2                      
+     442:  00:45F2  3E 01                                   ld      a, 1
+     443:  00:45F4  DD AE 11                                xor     (ix+ACTOR.SpriteId)
+     444:  00:45F7  DD 77 11                                ld      (ix+ACTOR.SpriteId), a
+     445:  00:45FA  C9                                      ret
+     446:  00:45FB                      /*
+     447:  00:45FB                    ~ ; Alternate 3 in a row frames
+     448:  00:45FB                    ~ ;   HL - H escena min   L escena max
+     449:  00:45FB                    ~ ;    B = Timer mask
+     450:  00:45FB                    ~ ;
+     451:  00:45FB                    ~ ;----------------------------------------------------------------------------
+     452:  00:45FB                    ~ Anim3FramesActor:                                           ; ...
+     453:  00:45FB                    ~                     ld      a, (ix+ACTOR.ANIM_CNT)
+     454:  00:45FB                    ~                     and     b
+     455:  00:45FB                    ~                     ret     nz                              ; Do not animate in this iteration
+     456:  00:45FB                    ~ 
+     457:  00:45FB                    ~                     ld      a,(ix+ACTOR.SpriteId)
+     458:  00:45FB                    ~                     cp		l
+     459:  00:45FB                    ~                     jr		z,.reset
+     460:  00:45FB                    ~                     inc		(ix+ACTOR.SpriteId)
+     461:  00:45FB                    ~                     ret
+     462:  00:45FB                    ~ .reset:
+     463:  00:45FB                    ~ 					ld      (ix+ACTOR.SpriteId),h
+     464:  00:45FB                    ~ 					ret
+     465:  00:45FB                    ~ */
+     466:  00:45FB                      
      467:  00:45FB                      
-     468:  00:45FB                      
-     469:  00:45FB                      ; Alternate 4 in a row frames
-     470:  00:45FB                      ;    B = Timer mask
-     471:  00:45FB                      ;
-     472:  00:45FB                      ;----------------------------------------------------------------------------
-     473:  00:45FB                      Anim4FramesActor:                                           ; ...
-     474:  00:45FB  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
-     475:  00:45FE  A0                                      and     b
-     476:  00:45FF  C0                                      ret     nz                              ; Do not animate in this iteration
-     477:  00:4600                      
-     478:  00:4600  DD 7E 11                                ld		a,(ix+ACTOR.SpriteId)
-     479:  00:4603  47                  					ld		b,a
-     480:  00:4604  3C                  					inc		a
-     481:  00:4605  E6 03               					and		#03
-     482:  00:4607  4F                  					ld		c,a
-     483:  00:4608  78                  					ld		a,b
-     484:  00:4609  E6 FC               					and		11111100b
-     485:  00:460B  B1                  					or		c
-     486:  00:460C                      					
-     487:  00:460C  DD 77 11                                ld      (ix+ACTOR.SpriteId), a
-     488:  00:460F  C9                                      ret
+     468:  00:45FB                      ; Alternate 4 in a row frames
+     469:  00:45FB                      ;    B = Timer mask
+     470:  00:45FB                      ;
+     471:  00:45FB                      ;----------------------------------------------------------------------------
+     472:  00:45FB                      Anim4FramesActor:                                           ; ...
+     473:  00:45FB  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
+     474:  00:45FE  A0                                      and     b
+     475:  00:45FF  C0                                      ret     nz                              ; Do not animate in this iteration
+     476:  00:4600                      
+     477:  00:4600  DD 7E 11                                ld		a,(ix+ACTOR.SpriteId)
+     478:  00:4603  47                  					ld		b,a
+     479:  00:4604  3C                  					inc		a
+     480:  00:4605  E6 03               					and		#03
+     481:  00:4607  4F                  					ld		c,a
+     482:  00:4608  78                  					ld		a,b
+     483:  00:4609  E6 FC               					and		11111100b
+     484:  00:460B  B1                  					or		c
+     485:  00:460C                      					
+     486:  00:460C  DD 77 11                                ld      (ix+ACTOR.SpriteId), a
+     487:  00:460F  C9                                      ret
+     488:  00:4610                      
      489:  00:4610                      
      490:  00:4610                      
      491:  00:4610                      
-     492:  00:4610                      
-     493:  00:4610                      ; Alternate N in a row frames
-     494:  00:4610                      ;   HL - H escena min   L escena max
-     495:  00:4610                      ;    B = Timer mask
-     496:  00:4610                      ;
-     497:  00:4610                      ;----------------------------------------------------------------------------
-     498:  00:4610                      AnimNFramesActor:                                           ; ...
-     499:  00:4610  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
-     500:  00:4613  A0                                      and     b
-     501:  00:4614  C0                                      ret     nz                              ; Do not animate in this iteration
-     502:  00:4615                      
-     503:  00:4615  DD 7E 11                                ld      a,(ix+ACTOR.SpriteId)
-     504:  00:4618  BD                                      cp		l
-     505:  00:4619  28 04                                   jr		z,.reset
-     506:  00:461B  DD 34 11                                inc		(ix+ACTOR.SpriteId)
-     507:  00:461E  C9                                      ret
-     508:  00:461F                      .reset:
-     509:  00:461F  DD 74 11            					ld      (ix+ACTOR.SpriteId),h
-     510:  00:4622  C9                  					ret
+     492:  00:4610                      ; Alternate N in a row frames
+     493:  00:4610                      ;   HL - H escena min   L escena max
+     494:  00:4610                      ;    B = Timer mask
+     495:  00:4610                      ;
+     496:  00:4610                      ;----------------------------------------------------------------------------
+     497:  00:4610                      AnimNFramesActor:                                           ; ...
+     498:  00:4610  DD 7E 22                                ld      a, (ix+ACTOR.ANIM_CNT)
+     499:  00:4613  A0                                      and     b
+     500:  00:4614  C0                                      ret     nz                              ; Do not animate in this iteration
+     501:  00:4615                      
+     502:  00:4615  DD 7E 11                                ld      a,(ix+ACTOR.SpriteId)
+     503:  00:4618  BD                                      cp		l
+     504:  00:4619  28 04                                   jr		z,.reset
+     505:  00:461B  DD 34 11                                inc		(ix+ACTOR.SpriteId)
+     506:  00:461E  C9                                      ret
+     507:  00:461F                      .reset:
+     508:  00:461F  DD 74 11            					ld      (ix+ACTOR.SpriteId),h
+     509:  00:4622  C9                  					ret
+     510:  00:4623                      
      511:  00:4623                      
-     512:  00:4623                      
-     513:  00:4623                      /*
-     514:  00:4623                    ~ 
-     515:  00:4623                    ~ ; This is for 4 directions, 4 frames per direction actors
-     516:  00:4623                    ~ SetFirstSpriteByDirection:
-     517:  00:4623                    ~ 					ld		a,(ix+ACTOR.enemy_direction)
-     518:  00:4623                    ~ [2]					rlca
-     519:  00:4623                    ~ 					add		(ix+ACTOR.firstSpriteId)
-     520:  00:4623                    ~ 					ld		(ix+ACTOR.SpriteId),a
-     521:  00:4623                    ~ 					ret
-     522:  00:4623                    ~ */
+     512:  00:4623                      /*
+     513:  00:4623                    ~ 
+     514:  00:4623                    ~ ; This is for 4 directions, 4 frames per direction actors
+     515:  00:4623                    ~ SetFirstSpriteByDirection:
+     516:  00:4623                    ~ 					ld		a,(ix+ACTOR.enemy_direction)
+     517:  00:4623                    ~ [2]					rlca
+     518:  00:4623                    ~ 					add		(ix+ACTOR.firstSpriteId)
+     519:  00:4623                    ~ 					ld		(ix+ACTOR.SpriteId),a
+     520:  00:4623                    ~ 					ret
+     521:  00:4623                    ~ */
        3.  00:4623                          include     "engine_LogicOpening.asm"
        1:  00:4623                      ;#                              #######                                      
        2:  00:4623                      ;#        ####   ####  #  ####  #     # #####  ###### #    # # #    #  ####  

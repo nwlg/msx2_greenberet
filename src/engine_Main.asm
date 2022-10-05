@@ -23,14 +23,13 @@ GameStatusLogic:
         call    jumpIndex
 
 		dw		LogicOpening
-		dw		LogicWait
+		dw		nextStatus;LogicWait
         dw      LogicMenu
 		dw		LogicWait
         dw      LogicStartNewGame
         dw      LogicGame			;main stuff
 		dw		LogicBeforeGameOver
         dw      LogicGameOver
-
 
 
 
