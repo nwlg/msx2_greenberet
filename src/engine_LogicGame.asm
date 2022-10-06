@@ -613,6 +613,11 @@ GameNextStage:
 				xor		a
         		ld      [GameEngineStarted],a
 				ld		[drawing_page],a
+
+				ld		a,[CurrentStage]
+				cp		3
+				jp		z,display_credits
+
 				call	intermission_init
 				
 				ld		hl,new_actor_ptr		;subsubstatus
@@ -632,8 +637,9 @@ GameNextStage:
 .nextStage:
 				call	DisableScreen
 
-				ld		hl,CurrentStage
+				ld		hl,CurrentStage		;advance to new stage!
 				inc		[hl]
+
 				ld      hl, SubStatus
 				ld		[hl],0
                 ret

@@ -25,7 +25,7 @@ SubStatus                   db	0
 PreviousControlStatus		db	0
 
 GameEngineStarted			db	0
-
+VerticalRetrace				db	0
 ;----------------------
 CurrentStage				db	0		;0-3
 Lives						db	0		;0-3

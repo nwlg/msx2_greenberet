@@ -519,3 +519,179 @@ SetFirstSpriteByDirection:
 					ld		(ix+ACTOR.SpriteId),a
 					ret
 */
+
+
+CREDITS_HW_SCROLL_START		equ		#40	;64
+clear_screen_page0_WHOLEPAGE_COMMAND_HMMV:
+	DW	0,0												;dx,dy
+	DW	256,256											;w,h		
+	DB	#11,0,#c0										;HMMV
+
+init_COMMAND_HMMM_credits:
+	DW	0,256												;sx,sy
+	DW	0,0												;dx,dy	
+	DW	256,8											;nx,ny
+	DB	0,0,#D0											;HMMM IMP
+
+
+display_credits:
+		;display off
+		call	DisableScreen
+		
+		;192 lines
+		;ld		b,#09	;reg
+		;ld		a,#00	;val
+		;call	VDPWriteReg
+
+		;disable sprites
+		ld		b,#08	;reg
+		ld		a,#2a	;val
+		call	VDPWriteReg
+
+
+		;scroll offset 64
+		ld		b,#17						;reg ;reg #23
+		ld		a,CREDITS_HW_SCROLL_START	;val
+		call	VDPWriteReg
+
+		;load resources
+		ld		hl,clear_screen_page0_WHOLEPAGE_COMMAND_HMMV
+		call	DoCopy_plain_short
+		
+		;command_pointer+0 = scroll pointer
+		;command_pointer+1 = every 8
+		ld		a,#40						;64
+		ld		[TempData+0],a
+		ld		a,8
+		ld		[TempData+1],a
+		
+		;we're going to use COMMAND_HMMM_player as HMMM struct for copys on this scroll thingy		
+		;init copy structure
+		ld		hl,init_COMMAND_HMMM_credits
+		ld		de,hmmm_str
+		ld		bc,15
+		ldir
+		/*
+		di		;????? TODO: maybe get rid of this guy
+		ld		a,164
+		ld		[prev_megarom_page],a
+		ld		[#7000],a
+		ld		hl,credits_palette
+		call	SetPalet
+		di		
+		*/
+		;page 1 ;start here
+
+
+		xor		a
+		ld		hl,#8000
+		call	SetVdp_Write
+
+
+		;credits bitmappage 52-62
+		ld		a,52		
+.loopload:		
+		di
+		SetK5Bank34 a
+		push	af		
+
+;VDP must previously be set up
+;hl		source
+;de		bytes block size
+		ld		hl,#8000
+		ld		de,#4000
+		call	myldirvm
+		pop		af
+		inc		a		;advance two 8KB pages
+		cp		#3e
+		jr		nz,.loopload
+		SetK5Bank34 a
+		ld		hl,#8000
+		ld		de,#2000
+		call	myldirvm
+
+
+
+
+		;start credits music
+		/*ld		a,3
+		ld		(#77FF),a					;Bank 8000h - BFFFh
+		ld		[prev_megarom_page],a		;saving current megarom page
+		xor		a		
+		;;;;;ld		c,0
+		call	MUSPLAY	
+		*/
+		call	disable_line_interrupt
+		xor		a
+		call	setpage
+		ei
+		;enable scroll
+            ld      a,4
+            call    play_song
+            call    UnMuteSound
+
+		call	EnableScreen
+;scroll
+		ld		de,8
+
+.loop_copy:
+		ld		hl,hmmm_str
+		call	DoCopy_plain
+
+.loop8:		
+		ld		a,[TempData+0]
+		inc		a
+		ld		[TempData+0],a
+		ld		b,#17	;reg 23
+		;ld		a,#00	;val
+		call	VDPWriteReg		
+	
+		push	bc
+		ld		b,10
+.loopdelay2:
+		push	bc
+		ld		a,1
+		ld		hl,VerticalRetrace
+		ld		[hl],a
+.loopdelay1:
+		ld		a,[hl]
+		or		a
+		jr.		nz,.loopdelay1
+		pop		bc
+		djnz	.loopdelay2
+		pop		bc
+/*		
+		;delay
+		ld		hl,15;30
+.delay_n_frames:
+	halt	
+	dec		hl
+	ld		a,l
+	or		h
+	jr.		nz,.delay_n_frames
+*/					
+		ld		hl,TempData+1
+		dec		[hl]
+		jr		nz,.loop8	
+	
+		ld		a,8	
+		ld		[TempData+1],a			;reset counter command_pointer+1
+
+		ld		hl,[hmmm_str+2]
+		add		hl,de
+		ld		[hmmm_str+2],hl
+		ld		a,h
+		cp		#03
+		jr		nz,1f
+		ld		a,l
+		cp		#b0
+		jr		z,$	
+
+1:											;HANG THE GAME!!!!!!!!!!!!!!!!!
+		ld		hl,[hmmm_str+6]
+		add		hl,de
+		ld		h,0
+		ld		[hmmm_str+6],hl
+		jr.		.loop_copy
+
+;		ret

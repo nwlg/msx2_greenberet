@@ -585,6 +585,8 @@ vertical_retrace:
         ld      (GameTickFlag), a       ; Ha terminado de ejecutarse la l�gica del juego
 
 .skip:
+        xor     a
+        ld      [VerticalRetrace],a
 	ret
 
 
@@ -840,21 +842,48 @@ branding_bitmap_0:
                 incbin	"../resources/branding_256x156.raw_0"       
         ds  #C000-$
 ;megarom page 50,51 END
+;megarom page 52,53 - 62
+                incbin	"../resources/credits_256x704.raw"       
+;megarom page 52,53 - 62 END
 
-	/*
-        block 	26			;page 50
-	block 	27			;page 51
-	block 	28			;page 52
-	block 	29			;page 53
-	block 	30			;page 54
-	block 	31			;page 55
-        
-	block 	32			;page 56
-	block 	33			;page 57
-	block 	34			;page 58
-	block 	35			;page 59
-	block 	36			;page 60
-	block 	37			;page 61
-	block 	38			;page 62
-	block 	39			;page 63
-	block 	40			;page 64*/
+;;;be careful ... SCC is here ... megarom page 63 !!!!
+
+
+/*
+;megarom page 52,53
+        org #8000
+credits_bitmap_0:        
+                incbin	"../resources/credits_256x768.raw_0"       
+        ds  #C000-$
+;megarom page 52,53 END
+;megarom page 54,55
+        org #8000
+credits_bitmap_1:        
+                incbin	"../resources/credits_256x768.raw_1"       
+        ds  #C000-$
+;megarom page 54,55 END
+;megarom page 56,57
+        org #8000
+credits_bitmap_2:        
+                incbin	"../resources/credits_256x768.raw_2"       
+        ds  #C000-2
+;megarom page 56,57 END
+;megarom page 58,59
+        org #8000
+credits_bitmap_3:        
+                incbin	"../resources/credits_256x768.raw_3"       
+        ds  #C000-$
+;megarom page 58,59 END
+;megarom page 60,61
+        org #8000
+credits_bitmap_4:        
+                incbin	"../resources/credits_256x768.raw_4"       
+        ds  #C000-$
+;megarom page 60,61 END
+;megarom page 62,63
+        org #8000
+credits_bitmap_5:        
+                incbin	"../resources/credits_256x768.raw_5"       
+        ds  #C000-2
+;megarom page 62,63 END
+*/

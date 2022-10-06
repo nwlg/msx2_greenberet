@@ -1,6 +1,15 @@
 #!/bin/bash
 java -jar ../../tools/BMP16ToRaw.jar dashboard.bmp
 
+java -jar ../../tools/BMP16ToRaw.jar credits.bmp
+#dd if=credits_256x768.raw of=credits_256x768.raw_0 		   bs=1024 count=16
+#dd if=credits_256x768.raw of=credits_256x768.raw_1 skip=16 bs=1024 count=16
+#dd if=credits_256x768.raw of=credits_256x768.raw_2 skip=32 bs=1024 count=16
+#dd if=credits_256x768.raw of=credits_256x768.raw_3 skip=48 bs=1024 count=16
+#dd if=credits_256x768.raw of=credits_256x768.raw_4 skip=64 bs=1024 count=16
+#dd if=credits_256x768.raw of=credits_256x768.raw_5 skip=80 bs=1024 count=16
+
+
 java -jar ../../tools/BMP16ToRaw.jar branding.bmp
 dd if=branding_256x156.raw of=branding_256x156.raw_0 bs=1024 count=16
 dd if=branding_256x156.raw of=branding_256x156.raw_1 skip=16384 bs=1 count=3584
@@ -33,6 +42,14 @@ java -cp ../../tools/ UtilTransposeByteData GB_map4.dat 14
 
 
 cp dashboard_224x31.raw ../
+
+cp credits_256x704.raw ../
+#cp credits_256x768.raw_0 ../
+#cp credits_256x768.raw_1 ../
+#cp credits_256x768.raw_2 ../
+#cp credits_256x768.raw_3 ../
+#cp credits_256x768.raw_4 ../
+#cp credits_256x768.raw_5 ../
 
 cp branding_256x156.raw_0 ../
 cp branding_256x156.raw_1 ../
