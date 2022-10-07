@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.10.06 - 20:09:29]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.10.07 - 08:12:52]
 
 gberetmsx2.asm
 Errors: 0
@@ -698,7 +698,7 @@ Errors: 0
      395   00:41E1                      
      396   00:41E1  CD 6E 41                    call    init_mem   
      397   00:41E4                      
-     398   00:41E4  CD 7F 70                    call    init_sound_system
+     398   00:41E4  CD 90 70                    call    init_sound_system
      399   00:41E7                      
      400   00:41E7                              ;sets myEnaslt routine at the end of top MEM
      401   00:41E7  21 BC 40                    ld      hl,myEnaslt_before_phase
@@ -827,7 +827,7 @@ Errors: 0
      524   00:424A                              ;play music/sfx
      525   00:424A  21 15 C0                    ld              hl,replayer_flags
      526   00:424D  CB 7E                       bit             7,(hl)
-     527   00:424F  C4 93 70                    call	        nz,play_soundsystem_frame
+     527   00:424F  C4 A4 70                    call	        nz,play_soundsystem_frame
      528   00:4252                      
      529   00:4252  3A 06 C0                    ld              a,[GameEngineStarted]
      530   00:4255  B7                          or              a
@@ -1977,8 +1977,8 @@ Errors: 0
      627:  00:46A7  FB                  		ei
      628:  00:46A8                      		;enable scroll
      629:  00:46A8  3E 04                           ld      a,4
-     630:  00:46AA  CD A9 72                        call    play_song
-     631:  00:46AD  CD A4 70                        call    UnMuteSound
+     630:  00:46AA  CD BA 72                        call    play_song
+     631:  00:46AD  CD B5 70                        call    UnMuteSound
      632:  00:46B0                      
      633:  00:46B0  CD E2 44            		call	EnableScreen
      634:  00:46B3                      ;scroll
@@ -2232,7 +2232,7 @@ Errors: 0
      148:  00:47FA                      LogicWaitCommon:
      149:  00:47FA  CD 09 45                        call    CheckIfFireIsPressed ;	Zflag-> not pressed, NZ-> pressed
      150:  00:47FD  C8                              ret     z
-     151:  00:47FE  CD AA 70                        call    MuteSound
+     151:  00:47FE  CD BB 70                        call    MuteSound
      152:  00:4801  C3 DB 44                        jp      DisableScreen
      153:  00:4804                       
      154:  00:4804                       
@@ -2303,8 +2303,8 @@ Errors: 0
       42:  00:485E  CD 06 44                        call    setpage
       43:  00:4861                                  
       44:  00:4861  3E 04                           ld      a,4
-      45:  00:4863  CD A9 72                        call    play_song
-      46:  00:4866  CD A4 70                        call    UnMuteSound
+      45:  00:4863  CD BA 72                        call    play_song
+      46:  00:4866  CD B5 70                        call    UnMuteSound
       47:  00:4869  CD E2 44                        call    EnableScreen
       48:  00:486C  C3 C5 45                        jp      nextStatus
        5.  00:486F                          include     "engine_LogicStartNewGame.asm"    
@@ -2382,8 +2382,8 @@ Errors: 0
       28:  00:48B6  35                  		dec		(hl)
       29:  00:48B7  C0                  		ret		nz
       30:  00:48B8  3E 02               		ld		a,2
-      31:  00:48BA  CD A9 72            		call	play_song
-      32:  00:48BD  CD A4 70            		call	UnMuteSound
+      31:  00:48BA  CD BA 72            		call	play_song
+      32:  00:48BD  CD B5 70            		call	UnMuteSound
       33:  00:48C0                      
       34:  00:48C0                      		;spawn boss manager by stage
       35:  00:48C0                      		;TODO: we can create a small table instead lot of code!
@@ -2472,7 +2472,7 @@ Errors: 0
      118:  00:4916                      GameNewRoom:	;load new stage resources
      119:  00:4916                      
      120:  00:4916  3A 08 C0            		ld		a,(CurrentStage)
-     121:  00:4919  21 71 78            		ld		hl,StageMaxXWorld
+     121:  00:4919  21 82 78            		ld		hl,StageMaxXWorld
      122:  00:491C  07 07               [2]     rlca	;x4
      123:  00:491E                      		ADD_HL_A        
      123:  00:491E  85                >   add a,l
@@ -2493,7 +2493,7 @@ Errors: 0
      134:  00:4935  26 00               		ld		h,0
      135:  00:4937  29                  		add		hl,hl
      136:  00:4938  29                  		add		hl,hl
-     137:  00:4939  11 61 78            		ld		de,StageResources
+     137:  00:4939  11 72 78            		ld		de,StageResources
      138:  00:493C  19                  		add		hl,de
      139:  00:493D  7E                  		ld		a,(hl)
      140:  00:493E  32 0A C0            		ld		(CurrentStageMapMegaromPage),a
@@ -2891,7 +2891,7 @@ Errors: 0
      500:  00:4BF8                      
      501:  00:4BF8  3A 08 C0                    ld      a,(CurrentStage)
      502:  00:4BFB  E6 01               		and		#01
-     503:  00:4BFD  CD A9 72            		call	play_song
+     503:  00:4BFD  CD BA 72            		call	play_song
      504:  00:4C00  21 15 C0            		ld		hl,replayer_flags			;replayer ON
      505:  00:4C03  CB FE               		set		7,(hl)
      506:  00:4C05                      	
@@ -3101,7 +3101,7 @@ Errors: 0
      710:  00:4CF2  32 E0 C6            		ld		[requests],a
      711:  00:4CF5  3E 14               		ld		a,COUNTER_PREBOSS_TIME
      712:  00:4CF7  32 E4 C6            		ld		[TempData2],a
-     713:  00:4CFA  CD AA 70            		call	MuteSound
+     713:  00:4CFA  CD BB 70            		call	MuteSound
      714:  00:4CFD                      		;leaves megarom page wrong
      715:  00:4CFD                      
      716:  00:4CFD  3A 0A C0            		ld		a,(CurrentStageMapMegaromPage)
@@ -3290,7 +3290,7 @@ Errors: 0
      898:  00:4DB1  6F                  		ld		l,a
      899:  00:4DB2  29                  		add		hl,hl		;x2
      900:  00:4DB3  29                  		add		hl,hl		;x4
-     901:  00:4DB4  11 61 74            		ld		de,tiles2copycoordsTable	
+     901:  00:4DB4  11 72 74            		ld		de,tiles2copycoordsTable	
      902:  00:4DB7  19                  		add		hl,de
      903:  00:4DB8  C9                  		ret
      904:  00:4DB9                      
@@ -3607,7 +3607,7 @@ Errors: 0
     1215:  00:4EE0  CD B9 4D            		call	flip_drawing_displaying_pages
     1216:  00:4EE3  3E 01               		ld		a,1
     1217:  00:4EE5  32 5C C0            		ld		(framePainted),a
-    1218:  00:4EE8  CD AA 70            		call	MuteSound
+    1218:  00:4EE8  CD BB 70            		call	MuteSound
     1219:  00:4EEB                      
     1220:  00:4EEB                      
     1221:  00:4EEB                      
@@ -4560,9 +4560,9 @@ Errors: 0
     2116:  00:540A  21 1A 9D                        ld		hl,intermission_pal
     2117:  00:540D  CD 17 43                        call	SetPalet
     2118:  00:5410                      
-    2119:  00:5410  CD A4 70            			call	UnMuteSound
+    2119:  00:5410  CD B5 70            			call	UnMuteSound
     2120:  00:5413  3E 03               			ld		a,3
-    2121:  00:5415  CD A9 72            			call	play_song
+    2121:  00:5415  CD BA 72            			call	play_song
     2122:  00:5418                      
     2123:  00:5418                      
     2124:  00:5418  AF                              xor     a
@@ -6312,7 +6312,7 @@ Errors: 0
     1313:  00:5E7C                      
     1314:  00:5E7C                      ;ENEMY_BOSS_4_BURNER_ID		
     1315:  00:5E7C  01 0A 43 60         	db	1, 10, 01000011b, SCENE_BOSS4_WALKING_RIGHT_0
-    1316:  00:5E80  73 6F               	dw	LogicBoss4Burner
+    1316:  00:5E80  84 6F               	dw	LogicBoss4Burner
     1317:  00:5E82  88 58               	dw	EnemyRegularKill
     1318:  00:5E84  F0 58               	dw	DecreaseBossHelperGenericVar
     1319:  00:5E86  F2 5E               	dw	RegularEnemyShape
@@ -6323,7 +6323,7 @@ Errors: 0
     1324:  00:5E8E                      
     1325:  00:5E8E                      ;ENEMY_BOSS_3_FALLING_SHELL
     1326:  00:5E8E  01 0A 60 58         	db	1, 10, 01100000b, SCENE_ARTILLERY_BULLET_0
-    1327:  00:5E92  39 70               	dw	LogicBoss3FallingShell
+    1327:  00:5E92  4A 70               	dw	LogicBoss3FallingShell
     1328:  00:5E94  FF FF               	dw	#ffff
     1329:  00:5E96  76 52               	dw	EmptyClippingStrategy
     1330:  00:5E98  0A 5F               	dw	ArtilleryShellShape
@@ -6377,8 +6377,8 @@ Errors: 0
     1378:  00:5EE6  B1 6D               		dw		InitBoss3Master				;ENEMY_BOSS_3_MASTER_ID
     1379:  00:5EE8  F4 6D               		dw		InitBoss3Gyrocopter			;ENEMY_BOSS_3_GYROCOPTER_ID
     1380:  00:5EEA  FE 6E               		dw		InitBoss4Master				;ENEMY_BOSS_4_MASTER_ID
-    1381:  00:5EEC  41 6F               		dw		InitBoss4Burner				;ENEMY_BOSS_4_BURNER_ID
-    1382:  00:5EEE  05 70               		dw		InitBoss3FallingShell		;ENEMY_BOSS_3_FALLING_SHELL
+    1381:  00:5EEC  42 6F               		dw		InitBoss4Burner				;ENEMY_BOSS_4_BURNER_ID
+    1382:  00:5EEE  16 70               		dw		InitBoss3FallingShell		;ENEMY_BOSS_3_FALLING_SHELL
     1383:  00:5EF0  1A 6A               		dw		InitBazookaFireBoss4		;ENEMY_BOSS_4_BAZOOKA_FIRE_ID
     1384:  00:5EF2                      
     1385:  00:5EF2                      ;Collision shapes
@@ -8946,7 +8946,7 @@ Errors: 0
       57:  00:6D43  B7                          or      a        
       58:  00:6D44  C0                          ret     nz
       59:  00:6D45                              
-      60:  00:6D45  CD AA 70                    call    MuteSound
+      60:  00:6D45  CD BB 70                    call    MuteSound
       61:  00:6D48                      
       62:  00:6D48  AF                          xor      a
       63:  00:6D49  32 E8 C6                    ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
@@ -9320,7 +9320,7 @@ Errors: 0
       23:  00:6F13                      
       24:  00:6F13  DD 7E 20                    ld      a,(ix+ACTOR.YLevel)     
       25:  00:6F16  3D                          dec     a
-      26:  00:6F17  28 1A                       jr.     z,.aboutToFinish                     ;next sub status!!
+      26:  00:6F17  28 1B                       jr.     z,.aboutToFinish                     ;next sub status!!
       27:  00:6F19  DD 77 20                    ld      (ix+ACTOR.YLevel),a
       28:  00:6F1C                      
       29:  00:6F1C                              
@@ -9328,1059 +9328,1071 @@ Errors: 0
       31:  00:6F1C                      ;B -  Parameter
       32:  00:6F1C                      ;DE - WorldX
       33:  00:6F1C                      ;H  - Y
-      34:  00:6F1C  4F                          ld      c,a
-      35:  00:6F1D  ED 5B 55 C0                 ld		de,(map_step_counter+1)
-      36:  00:6F21  21 10 00                    ld      hl,16
-      37:  00:6F24  19                          add     hl,de                       ;X left edge of the screen 
-      38:  00:6F25  EB                          ex      de,hl
-      39:  00:6F26  06 00                       ld      b,RIGHT_DIRECTION           ;facing at
-      40:  00:6F28                      
-      41:  00:6F28  21 E7 C6                    ld      hl,BossHelperGenericVar
-      42:  00:6F2B  34                          inc     [hl]
-      43:  00:6F2C                      
-      44:  00:6F2C  26 68                       ld      h,ON_SCREEN_Y_FLOOR
-      45:  00:6F2E  0E 1D                       ld      c,ENEMY_BOSS_4_BURNER_ID
-      46:  00:6F30  C3 00 58                    jp   	AddEnemy        
-      47:  00:6F33                      
-      48:  00:6F33                      .aboutToFinish:
-      49:  00:6F33  DD 35 21                    dec     [ix+ACTOR.Counter]
-      50:  00:6F36  C0                          ret     nz
-      51:  00:6F37                      
-      52:  00:6F37  AF                          xor      a
-      53:  00:6F38  32 E8 C6                    ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
-      54:  00:6F3B                      
-      55:  00:6F3B  CD AA 70                    call    MuteSound
-      56:  00:6F3E                      
-      57:  00:6F3E  C3 C0 45                    jr.     nextSubStatus
-      39.  00:6F41                          include     "logic/LogicActorBoss4Burner.asm"
-       1:  00:6F41  (00:0000)           BOSS4_STATUS_WALKING                    equ     0
-       2:  00:6F41  (00:0001)           BOSS4_STATUS_WAITING_TO_BURN            equ     1
-       3:  00:6F41                      
-       4:  00:6F41  (00:000A)           BOSS4_WAITING_COUNTER                   equ     10
-       5:  00:6F41  (00:000F)           BOSS4_WALKING_COUNTER                   equ     15
-       6:  00:6F41                      
-       7:  00:6F41  (00:0000)           BOSS4_STANDING_UP                       equ     0
-       8:  00:6F41  (00:0001)           BOSS4_DUCKING                           equ     1
-       9:  00:6F41                      
-      10:  00:6F41                      ;YLevel is actor is ducking or not  0 not, 1 yes (it's ducking)
-      11:  00:6F41                      
-      12:  00:6F41                      
-      13:  00:6F41                      InitBoss4Burner:
-      14:  00:6F41  DD 36 01 00                     ld		(ix+ACTOR.Status),BOSS4_STATUS_WALKING
-      15:  00:6F45  DD 36 21 0F                     ld      (ix+ACTOR.Counter),BOSS4_WALKING_COUNTER
-      16:  00:6F49  DD 36 20 00                     ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP
-      17:  00:6F4D                      
-      18:  00:6F4D  DD 7E 24            			ld		a,[ix+ACTOR.Parameter]
-      19:  00:6F50  DD 77 25            			ld		[ix+ACTOR.Direction],a        
-      20:  00:6F53                      .common:
-      21:  00:6F53  DD 36 20 00                     ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP
-      22:  00:6F57  CD 97 45            			call	jumpIndex
-      23:  00:6F5A  5E 6F               			dw		.init_right
-      24:  00:6F5C  68 6F               			dw		.init_left
-      25:  00:6F5E                      .init_right:
-      26:  00:6F5E  DD 36 11 60                     ld		[ix+ACTOR.SpriteId],SCENE_BOSS4_WALKING_RIGHT_0					
-      27:  00:6F62  11 80 03                        ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
-      28:  00:6F65  C3 E4 45                        jp  	SetActorSpeedX										
-      29:  00:6F68                      
-      30:  00:6F68                      
-      31:  00:6F68                      .init_left:
-      32:  00:6F68  11 80 FC                        ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
-      33:  00:6F6B  CD E4 45                        call	SetActorSpeedX
-      34:  00:6F6E  DD 36 11 64                     ld		[ix+ACTOR.SpriteId],SCENE_BOSS4_WALKING_LEFT_0
-      35:  00:6F72  C9                              ret
-      36:  00:6F73                      
-      37:  00:6F73                      
-      38:  00:6F73                      
-      39:  00:6F73                      LogicBoss4Burner:
-      40:  00:6F73  DD 35 21                        dec     (ix+ACTOR.Counter)
-      41:  00:6F76  C0                              ret     nz
-      42:  00:6F77                      
-      43:  00:6F77  DD 7E 01                        ld      a,(ix+ACTOR.Status)
-      44:  00:6F7A  CD 97 45                        call	jumpIndex
-      45:  00:6F7D  81 6F               			dw		.walking
-      46:  00:6F7F  B5 6F                           dw      .waitingtoburn
-      47:  00:6F81                      
-      48:  00:6F81                      .walking:
-      49:  00:6F81                                  ;end walking
-      50:  00:6F81                                  ;check where is prota
-      51:  00:6F81                                  ;       if facing ... burn it
-      52:  00:6F81                                  ;       if not facing , turn around and walk towards him
-      53:  00:6F81                      
-      54:  00:6F81  FD 21 E3 C4                     ld		iy,prota
-      55:  00:6F85  CD 74 59            			call	ActorOppositeActor
-      56:  00:6F88  B7                              or      a
-      57:  00:6F89  20 0E                           jr      nz,.isfacing
-      58:  00:6F8B                      ;not facing
-      59:  00:6F8B  DD 36 21 0F                     ld     [ix+ACTOR.Counter],BOSS4_WALKING_COUNTER ;AGAIN ... PROBLEMS IF USES () INSTEAD []
-      60:  00:6F8F  3E 01                           ld      a,00000001b
-      61:  00:6F91  DD AE 25                        xor     (ix+ACTOR.Direction)
-      62:  00:6F94  DD 77 25                        ld      (ix+ACTOR.Direction),a  ;new direction
-      63:  00:6F97  18 BA                           jr.     InitBoss4Burner.common
-      64:  00:6F99                      .isfacing:
-      65:  00:6F99                                  ;burn: decide if standing up or not, and set countdown to burn
-      66:  00:6F99                                  ;ld     a,BOSS4_WAITING_COUNTER          ;TODO: investigate on this
-      67:  00:6F99                                  ;ld     (ix+ACTOR.Counter),a             ;TODO: compiler doesn't work fine here
-      68:  00:6F99                                                                          ;TODO: try ld     (ix+ACTOR.Counter),BOSS4_WAITING_COUNTER
-      69:  00:6F99  DD 36 21 0A                     ld     [ix+ACTOR.Counter],BOSS4_WAITING_COUNTER
-      70:  00:6F9D  DD 34 01                        inc    (ix+ACTOR.Status)
-      71:  00:6FA0  DD 35 0E                        dec    (ix+ACTOR.Moving)
-      72:  00:6FA3                                  ;we decide if standing up or ducking
-      73:  00:6FA3  3A 01 C0                        ld      a,(TickCounter)
-      74:  00:6FA6  E6 01                           and     #01
-      75:  00:6FA8  DD 77 20                        ld      [ix+ACTOR.YLevel],a     ;0 up, 1 ducking
-      76:  00:6FAB  C8                              ret     z
-      77:  00:6FAC                      
-      78:  00:6FAC  DD 7E 25                        ld      a,[ix+ACTOR.Direction]  ;0 right , 1 left
-      79:  00:6FAF  C6 5E                           add     SCENE_BOSS4_DUCKING_RIGHT   ;so ducking left or ducking right
-      80:  00:6FB1  DD 77 11                        ld      [ix+ACTOR.SpriteId],a
-      81:  00:6FB4  C9                              ret
-      82:  00:6FB5                      
-      83:  00:6FB5                      
-      84:  00:6FB5                      .waitingtoburn:
-      85:  00:6FB5                                  ;burn 
-      86:  00:6FB5                                  ;decide walking direction and walk
-      87:  00:6FB5                      
-      88:  00:6FB5  DD 35 01                        dec     (ix+ACTOR.Status)
-      89:  00:6FB8  DD 36 21 0F                     ld      [ix+ACTOR.Counter],BOSS4_WALKING_COUNTER    ;TODO: realize about this : ld  (ix+ACTOR.Counter),BOSS4_WALKING_COUNTER    compiler doesn't generate the right code!!! 
-      90:  00:6FBC                      
-      91:  00:6FBC  0E 1F                       	ld		c,ENEMY_BOSS_4_BAZOOKA_FIRE_ID;BAZOOKA_FIRE_ID
-      92:  00:6FBE  DD 7E 25            		    ld		a,(ix+ACTOR.Direction)
-      93:  00:6FC1  B7                              or      a
-      94:  00:6FC2  11 0A 00                        ld      de,OFFSET_FLAMETHROWER_FROM_PROTA
-      95:  00:6FC5  28 03                           jr      z,1f
-      96:  00:6FC7  11 F6 FF                        ld      de,-OFFSET_FLAMETHROWER_FROM_PROTA
-      97:  00:6FCA                      1:        
-      98:  00:6FCA                      
-      99:  00:6FCA  DD 6E 0B                        ld		l,(ix+ACTOR.XWorld+0)
-     100:  00:6FCD  DD 66 0C                        ld		h,(ix+ACTOR.XWorld+1)
-     101:  00:6FD0  19                              add     hl,de
-     102:  00:6FD1  EB                              ex      de,hl;data on de
-     103:  00:6FD2                      
-     104:  00:6FD2  DD 7E 20                        ld              a,[ix+ACTOR.YLevel]
-     105:  00:6FD5  B7                              or              a
-     106:  00:6FD6  06 0C                           ld              b,16-4
-     107:  00:6FD8  20 02                           jr              nz,1f
-     108:  00:6FDA  06 04                           ld              b,8-4
-     109:  00:6FDC                      1:
-     110:  00:6FDC  DD 7E 03                 		ld		a,(ix+ACTOR.Y)
-     111:  00:6FDF  80                              add             b;8
-     112:  00:6FE0                                  ;ld		a,(ix+ACTOR.Y)
-     113:  00:6FE0                                  ;add     4
-     114:  00:6FE0  67                              ld      h,a
-     115:  00:6FE1  DD 46 25                        ld      b,[ix+ACTOR.Direction]
-     116:  00:6FE4  CD 00 58                        call    AddEnemy
-     117:  00:6FE7                      
-     118:  00:6FE7  DD 34 0E                        inc    (ix+ACTOR.Moving)
-     119:  00:6FEA                                  
-     120:  00:6FEA  FD 21 E3 C4                     ld		iy,prota
-     121:  00:6FEE  CD 74 59            			call	ActorOppositeActor
-     122:  00:6FF1  B7                              or      a
-     123:  00:6FF2  20 0B                           jr      nz,.isfacing2
-     124:  00:6FF4                      ;not facing
-     125:  00:6FF4                                  
-     126:  00:6FF4  3E 01                           ld      a,00000001b
-     127:  00:6FF6  DD AE 25                        xor     (ix+ACTOR.Direction)
-     128:  00:6FF9  DD 77 25                        ld      (ix+ACTOR.Direction),a  ;new direction
-     129:  00:6FFC  C3 53 6F                        jr.     InitBoss4Burner.common
-     130:  00:6FFF                      .isfacing2:
-     131:  00:6FFF                                  ;burn: decide if standing up or not, and set countdown to burn
-     132:  00:6FFF  DD 7E 25                        ld      a,(ix+ACTOR.Direction)
-     133:  00:7002  C3 53 6F                        jr.     InitBoss4Burner.common
-     134:  00:7005                      
-      40.  00:7005                          include     "logic/LogicActorBoss3FallingShell.asm"    
-       1:  00:7005  (00:0800)           BOSS3FALLINGSHELL_INIT_X_SPEED             equ #0800
-       2:  00:7005  (00:0007)           BOSS3FALLINGSHELL_X_FALLING_STEPS          equ 7
-       3:  00:7005  (00:0100)           BOSS3FALLINGSHELL_X_BACKFORCE_SPEED        equ #0100;BOSS3FALLINGSHELL_INIT_X_SPEED/BOSS3FALLINGSHELL_X_FALLING_STEPS
-       4:  00:7005  (00:0480)           BOSS3FALLINGSHELL_Y_SPEED                  equ #0480
-       5:  00:7005                      
-       6:  00:7005                      
-       7:  00:7005                      InitBoss3FallingShell:
-       8:  00:7005  DD 36 01 00                 ld      (ix+ACTOR.Status),0
-       9:  00:7009  DD 36 21 07                 ld      (ix+ACTOR.Counter),BOSS3FALLINGSHELL_X_FALLING_STEPS
-      10:  00:700D                      
-      11:  00:700D                              ;where is prota? left or right from me?
-      12:  00:700D  2A EE C4                    ld      hl,(prota+ACTOR.XWorld+0)
-      13:  00:7010                      
-      14:  00:7010  DD 5E 0B                    ld      e,(ix+ACTOR.XWorld+0)
-      15:  00:7013  DD 56 0C                    ld      d,(ix+ACTOR.XWorld+1)
-      16:  00:7016  AF                          xor     a
-      17:  00:7017  ED 52                       sbc     hl,de
-      18:  00:7019  38 0D                       jr      c,1f
-      19:  00:701B                      ;   DE = SpeedX
-      20:  00:701B                      ;   HL = SpeedY        
-      21:  00:701B                              ;left
-      22:  00:701B  11 00 08                    ld      de,BOSS3FALLINGSHELL_INIT_X_SPEED        
-      23:  00:701E  DD 36 25 00                 ld      (ix+ACTOR.Direction+0),-BOSS3FALLINGSHELL_X_BACKFORCE_SPEED & #FF
-      24:  00:7022  DD 36 26 FF                 ld      (ix+ACTOR.Direction+1),(-BOSS3FALLINGSHELL_X_BACKFORCE_SPEED>>8) & #FF
-      25:  00:7026  18 0B                       jr      2f
-      26:  00:7028                      1:
-      27:  00:7028  11 00 F8                    ld      de,-BOSS3FALLINGSHELL_INIT_X_SPEED        
-      28:  00:702B  DD 36 25 00                 ld      (ix+ACTOR.Direction+0),BOSS3FALLINGSHELL_X_BACKFORCE_SPEED & #FF
-      29:  00:702F  DD 36 26 01                 ld      (ix+ACTOR.Direction+1),(BOSS3FALLINGSHELL_X_BACKFORCE_SPEED>>8) & #FF
-      30:  00:7033                              
-      31:  00:7033                      2:       
-      32:  00:7033  21 40 02                    ld      hl,BOSS3FALLINGSHELL_Y_SPEED/2      ;starts softly falling 
-      33:  00:7036  C3 EB 45                    jp      SetActorSpeed
-      34:  00:7039                      
-      35:  00:7039                      
-      36:  00:7039                      
-      37:  00:7039                      
-      38:  00:7039                      LogicBoss3FallingShell:
-      39:  00:7039                      
-      40:  00:7039  DD 7E 01                    ld      a,(ix+ACTOR.Status)
-      41:  00:703C  B7                          or      a
-      42:  00:703D  20 26                       jr.     nz,.justfalling
-      43:  00:703F                      ;falling and moving X 
-      44:  00:703F  DD 35 21                    dec     (ix+ACTOR.Counter)
-      45:  00:7042  20 18                       jr      nz,1f
-      46:  00:7044  DD 34 01                    inc     (ix+ACTOR.Status)
-      47:  00:7047                              ;ld      de,0
-      48:  00:7047                              ;jp      SetActorSpeedX
-      49:  00:7047  21 80 04                    ld      hl,BOSS3FALLINGSHELL_Y_SPEED            ;falling faster
-      50:  00:704A  DD CB 26 7E                 bit     7,(ix+ACTOR.Direction+1)
-      51:  00:704E  28 06                       jr      z,.setXa
-      52:  00:7050                      
-      53:  00:7050                              ;ld      hl,BOSS3FALLINGSHELL_Y_SPEED
-      54:  00:7050  11 80 01                    ld      de,#0180
-      55:  00:7053  C3 EB 45                    jp      SetActorSpeed
-      56:  00:7056                      
-      57:  00:7056                      .setXa:
-      58:  00:7056                              ;ld      hl,BOSS3FALLINGSHELL_Y_SPEED
-      59:  00:7056  11 80 FE                    ld      de,-#0180
-      60:  00:7059  C3 EB 45                    jp      SetActorSpeed
-      61:  00:705C                              
-      62:  00:705C                      1:        
-      63:  00:705C                      
-      64:  00:705C  DD 5E 25                    ld      e,(ix+ACTOR.Direction+0)
-      65:  00:705F  DD 56 26                    ld      d,(ix+ACTOR.Direction+1)
-      66:  00:7062  C3 DC 45                    jp      AddActorSpeedX
-      67:  00:7065                              
-      68:  00:7065                      
-      69:  00:7065                      .justfalling:
-      70:  00:7065                      
-      71:  00:7065  DD 7E 03                    ld      a,(ix+ACTOR.Y)
-      72:  00:7068  FE 68                       cp      ON_SCREEN_Y_FLOOR
-      73:  00:706A  D8                          ret     c
-      74:  00:706B                      
-      75:  00:706B  0E 11                       ld      c,ENEMY_ARTILLERY_SHELL_EXPLOSION
-      76:  00:706D  DD 5E 0B                    ld		e,(ix+ACTOR.XWorld+0)
-      77:  00:7070  DD 56 0C                    ld		d,(ix+ACTOR.XWorld+1)            
-      78:  00:7073  DD 7E 03                    ld		a,(ix+ACTOR.Y)
-      79:  00:7076  C6 08                       add     8
-      80:  00:7078  67                          ld      h,a
-      81:  00:7079  CD 00 58                    call   	AddEnemy
-      82:  00:707C                      
-      83:  00:707C                              ;ld      hl,MainLogicCounter
-      84:  00:707C                              ;dec     (hl)
-      85:  00:707C                      
-      86:  00:707C  C3 91 50                    jr.     DismissActor
-      41.  00:707F                          
-     652   00:707F                              include         "sound.asm"
-       1.  00:707F                      
-       2.  00:707F                      
-       3.  00:707F                      
-       4.  00:707F  (00:988F)           SCC_SWITCH	EQU	$988F;          ON/OFF SWITCH CHANNEL 1 TO 5 	
-       5.  00:707F  (00:9880)           SCC_CHIP	EQU	$9880		;'PUERTOS' RAM DE LOS REGISTROS SCC EN EL CHIP
-       6.  00:707F  (00:9800)           SCC_WAV_MEM		EQU		#9800
-       7.  00:707F                      
-       8.  00:707F                      
-       9.  00:707F                      
-      10.  00:707F                      
-      11.  00:707F                      init_sound_system:
-      12.  00:707F  CD 36 73            		call	KDETECTSCC
-      13.  00:7082                      		;scc megarom page is already selected and stored at SCCSLOT
-      14.  00:7082  CD 9C 73            		call	UNMUTE_SCC
-      15.  00:7085                      
-      16.  00:7085                      		;jp	    cleanSCCandPSGregs
-      17.  00:7085                      
-      18.  00:7085                      cleanSCCandPSGregs:
-      19.  00:7085                      		;clean mem regs copy
-      20.  00:7085  21 29 C0            		ld		hl,PSG_REGS
-      21.  00:7088  11 2A C0            		ld		de,PSG_REGS+1
-      22.  00:708B  36 00               		ld		(hl),0
-      23.  00:708D  01 1E 00            		ld		bc,15+16-1
-      24.  00:7090  ED B0               		ldir
-      25.  00:7092  C9                  		ret        
-      26.  00:7093                      
-      27.  00:7093                      
-      28.  00:7093                      
-      29.  00:7093                      
-      30.  00:7093                      
-      31.  00:7093                      ;call per interrupt
-      32.  00:7093                      play_soundsystem_frame:
-      33.  00:7093  CD B7 70            		call	new_out
-      34.  00:7096  CD FE 70            		call  	play_frame
-      35.  00:7099                      
-      36.  00:7099  3A 0A C0            		ld		a,[CurrentStageMapMegaromPage]
-      37.  00:709C  32 00 90            		ld		[#9000],a
-      38.  00:709F  3C                  		inc		a
-      39.  00:70A0  32 00 B0            		ld		[#B000],a
-      40.  00:70A3  C9                  		ret
-      41.  00:70A4                      
-      42.  00:70A4                      
-      43.  00:70A4                      UnMuteSound:
-      44.  00:70A4  21 15 C0            		ld		hl,replayer_flags
-      45.  00:70A7  CB FE               		set		7,(hl)
-      46.  00:70A9  C9                  		ret
-      47.  00:70AA                      
-      48.  00:70AA                      MuteSound:
-      49.  00:70AA                      		;no music!
-      50.  00:70AA  3E FF               		ld		a,#ff
-      51.  00:70AC  32 1A C0            		ld		[music_current_song],a
-      52.  00:70AF  21 15 C0            		ld		hl,replayer_flags
-      53.  00:70B2  CB BE               		res		7,(hl)
-      54.  00:70B4  CD 85 70            		call	cleanSCCandPSGregs
-      55.  00:70B7                      		;jp	new_out
-      56.  00:70B7                      
-      57.  00:70B7                      
-      58.  00:70B7                      new_out:
-      59.  00:70B7                      
-      60.  00:70B7  26 80               			ld		h,#80		;mem page 2
-      61.  00:70B9  3A 28 C0            			ld		a,[SCCSLOT]
-      62.  00:70BC  CD 6E FB            			call	myEnaslt
-      63.  00:70BF                      			
-      64.  00:70BF  3E 3F               		ld		a,#3f
-      65.  00:70C1  32 00 90            		ld		[#9000],a		
-      66.  00:70C4                      
-      67.  00:70C4  21 38 C0            		ld		hl,SCC_REGS
-      68.  00:70C7  11 80 98            		ld		de,SCC_CHIP
-      69.  00:70CA  01 0F 00            		ld		bc,15;16
-      70.  00:70CD  ED B0               		ldir
-      71.  00:70CF                      
-      72.  00:70CF  26 80               			ld		h,#80		;mem page 2
-      73.  00:70D1  3A FE FF            			ld		a,[ROMSLOT]
-      74.  00:70D4  CD 6E FB            			call	myEnaslt
-      75.  00:70D7                      
-      76.  00:70D7                      
-      77.  00:70D7                      ;psg
-      78.  00:70D7                      
-      79.  00:70D7                      				;port 7 ... let's be safe!
-      80.  00:70D7  21 30 C0            				ld		hl,PSG_REGS+7
-      81.  00:70DA  7E                  				ld		a,[hl]
-      82.  00:70DB  F6 80               				or		10000000b
-      83.  00:70DD  E6 BF               				and		10111111b				;force bits 7-6 to 1-0
-      84.  00:70DF  77                  				ld		[hl],a
-      85.  00:70E0                      
-      86.  00:70E0  AF                  				XOR     A
-      87.  00:70E1                      LOUT_PSG_PORT:				
-      88.  00:70E1  0E A0               				LD      C,$A0
-      89.  00:70E3  21 29 C0                            LD      HL,PSG_REGS
-      90.  00:70E6  ED 79               LOUT:			OUT     [C],A
-      91.  00:70E8  0C                                  INC     C
-      92.  00:70E9  ED A3                               OUTI 
-      93.  00:70EB  0D                                  DEC     C
-      94.  00:70EC  3C                                  INC     A
-      95.  00:70ED  FE 0D                               CP      13
-      96.  00:70EF  20 F5                               JR      NZ,LOUT
-      97.  00:70F1  ED 79                               OUT     [C],A
-      98.  00:70F3  7E                                  LD      A,[HL]
-      99.  00:70F4  A7                                  AND     A
-     100.  00:70F5  C8                                  RET     Z
-     101.  00:70F6  0C                                  INC     C
-     102.  00:70F7  ED 79                               OUT     [C],A
-     103.  00:70F9  AF                                  XOR     A
-     104.  00:70FA  32 36 C0                            LD      [PSG_REGS+13],A	
-     105.  00:70FD  C9                  			ret
-     106.  00:70FE                      
-     107.  00:70FE                      
-     108.  00:70FE                      
-     109.  00:70FE                      
-     110.  00:70FE                      
-     111.  00:70FE                      
-     112.  00:70FE                      play_frame:
-     113.  00:70FE  3A 4C C0            		ld		a,[current_song_made_of_chunks]
-     114.  00:7101  3C                  		inc		a
-     115.  00:7102  CA 1D 72            		jp		z,.play_sfx
-     116.  00:7105                      		;para megarom		
-     117.  00:7105  3A 18 C0            		ld		a,[music_current_page]
-     118.  00:7108  32 00 B0            		ld		[#b000],a
-     119.  00:710B                      
-     120.  00:710B  AF                  		xor		a
-     121.  00:710C  32 1B C0            		ld		[frame_over],a
-     122.  00:710F                      
-     123.  00:710F                      .loop:
-     124.  00:710F  3A 1B C0            		ld		a,[frame_over]
-     125.  00:7112  B7                  		or		a
-     126.  00:7113  C2 1D 72            		jp		nz,.play_sfx
-     127.  00:7116                      		
-     128.  00:7116  2A 16 C0            		ld		hl,[replayer_current_index]
-     129.  00:7119  7E                  		ld		a,[hl]
-     130.  00:711A                      		
-     131.  00:711A  23                  		inc		hl
-     132.  00:711B  22 16 C0            		ld		[replayer_current_index],hl
-     133.  00:711E                      		
-     134.  00:711E                              /*
-     135.  00:711E                    ~         BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel A Volumen, MIXER, NOISE freq, PSG Channel A Freq bit1 high byte, PSG Channel A  Freq bit0 lowbyte
-     136.  00:711E                    ~         8 bits:         _           _           _       _       _           _                       _                       _
-     137.  00:711E                    ~         Commands (2 bits):
-     138.  00:711E                    ~             00       - no command: there is not PSG info
-     139.  00:711E                    ~             01       - no command: there is PSG info
-     140.  00:711E                    ~             11111101 - command: block end
-     141.  00:711E                    ~             11111110 - command: tune end
-     142.  00:711E                    ~             11111111 - command: end of frame
-     143.  00:711E                    ~ 
-     144.  00:711E                    ~         next bytes if there is PSG according previous bit flags ... beware of mixer!
-     145.  00:711E                    ~         next byte if there is SCC
-     146.  00:711E                    ~         2 BYTES , useful 14 bits
-     147.  00:711E                    ~ 
-     148.  00:711E                    ~         ....
-     149.  00:711E                    ~ 
-     150.  00:711E                    ~         */
-     151.  00:711E                      
-     152.  00:711E                              /*
-     153.  00:711E                    ~         The idea is populate & update PSGPerInt and SCCPerInt per frame and then save changes
-     154.  00:711E                    ~ 
-     155.  00:711E                    ~          VGM commands for PSG & SCC are
-     156.  00:711E                    ~          PSG:  #A0 #REGISTER #VALUE
-     157.  00:711E                    ~          SCC:  #D2
-     158.  00:711E                    ~                 #0x00 - waveform                                            ;I won't use this ... skip and warning!
-     159.  00:711E                    ~                 #0x01 - frequency
-     160.  00:711E                    ~                 #0x02 - volume
-     161.  00:711E                    ~                 #0x03 - key on/off
-     162.  00:711E                    ~                 #0x04 - waveform (0x00 used to do SCC access, 0x04 SCC+)
-     163.  00:711E                    ~                 #0x05 - test register
-     164.  00:711E                    ~ 
-     165.  00:711E                    ~                 next byte offset into category
-     166.  00:711E                    ~                 next byte value
-     167.  00:711E                    ~ 
-     168.  00:711E                    ~         From OpenMSX's VGM recorder
-     169.  00:711E                    ~         variable music_data
-     170.  00:711E                    ~         if       {0x9800 <= $::wp_last_address && $::wp_last_address < 0x9880} {
-     171.  00:711E                    ~             append music_data [binary format cccc 0xD2 0x0 [expr {$::wp_last_address - 0x9800}] $::wp_last_value]
-     172.  00:711E                    ~         } elseif {0x9880 <= $::wp_last_address && $::wp_last_address < 0x988A} {
-     173.  00:711E                    ~             append music_data [binary format cccc 0xD2 0x1 [expr {$::wp_last_address - 0x9880}] $::wp_last_value]
-     174.  00:711E                    ~         } elseif {0x988A <= $::wp_last_address && $::wp_last_address < 0x988F} {
-     175.  00:711E                    ~             append music_data [binary format cccc 0xD2 0x2 [expr {$::wp_last_address - 0x988A}] $::wp_last_value]
-     176.  00:711E                    ~         } elseif {$::wp_last_address == 0x988F} {
-     177.  00:711E                    ~             append music_data [binary format cccc 0xD2 0x3 0x0 $::wp_last_value]
-     178.  00:711E                    ~         }
-     179.  00:711E                    ~ 
-     180.  00:711E                    ~ 
-     181.  00:711E                    ~         reminder
-     182.  00:711E                    ~         # if 9800h is written, waveform channel 1   is set in 9800h - 981fh, 32 bytes
-     183.  00:711E                    ~         # if 9820h is written, waveform channel 2   is set in 9820h - 983fh, 32 bytes
-     184.  00:711E                    ~         # if 9840h is written, waveform channel 3   is set in 9840h - 985fh, 32 bytes
-     185.  00:711E                    ~         # if 9860h is written, waveform channel 4,5 is set in 9860h - 987fh, 32 bytes
-     186.  00:711E                    ~         # if 9880h is written, frequency channel 1 is set in 9880h - 9881h, 12 bits
-     187.  00:711E                    ~         # if 9882h is written, frequency channel 2 is set in 9882h - 9883h, 12 bits
-     188.  00:711E                    ~         # if 9884h is written, frequency channel 3 is set in 9884h - 9885h, 12 bits
-     189.  00:711E                    ~         # if 9886h is written, frequency channel 4 is set in 9886h - 9887h, 12 bits
-     190.  00:711E                    ~         # if 9888h is written, frequency channel 5 is set in 9888h - 9889h, 12 bits
-     191.  00:711E                    ~         # if 988ah is written, volume channel 1 is set, 4 bits
-     192.  00:711E                    ~         # if 988bh is written, volume channel 2 is set, 4 bits
-     193.  00:711E                    ~         # if 988ch is written, volume channel 3 is set, 4 bits
-     194.  00:711E                    ~         # if 988dh is written, volume channel 4 is set, 4 bits
-     195.  00:711E                    ~         # if 988eh is written, volume channel 5 is set, 4 bits
-     196.  00:711E                    ~         # if 988fh is written, channels 1-5 on/off, 1 bit
-     197.  00:711E                    ~ 
-     198.  00:711E                    ~          */		
-     199.  00:711E                      		
-     200.  00:711E  CB 7F               		bit		7,a		;1 command, 0 no command
-     201.  00:7120  28 0F               		jr.		z,.nocommand
-     202.  00:7122                      ;command
-     203.  00:7122  3C                  		inc		a		;#ff? wait next frame
-     204.  00:7123  CA 67 72            		jp		z,command_wait_frame
-     205.  00:7126  3C                  		inc		a		;#fe ? means end
-     206.  00:7127  CA 77 72            		jp		z,command_end
-     207.  00:712A  3C                  		inc		a		;;fd? new block
-     208.  00:712B  CA 83 72            		jp		z,command_new_block
-     209.  00:712E  C3 80 72            		jp		command_no_implemented
-     210.  00:7131                      		
-     211.  00:7131                      .nocommand:
-     212.  00:7131  CB 77               		bit		6,a
-     213.  00:7133  28 31               		jr.		z,.scc
-     214.  00:7135                      		;consume control/psg byte
-     215.  00:7135                      		;BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel A Volumen, MIXER, NOISE freq, PSG Channel A Freq bit1 high byte, PSG Channel A  Freq bit0 lowbyte
-     216.  00:7135  11 29 C0            		ld		de,PSG_REGS+0				;starts at psg channel A freq lowbyte		
-     217.  00:7138  0F                  		rrca		;PSG Channel A freq low byte?
-     218.  00:7139                      		;call	c,psg_set_freq_channelA_low
-     219.  00:7139                      		SETMUSICREGVAL
-     219.  00:7139  30 05             >   jr  nc,1f
-     219.  00:713B  46                >   ld  b,(hl)
-     219.  00:713C  EB                >   ex  de,hl
-     219.  00:713D  70                >   ld  (hl),b
-     219.  00:713E  EB                >   ex  de,hl
-     219.  00:713F  23                >   inc  hl
-     219.  00:7140                    > 1:
-     220.  00:7140  13                  		inc		de
-     221.  00:7141                      		
-     222.  00:7141  0F                  		rrca		;PSG Channel A freq high byte?
-     223.  00:7142                      		;call	c,psg_set_freq_channelA_high
-     224.  00:7142                      		SETMUSICREGVAL
-     224.  00:7142  30 05             >   jr  nc,1f
-     224.  00:7144  46                >   ld  b,(hl)
-     224.  00:7145  EB                >   ex  de,hl
-     224.  00:7146  70                >   ld  (hl),b
-     224.  00:7147  EB                >   ex  de,hl
-     224.  00:7148  23                >   inc  hl
-     224.  00:7149                    > 1:
-     225.  00:7149                      		
-     226.  00:7149  11 2F C0            		ld		de,PSG_REGS+6				;noise freq	
-     227.  00:714C  0F                  		rrca	
-     228.  00:714D                      		;call	c,psg_set_freq_noise
-     229.  00:714D                      		SETMUSICREGVAL
-     229.  00:714D  30 05             >   jr  nc,1f
-     229.  00:714F  46                >   ld  b,(hl)
-     229.  00:7150  EB                >   ex  de,hl
-     229.  00:7151  70                >   ld  (hl),b
-     229.  00:7152  EB                >   ex  de,hl
-     229.  00:7153  23                >   inc  hl
-     229.  00:7154                    > 1:
-     230.  00:7154  13                  		inc		de
-     231.  00:7155                      		
-     232.  00:7155  0F                  		rrca								;Channel A mixer
-     233.  00:7156  DC 5B 72            		call	c,psg_set_mixer				
-     234.  00:7159  13                  		inc		de
-     235.  00:715A                      		
-     236.  00:715A  0F                  		rrca									;channel A vol
-     237.  00:715B                      		;call	c,psg_set_vol_channelA
-     238.  00:715B                      		SETMUSICREGVAL
-     238.  00:715B  30 05             >   jr  nc,1f
-     238.  00:715D  46                >   ld  b,(hl)
-     238.  00:715E  EB                >   ex  de,hl
-     238.  00:715F  70                >   ld  (hl),b
-     238.  00:7160  EB                >   ex  de,hl
-     238.  00:7161  23                >   inc  hl
-     238.  00:7162                    > 1:
-     239.  00:7162                      		
-     240.  00:7162                      		;PSG done
-     241.  00:7162  0F                  		rrca				;SCC data?
-     242.  00:7163  D2 03 72            		jr.		nc,.frame_end
-     243.  00:7166                      .scc:
-     244.  00:7166  7E                  		ld		a,(hl)			;first SCC byte header (scc from 0-7)
-     245.  00:7167  23                  		inc		hl				;skipping second scc header byte (previously pushed)
-     246.  00:7168  E5                  		push	hl			;(*)
-     247.  00:7169  23                  		inc		hl				;pointing at first scc data item
-     248.  00:716A  11 38 C0            		ld		de,SCC_REGS
-     249.  00:716D                      
-     250.  00:716D                      		repeat 8
-     251.  00:716D                    < 		rrca					;next bit
-     252.  00:716D                    < 		;call	c,scc_set_value
-     253.  00:716D                    < 		SETMUSICREGVAL
-     254.  00:716D                    < 		inc		de				;next dest (regardless current was used)
-     255.  00:716D                    < 		endrepeat		
-     255.  00:716D  0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 
-     255.  00:717D  23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 
-     255.  00:718D  70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 
-     255.  00:719D  46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 0F 
-     255.  00:71AD  30 05 46 EB 70 EB 23 13 
-     256.  00:71B5                      
-     257.  00:71B5  EB                  		ex		de,hl		;save current hl on de
-     258.  00:71B6  E1                  		pop		hl			;(*)
-     259.  00:71B7  7E                  		ld		a,(hl)		;second scc header byte
-     260.  00:71B8  EB                  		ex		de,hl		;right hl for scc data
-     261.  00:71B9  11 40 C0            		ld		de,SCC_REGS+8
-     262.  00:71BC                      
-     263.  00:71BC                      		repeat 7
-     264.  00:71BC                    < 		rrca					;next bit
-     265.  00:71BC                    < 		;call	c,scc_set_value
-     266.  00:71BC                    < 		SETMUSICREGVAL
-     267.  00:71BC                    < 		inc		de				;next dest (regardless current was used)
-     268.  00:71BC                    < 		endrepeat		
-     268.  00:71BC  0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 
-     268.  00:71CC  23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 
-     268.  00:71DC  70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 
-     268.  00:71EC  46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 
-     269.  00:71FB                      		;one more but without "inc de"
-     270.  00:71FB  0F                  		rrca					;next bit
-     271.  00:71FC                      		;call	c,scc_set_value
-     272.  00:71FC                      		SETMUSICREGVAL
-     272.  00:71FC  30 05             >   jr  nc,1f
-     272.  00:71FE  46                >   ld  b,(hl)
-     272.  00:71FF  EB                >   ex  de,hl
-     272.  00:7200  70                >   ld  (hl),b
-     272.  00:7201  EB                >   ex  de,hl
-     272.  00:7202  23                >   inc  hl
-     272.  00:7203                    > 1:
-     273.  00:7203                      		
-     274.  00:7203                      		;ends with hl pointing at next frame
-     275.  00:7203                      
-     276.  00:7203                      .frame_end:
-     277.  00:7203  22 16 C0            		ld		[replayer_current_index],hl		
-     278.  00:7206  3E 01               		ld		a,1
-     279.  00:7208  32 1B C0            		ld		(frame_over),a		
-     280.  00:720B  C3 0F 71            		jp		.loop
-     281.  00:720E                      		
-     282.  00:720E                      		
-     283.  00:720E                      		
-     284.  00:720E                      .command:
-     285.  00:720E  3C                  		inc		a		;#ff? wait next frame
-     286.  00:720F  CA 67 72            		jp		z,command_wait_frame
-     287.  00:7212  3C                  		inc		a		;#fe ? means end
-     288.  00:7213  CA 77 72            		jp		z,command_end
-     289.  00:7216  3C                  		inc		a		;;fd? new block
-     290.  00:7217  CA 83 72            		jp		z,command_new_block
-     291.  00:721A  C3 80 72            		jp		command_no_implemented
-     292.  00:721D                      
-     293.  00:721D                      
-     294.  00:721D                      
-     295.  00:721D                      
-     296.  00:721D                      ;;;; now SFXs
-     297.  00:721D                      .play_sfx:
-     298.  00:721D  3A 1F C0            		ld		a,[sfx_current_sfx]
-     299.  00:7220  3C                  		inc		a
-     300.  00:7221  C8                  		ret		z
-     301.  00:7222                      
-     302.  00:7222  3A 1E C0            		ld		a,[sfx_current_page]
-     303.  00:7225  32 FF 77            		ld		[#77FF],a
-     304.  00:7228                      
-     305.  00:7228  AF                  		xor		a
-     306.  00:7229  32 1B C0            		ld		[frame_over],a
-     307.  00:722C                      
-     308.  00:722C                      .loop_sfx:
-     309.  00:722C  3A 1B C0            		ld		a,[frame_over]
-     310.  00:722F  B7                  		or		a
-     311.  00:7230  C2 5A 72            		jp		nz,.done
-     312.  00:7233                      		
-     313.  00:7233  2A 1C C0            		ld		hl,[replayer_sfx_current_index]
-     314.  00:7236  7E                  		ld		a,[hl]
-     315.  00:7237                      		
-     316.  00:7237  23                  		inc		hl
-     317.  00:7238  22 1C C0            		ld		[replayer_sfx_current_index],hl
-     318.  00:723B                      		
-     319.  00:723B  FE 40               		cp		#40					;command if >#40
-     320.  00:723D  30 0C               		jr		nc,.command_sfx
-     321.  00:723F                      		;no command, just port/value pair
-     322.  00:723F                      		
-     323.  00:723F  D3 A0               		out		[#a0],a
-     324.  00:7241  7E                  		ld		a,[hl]			
-     325.  00:7242  D3 A1               		out		[#a1],a			;pair sent
-     326.  00:7244  23                  		inc		hl
-     327.  00:7245  22 1C C0            		ld		[replayer_sfx_current_index],hl		
-     328.  00:7248  C3 2C 72            		jp		.loop_sfx
-     329.  00:724B                      		
-     330.  00:724B                      .command_sfx:
-     331.  00:724B  3C                  		inc		a		;#ff? wait next frame
-     332.  00:724C  CA 6F 72            		jp		z,command_wait_frame_sfx
-     333.  00:724F  3C                  		inc		a		;#fe ? means end
-     334.  00:7250  CA 7A 72            		jp		z,command_end_sfx
-     335.  00:7253  3C                  		inc		a		;;fd? new block
-     336.  00:7254  CA 96 72            		jp		z,command_new_block_sfx
-     337.  00:7257  C3 80 72            		jp		command_no_implemented
-     338.  00:725A                      
-     339.  00:725A                      
-     340.  00:725A                      .done:
-     341.  00:725A                      		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
-     342.  00:725A                      		;ld		a,1
-     343.  00:725A                      		;ld		[#77FF],a		
-     344.  00:725A                      
-     345.  00:725A                      
-     346.  00:725A  C9                  		ret
-     347.  00:725B                      
-     348.  00:725B                      
-     349.  00:725B                      psg_set_mixer:
-     350.  00:725B  F5                  		push	af
-     351.  00:725C  46                  		ld		b,(hl)				;7
-     352.  00:725D  1A                  		ld		a,(de)
-     353.  00:725E  E6 F6               		and		11110110b
-     354.  00:7260  B0                  		or		b
-     355.  00:7261  EB                  		ex		de,hl				;4
-     356.  00:7262  77                  		ld		(hl),a
-     357.  00:7263  EB                  		ex		de,hl				;4
-     358.  00:7264  23                  		inc		hl					;6
-     359.  00:7265  F1                  		pop		af
-     360.  00:7266  C9                  		ret							;10
-     361.  00:7267                      
-     362.  00:7267                      		
-     363.  00:7267                      	
-     364.  00:7267                      
-     365.  00:7267                      
-     366.  00:7267                      
-     367.  00:7267                      
-     368.  00:7267                      
-     369.  00:7267                      command_wait_frame:
-     370.  00:7267  3E 01               			ld		a,1
-     371.  00:7269  32 1B C0            			ld		[frame_over],a		;!=0
-     372.  00:726C  C3 0F 71            			jp		play_frame.loop
-     373.  00:726F                      
-     374.  00:726F                      
-     375.  00:726F                      command_wait_frame_sfx:
-     376.  00:726F  3E 01               			ld		a,1
-     377.  00:7271  32 1B C0            			ld		[frame_over],a		;!=0
-     378.  00:7274  C3 2C 72            			jp		play_frame.loop_sfx
-     379.  00:7277                      
-     380.  00:7277                      
-     381.  00:7277                      
-     382.  00:7277                      
-     383.  00:7277                      
-     384.  00:7277                      command_end:
-     385.  00:7277                      			;call	cleanSCCandPSGregs
-     386.  00:7277  C3 0D 73            			jp		play_next_chunk
-     387.  00:727A                      
-     388.  00:727A                      
-     389.  00:727A                      
-     390.  00:727A                      command_end_sfx:
-     391.  00:727A  3E FF               			ld		a,255
-     392.  00:727C  32 1F C0            			ld		[sfx_current_sfx],a		
-     393.  00:727F  C9                  			ret
-     394.  00:7280                      
-     395.  00:7280                      
-     396.  00:7280                      
-     397.  00:7280                      
-     398.  00:7280                      
-     399.  00:7280                      command_no_implemented:
-     400.  00:7280  C3 80 72            			jp		$
-     401.  00:7283                      
-     402.  00:7283                      
-     403.  00:7283                      
-     404.  00:7283                      command_new_block:
-     405.  00:7283                      			;para megarom
-     406.  00:7283  21 00 A0            			ld		hl,#A000
-     407.  00:7286  22 16 C0            			ld		[replayer_current_index],hl
-     408.  00:7289  3A 18 C0            			ld		a,[music_current_page]
-     409.  00:728C  3C                  			inc		a
-     410.  00:728D  32 18 C0            			ld		[music_current_page],a
-     411.  00:7290  32 00 B0            			ld		[#B000],a			
-     412.  00:7293  C3 0F 71            			jp		play_frame.loop
-     413.  00:7296                      command_new_block_sfx:
-     414.  00:7296                      			;para megarom
-     415.  00:7296  21 00 A0            			ld		hl,#A000
-     416.  00:7299  22 1C C0            			ld		[replayer_sfx_current_index],hl
-     417.  00:729C  3A 1E C0            			ld		a,[sfx_current_page]
-     418.  00:729F  3C                  			inc		a
-     419.  00:72A0  32 1E C0            			ld		[sfx_current_page],a
-     420.  00:72A3  32 00 B0            			ld		[#B000],a			
-     421.  00:72A6  C3 2C 72            			jp		play_frame.loop_sfx
-     422.  00:72A9                      
-     423.  00:72A9                      
-     424.  00:72A9                      
-     425.  00:72A9                      
-     426.  00:72A9                      
-     427.  00:72A9                      ; a - music number		
-     428.  00:72A9                      play_song:	
-     429.  00:72A9  32 4C C0                    ld              [current_song_made_of_chunks],a
-     430.  00:72AC  11 CD 73                    ld              de,songs_list
-     431.  00:72AF  26 00                       ld              h,0
-     432.  00:72B1  6F                          ld              l,a
-     433.  00:72B2  29                          add             hl,hl   ;x2
-     434.  00:72B3  19                          add             hl,de
-     435.  00:72B4  5E                          ld              e,[hl]
-     436.  00:72B5  23                          inc             hl
-     437.  00:72B6  56                          ld              d,[hl]       
-     438.  00:72B7  ED 53 4A C0                 ld              [first_current_music_made_of_chunks_pattern_list_ptr],de
-     439.  00:72BB  D5                          push			de
-     440.  00:72BC  CD CB 72                    call            .init_sound_vars
-     441.  00:72BF  D1                          pop				de
-     442.  00:72C0                      .restart_from_offset:
-     443.  00:72C0  ED 53 48 C0                 ld              [current_music_made_of_chunks_pattern_list_ptr],de
-     444.  00:72C4  1A                          ld              a,[de]                          ;chunk number
-     445.  00:72C5  CD F3 72                    call           	setup_new_chunk
-     446.  00:72C8  C3 FE 70            		jp				play_frame
-     447.  00:72CB                      
-     448.  00:72CB                      
-     449.  00:72CB                      .init_sound_vars:	
-     450.  00:72CB                      	;load SCC waves
-     451.  00:72CB  3A 4C C0            	ld		a,[current_song_made_of_chunks]
-     452.  00:72CE  07                  	rlca						;x2
-     453.  00:72CF  5F                  	ld		e,a
-     454.  00:72D0  16 00               	ld		d,0
-     455.  00:72D2  DD 21 D7 73         	ld		ix,TABLA_SCC_WAVES
-     456.  00:72D6  DD 19               	add		ix,de
-     457.  00:72D8  DD 6E 00            	ld		l,[ix+0]
-     458.  00:72DB  DD 66 01            	ld		h,[ix+1]
-     459.  00:72DE                      	
-     460.  00:72DE                      	;ld		a,55				;sfxs & waves
-     461.  00:72DE                      	;ld		[#B000],a			;they start at #A000
-     462.  00:72DE                      	
-     463.  00:72DE                      	
-     464.  00:72DE  3E 3F               	ld		a,#3f
-     465.  00:72E0  32 00 90            	ld		[#9000],a
-     466.  00:72E3                      
-     467.  00:72E3                      	;unmute 5 scc channels			
-     468.  00:72E3  3E 1F               	ld		a,#1f
-     469.  00:72E5  32 8F 98            	LD		[SCC_SWITCH],A		;activates all channels on SCC			
-     470.  00:72E8                      
-     471.  00:72E8                      	;hl set
-     472.  00:72E8  11 00 98            	LD      DE,SCC_WAV_MEM
-     473.  00:72EB  01 80 00            	LD      BC,$20*4
-     474.  00:72EE  ED B0               	LDIR			
-     475.  00:72F0                      	
-     476.  00:72F0                      	
-     477.  00:72F0  C3 85 70            	jp		cleanSCCandPSGregs
-     478.  00:72F3                      
-     479.  00:72F3                      
-     480.  00:72F3                      
-     481.  00:72F3                      ;a - chunk number
-     482.  00:72F3                      setup_new_chunk:       
-     483.  00:72F3  11 A2 73                    ld              de,music_chunks_offsets_table
-     484.  00:72F6  26 00                       ld              h,0
-     485.  00:72F8  6F                          ld              l,a
-     486.  00:72F9  29                          add             hl,hl
-     487.  00:72FA  19                          add             hl,de
-     488.  00:72FB  5E                          ld              e,[hl]
-     489.  00:72FC  23                          inc             hl
-     490.  00:72FD  56                          ld              d,[hl]
-     491.  00:72FE  ED 53 16 C0                 ld		[replayer_current_index],de
-     492.  00:7302                      
-     493.  00:7302  21 B4 73                    ld              hl,music_chunks_rompage_table
-     494.  00:7305  CD 8D 45                    call            ADD_A_HL
-     495.  00:7308  7E                          ld              a,[hl]
-     496.  00:7309  32 18 C0                    ld		[music_current_page],a
-     497.  00:730C  C9                          ret
-     498.  00:730D                      
-     499.  00:730D                      
-     500.  00:730D                      play_next_chunk:
-     501.  00:730D  2A 48 C0                    ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
-     502.  00:7310  23                          inc             hl
-     503.  00:7311  7E                          ld              a,[hl]
-     504.  00:7312  3C                  		inc				a		;255?	REPEAT_TOKEN
-     505.  00:7313  28 18               		jr              z,.restart_song_from_begining
-     506.  00:7315  3C                  		inc				a		;254?	STOP_TOKEN
-     507.  00:7316  28 1B               		jr              z,.stop_song
-     508.  00:7318                      		
-     509.  00:7318  22 48 C0            		ld              [current_music_made_of_chunks_pattern_list_ptr],hl		
-     510.  00:731B  D6 02               		sub				2
-     511.  00:731D  FE 80               		cp				128
-     512.  00:731F  38 D2               		jr.				c,setup_new_chunk
-     513.  00:7321  D6 80               		sub				128 ;chunk position on SONGX chunks list 128=0,129=1,...
-     514.  00:7323                      		            
-     515.  00:7323  ED 5B 4A C0                 ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
-     516.  00:7327  CD 92 45                    call            ADD_DE_A
-     517.  00:732A  C3 C0 72                    jp              play_song.restart_from_offset
-     518.  00:732D                      
-     519.  00:732D                      
-     520.  00:732D                      .restart_song_from_begining:
-     521.  00:732D  3A 4C C0                    ld              a,[current_song_made_of_chunks]
-     522.  00:7330  C3 A9 72                    jp              play_song
-     523.  00:7333                      
-     524.  00:7333                      .stop_song:
-     525.  00:7333  C3 AA 70            		jp				MuteSound			
-     526.  00:7336                      
-     527.  00:7336                      
-     528.  00:7336                      
-     529.  00:7336                      
-     530.  00:7336                      
-     531.  00:7336                      
-     532.  00:7336                      
-     533.  00:7336                      ;DETECCION DEL SCC - KONAMI
-     534.  00:7336                      
-     535.  00:7336  01 00 04            KDETECTSCC:     LD     	BC,$0400
-     536.  00:7339  21 C1 FC                            LD     	HL,$FCC1
-     537.  00:733C  C5                  JC3B8:          PUSH   	BC
-     538.  00:733D  E5                                  PUSH   	HL
-     539.  00:733E  7E                                  LD     	A,[HL]
-     540.  00:733F  CB 7F                               BIT    	7,A
-     541.  00:7341  20 06                               JR     	NZ,JC3C5
-     542.  00:7343  79                                  LD     	A,C
-     543.  00:7344  CD 69 73                            CALL   	JC3E5
-     544.  00:7347  18 03                               JR     	JC3C8
-     545.  00:7349  CD 59 73            JC3C5:          CALL   	JC3D5
-     546.  00:734C  E1                  JC3C8:          POP    	 HL
-     547.  00:734D  C1                                  POP    	 BC
-     548.  00:734E                      
-     549.  00:734E  D8                                  RET    	 C
-     550.  00:734F  23                                  INC    	 HL
-     551.  00:7350  0C                                  INC    	 C
-     552.  00:7351  10 E9                               DJNZ   	 JC3B8
-     553.  00:7353  3E FF                               LD     	 A,$FF
-     554.  00:7355  32 28 C0                            LD     	 [SCCSLOT],A
-     555.  00:7358  C9                                  RET
-     556.  00:7359  E6 80               JC3D5:          AND    	 $80
-     557.  00:735B  B1                                  OR     	 C
-     558.  00:735C                      
-     559.  00:735C  06 04                               LD     	 B,04
-     560.  00:735E  C5                  JC3DA:          PUSH   	 BC
-     561.  00:735F  CD 69 73                            CALL   	 JC3E5
-     562.  00:7362  C1                                  POP    	 BC
-     563.  00:7363  D8                                  RET    	 C
-     564.  00:7364  C6 04                               ADD    	 A,$04
-     565.  00:7366  10 F6                               DJNZ   	 JC3DA
-     566.  00:7368  C9                                  RET
-     567.  00:7369                      
-     568.  00:7369  32 28 C0            JC3E5:          LD     	 [SCCSLOT],A
-     569.  00:736C  CD 7B 73                            CALL   	 JC401
-     570.  00:736F                                      ;PUSH  	  AF
-     571.  00:736F                                      ;LD    	  A,[$F342]
-     572.  00:736F                                      ;LD    	  H,$80
-     573.  00:736F                                      ;CALL  	  $0024
-     574.  00:736F                                      ;POP   	  AF
-     575.  00:736F  30 05                               JR     	 NC,JC3FC
-     576.  00:7371  3A 28 C0                            LD     	 A,[SCCSLOT]
-     577.  00:7374  37                                  SCF
-     578.  00:7375  C9                                  RET
-     579.  00:7376                      
-     580.  00:7376  3A 28 C0            JC3FC:          LD     	 A,[SCCSLOT]
-     581.  00:7379  A7                                  AND    	 A
-     582.  00:737A  C9                                  RET
-     583.  00:737B                      
-     584.  00:737B  26 80               JC401:          LD     	 H,$80
-     585.  00:737D  CD 24 00                            CALL   	 $0024 ; enaslt_mio
-     586.  00:7380  3E 02                               LD     	 A,02
-     587.  00:7382  32 00 90                            LD     	 [$9000],A
-     588.  00:7385  CD 8F 73                            CALL   	 JC415
-     589.  00:7388  38 10                               JR     	 C,JC420
-     590.  00:738A  3E 3F                               LD     	 A,$3F
-     591.  00:738C  32 00 90                            LD     	 [$9000],A
-     592.  00:738F                      
-     593.  00:738F  21 00 98            JC415:          LD     	 HL,$9800
-     594.  00:7392  7E                                  LD      A,[HL]
-     595.  00:7393  2F                                  CPL
-     596.  00:7394  77                                  LD      [HL],A
-     597.  00:7395  BE                                  CP      [HL]
-     598.  00:7396  20 02                               JR      NZ,JC420
-     599.  00:7398  37                                  SCF
-     600.  00:7399  C9                                  RET
-     601.  00:739A  B7                  JC420:          OR      A
-     602.  00:739B  C9                                  RET
-     603.  00:739C                      
-     604.  00:739C                      
-     605.  00:739C                      
-     606.  00:739C  3E 1F               UNMUTE_SCC:		LD	A,00011111B
-     607.  00:739E  32 8F 98            				LD	[SCC_SWITCH],A
-     608.  00:73A1  C9                  				RET
-     609.  00:73A2                      
-     610.  00:73A2                      
-     611.  00:73A2                      
-     612.  00:73A2                      
-     613.  00:73A2                      
-     614.  00:73A2                      
-     615.  00:73A2                      
-     616.  00:73A2                      
-     617.  00:73A2                      
-     618.  00:73A2                      
-     619.  00:73A2                      
-     620.  00:73A2                      
-     621.  00:73A2                      
-     622.  00:73A2                      
-     623.  00:73A2                      
-     624.  00:73A2                      ;alarm
-     625.  00:73A2  (00:0018)           CHUNK0_START_PAGE    equ    2+22
-     626.  00:73A2  (00:A000)           CHUNK0_START_OFFSET  equ    #A000 
-     627.  00:73A2                      
-     628.  00:73A2                      ;intermission
-     629.  00:73A2  (00:0018)           CHUNK1_START_PAGE    equ    2+22
-     630.  00:73A2  (00:ACD1)           CHUNK1_START_OFFSET  equ    #ACD1 
-     631.  00:73A2                      
-     632.  00:73A2                      ;menu
-     633.  00:73A2  (00:0019)           CHUNK2_START_PAGE    equ    3+22
-     634.  00:73A2  (00:B2C8)           CHUNK2_START_OFFSET  equ    #B2C8 
-     635.  00:73A2                      
-     636.  00:73A2                      ;tune0_chunk0
-     637.  00:73A2  (00:001B)           CHUNK3_START_PAGE    equ    5+22
-     638.  00:73A2  (00:A2C7)           CHUNK3_START_OFFSET  equ    #A2C7 
-     639.  00:73A2                      
-     640.  00:73A2                      ;tune0_chunk1
-     641.  00:73A2  (00:001C)           CHUNK4_START_PAGE    equ    6+22
-     642.  00:73A2  (00:A9A7)           CHUNK4_START_OFFSET  equ    #A9A7 
-     643.  00:73A2                      
-     644.  00:73A2                      ;tune1_chunk0
-     645.  00:73A2  (00:0023)           CHUNK5_START_PAGE    equ    13+22
-     646.  00:73A2  (00:A302)           CHUNK5_START_OFFSET  equ    #A302 
-     647.  00:73A2                      
-     648.  00:73A2                      ;tune1_chunk1
-     649.  00:73A2  (00:0024)           CHUNK6_START_PAGE    equ    14+22
-     650.  00:73A2  (00:AAB1)           CHUNK6_START_OFFSET  equ    #AAB1 
-     651.  00:73A2                      
-     652.  00:73A2                      ;tune2_chunk0
-     653.  00:73A2  (00:002E)           CHUNK7_START_PAGE    equ    24+22
-     654.  00:73A2  (00:AB50)           CHUNK7_START_OFFSET  equ    #AB50 
-     655.  00:73A2                      
-     656.  00:73A2                      ;tune2_chunk1
-     657.  00:73A2  (00:002E)           CHUNK8_START_PAGE    equ    24+22
-     658.  00:73A2  (00:BBE5)           CHUNK8_START_OFFSET  equ    #BBE5  
-     659.  00:73A2                      
-     660.  00:73A2                      
-     661.  00:73A2                      
-     662.  00:73A2                      
-     663.  00:73A2                      
-     664.  00:73A2                      
-     665.  00:73A2                      music_chunks_offsets_table:
-     666.  00:73A2  00 A0                       dw      CHUNK0_START_OFFSET
-     667.  00:73A4  D1 AC                       dw      CHUNK1_START_OFFSET
-     668.  00:73A6  C8 B2                       dw      CHUNK2_START_OFFSET
-     669.  00:73A8  C7 A2                       dw      CHUNK3_START_OFFSET
-     670.  00:73AA  A7 A9                       dw      CHUNK4_START_OFFSET        
-     671.  00:73AC  02 A3               		dw      CHUNK5_START_OFFSET
-     672.  00:73AE  B1 AA               		dw      CHUNK6_START_OFFSET
-     673.  00:73B0  50 AB               		dw      CHUNK7_START_OFFSET
-     674.  00:73B2  E5 BB               		dw      CHUNK8_START_OFFSET
-     675.  00:73B4                      
-     676.  00:73B4                      music_chunks_rompage_table:
-     677.  00:73B4  18                          db      CHUNK0_START_PAGE
-     678.  00:73B5  18                          db      CHUNK1_START_PAGE
-     679.  00:73B6  19                          db      CHUNK2_START_PAGE
-     680.  00:73B7  1B                          db      CHUNK3_START_PAGE
-     681.  00:73B8  1C                          db      CHUNK4_START_PAGE                        
-     682.  00:73B9  23                  		db      CHUNK5_START_PAGE                        
-     683.  00:73BA  24                  		db      CHUNK6_START_PAGE                        
-     684.  00:73BB  2E                  		db      CHUNK7_START_PAGE
-     685.  00:73BC  2E                  		db      CHUNK8_START_PAGE
-     686.  00:73BD                      
-     687.  00:73BD  (00:00FF)           REPEAT_TOKEN                    equ     255
-     688.  00:73BD  (00:00FE)           STOP_TOKEN						equ		254		;mutes and stops replayer
-     689.  00:73BD  (00:0081)           REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
-     690.  00:73BD  (00:0082)           REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
-     691.  00:73BD  (00:0083)           REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
-     692.  00:73BD                      
-     693.  00:73BD                      
-     694.  00:73BD  00 03 04 82         SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
-     695.  00:73C1  00 05 06 82         SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
-     696.  00:73C5  00 07 08 82         SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
-     697.  00:73C9  01 FE               SONG3:   db      1, STOP_TOKEN
-     698.  00:73CB  02 FF               SONG4:   db      2, REPEAT_TOKEN
-     699.  00:73CD                      
-     700.  00:73CD  BD 73               songs_list:     dw      SONG0
-     701.  00:73CF  C1 73                               dw      SONG1
-     702.  00:73D1  C5 73                               dw      SONG2
-     703.  00:73D3  C9 73               				dw      SONG3
-     704.  00:73D5  CB 73               				dw      SONG4
-     705.  00:73D7                          
-     706.  00:73D7                      TABLA_SCC_WAVES:
-     707.  00:73D7  E1 73               	dw	WAVES_PACK_0 
-     708.  00:73D9  E1 73               	dw	WAVES_PACK_0
-     709.  00:73DB  E1 73               	dw	WAVES_PACK_0
-     710.  00:73DD  E1 73               	dw	WAVES_PACK_0
-     711.  00:73DF  E1 73               	dw	WAVES_PACK_0
-     712.  00:73E1                      
-     713.  00:73E1                      WAVES_PACK_0:
-     714.  00:73E1  (0080)              				incbin	"../resources/waves.dat"
-     715.  00:7461                      
-     716.  00:7461                      
-     653   00:7461                      
-     654   00:7461                      
-     655   00:7461                      
-     656   00:7461                      
-     657   00:7461                      
-     658   00:7461                      
-     659   00:7461                      
-     660   00:7461                      tiles2copycoordsTable:
-     661   00:7461  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     662   00:7861                      StageResources:
-     663   00:7861                              ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
-     664   00:7861                              ;word   pointer at tileset bitmap
-     665   00:7861                              ; be aware stage map always starts at #8000
-     666   00:7861                              ;Stage 1
-     667   00:7861  0A 0C                       db      10,12
-     668   00:7863  00 8E                       dw      bitmap_tileset_map_0
-     669   00:7865                              ;Stage 2
-     670   00:7865  0C 07                       db      12,7
-     671   00:7867  50 96                       dw      bitmap_tileset_map_1
-     672   00:7869                              ;Stage 3
-     673   00:7869  0E 07                       db      14,7
-     674   00:786B  D0 92                       dw      bitmap_tileset_map_2
-     675   00:786D                              ;Stage 4
-     676   00:786D  10 0E                       db      16,14
-     677   00:786F  30 97                       dw      bitmap_tileset_map_3
-     678   00:7871                      
-     679   00:7871                      
-     680   00:7871                      StageMaxXWorld:
-     681   00:7871                                      ;word max  map_step_counter
-     682   00:7871                                      ;bytes upper rect color, lower rect color
-     683   00:7871  16 07                       dw      1815+1-2
-     684   00:7873  EE EE                       db      #ee,#ee; 14,14
-     685   00:7875                              
-     686   00:7875  D5 0B                       dw      3030+1-2
-     687   00:7877  EE EE                       db      #ee,#ee; 14,14
-     688   00:7879                              
-     689   00:7879  D4 09                       dw      2520+1-2-3
-     690   00:787B  FF EE                       db      #ff,#ee; 15,14
-     691   00:787D                              
-     692   00:787D  56 0C                       dw      3159+1-2
-     693   00:787F  77 88                       db      #77,#88; 7,8
-     694   00:7881                      
-     695   00:7881                      
-     696   00:7881                      
-     697   00:7881  00 (1919)                   ds  #8000-$
+      34:  00:6F1C  2F                          cpl
+      35:  00:6F1D  E6 01                       and     #01
+      36:  00:6F1F  47                          ld      b,a
+      37:  00:6F20                              ;ld      c,a
+      38:  00:6F20  ED 5B 55 C0                 ld      de,(map_step_counter+1)
+      39:  00:6F24  21 10 00                    ld      hl,16
+      40:  00:6F27  19                          add     hl,de                       ;X left edge of the screen 
+      41:  00:6F28  EB                          ex      de,hl
+      42:  00:6F29                              ;ld      b,RIGHT_DIRECTION           ;facing at
+      43:  00:6F29                      
+      44:  00:6F29  21 E7 C6                    ld      hl,BossHelperGenericVar
+      45:  00:6F2C  34                          inc     [hl]
+      46:  00:6F2D                      
+      47:  00:6F2D  26 68                       ld      h,ON_SCREEN_Y_FLOOR
+      48:  00:6F2F  0E 1D                       ld      c,ENEMY_BOSS_4_BURNER_ID
+      49:  00:6F31  C3 00 58                    jp   	AddEnemy        
+      50:  00:6F34                      
+      51:  00:6F34                      .aboutToFinish:
+      52:  00:6F34  DD 35 21                    dec     [ix+ACTOR.Counter]
+      53:  00:6F37  C0                          ret     nz
+      54:  00:6F38                      
+      55:  00:6F38  AF                          xor      a
+      56:  00:6F39  32 E8 C6                    ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
+      57:  00:6F3C                      
+      58:  00:6F3C  CD BB 70                    call    MuteSound
+      59:  00:6F3F                      
+      60:  00:6F3F  C3 C0 45                    jr.     nextSubStatus
+      39.  00:6F42                          include     "logic/LogicActorBoss4Burner.asm"
+       1:  00:6F42  (00:0000)           BOSS4_STATUS_WALKING                    equ     0
+       2:  00:6F42  (00:0001)           BOSS4_STATUS_WAITING_TO_BURN            equ     1
+       3:  00:6F42                      
+       4:  00:6F42  (00:000A)           BOSS4_WAITING_COUNTER                   equ     10
+       5:  00:6F42  (00:000F)           BOSS4_WALKING_COUNTER                   equ     15
+       6:  00:6F42                      
+       7:  00:6F42  (00:0000)           BOSS4_STANDING_UP                       equ     0
+       8:  00:6F42  (00:0001)           BOSS4_DUCKING                           equ     1
+       9:  00:6F42                      
+      10:  00:6F42                      ;YLevel is actor is ducking or not  0 not, 1 yes (it's ducking)
+      11:  00:6F42                      
+      12:  00:6F42                      
+      13:  00:6F42                      InitBoss4Burner:
+      14:  00:6F42  DD 36 01 00                     ld		(ix+ACTOR.Status),BOSS4_STATUS_WALKING
+      15:  00:6F46  DD 36 21 0F                     ld      (ix+ACTOR.Counter),BOSS4_WALKING_COUNTER
+      16:  00:6F4A  DD 36 20 00                     ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP
+      17:  00:6F4E                      
+      18:  00:6F4E  DD 7E 24            			ld		a,[ix+ACTOR.Parameter]
+      19:  00:6F51  DD 77 25            			ld		[ix+ACTOR.Direction],a
+      20:  00:6F54  B7                              or      a           ;staring right don't change anything
+      21:  00:6F55  28 0D                           jr      z,.common
+      22:  00:6F57                                  ;staring left
+      23:  00:6F57  2A 55 C0                   		ld      hl,(map_step_counter+1)
+      24:  00:6F5A  11 F0 00                        ld      de,240
+      25:  00:6F5D  19                              add     hl,de                       ;X right edge of the screen 
+      26:  00:6F5E  DD 75 0B                        ld      [ix+ACTOR.XWorld+0],l
+      27:  00:6F61  DD 74 0C                        ld      [ix+ACTOR.XWorld+1],h            
+      28:  00:6F64                      
+      29:  00:6F64                      .common:
+      30:  00:6F64  DD 36 20 00                     ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP
+      31:  00:6F68  CD 97 45            			call	jumpIndex
+      32:  00:6F6B  6F 6F               			dw		.init_right
+      33:  00:6F6D  79 6F               			dw		.init_left
+      34:  00:6F6F                      .init_right:
+      35:  00:6F6F  DD 36 11 60                     ld		[ix+ACTOR.SpriteId],SCENE_BOSS4_WALKING_RIGHT_0					
+      36:  00:6F73  11 80 03                        ld		de,SCROLL_SPEED+EXTRA_SPEED_ENEMY_ACTOR
+      37:  00:6F76  C3 E4 45                        jp  	SetActorSpeedX										
+      38:  00:6F79                      
+      39:  00:6F79                      
+      40:  00:6F79                      .init_left:           
+      41:  00:6F79  11 80 FC                        ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
+      42:  00:6F7C  CD E4 45                        call	SetActorSpeedX
+      43:  00:6F7F  DD 36 11 64                     ld		[ix+ACTOR.SpriteId],SCENE_BOSS4_WALKING_LEFT_0
+      44:  00:6F83  C9                              ret
+      45:  00:6F84                      
+      46:  00:6F84                      
+      47:  00:6F84                      
+      48:  00:6F84                      LogicBoss4Burner:
+      49:  00:6F84  DD 35 21                        dec     (ix+ACTOR.Counter)
+      50:  00:6F87  C0                              ret     nz
+      51:  00:6F88                      
+      52:  00:6F88  DD 7E 01                        ld      a,(ix+ACTOR.Status)
+      53:  00:6F8B  CD 97 45                        call	jumpIndex
+      54:  00:6F8E  92 6F               			dw		.walking
+      55:  00:6F90  C6 6F                           dw      .waitingtoburn
+      56:  00:6F92                      
+      57:  00:6F92                      .walking:
+      58:  00:6F92                                  ;end walking
+      59:  00:6F92                                  ;check where is prota
+      60:  00:6F92                                  ;       if facing ... burn it
+      61:  00:6F92                                  ;       if not facing , turn around and walk towards him
+      62:  00:6F92                      
+      63:  00:6F92  FD 21 E3 C4                     ld		iy,prota
+      64:  00:6F96  CD 74 59            			call	ActorOppositeActor
+      65:  00:6F99  B7                              or      a
+      66:  00:6F9A  20 0E                           jr      nz,.isfacing
+      67:  00:6F9C                      ;not facing
+      68:  00:6F9C  DD 36 21 0F                     ld     [ix+ACTOR.Counter],BOSS4_WALKING_COUNTER ;AGAIN ... PROBLEMS IF USES () INSTEAD []
+      69:  00:6FA0  3E 01                           ld      a,00000001b
+      70:  00:6FA2  DD AE 25                        xor     (ix+ACTOR.Direction)
+      71:  00:6FA5  DD 77 25                        ld      (ix+ACTOR.Direction),a  ;new direction
+      72:  00:6FA8  18 BA                           jr.     InitBoss4Burner.common
+      73:  00:6FAA                      .isfacing:
+      74:  00:6FAA                                  ;burn: decide if standing up or not, and set countdown to burn
+      75:  00:6FAA                                  ;ld     a,BOSS4_WAITING_COUNTER          ;TODO: investigate on this
+      76:  00:6FAA                                  ;ld     (ix+ACTOR.Counter),a             ;TODO: compiler doesn't work fine here
+      77:  00:6FAA                                                                          ;TODO: try ld     (ix+ACTOR.Counter),BOSS4_WAITING_COUNTER
+      78:  00:6FAA  DD 36 21 0A                     ld     [ix+ACTOR.Counter],BOSS4_WAITING_COUNTER
+      79:  00:6FAE  DD 34 01                        inc    (ix+ACTOR.Status)
+      80:  00:6FB1  DD 35 0E                        dec    (ix+ACTOR.Moving)
+      81:  00:6FB4                                  ;we decide if standing up or ducking
+      82:  00:6FB4  3A 01 C0                        ld      a,(TickCounter)
+      83:  00:6FB7  E6 01                           and     #01
+      84:  00:6FB9  DD 77 20                        ld      [ix+ACTOR.YLevel],a     ;0 up, 1 ducking
+      85:  00:6FBC  C8                              ret     z
+      86:  00:6FBD                      
+      87:  00:6FBD  DD 7E 25                        ld      a,[ix+ACTOR.Direction]  ;0 right , 1 left
+      88:  00:6FC0  C6 5E                           add     SCENE_BOSS4_DUCKING_RIGHT   ;so ducking left or ducking right
+      89:  00:6FC2  DD 77 11                        ld      [ix+ACTOR.SpriteId],a
+      90:  00:6FC5  C9                              ret
+      91:  00:6FC6                      
+      92:  00:6FC6                      
+      93:  00:6FC6                      .waitingtoburn:
+      94:  00:6FC6                                  ;burn 
+      95:  00:6FC6                                  ;decide walking direction and walk
+      96:  00:6FC6                      
+      97:  00:6FC6  DD 35 01                        dec     (ix+ACTOR.Status)
+      98:  00:6FC9  DD 36 21 0F                     ld      [ix+ACTOR.Counter],BOSS4_WALKING_COUNTER    ;TODO: realize about this : ld  (ix+ACTOR.Counter),BOSS4_WALKING_COUNTER    compiler doesn't generate the right code!!! 
+      99:  00:6FCD                      
+     100:  00:6FCD  0E 1F                       	ld		c,ENEMY_BOSS_4_BAZOOKA_FIRE_ID;BAZOOKA_FIRE_ID
+     101:  00:6FCF  DD 7E 25            		    ld		a,(ix+ACTOR.Direction)
+     102:  00:6FD2  B7                              or      a
+     103:  00:6FD3  11 0A 00                        ld      de,OFFSET_FLAMETHROWER_FROM_PROTA
+     104:  00:6FD6  28 03                           jr      z,1f
+     105:  00:6FD8  11 F6 FF                        ld      de,-OFFSET_FLAMETHROWER_FROM_PROTA
+     106:  00:6FDB                      1:        
+     107:  00:6FDB                      
+     108:  00:6FDB  DD 6E 0B                        ld		l,(ix+ACTOR.XWorld+0)
+     109:  00:6FDE  DD 66 0C                        ld		h,(ix+ACTOR.XWorld+1)
+     110:  00:6FE1  19                              add     hl,de
+     111:  00:6FE2  EB                              ex      de,hl;data on de
+     112:  00:6FE3                      
+     113:  00:6FE3  DD 7E 20                        ld              a,[ix+ACTOR.YLevel]
+     114:  00:6FE6  B7                              or              a
+     115:  00:6FE7  06 0C                           ld              b,16-4
+     116:  00:6FE9  20 02                           jr              nz,1f
+     117:  00:6FEB  06 04                           ld              b,8-4
+     118:  00:6FED                      1:
+     119:  00:6FED  DD 7E 03                 		ld		a,(ix+ACTOR.Y)
+     120:  00:6FF0  80                              add             b;8
+     121:  00:6FF1                                  ;ld		a,(ix+ACTOR.Y)
+     122:  00:6FF1                                  ;add     4
+     123:  00:6FF1  67                              ld      h,a
+     124:  00:6FF2  DD 46 25                        ld      b,[ix+ACTOR.Direction]
+     125:  00:6FF5  CD 00 58                        call    AddEnemy
+     126:  00:6FF8                      
+     127:  00:6FF8  DD 34 0E                        inc    (ix+ACTOR.Moving)
+     128:  00:6FFB                                  
+     129:  00:6FFB  FD 21 E3 C4                     ld		iy,prota
+     130:  00:6FFF  CD 74 59            			call	ActorOppositeActor
+     131:  00:7002  B7                              or      a
+     132:  00:7003  20 0B                           jr      nz,.isfacing2
+     133:  00:7005                      ;not facing
+     134:  00:7005                                  
+     135:  00:7005  3E 01                           ld      a,00000001b
+     136:  00:7007  DD AE 25                        xor     (ix+ACTOR.Direction)
+     137:  00:700A  DD 77 25                        ld      (ix+ACTOR.Direction),a  ;new direction
+     138:  00:700D  C3 64 6F                        jr.     InitBoss4Burner.common
+     139:  00:7010                      .isfacing2:
+     140:  00:7010                                  ;burn: decide if standing up or not, and set countdown to burn
+     141:  00:7010  DD 7E 25                        ld      a,(ix+ACTOR.Direction)
+     142:  00:7013  C3 64 6F                        jr.     InitBoss4Burner.common
+     143:  00:7016                      
+      40.  00:7016                          include     "logic/LogicActorBoss3FallingShell.asm"    
+       1:  00:7016  (00:0800)           BOSS3FALLINGSHELL_INIT_X_SPEED             equ #0800
+       2:  00:7016  (00:0007)           BOSS3FALLINGSHELL_X_FALLING_STEPS          equ 7
+       3:  00:7016  (00:0100)           BOSS3FALLINGSHELL_X_BACKFORCE_SPEED        equ #0100;BOSS3FALLINGSHELL_INIT_X_SPEED/BOSS3FALLINGSHELL_X_FALLING_STEPS
+       4:  00:7016  (00:0480)           BOSS3FALLINGSHELL_Y_SPEED                  equ #0480
+       5:  00:7016                      
+       6:  00:7016                      
+       7:  00:7016                      InitBoss3FallingShell:
+       8:  00:7016  DD 36 01 00                 ld      (ix+ACTOR.Status),0
+       9:  00:701A  DD 36 21 07                 ld      (ix+ACTOR.Counter),BOSS3FALLINGSHELL_X_FALLING_STEPS
+      10:  00:701E                      
+      11:  00:701E                              ;where is prota? left or right from me?
+      12:  00:701E  2A EE C4                    ld      hl,(prota+ACTOR.XWorld+0)
+      13:  00:7021                      
+      14:  00:7021  DD 5E 0B                    ld      e,(ix+ACTOR.XWorld+0)
+      15:  00:7024  DD 56 0C                    ld      d,(ix+ACTOR.XWorld+1)
+      16:  00:7027  AF                          xor     a
+      17:  00:7028  ED 52                       sbc     hl,de
+      18:  00:702A  38 0D                       jr      c,1f
+      19:  00:702C                      ;   DE = SpeedX
+      20:  00:702C                      ;   HL = SpeedY        
+      21:  00:702C                              ;left
+      22:  00:702C  11 00 08                    ld      de,BOSS3FALLINGSHELL_INIT_X_SPEED        
+      23:  00:702F  DD 36 25 00                 ld      (ix+ACTOR.Direction+0),-BOSS3FALLINGSHELL_X_BACKFORCE_SPEED & #FF
+      24:  00:7033  DD 36 26 FF                 ld      (ix+ACTOR.Direction+1),(-BOSS3FALLINGSHELL_X_BACKFORCE_SPEED>>8) & #FF
+      25:  00:7037  18 0B                       jr      2f
+      26:  00:7039                      1:
+      27:  00:7039  11 00 F8                    ld      de,-BOSS3FALLINGSHELL_INIT_X_SPEED        
+      28:  00:703C  DD 36 25 00                 ld      (ix+ACTOR.Direction+0),BOSS3FALLINGSHELL_X_BACKFORCE_SPEED & #FF
+      29:  00:7040  DD 36 26 01                 ld      (ix+ACTOR.Direction+1),(BOSS3FALLINGSHELL_X_BACKFORCE_SPEED>>8) & #FF
+      30:  00:7044                              
+      31:  00:7044                      2:       
+      32:  00:7044  21 40 02                    ld      hl,BOSS3FALLINGSHELL_Y_SPEED/2      ;starts softly falling 
+      33:  00:7047  C3 EB 45                    jp      SetActorSpeed
+      34:  00:704A                      
+      35:  00:704A                      
+      36:  00:704A                      
+      37:  00:704A                      
+      38:  00:704A                      LogicBoss3FallingShell:
+      39:  00:704A                      
+      40:  00:704A  DD 7E 01                    ld      a,(ix+ACTOR.Status)
+      41:  00:704D  B7                          or      a
+      42:  00:704E  20 26                       jr.     nz,.justfalling
+      43:  00:7050                      ;falling and moving X 
+      44:  00:7050  DD 35 21                    dec     (ix+ACTOR.Counter)
+      45:  00:7053  20 18                       jr      nz,1f
+      46:  00:7055  DD 34 01                    inc     (ix+ACTOR.Status)
+      47:  00:7058                              ;ld      de,0
+      48:  00:7058                              ;jp      SetActorSpeedX
+      49:  00:7058  21 80 04                    ld      hl,BOSS3FALLINGSHELL_Y_SPEED            ;falling faster
+      50:  00:705B  DD CB 26 7E                 bit     7,(ix+ACTOR.Direction+1)
+      51:  00:705F  28 06                       jr      z,.setXa
+      52:  00:7061                      
+      53:  00:7061                              ;ld      hl,BOSS3FALLINGSHELL_Y_SPEED
+      54:  00:7061  11 80 01                    ld      de,#0180
+      55:  00:7064  C3 EB 45                    jp      SetActorSpeed
+      56:  00:7067                      
+      57:  00:7067                      .setXa:
+      58:  00:7067                              ;ld      hl,BOSS3FALLINGSHELL_Y_SPEED
+      59:  00:7067  11 80 FE                    ld      de,-#0180
+      60:  00:706A  C3 EB 45                    jp      SetActorSpeed
+      61:  00:706D                              
+      62:  00:706D                      1:        
+      63:  00:706D                      
+      64:  00:706D  DD 5E 25                    ld      e,(ix+ACTOR.Direction+0)
+      65:  00:7070  DD 56 26                    ld      d,(ix+ACTOR.Direction+1)
+      66:  00:7073  C3 DC 45                    jp      AddActorSpeedX
+      67:  00:7076                              
+      68:  00:7076                      
+      69:  00:7076                      .justfalling:
+      70:  00:7076                      
+      71:  00:7076  DD 7E 03                    ld      a,(ix+ACTOR.Y)
+      72:  00:7079  FE 68                       cp      ON_SCREEN_Y_FLOOR
+      73:  00:707B  D8                          ret     c
+      74:  00:707C                      
+      75:  00:707C  0E 11                       ld      c,ENEMY_ARTILLERY_SHELL_EXPLOSION
+      76:  00:707E  DD 5E 0B                    ld		e,(ix+ACTOR.XWorld+0)
+      77:  00:7081  DD 56 0C                    ld		d,(ix+ACTOR.XWorld+1)            
+      78:  00:7084  DD 7E 03                    ld		a,(ix+ACTOR.Y)
+      79:  00:7087  C6 08                       add     8
+      80:  00:7089  67                          ld      h,a
+      81:  00:708A  CD 00 58                    call   	AddEnemy
+      82:  00:708D                      
+      83:  00:708D                              ;ld      hl,MainLogicCounter
+      84:  00:708D                              ;dec     (hl)
+      85:  00:708D                      
+      86:  00:708D  C3 91 50                    jr.     DismissActor
+      41.  00:7090                          
+     652   00:7090                              include         "sound.asm"
+       1.  00:7090                      
+       2.  00:7090                      
+       3.  00:7090                      
+       4.  00:7090  (00:988F)           SCC_SWITCH	EQU	$988F;          ON/OFF SWITCH CHANNEL 1 TO 5 	
+       5.  00:7090  (00:9880)           SCC_CHIP	EQU	$9880		;'PUERTOS' RAM DE LOS REGISTROS SCC EN EL CHIP
+       6.  00:7090  (00:9800)           SCC_WAV_MEM		EQU		#9800
+       7.  00:7090                      
+       8.  00:7090                      
+       9.  00:7090                      
+      10.  00:7090                      
+      11.  00:7090                      init_sound_system:
+      12.  00:7090  CD 47 73            		call	KDETECTSCC
+      13.  00:7093                      		;scc megarom page is already selected and stored at SCCSLOT
+      14.  00:7093  CD AD 73            		call	UNMUTE_SCC
+      15.  00:7096                      
+      16.  00:7096                      		;jp	    cleanSCCandPSGregs
+      17.  00:7096                      
+      18.  00:7096                      cleanSCCandPSGregs:
+      19.  00:7096                      		;clean mem regs copy
+      20.  00:7096  21 29 C0            		ld		hl,PSG_REGS
+      21.  00:7099  11 2A C0            		ld		de,PSG_REGS+1
+      22.  00:709C  36 00               		ld		(hl),0
+      23.  00:709E  01 1E 00            		ld		bc,15+16-1
+      24.  00:70A1  ED B0               		ldir
+      25.  00:70A3  C9                  		ret        
+      26.  00:70A4                      
+      27.  00:70A4                      
+      28.  00:70A4                      
+      29.  00:70A4                      
+      30.  00:70A4                      
+      31.  00:70A4                      ;call per interrupt
+      32.  00:70A4                      play_soundsystem_frame:
+      33.  00:70A4  CD C8 70            		call	new_out
+      34.  00:70A7  CD 0F 71            		call  	play_frame
+      35.  00:70AA                      
+      36.  00:70AA  3A 0A C0            		ld		a,[CurrentStageMapMegaromPage]
+      37.  00:70AD  32 00 90            		ld		[#9000],a
+      38.  00:70B0  3C                  		inc		a
+      39.  00:70B1  32 00 B0            		ld		[#B000],a
+      40.  00:70B4  C9                  		ret
+      41.  00:70B5                      
+      42.  00:70B5                      
+      43.  00:70B5                      UnMuteSound:
+      44.  00:70B5  21 15 C0            		ld		hl,replayer_flags
+      45.  00:70B8  CB FE               		set		7,(hl)
+      46.  00:70BA  C9                  		ret
+      47.  00:70BB                      
+      48.  00:70BB                      MuteSound:
+      49.  00:70BB                      		;no music!
+      50.  00:70BB  3E FF               		ld		a,#ff
+      51.  00:70BD  32 1A C0            		ld		[music_current_song],a
+      52.  00:70C0  21 15 C0            		ld		hl,replayer_flags
+      53.  00:70C3  CB BE               		res		7,(hl)
+      54.  00:70C5  CD 96 70            		call	cleanSCCandPSGregs
+      55.  00:70C8                      		;jp	new_out
+      56.  00:70C8                      
+      57.  00:70C8                      
+      58.  00:70C8                      new_out:
+      59.  00:70C8                      
+      60.  00:70C8  26 80               			ld		h,#80		;mem page 2
+      61.  00:70CA  3A 28 C0            			ld		a,[SCCSLOT]
+      62.  00:70CD  CD 6E FB            			call	myEnaslt
+      63.  00:70D0                      			
+      64.  00:70D0  3E 3F               		ld		a,#3f
+      65.  00:70D2  32 00 90            		ld		[#9000],a		
+      66.  00:70D5                      
+      67.  00:70D5  21 38 C0            		ld		hl,SCC_REGS
+      68.  00:70D8  11 80 98            		ld		de,SCC_CHIP
+      69.  00:70DB  01 0F 00            		ld		bc,15;16
+      70.  00:70DE  ED B0               		ldir
+      71.  00:70E0                      
+      72.  00:70E0  26 80               			ld		h,#80		;mem page 2
+      73.  00:70E2  3A FE FF            			ld		a,[ROMSLOT]
+      74.  00:70E5  CD 6E FB            			call	myEnaslt
+      75.  00:70E8                      
+      76.  00:70E8                      
+      77.  00:70E8                      ;psg
+      78.  00:70E8                      
+      79.  00:70E8                      				;port 7 ... let's be safe!
+      80.  00:70E8  21 30 C0            				ld		hl,PSG_REGS+7
+      81.  00:70EB  7E                  				ld		a,[hl]
+      82.  00:70EC  F6 80               				or		10000000b
+      83.  00:70EE  E6 BF               				and		10111111b				;force bits 7-6 to 1-0
+      84.  00:70F0  77                  				ld		[hl],a
+      85.  00:70F1                      
+      86.  00:70F1  AF                  				XOR     A
+      87.  00:70F2                      LOUT_PSG_PORT:				
+      88.  00:70F2  0E A0               				LD      C,$A0
+      89.  00:70F4  21 29 C0                            LD      HL,PSG_REGS
+      90.  00:70F7  ED 79               LOUT:			OUT     [C],A
+      91.  00:70F9  0C                                  INC     C
+      92.  00:70FA  ED A3                               OUTI 
+      93.  00:70FC  0D                                  DEC     C
+      94.  00:70FD  3C                                  INC     A
+      95.  00:70FE  FE 0D                               CP      13
+      96.  00:7100  20 F5                               JR      NZ,LOUT
+      97.  00:7102  ED 79                               OUT     [C],A
+      98.  00:7104  7E                                  LD      A,[HL]
+      99.  00:7105  A7                                  AND     A
+     100.  00:7106  C8                                  RET     Z
+     101.  00:7107  0C                                  INC     C
+     102.  00:7108  ED 79                               OUT     [C],A
+     103.  00:710A  AF                                  XOR     A
+     104.  00:710B  32 36 C0                            LD      [PSG_REGS+13],A	
+     105.  00:710E  C9                  			ret
+     106.  00:710F                      
+     107.  00:710F                      
+     108.  00:710F                      
+     109.  00:710F                      
+     110.  00:710F                      
+     111.  00:710F                      
+     112.  00:710F                      play_frame:
+     113.  00:710F  3A 4C C0            		ld		a,[current_song_made_of_chunks]
+     114.  00:7112  3C                  		inc		a
+     115.  00:7113  CA 2E 72            		jp		z,.play_sfx
+     116.  00:7116                      		;para megarom		
+     117.  00:7116  3A 18 C0            		ld		a,[music_current_page]
+     118.  00:7119  32 00 B0            		ld		[#b000],a
+     119.  00:711C                      
+     120.  00:711C  AF                  		xor		a
+     121.  00:711D  32 1B C0            		ld		[frame_over],a
+     122.  00:7120                      
+     123.  00:7120                      .loop:
+     124.  00:7120  3A 1B C0            		ld		a,[frame_over]
+     125.  00:7123  B7                  		or		a
+     126.  00:7124  C2 2E 72            		jp		nz,.play_sfx
+     127.  00:7127                      		
+     128.  00:7127  2A 16 C0            		ld		hl,[replayer_current_index]
+     129.  00:712A  7E                  		ld		a,[hl]
+     130.  00:712B                      		
+     131.  00:712B  23                  		inc		hl
+     132.  00:712C  22 16 C0            		ld		[replayer_current_index],hl
+     133.  00:712F                      		
+     134.  00:712F                              /*
+     135.  00:712F                    ~         BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel A Volumen, MIXER, NOISE freq, PSG Channel A Freq bit1 high byte, PSG Channel A  Freq bit0 lowbyte
+     136.  00:712F                    ~         8 bits:         _           _           _       _       _           _                       _                       _
+     137.  00:712F                    ~         Commands (2 bits):
+     138.  00:712F                    ~             00       - no command: there is not PSG info
+     139.  00:712F                    ~             01       - no command: there is PSG info
+     140.  00:712F                    ~             11111101 - command: block end
+     141.  00:712F                    ~             11111110 - command: tune end
+     142.  00:712F                    ~             11111111 - command: end of frame
+     143.  00:712F                    ~ 
+     144.  00:712F                    ~         next bytes if there is PSG according previous bit flags ... beware of mixer!
+     145.  00:712F                    ~         next byte if there is SCC
+     146.  00:712F                    ~         2 BYTES , useful 14 bits
+     147.  00:712F                    ~ 
+     148.  00:712F                    ~         ....
+     149.  00:712F                    ~ 
+     150.  00:712F                    ~         */
+     151.  00:712F                      
+     152.  00:712F                              /*
+     153.  00:712F                    ~         The idea is populate & update PSGPerInt and SCCPerInt per frame and then save changes
+     154.  00:712F                    ~ 
+     155.  00:712F                    ~          VGM commands for PSG & SCC are
+     156.  00:712F                    ~          PSG:  #A0 #REGISTER #VALUE
+     157.  00:712F                    ~          SCC:  #D2
+     158.  00:712F                    ~                 #0x00 - waveform                                            ;I won't use this ... skip and warning!
+     159.  00:712F                    ~                 #0x01 - frequency
+     160.  00:712F                    ~                 #0x02 - volume
+     161.  00:712F                    ~                 #0x03 - key on/off
+     162.  00:712F                    ~                 #0x04 - waveform (0x00 used to do SCC access, 0x04 SCC+)
+     163.  00:712F                    ~                 #0x05 - test register
+     164.  00:712F                    ~ 
+     165.  00:712F                    ~                 next byte offset into category
+     166.  00:712F                    ~                 next byte value
+     167.  00:712F                    ~ 
+     168.  00:712F                    ~         From OpenMSX's VGM recorder
+     169.  00:712F                    ~         variable music_data
+     170.  00:712F                    ~         if       {0x9800 <= $::wp_last_address && $::wp_last_address < 0x9880} {
+     171.  00:712F                    ~             append music_data [binary format cccc 0xD2 0x0 [expr {$::wp_last_address - 0x9800}] $::wp_last_value]
+     172.  00:712F                    ~         } elseif {0x9880 <= $::wp_last_address && $::wp_last_address < 0x988A} {
+     173.  00:712F                    ~             append music_data [binary format cccc 0xD2 0x1 [expr {$::wp_last_address - 0x9880}] $::wp_last_value]
+     174.  00:712F                    ~         } elseif {0x988A <= $::wp_last_address && $::wp_last_address < 0x988F} {
+     175.  00:712F                    ~             append music_data [binary format cccc 0xD2 0x2 [expr {$::wp_last_address - 0x988A}] $::wp_last_value]
+     176.  00:712F                    ~         } elseif {$::wp_last_address == 0x988F} {
+     177.  00:712F                    ~             append music_data [binary format cccc 0xD2 0x3 0x0 $::wp_last_value]
+     178.  00:712F                    ~         }
+     179.  00:712F                    ~ 
+     180.  00:712F                    ~ 
+     181.  00:712F                    ~         reminder
+     182.  00:712F                    ~         # if 9800h is written, waveform channel 1   is set in 9800h - 981fh, 32 bytes
+     183.  00:712F                    ~         # if 9820h is written, waveform channel 2   is set in 9820h - 983fh, 32 bytes
+     184.  00:712F                    ~         # if 9840h is written, waveform channel 3   is set in 9840h - 985fh, 32 bytes
+     185.  00:712F                    ~         # if 9860h is written, waveform channel 4,5 is set in 9860h - 987fh, 32 bytes
+     186.  00:712F                    ~         # if 9880h is written, frequency channel 1 is set in 9880h - 9881h, 12 bits
+     187.  00:712F                    ~         # if 9882h is written, frequency channel 2 is set in 9882h - 9883h, 12 bits
+     188.  00:712F                    ~         # if 9884h is written, frequency channel 3 is set in 9884h - 9885h, 12 bits
+     189.  00:712F                    ~         # if 9886h is written, frequency channel 4 is set in 9886h - 9887h, 12 bits
+     190.  00:712F                    ~         # if 9888h is written, frequency channel 5 is set in 9888h - 9889h, 12 bits
+     191.  00:712F                    ~         # if 988ah is written, volume channel 1 is set, 4 bits
+     192.  00:712F                    ~         # if 988bh is written, volume channel 2 is set, 4 bits
+     193.  00:712F                    ~         # if 988ch is written, volume channel 3 is set, 4 bits
+     194.  00:712F                    ~         # if 988dh is written, volume channel 4 is set, 4 bits
+     195.  00:712F                    ~         # if 988eh is written, volume channel 5 is set, 4 bits
+     196.  00:712F                    ~         # if 988fh is written, channels 1-5 on/off, 1 bit
+     197.  00:712F                    ~ 
+     198.  00:712F                    ~          */		
+     199.  00:712F                      		
+     200.  00:712F  CB 7F               		bit		7,a		;1 command, 0 no command
+     201.  00:7131  28 0F               		jr.		z,.nocommand
+     202.  00:7133                      ;command
+     203.  00:7133  3C                  		inc		a		;#ff? wait next frame
+     204.  00:7134  CA 78 72            		jp		z,command_wait_frame
+     205.  00:7137  3C                  		inc		a		;#fe ? means end
+     206.  00:7138  CA 88 72            		jp		z,command_end
+     207.  00:713B  3C                  		inc		a		;;fd? new block
+     208.  00:713C  CA 94 72            		jp		z,command_new_block
+     209.  00:713F  C3 91 72            		jp		command_no_implemented
+     210.  00:7142                      		
+     211.  00:7142                      .nocommand:
+     212.  00:7142  CB 77               		bit		6,a
+     213.  00:7144  28 31               		jr.		z,.scc
+     214.  00:7146                      		;consume control/psg byte
+     215.  00:7146                      		;BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel A Volumen, MIXER, NOISE freq, PSG Channel A Freq bit1 high byte, PSG Channel A  Freq bit0 lowbyte
+     216.  00:7146  11 29 C0            		ld		de,PSG_REGS+0				;starts at psg channel A freq lowbyte		
+     217.  00:7149  0F                  		rrca		;PSG Channel A freq low byte?
+     218.  00:714A                      		;call	c,psg_set_freq_channelA_low
+     219.  00:714A                      		SETMUSICREGVAL
+     219.  00:714A  30 05             >   jr  nc,1f
+     219.  00:714C  46                >   ld  b,(hl)
+     219.  00:714D  EB                >   ex  de,hl
+     219.  00:714E  70                >   ld  (hl),b
+     219.  00:714F  EB                >   ex  de,hl
+     219.  00:7150  23                >   inc  hl
+     219.  00:7151                    > 1:
+     220.  00:7151  13                  		inc		de
+     221.  00:7152                      		
+     222.  00:7152  0F                  		rrca		;PSG Channel A freq high byte?
+     223.  00:7153                      		;call	c,psg_set_freq_channelA_high
+     224.  00:7153                      		SETMUSICREGVAL
+     224.  00:7153  30 05             >   jr  nc,1f
+     224.  00:7155  46                >   ld  b,(hl)
+     224.  00:7156  EB                >   ex  de,hl
+     224.  00:7157  70                >   ld  (hl),b
+     224.  00:7158  EB                >   ex  de,hl
+     224.  00:7159  23                >   inc  hl
+     224.  00:715A                    > 1:
+     225.  00:715A                      		
+     226.  00:715A  11 2F C0            		ld		de,PSG_REGS+6				;noise freq	
+     227.  00:715D  0F                  		rrca	
+     228.  00:715E                      		;call	c,psg_set_freq_noise
+     229.  00:715E                      		SETMUSICREGVAL
+     229.  00:715E  30 05             >   jr  nc,1f
+     229.  00:7160  46                >   ld  b,(hl)
+     229.  00:7161  EB                >   ex  de,hl
+     229.  00:7162  70                >   ld  (hl),b
+     229.  00:7163  EB                >   ex  de,hl
+     229.  00:7164  23                >   inc  hl
+     229.  00:7165                    > 1:
+     230.  00:7165  13                  		inc		de
+     231.  00:7166                      		
+     232.  00:7166  0F                  		rrca								;Channel A mixer
+     233.  00:7167  DC 6C 72            		call	c,psg_set_mixer				
+     234.  00:716A  13                  		inc		de
+     235.  00:716B                      		
+     236.  00:716B  0F                  		rrca									;channel A vol
+     237.  00:716C                      		;call	c,psg_set_vol_channelA
+     238.  00:716C                      		SETMUSICREGVAL
+     238.  00:716C  30 05             >   jr  nc,1f
+     238.  00:716E  46                >   ld  b,(hl)
+     238.  00:716F  EB                >   ex  de,hl
+     238.  00:7170  70                >   ld  (hl),b
+     238.  00:7171  EB                >   ex  de,hl
+     238.  00:7172  23                >   inc  hl
+     238.  00:7173                    > 1:
+     239.  00:7173                      		
+     240.  00:7173                      		;PSG done
+     241.  00:7173  0F                  		rrca				;SCC data?
+     242.  00:7174  D2 14 72            		jr.		nc,.frame_end
+     243.  00:7177                      .scc:
+     244.  00:7177  7E                  		ld		a,(hl)			;first SCC byte header (scc from 0-7)
+     245.  00:7178  23                  		inc		hl				;skipping second scc header byte (previously pushed)
+     246.  00:7179  E5                  		push	hl			;(*)
+     247.  00:717A  23                  		inc		hl				;pointing at first scc data item
+     248.  00:717B  11 38 C0            		ld		de,SCC_REGS
+     249.  00:717E                      
+     250.  00:717E                      		repeat 8
+     251.  00:717E                    < 		rrca					;next bit
+     252.  00:717E                    < 		;call	c,scc_set_value
+     253.  00:717E                    < 		SETMUSICREGVAL
+     254.  00:717E                    < 		inc		de				;next dest (regardless current was used)
+     255.  00:717E                    < 		endrepeat		
+     255.  00:717E  0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 
+     255.  00:718E  23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 
+     255.  00:719E  70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 
+     255.  00:71AE  46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 0F 
+     255.  00:71BE  30 05 46 EB 70 EB 23 13 
+     256.  00:71C6                      
+     257.  00:71C6  EB                  		ex		de,hl		;save current hl on de
+     258.  00:71C7  E1                  		pop		hl			;(*)
+     259.  00:71C8  7E                  		ld		a,(hl)		;second scc header byte
+     260.  00:71C9  EB                  		ex		de,hl		;right hl for scc data
+     261.  00:71CA  11 40 C0            		ld		de,SCC_REGS+8
+     262.  00:71CD                      
+     263.  00:71CD                      		repeat 7
+     264.  00:71CD                    < 		rrca					;next bit
+     265.  00:71CD                    < 		;call	c,scc_set_value
+     266.  00:71CD                    < 		SETMUSICREGVAL
+     267.  00:71CD                    < 		inc		de				;next dest (regardless current was used)
+     268.  00:71CD                    < 		endrepeat		
+     268.  00:71CD  0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 
+     268.  00:71DD  23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 46 EB 
+     268.  00:71ED  70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 0F 30 05 
+     268.  00:71FD  46 EB 70 EB 23 13 0F 30 05 46 EB 70 EB 23 13 
+     269.  00:720C                      		;one more but without "inc de"
+     270.  00:720C  0F                  		rrca					;next bit
+     271.  00:720D                      		;call	c,scc_set_value
+     272.  00:720D                      		SETMUSICREGVAL
+     272.  00:720D  30 05             >   jr  nc,1f
+     272.  00:720F  46                >   ld  b,(hl)
+     272.  00:7210  EB                >   ex  de,hl
+     272.  00:7211  70                >   ld  (hl),b
+     272.  00:7212  EB                >   ex  de,hl
+     272.  00:7213  23                >   inc  hl
+     272.  00:7214                    > 1:
+     273.  00:7214                      		
+     274.  00:7214                      		;ends with hl pointing at next frame
+     275.  00:7214                      
+     276.  00:7214                      .frame_end:
+     277.  00:7214  22 16 C0            		ld		[replayer_current_index],hl		
+     278.  00:7217  3E 01               		ld		a,1
+     279.  00:7219  32 1B C0            		ld		(frame_over),a		
+     280.  00:721C  C3 20 71            		jp		.loop
+     281.  00:721F                      		
+     282.  00:721F                      		
+     283.  00:721F                      		
+     284.  00:721F                      .command:
+     285.  00:721F  3C                  		inc		a		;#ff? wait next frame
+     286.  00:7220  CA 78 72            		jp		z,command_wait_frame
+     287.  00:7223  3C                  		inc		a		;#fe ? means end
+     288.  00:7224  CA 88 72            		jp		z,command_end
+     289.  00:7227  3C                  		inc		a		;;fd? new block
+     290.  00:7228  CA 94 72            		jp		z,command_new_block
+     291.  00:722B  C3 91 72            		jp		command_no_implemented
+     292.  00:722E                      
+     293.  00:722E                      
+     294.  00:722E                      
+     295.  00:722E                      
+     296.  00:722E                      ;;;; now SFXs
+     297.  00:722E                      .play_sfx:
+     298.  00:722E  3A 1F C0            		ld		a,[sfx_current_sfx]
+     299.  00:7231  3C                  		inc		a
+     300.  00:7232  C8                  		ret		z
+     301.  00:7233                      
+     302.  00:7233  3A 1E C0            		ld		a,[sfx_current_page]
+     303.  00:7236  32 FF 77            		ld		[#77FF],a
+     304.  00:7239                      
+     305.  00:7239  AF                  		xor		a
+     306.  00:723A  32 1B C0            		ld		[frame_over],a
+     307.  00:723D                      
+     308.  00:723D                      .loop_sfx:
+     309.  00:723D  3A 1B C0            		ld		a,[frame_over]
+     310.  00:7240  B7                  		or		a
+     311.  00:7241  C2 6B 72            		jp		nz,.done
+     312.  00:7244                      		
+     313.  00:7244  2A 1C C0            		ld		hl,[replayer_sfx_current_index]
+     314.  00:7247  7E                  		ld		a,[hl]
+     315.  00:7248                      		
+     316.  00:7248  23                  		inc		hl
+     317.  00:7249  22 1C C0            		ld		[replayer_sfx_current_index],hl
+     318.  00:724C                      		
+     319.  00:724C  FE 40               		cp		#40					;command if >#40
+     320.  00:724E  30 0C               		jr		nc,.command_sfx
+     321.  00:7250                      		;no command, just port/value pair
+     322.  00:7250                      		
+     323.  00:7250  D3 A0               		out		[#a0],a
+     324.  00:7252  7E                  		ld		a,[hl]			
+     325.  00:7253  D3 A1               		out		[#a1],a			;pair sent
+     326.  00:7255  23                  		inc		hl
+     327.  00:7256  22 1C C0            		ld		[replayer_sfx_current_index],hl		
+     328.  00:7259  C3 3D 72            		jp		.loop_sfx
+     329.  00:725C                      		
+     330.  00:725C                      .command_sfx:
+     331.  00:725C  3C                  		inc		a		;#ff? wait next frame
+     332.  00:725D  CA 80 72            		jp		z,command_wait_frame_sfx
+     333.  00:7260  3C                  		inc		a		;#fe ? means end
+     334.  00:7261  CA 8B 72            		jp		z,command_end_sfx
+     335.  00:7264  3C                  		inc		a		;;fd? new block
+     336.  00:7265  CA A7 72            		jp		z,command_new_block_sfx
+     337.  00:7268  C3 91 72            		jp		command_no_implemented
+     338.  00:726B                      
+     339.  00:726B                      
+     340.  00:726B                      .done:
+     341.  00:726B                      		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
+     342.  00:726B                      		;ld		a,1
+     343.  00:726B                      		;ld		[#77FF],a		
+     344.  00:726B                      
+     345.  00:726B                      
+     346.  00:726B  C9                  		ret
+     347.  00:726C                      
+     348.  00:726C                      
+     349.  00:726C                      psg_set_mixer:
+     350.  00:726C  F5                  		push	af
+     351.  00:726D  46                  		ld		b,(hl)				;7
+     352.  00:726E  1A                  		ld		a,(de)
+     353.  00:726F  E6 F6               		and		11110110b
+     354.  00:7271  B0                  		or		b
+     355.  00:7272  EB                  		ex		de,hl				;4
+     356.  00:7273  77                  		ld		(hl),a
+     357.  00:7274  EB                  		ex		de,hl				;4
+     358.  00:7275  23                  		inc		hl					;6
+     359.  00:7276  F1                  		pop		af
+     360.  00:7277  C9                  		ret							;10
+     361.  00:7278                      
+     362.  00:7278                      		
+     363.  00:7278                      	
+     364.  00:7278                      
+     365.  00:7278                      
+     366.  00:7278                      
+     367.  00:7278                      
+     368.  00:7278                      
+     369.  00:7278                      command_wait_frame:
+     370.  00:7278  3E 01               			ld		a,1
+     371.  00:727A  32 1B C0            			ld		[frame_over],a		;!=0
+     372.  00:727D  C3 20 71            			jp		play_frame.loop
+     373.  00:7280                      
+     374.  00:7280                      
+     375.  00:7280                      command_wait_frame_sfx:
+     376.  00:7280  3E 01               			ld		a,1
+     377.  00:7282  32 1B C0            			ld		[frame_over],a		;!=0
+     378.  00:7285  C3 3D 72            			jp		play_frame.loop_sfx
+     379.  00:7288                      
+     380.  00:7288                      
+     381.  00:7288                      
+     382.  00:7288                      
+     383.  00:7288                      
+     384.  00:7288                      command_end:
+     385.  00:7288                      			;call	cleanSCCandPSGregs
+     386.  00:7288  C3 1E 73            			jp		play_next_chunk
+     387.  00:728B                      
+     388.  00:728B                      
+     389.  00:728B                      
+     390.  00:728B                      command_end_sfx:
+     391.  00:728B  3E FF               			ld		a,255
+     392.  00:728D  32 1F C0            			ld		[sfx_current_sfx],a		
+     393.  00:7290  C9                  			ret
+     394.  00:7291                      
+     395.  00:7291                      
+     396.  00:7291                      
+     397.  00:7291                      
+     398.  00:7291                      
+     399.  00:7291                      command_no_implemented:
+     400.  00:7291  C3 91 72            			jp		$
+     401.  00:7294                      
+     402.  00:7294                      
+     403.  00:7294                      
+     404.  00:7294                      command_new_block:
+     405.  00:7294                      			;para megarom
+     406.  00:7294  21 00 A0            			ld		hl,#A000
+     407.  00:7297  22 16 C0            			ld		[replayer_current_index],hl
+     408.  00:729A  3A 18 C0            			ld		a,[music_current_page]
+     409.  00:729D  3C                  			inc		a
+     410.  00:729E  32 18 C0            			ld		[music_current_page],a
+     411.  00:72A1  32 00 B0            			ld		[#B000],a			
+     412.  00:72A4  C3 20 71            			jp		play_frame.loop
+     413.  00:72A7                      command_new_block_sfx:
+     414.  00:72A7                      			;para megarom
+     415.  00:72A7  21 00 A0            			ld		hl,#A000
+     416.  00:72AA  22 1C C0            			ld		[replayer_sfx_current_index],hl
+     417.  00:72AD  3A 1E C0            			ld		a,[sfx_current_page]
+     418.  00:72B0  3C                  			inc		a
+     419.  00:72B1  32 1E C0            			ld		[sfx_current_page],a
+     420.  00:72B4  32 00 B0            			ld		[#B000],a			
+     421.  00:72B7  C3 3D 72            			jp		play_frame.loop_sfx
+     422.  00:72BA                      
+     423.  00:72BA                      
+     424.  00:72BA                      
+     425.  00:72BA                      
+     426.  00:72BA                      
+     427.  00:72BA                      ; a - music number		
+     428.  00:72BA                      play_song:	
+     429.  00:72BA  32 4C C0                    ld              [current_song_made_of_chunks],a
+     430.  00:72BD  11 DE 73                    ld              de,songs_list
+     431.  00:72C0  26 00                       ld              h,0
+     432.  00:72C2  6F                          ld              l,a
+     433.  00:72C3  29                          add             hl,hl   ;x2
+     434.  00:72C4  19                          add             hl,de
+     435.  00:72C5  5E                          ld              e,[hl]
+     436.  00:72C6  23                          inc             hl
+     437.  00:72C7  56                          ld              d,[hl]       
+     438.  00:72C8  ED 53 4A C0                 ld              [first_current_music_made_of_chunks_pattern_list_ptr],de
+     439.  00:72CC  D5                          push			de
+     440.  00:72CD  CD DC 72                    call            .init_sound_vars
+     441.  00:72D0  D1                          pop				de
+     442.  00:72D1                      .restart_from_offset:
+     443.  00:72D1  ED 53 48 C0                 ld              [current_music_made_of_chunks_pattern_list_ptr],de
+     444.  00:72D5  1A                          ld              a,[de]                          ;chunk number
+     445.  00:72D6  CD 04 73                    call           	setup_new_chunk
+     446.  00:72D9  C3 0F 71            		jp				play_frame
+     447.  00:72DC                      
+     448.  00:72DC                      
+     449.  00:72DC                      .init_sound_vars:	
+     450.  00:72DC                      	;load SCC waves
+     451.  00:72DC  3A 4C C0            	ld		a,[current_song_made_of_chunks]
+     452.  00:72DF  07                  	rlca						;x2
+     453.  00:72E0  5F                  	ld		e,a
+     454.  00:72E1  16 00               	ld		d,0
+     455.  00:72E3  DD 21 E8 73         	ld		ix,TABLA_SCC_WAVES
+     456.  00:72E7  DD 19               	add		ix,de
+     457.  00:72E9  DD 6E 00            	ld		l,[ix+0]
+     458.  00:72EC  DD 66 01            	ld		h,[ix+1]
+     459.  00:72EF                      	
+     460.  00:72EF                      	;ld		a,55				;sfxs & waves
+     461.  00:72EF                      	;ld		[#B000],a			;they start at #A000
+     462.  00:72EF                      	
+     463.  00:72EF                      	
+     464.  00:72EF  3E 3F               	ld		a,#3f
+     465.  00:72F1  32 00 90            	ld		[#9000],a
+     466.  00:72F4                      
+     467.  00:72F4                      	;unmute 5 scc channels			
+     468.  00:72F4  3E 1F               	ld		a,#1f
+     469.  00:72F6  32 8F 98            	LD		[SCC_SWITCH],A		;activates all channels on SCC			
+     470.  00:72F9                      
+     471.  00:72F9                      	;hl set
+     472.  00:72F9  11 00 98            	LD      DE,SCC_WAV_MEM
+     473.  00:72FC  01 80 00            	LD      BC,$20*4
+     474.  00:72FF  ED B0               	LDIR			
+     475.  00:7301                      	
+     476.  00:7301                      	
+     477.  00:7301  C3 96 70            	jp		cleanSCCandPSGregs
+     478.  00:7304                      
+     479.  00:7304                      
+     480.  00:7304                      
+     481.  00:7304                      ;a - chunk number
+     482.  00:7304                      setup_new_chunk:       
+     483.  00:7304  11 B3 73                    ld              de,music_chunks_offsets_table
+     484.  00:7307  26 00                       ld              h,0
+     485.  00:7309  6F                          ld              l,a
+     486.  00:730A  29                          add             hl,hl
+     487.  00:730B  19                          add             hl,de
+     488.  00:730C  5E                          ld              e,[hl]
+     489.  00:730D  23                          inc             hl
+     490.  00:730E  56                          ld              d,[hl]
+     491.  00:730F  ED 53 16 C0                 ld		[replayer_current_index],de
+     492.  00:7313                      
+     493.  00:7313  21 C5 73                    ld              hl,music_chunks_rompage_table
+     494.  00:7316  CD 8D 45                    call            ADD_A_HL
+     495.  00:7319  7E                          ld              a,[hl]
+     496.  00:731A  32 18 C0                    ld		[music_current_page],a
+     497.  00:731D  C9                          ret
+     498.  00:731E                      
+     499.  00:731E                      
+     500.  00:731E                      play_next_chunk:
+     501.  00:731E  2A 48 C0                    ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
+     502.  00:7321  23                          inc             hl
+     503.  00:7322  7E                          ld              a,[hl]
+     504.  00:7323  3C                  		inc				a		;255?	REPEAT_TOKEN
+     505.  00:7324  28 18               		jr              z,.restart_song_from_begining
+     506.  00:7326  3C                  		inc				a		;254?	STOP_TOKEN
+     507.  00:7327  28 1B               		jr              z,.stop_song
+     508.  00:7329                      		
+     509.  00:7329  22 48 C0            		ld              [current_music_made_of_chunks_pattern_list_ptr],hl		
+     510.  00:732C  D6 02               		sub				2
+     511.  00:732E  FE 80               		cp				128
+     512.  00:7330  38 D2               		jr.				c,setup_new_chunk
+     513.  00:7332  D6 80               		sub				128 ;chunk position on SONGX chunks list 128=0,129=1,...
+     514.  00:7334                      		            
+     515.  00:7334  ED 5B 4A C0                 ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
+     516.  00:7338  CD 92 45                    call            ADD_DE_A
+     517.  00:733B  C3 D1 72                    jp              play_song.restart_from_offset
+     518.  00:733E                      
+     519.  00:733E                      
+     520.  00:733E                      .restart_song_from_begining:
+     521.  00:733E  3A 4C C0                    ld              a,[current_song_made_of_chunks]
+     522.  00:7341  C3 BA 72                    jp              play_song
+     523.  00:7344                      
+     524.  00:7344                      .stop_song:
+     525.  00:7344  C3 BB 70            		jp				MuteSound			
+     526.  00:7347                      
+     527.  00:7347                      
+     528.  00:7347                      
+     529.  00:7347                      
+     530.  00:7347                      
+     531.  00:7347                      
+     532.  00:7347                      
+     533.  00:7347                      ;DETECCION DEL SCC - KONAMI
+     534.  00:7347                      
+     535.  00:7347  01 00 04            KDETECTSCC:     LD     	BC,$0400
+     536.  00:734A  21 C1 FC                            LD     	HL,$FCC1
+     537.  00:734D  C5                  JC3B8:          PUSH   	BC
+     538.  00:734E  E5                                  PUSH   	HL
+     539.  00:734F  7E                                  LD     	A,[HL]
+     540.  00:7350  CB 7F                               BIT    	7,A
+     541.  00:7352  20 06                               JR     	NZ,JC3C5
+     542.  00:7354  79                                  LD     	A,C
+     543.  00:7355  CD 7A 73                            CALL   	JC3E5
+     544.  00:7358  18 03                               JR     	JC3C8
+     545.  00:735A  CD 6A 73            JC3C5:          CALL   	JC3D5
+     546.  00:735D  E1                  JC3C8:          POP    	 HL
+     547.  00:735E  C1                                  POP    	 BC
+     548.  00:735F                      
+     549.  00:735F  D8                                  RET    	 C
+     550.  00:7360  23                                  INC    	 HL
+     551.  00:7361  0C                                  INC    	 C
+     552.  00:7362  10 E9                               DJNZ   	 JC3B8
+     553.  00:7364  3E FF                               LD     	 A,$FF
+     554.  00:7366  32 28 C0                            LD     	 [SCCSLOT],A
+     555.  00:7369  C9                                  RET
+     556.  00:736A  E6 80               JC3D5:          AND    	 $80
+     557.  00:736C  B1                                  OR     	 C
+     558.  00:736D                      
+     559.  00:736D  06 04                               LD     	 B,04
+     560.  00:736F  C5                  JC3DA:          PUSH   	 BC
+     561.  00:7370  CD 7A 73                            CALL   	 JC3E5
+     562.  00:7373  C1                                  POP    	 BC
+     563.  00:7374  D8                                  RET    	 C
+     564.  00:7375  C6 04                               ADD    	 A,$04
+     565.  00:7377  10 F6                               DJNZ   	 JC3DA
+     566.  00:7379  C9                                  RET
+     567.  00:737A                      
+     568.  00:737A  32 28 C0            JC3E5:          LD     	 [SCCSLOT],A
+     569.  00:737D  CD 8C 73                            CALL   	 JC401
+     570.  00:7380                                      ;PUSH  	  AF
+     571.  00:7380                                      ;LD    	  A,[$F342]
+     572.  00:7380                                      ;LD    	  H,$80
+     573.  00:7380                                      ;CALL  	  $0024
+     574.  00:7380                                      ;POP   	  AF
+     575.  00:7380  30 05                               JR     	 NC,JC3FC
+     576.  00:7382  3A 28 C0                            LD     	 A,[SCCSLOT]
+     577.  00:7385  37                                  SCF
+     578.  00:7386  C9                                  RET
+     579.  00:7387                      
+     580.  00:7387  3A 28 C0            JC3FC:          LD     	 A,[SCCSLOT]
+     581.  00:738A  A7                                  AND    	 A
+     582.  00:738B  C9                                  RET
+     583.  00:738C                      
+     584.  00:738C  26 80               JC401:          LD     	 H,$80
+     585.  00:738E  CD 24 00                            CALL   	 $0024 ; enaslt_mio
+     586.  00:7391  3E 02                               LD     	 A,02
+     587.  00:7393  32 00 90                            LD     	 [$9000],A
+     588.  00:7396  CD A0 73                            CALL   	 JC415
+     589.  00:7399  38 10                               JR     	 C,JC420
+     590.  00:739B  3E 3F                               LD     	 A,$3F
+     591.  00:739D  32 00 90                            LD     	 [$9000],A
+     592.  00:73A0                      
+     593.  00:73A0  21 00 98            JC415:          LD     	 HL,$9800
+     594.  00:73A3  7E                                  LD      A,[HL]
+     595.  00:73A4  2F                                  CPL
+     596.  00:73A5  77                                  LD      [HL],A
+     597.  00:73A6  BE                                  CP      [HL]
+     598.  00:73A7  20 02                               JR      NZ,JC420
+     599.  00:73A9  37                                  SCF
+     600.  00:73AA  C9                                  RET
+     601.  00:73AB  B7                  JC420:          OR      A
+     602.  00:73AC  C9                                  RET
+     603.  00:73AD                      
+     604.  00:73AD                      
+     605.  00:73AD                      
+     606.  00:73AD  3E 1F               UNMUTE_SCC:		LD	A,00011111B
+     607.  00:73AF  32 8F 98            				LD	[SCC_SWITCH],A
+     608.  00:73B2  C9                  				RET
+     609.  00:73B3                      
+     610.  00:73B3                      
+     611.  00:73B3                      
+     612.  00:73B3                      
+     613.  00:73B3                      
+     614.  00:73B3                      
+     615.  00:73B3                      
+     616.  00:73B3                      
+     617.  00:73B3                      
+     618.  00:73B3                      
+     619.  00:73B3                      
+     620.  00:73B3                      
+     621.  00:73B3                      
+     622.  00:73B3                      
+     623.  00:73B3                      
+     624.  00:73B3                      ;alarm
+     625.  00:73B3  (00:0018)           CHUNK0_START_PAGE    equ    2+22
+     626.  00:73B3  (00:A000)           CHUNK0_START_OFFSET  equ    #A000 
+     627.  00:73B3                      
+     628.  00:73B3                      ;intermission
+     629.  00:73B3  (00:0018)           CHUNK1_START_PAGE    equ    2+22
+     630.  00:73B3  (00:ACD1)           CHUNK1_START_OFFSET  equ    #ACD1 
+     631.  00:73B3                      
+     632.  00:73B3                      ;menu
+     633.  00:73B3  (00:0019)           CHUNK2_START_PAGE    equ    3+22
+     634.  00:73B3  (00:B2C8)           CHUNK2_START_OFFSET  equ    #B2C8 
+     635.  00:73B3                      
+     636.  00:73B3                      ;tune0_chunk0
+     637.  00:73B3  (00:001B)           CHUNK3_START_PAGE    equ    5+22
+     638.  00:73B3  (00:A2C7)           CHUNK3_START_OFFSET  equ    #A2C7 
+     639.  00:73B3                      
+     640.  00:73B3                      ;tune0_chunk1
+     641.  00:73B3  (00:001C)           CHUNK4_START_PAGE    equ    6+22
+     642.  00:73B3  (00:A9A7)           CHUNK4_START_OFFSET  equ    #A9A7 
+     643.  00:73B3                      
+     644.  00:73B3                      ;tune1_chunk0
+     645.  00:73B3  (00:0023)           CHUNK5_START_PAGE    equ    13+22
+     646.  00:73B3  (00:A302)           CHUNK5_START_OFFSET  equ    #A302 
+     647.  00:73B3                      
+     648.  00:73B3                      ;tune1_chunk1
+     649.  00:73B3  (00:0024)           CHUNK6_START_PAGE    equ    14+22
+     650.  00:73B3  (00:AAB1)           CHUNK6_START_OFFSET  equ    #AAB1 
+     651.  00:73B3                      
+     652.  00:73B3                      ;tune2_chunk0
+     653.  00:73B3  (00:002E)           CHUNK7_START_PAGE    equ    24+22
+     654.  00:73B3  (00:AB50)           CHUNK7_START_OFFSET  equ    #AB50 
+     655.  00:73B3                      
+     656.  00:73B3                      ;tune2_chunk1
+     657.  00:73B3  (00:002E)           CHUNK8_START_PAGE    equ    24+22
+     658.  00:73B3  (00:BBE5)           CHUNK8_START_OFFSET  equ    #BBE5  
+     659.  00:73B3                      
+     660.  00:73B3                      
+     661.  00:73B3                      
+     662.  00:73B3                      
+     663.  00:73B3                      
+     664.  00:73B3                      
+     665.  00:73B3                      music_chunks_offsets_table:
+     666.  00:73B3  00 A0                       dw      CHUNK0_START_OFFSET
+     667.  00:73B5  D1 AC                       dw      CHUNK1_START_OFFSET
+     668.  00:73B7  C8 B2                       dw      CHUNK2_START_OFFSET
+     669.  00:73B9  C7 A2                       dw      CHUNK3_START_OFFSET
+     670.  00:73BB  A7 A9                       dw      CHUNK4_START_OFFSET        
+     671.  00:73BD  02 A3               		dw      CHUNK5_START_OFFSET
+     672.  00:73BF  B1 AA               		dw      CHUNK6_START_OFFSET
+     673.  00:73C1  50 AB               		dw      CHUNK7_START_OFFSET
+     674.  00:73C3  E5 BB               		dw      CHUNK8_START_OFFSET
+     675.  00:73C5                      
+     676.  00:73C5                      music_chunks_rompage_table:
+     677.  00:73C5  18                          db      CHUNK0_START_PAGE
+     678.  00:73C6  18                          db      CHUNK1_START_PAGE
+     679.  00:73C7  19                          db      CHUNK2_START_PAGE
+     680.  00:73C8  1B                          db      CHUNK3_START_PAGE
+     681.  00:73C9  1C                          db      CHUNK4_START_PAGE                        
+     682.  00:73CA  23                  		db      CHUNK5_START_PAGE                        
+     683.  00:73CB  24                  		db      CHUNK6_START_PAGE                        
+     684.  00:73CC  2E                  		db      CHUNK7_START_PAGE
+     685.  00:73CD  2E                  		db      CHUNK8_START_PAGE
+     686.  00:73CE                      
+     687.  00:73CE  (00:00FF)           REPEAT_TOKEN                    equ     255
+     688.  00:73CE  (00:00FE)           STOP_TOKEN						equ		254		;mutes and stops replayer
+     689.  00:73CE  (00:0081)           REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
+     690.  00:73CE  (00:0082)           REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
+     691.  00:73CE  (00:0083)           REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
+     692.  00:73CE                      
+     693.  00:73CE                      
+     694.  00:73CE  00 03 04 82         SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
+     695.  00:73D2  00 05 06 82         SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
+     696.  00:73D6  00 07 08 82         SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
+     697.  00:73DA  01 FE               SONG3:   db      1, STOP_TOKEN
+     698.  00:73DC  02 FF               SONG4:   db      2, REPEAT_TOKEN
+     699.  00:73DE                      
+     700.  00:73DE  CE 73               songs_list:     dw      SONG0
+     701.  00:73E0  D2 73                               dw      SONG1
+     702.  00:73E2  D6 73                               dw      SONG2
+     703.  00:73E4  DA 73               				dw      SONG3
+     704.  00:73E6  DC 73               				dw      SONG4
+     705.  00:73E8                          
+     706.  00:73E8                      TABLA_SCC_WAVES:
+     707.  00:73E8  F2 73               	dw	WAVES_PACK_0 
+     708.  00:73EA  F2 73               	dw	WAVES_PACK_0
+     709.  00:73EC  F2 73               	dw	WAVES_PACK_0
+     710.  00:73EE  F2 73               	dw	WAVES_PACK_0
+     711.  00:73F0  F2 73               	dw	WAVES_PACK_0
+     712.  00:73F2                      
+     713.  00:73F2                      WAVES_PACK_0:
+     714.  00:73F2  (0080)              				incbin	"../resources/waves.dat"
+     715.  00:7472                      
+     716.  00:7472                      
+     653   00:7472                      
+     654   00:7472                      
+     655   00:7472                      
+     656   00:7472                      
+     657   00:7472                      
+     658   00:7472                      
+     659   00:7472                      
+     660   00:7472                      tiles2copycoordsTable:
+     661   00:7472  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     662   00:7872                      StageResources:
+     663   00:7872                              ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
+     664   00:7872                              ;word   pointer at tileset bitmap
+     665   00:7872                              ; be aware stage map always starts at #8000
+     666   00:7872                              ;Stage 1
+     667   00:7872  0A 0C                       db      10,12
+     668   00:7874  00 8E                       dw      bitmap_tileset_map_0
+     669   00:7876                              ;Stage 2
+     670   00:7876  0C 07                       db      12,7
+     671   00:7878  50 96                       dw      bitmap_tileset_map_1
+     672   00:787A                              ;Stage 3
+     673   00:787A  0E 07                       db      14,7
+     674   00:787C  D0 92                       dw      bitmap_tileset_map_2
+     675   00:787E                              ;Stage 4
+     676   00:787E  10 0E                       db      16,14
+     677   00:7880  30 97                       dw      bitmap_tileset_map_3
+     678   00:7882                      
+     679   00:7882                      
+     680   00:7882                      StageMaxXWorld:
+     681   00:7882                                      ;word max  map_step_counter
+     682   00:7882                                      ;bytes upper rect color, lower rect color
+     683   00:7882  16 07                       dw      1815+1-2
+     684   00:7884  EE EE                       db      #ee,#ee; 14,14
+     685   00:7886                              
+     686   00:7886  D5 0B                       dw      3030+1-2
+     687   00:7888  EE EE                       db      #ee,#ee; 14,14
+     688   00:788A                              
+     689   00:788A  D4 09                       dw      2520+1-2-3
+     690   00:788C  FF EE                       db      #ff,#ee; 15,14
+     691   00:788E                              
+     692   00:788E  56 0C                       dw      3159+1-2
+     693   00:7890  77 88                       db      #77,#88; 7,8
+     694   00:7892                      
+     695   00:7892                      
+     696   00:7892                      
+     697   00:7892  00 (1902)                   ds  #8000-$
      698   00:8000                      ;megarom page 0,1 END
      699   00:8000                      
      700   00:8000                      
@@ -11649,78 +11661,78 @@ Errors: 0
 00:00000028   BOSS4MASTER_DELAY_FINISHING
 00:00006EFE   InitBoss4Master
 00:00006F0B   LogicBoss4Master
-00:00006F33   LogicBoss4Master.aboutToFinish
+00:00006F34   LogicBoss4Master.aboutToFinish
 00:00000000   BOSS4_STATUS_WALKING
 00:00000001 X BOSS4_STATUS_WAITING_TO_BURN
 00:0000000A   BOSS4_WAITING_COUNTER
 00:0000000F   BOSS4_WALKING_COUNTER
 00:00000000   BOSS4_STANDING_UP
 00:00000001 X BOSS4_DUCKING
-00:00006F41   InitBoss4Burner
-00:00006F53   InitBoss4Burner.common
-00:00006F5E   InitBoss4Burner.init_right
-00:00006F68   InitBoss4Burner.init_left
-00:00006F73   LogicBoss4Burner
-00:00006F81   LogicBoss4Burner.walking
-00:00006F99   LogicBoss4Burner.isfacing
-00:00006FB5   LogicBoss4Burner.waitingtoburn
-00:00006FFF   LogicBoss4Burner.isfacing2
+00:00006F42   InitBoss4Burner
+00:00006F64   InitBoss4Burner.common
+00:00006F6F   InitBoss4Burner.init_right
+00:00006F79   InitBoss4Burner.init_left
+00:00006F84   LogicBoss4Burner
+00:00006F92   LogicBoss4Burner.walking
+00:00006FAA   LogicBoss4Burner.isfacing
+00:00006FC6   LogicBoss4Burner.waitingtoburn
+00:00007010   LogicBoss4Burner.isfacing2
 00:00000800   BOSS3FALLINGSHELL_INIT_X_SPEED
 00:00000007   BOSS3FALLINGSHELL_X_FALLING_STEPS
 00:00000100   BOSS3FALLINGSHELL_X_BACKFORCE_SPEED
 00:00000480   BOSS3FALLINGSHELL_Y_SPEED
-00:00007005   InitBoss3FallingShell
-00:00007039   LogicBoss3FallingShell
-00:00007056   LogicBoss3FallingShell.setXa
-00:00007065   LogicBoss3FallingShell.justfalling
+00:00007016   InitBoss3FallingShell
+00:0000704A   LogicBoss3FallingShell
+00:00007067   LogicBoss3FallingShell.setXa
+00:00007076   LogicBoss3FallingShell.justfalling
 00:0000988F   SCC_SWITCH
 00:00009880   SCC_CHIP
 00:00009800   SCC_WAV_MEM
-00:0000707F   init_sound_system
-00:00007085   cleanSCCandPSGregs
-00:00007093   play_soundsystem_frame
-00:000070A4   UnMuteSound
-00:000070AA   MuteSound
-00:000070B7   new_out
-00:000070E1 X LOUT_PSG_PORT
-00:000070E6   LOUT
-00:000070FE   play_frame
-00:0000710F   play_frame.loop
-00:00007131   play_frame.nocommand
-00:00007166   play_frame.scc
-00:00007203   play_frame.frame_end
-00:0000720E X play_frame.command
-00:0000721D   play_frame.play_sfx
-00:0000722C   play_frame.loop_sfx
-00:0000724B   play_frame.command_sfx
-00:0000725A   play_frame.done
-00:0000725B   psg_set_mixer
-00:00007267   command_wait_frame
-00:0000726F   command_wait_frame_sfx
-00:00007277   command_end
-00:0000727A   command_end_sfx
-00:00007280   command_no_implemented
-00:00007283   command_new_block
-00:00007296   command_new_block_sfx
-00:000072A9   play_song
-00:000072C0   play_song.restart_from_offset
-00:000072CB   play_song.init_sound_vars
-00:000072F3   setup_new_chunk
-00:0000730D   play_next_chunk
-00:0000732D   play_next_chunk.restart_song_from_begining
-00:00007333   play_next_chunk.stop_song
-00:00007336   KDETECTSCC
-00:0000733C   JC3B8
-00:00007349   JC3C5
-00:0000734C   JC3C8
-00:00007359   JC3D5
-00:0000735E   JC3DA
-00:00007369   JC3E5
-00:00007376   JC3FC
-00:0000737B   JC401
-00:0000738F   JC415
-00:0000739A   JC420
-00:0000739C   UNMUTE_SCC
+00:00007090   init_sound_system
+00:00007096   cleanSCCandPSGregs
+00:000070A4   play_soundsystem_frame
+00:000070B5   UnMuteSound
+00:000070BB   MuteSound
+00:000070C8   new_out
+00:000070F2 X LOUT_PSG_PORT
+00:000070F7   LOUT
+00:0000710F   play_frame
+00:00007120   play_frame.loop
+00:00007142   play_frame.nocommand
+00:00007177   play_frame.scc
+00:00007214   play_frame.frame_end
+00:0000721F X play_frame.command
+00:0000722E   play_frame.play_sfx
+00:0000723D   play_frame.loop_sfx
+00:0000725C   play_frame.command_sfx
+00:0000726B   play_frame.done
+00:0000726C   psg_set_mixer
+00:00007278   command_wait_frame
+00:00007280   command_wait_frame_sfx
+00:00007288   command_end
+00:0000728B   command_end_sfx
+00:00007291   command_no_implemented
+00:00007294   command_new_block
+00:000072A7   command_new_block_sfx
+00:000072BA   play_song
+00:000072D1   play_song.restart_from_offset
+00:000072DC   play_song.init_sound_vars
+00:00007304   setup_new_chunk
+00:0000731E   play_next_chunk
+00:0000733E   play_next_chunk.restart_song_from_begining
+00:00007344   play_next_chunk.stop_song
+00:00007347   KDETECTSCC
+00:0000734D   JC3B8
+00:0000735A   JC3C5
+00:0000735D   JC3C8
+00:0000736A   JC3D5
+00:0000736F   JC3DA
+00:0000737A   JC3E5
+00:00007387   JC3FC
+00:0000738C   JC401
+00:000073A0   JC415
+00:000073AB   JC420
+00:000073AD   UNMUTE_SCC
 00:00000018   CHUNK0_START_PAGE
 00:0000A000   CHUNK0_START_OFFSET
 00:00000018   CHUNK1_START_PAGE
@@ -11739,24 +11751,24 @@ Errors: 0
 00:0000AB50   CHUNK7_START_OFFSET
 00:0000002E   CHUNK8_START_PAGE
 00:0000BBE5   CHUNK8_START_OFFSET
-00:000073A2   music_chunks_offsets_table
-00:000073B4   music_chunks_rompage_table
+00:000073B3   music_chunks_offsets_table
+00:000073C5   music_chunks_rompage_table
 00:000000FF   REPEAT_TOKEN
 00:000000FE   STOP_TOKEN
 00:00000081 X REPEAT_FROM_CHUNK_SLOT_1
 00:00000082   REPEAT_FROM_CHUNK_SLOT_2
 00:00000083 X REPEAT_FROM_CHUNK_SLOT_3
-00:000073BD   SONG0
-00:000073C1   SONG1
-00:000073C5   SONG2
-00:000073C9   SONG3
-00:000073CB   SONG4
-00:000073CD   songs_list
-00:000073D7   TABLA_SCC_WAVES
-00:000073E1   WAVES_PACK_0
-00:00007461   tiles2copycoordsTable
-00:00007861   StageResources
-00:00007871   StageMaxXWorld
+00:000073CE   SONG0
+00:000073D2   SONG1
+00:000073D6   SONG2
+00:000073DA   SONG3
+00:000073DC   SONG4
+00:000073DE   songs_list
+00:000073E8   TABLA_SCC_WAVES
+00:000073F2   WAVES_PACK_0
+00:00007472   tiles2copycoordsTable
+00:00007872   StageResources
+00:00007882   StageMaxXWorld
 00:00008000   intermission_bitmap_0
 00:0000C000 X intermission_bitmap_0_end
 00:00008000   memory_initial_values

@@ -31,12 +31,15 @@ LogicBoss4Master:
 ;B -  Parameter
 ;DE - WorldX
 ;H  - Y
-        ld      c,a
-        ld		de,(map_step_counter+1)
+        cpl
+        and     #01
+        ld      b,a
+        ;ld      c,a
+        ld      de,(map_step_counter+1)
         ld      hl,16
         add     hl,de                       ;X left edge of the screen 
         ex      de,hl
-        ld      b,RIGHT_DIRECTION           ;facing at
+        ;ld      b,RIGHT_DIRECTION           ;facing at
 
         ld      hl,BossHelperGenericVar
         inc     [hl]

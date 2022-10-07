@@ -16,7 +16,16 @@ InitBoss4Burner:
             ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP
 
 			ld		a,[ix+ACTOR.Parameter]
-			ld		[ix+ACTOR.Direction],a        
+			ld		[ix+ACTOR.Direction],a
+            or      a           ;staring right don't change anything
+            jr      z,.common
+            ;staring left
+       		ld      hl,(map_step_counter+1)
+            ld      de,240
+            add     hl,de                       ;X right edge of the screen 
+            ld      [ix+ACTOR.XWorld+0],l
+            ld      [ix+ACTOR.XWorld+1],h            
+
 .common:
             ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP
 			call	jumpIndex
@@ -28,7 +37,7 @@ InitBoss4Burner:
             jp  	SetActorSpeedX										
 
 
-.init_left:
+.init_left:           
             ld		de,-SCROLL_SPEED-EXTRA_SPEED_ENEMY_ACTOR
             call	SetActorSpeedX
             ld		[ix+ACTOR.SpriteId],SCENE_BOSS4_WALKING_LEFT_0
