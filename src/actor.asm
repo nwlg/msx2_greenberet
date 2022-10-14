@@ -420,6 +420,36 @@ SetActorLevel:
 					
 
 
+
+
+
+
+
+
+
+PaintProta:
+		ld		ix,prota
+ 		ld		a,[ProtaStabCounter]
+ 		or		a
+ 		ld		a,-8
+ 		jr		z,1f
+ 		;stabbing
+ 		sub		8		;a=a-8
+ 		jr		1f
+1:
+ 		ld		[prota+ACTOR.XCenterOffset],a
+		jp		PaintActorOnScreen
+
+
+
+
+
+
+
+
+
+
+
 ;#     #                                      #                                #####                                     
 ;#     # #####  #####    ##   ##### ######   # #    ####  #####  ####  #####  #     #  ####  ###### #    # ######  ####  
 ;#     # #    # #    #  #  #    #   #       #   #  #    #   #   #    # #    # #       #    # #      ##   # #      #      
@@ -479,8 +509,8 @@ RestoringBackgrounStrategy2x3Prota:
 
 RestoringBackgrounStrategy2x3:
 					ld		a,(ix+ACTOR.X)
-					cp		#10
-					push	af						;(*)(if X is too left, careful with cache)
+					;cp		#10
+					;;;push	af						;(*)(if X is too left, careful with cache)
 [3]					srl		a
 
 					ld		h,0
@@ -507,16 +537,24 @@ RestoringBackgrounStrategy2x3:
 					ld		[iy+0-16],#ff
 					ld		[iy+1-16],#ff
 					ld		[iy-1-16],#ff	
-					pop		af						;(*) if x too left					
-					ret		c
 
+					ld		[iy+0+16],#ff
+					ld		[iy+1+16],#ff
+					ld		[iy-1+16],#ff	
+
+					;;;pop		af						;(*) if x too left					
+					;;;ret		c
 					ld		[iy+0-32],#ff
 					ld		[iy+1-32],#ff
-					ld		[iy-1-32],#ff				
+					ld		[iy-1-32],#ff
+					ld		[iy+0-48],#ff
+					ld		[iy+1-48],#ff
+					ld		[iy-1-48],#ff
+
+
 					ret
 
-;RestoringBackgrounStrategy2x1:
-;					ret
+
 
 RestoringBackgrounStrategy1x1:
 					ld		a,(ix+ACTOR.X)
@@ -588,8 +626,8 @@ RestoringBackgrounStrategy2x3JumpingGuy:
 .common:
 					;TODO: optimize
 					ld		a,(ix+ACTOR.X)
-					cp		#10
-					push	af						;(*)(if X is too left, careful with cache)
+					;cp		#10
+					;push	af						;(*)(if X is too left, careful with cache)
 [3]					srl		a
 
 					ld		h,0
@@ -619,13 +657,33 @@ RestoringBackgrounStrategy2x3JumpingGuy:
 					ld		[iy+1-16],#ff
 					ld		[iy-1-16],#ff	
 					ld		[iy+2-16],#ff	
-					pop		af						;(*) if x too left					
-					ret		c
+
+					ld		[iy+0+16],#ff
+					ld		[iy+1+16],#ff
+					ld		[iy-1+16],#ff	
+					ld		[iy+2+16],#ff	
+
+					;pop		af						;(*) if x too left					
+					;ret		c
 
 					ld		[iy+0-32],#ff
 					ld		[iy+1-32],#ff
 					ld		[iy-1-32],#ff				
-					ld		[iy+2-32],#ff				
+					ld		[iy+2-32],#ff
+
+
+					ld		[iy+0+32],#ff
+					ld		[iy+1+32],#ff
+					ld		[iy-1+32],#ff				
+					ld		[iy+2+32],#ff
+
+					ld		[iy+0-48],#ff
+					ld		[iy+1-48],#ff
+					ld		[iy-1-48],#ff				
+					ld		[iy+2-48],#ff
+
+
+
 					ret
 
 
@@ -1715,11 +1773,11 @@ player_scene_left_3:
 
 
 player_scene_slash_right_0:
-	dw ISO_SPRITES_X_BASE_0 + 8*16,ISO_SPRITES_Y_BASE_0 + 0
-	dw 16,24
+	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 168
+	dw 32,24
 player_scene_slash_left_0:
-	dw ISO_SPRITES_X_BASE_0 + 9*16,ISO_SPRITES_Y_BASE_0 + 0
-	dw 16,24
+	dw ISO_SPRITES_X_BASE_0 + 32,ISO_SPRITES_Y_BASE_0 + 168
+	dw 32,24
 
 
 actor_dying_right_0:
@@ -1915,11 +1973,11 @@ player_ducking_scene_left_0:
 	dw 16,24
 
 player_ducking_slashing_scene_right_0:
-	dw ISO_SPRITES_X_BASE_0 + 0*16,ISO_SPRITES_Y_BASE_0 + 3*24
-	dw 16,24
+	dw ISO_SPRITES_X_BASE_0 + 64,ISO_SPRITES_Y_BASE_0 + 168
+	dw 32,24
 player_ducking_slashing_scene_left_0:
-	dw ISO_SPRITES_X_BASE_0 + 2*16,ISO_SPRITES_Y_BASE_0 + 3*24
-	dw 16,24
+	dw ISO_SPRITES_X_BASE_0 + 96,ISO_SPRITES_Y_BASE_0 + 168
+	dw 32,24
 
 player_ducking_bazooka_scene_right_0:
 	dw ISO_SPRITES_X_BASE_0 + 14*16,ISO_SPRITES_Y_BASE_0 + 3*24

@@ -209,7 +209,7 @@ GameNewRoom:	;load new stage resources
         ld		a,1
         ld		hl,#8000+(128*128)
         call	SetVdp_Write
-        ld		hl,sprites
+        ld		hl,sprites2
         ld		de,sprites2_end-sprites2
         di
 		SetK5Bank34 8
@@ -575,9 +575,8 @@ GameMain:
 		;paint background
 		call	PaintBackground
 		;paint prota
-		ld		ix,prota
-		call	PaintActorOnScreen
 
+		call	PaintProta
 
 		call	ActorSpawner
 
@@ -2310,7 +2309,7 @@ INTERMISSION_BITMAPS_TABLE:
 			dw		112,15						
 ;text harbour		;17
 			dw		168,INTERMISSION_BITMAP_Y_BASE + 128
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE +0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE +8 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
 			dw		56,7			
 ;text bridge		;18
 			dw		176,INTERMISSION_BITMAP_Y_BASE + 120

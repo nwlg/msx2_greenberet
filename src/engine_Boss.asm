@@ -47,8 +47,8 @@ BossEngine:
 		ld		ix,bazookaBullet
 		call	UpdateJustOneActor
 		;paint prota
-		ld		ix,prota
-		call	PaintActorOnScreen
+		call	PaintProta
+		
 		call	CheckProtaStabbing
 		IF CHEAT_NO_HARM==0
 		call	CheckActorCollision
