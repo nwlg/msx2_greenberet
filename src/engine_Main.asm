@@ -74,7 +74,7 @@ UpdateControls:
 		and		(hl)
 		ld		c,a					;save to mix/OR with direcctions
 		ld		a,b
-		and		00001111b			;get just directions
+		and		00011111b			;get just directions
 		or		c
 		ld      (ControlStatus),a
 

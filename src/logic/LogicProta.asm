@@ -35,12 +35,16 @@ PROTA_STATUS_STAIRS
 
 */
 
-
+;prevInit:
+;        call    InitProta.common
+ ;       ret
 
 
 
 InitProta:        
         ld              [ix+ACTOR.Direction],RIGHT_DIRECTION
+        xor             a
+        ld              [ProtaStabCounterWentDown],a
 .common: 
         ;correct Y coord because of stairs
         /*ld              a,[ix+ACTOR.Y]
@@ -48,6 +52,8 @@ InitProta:
         and             11111000b          ;and multiple of 8
         ld              [ix+ACTOR.Y],a
 */
+
+
         call            SetActorLevel
         call            ProtaResetSpriteIdByDirection       
         ld              [ix+ACTOR.Status],PROTA_STATUS_IDLE
@@ -60,17 +66,52 @@ LogicProta:
                 ld              hl,ProtaStabCounter
                 ld              a,(hl)
                 or              a
-                jr.             z,.ProtaCheckStatus
+                jr.             z,.prevProtaCheckStatus
+
+
                 ld              a,[ix+ACTOR.Status]             ;?jumping????
                 cp              PROTA_STATUS_JUMPING
                 jr              z,.ProtaCheckStatus
-                dec             (hl)
-                ret             nz
+
+
+                ld              a,[ControlStatus] 
+                bit             4,a                     ;control pressed?
+                jr              z,.nopressed
+                dec             (hl)                    ;pulsado->dec counter
+
+
+
+                ld              a,[hl]
+                or              a
+                ;jr              z,.nopressed
+                ;ret
+                ret              nz
+
+.nopressed:
+                xor             a
+                ld              [hl],a
+                ld              [ProtaStabCounterWentDown],a
+                
+
+                ;;ld              a,[ix+ACTOR.Status]             ;?jumping????
+                ;;cp              PROTA_STATUS_JUMPING
+                ;;jr              z,.ProtaCheckStatus
+                ;dec             (hl)
+                ;ret             nz
                 ld              a,[ControlStatus]       ;1s2TRLDU
                 bit             1,a                     ;still ducking?
                 jr.             z,InitProta.common
                 ld              (ix+ACTOR.Status),PROTA_STATUS_DUCKING
-                             
+                jr              .ProtaCheckStatus
+
+
+.prevProtaCheckStatus:
+                ld              a,[ProtaStabCounterWentDown]
+                or              a
+                ld              a,0
+                ld              [ProtaStabCounterWentDown],a
+                jr.             nz,InitProta.common
+
 
 .ProtaCheckStatus:
 
@@ -259,9 +300,19 @@ ProtaActionRightDown:
         ret
 
 ProtaActionStab:
-                ld              a,[ProtaStabCounter]
+                
+                ;se supone que stabcounter==0
+                ;ld              a,[ProtaStabCounter]
+                ;or              a
+                ;ret             nz        
+
+                ld              a,[ProtaStabCounterWentDown]
                 or              a
                 ret             nz
+
+                ld              a,1
+                ld              [ProtaStabCounterWentDown],a    ;flag set
+
                 ld              a,PROTA_STAB_COUNTER_MAX
                 ld              [ProtaStabCounter],a  ;set stab counter 
                 xor             a

@@ -37,7 +37,7 @@ SNSMAT		    equ #0141
 
 ;------------------------------
 CHEAT_NO_HARM                   equ     0   ;1-on
-CHEAT_NO_REGULAR_ENEMIES        equ     1   ;1-on
+CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
 CHEAT_START_STAGE               equ     3   ;0-3
 ;------------------------------
 
@@ -51,7 +51,7 @@ CACHE_ROWS				    equ		16
 SCENE_CHANGE_COUNTER	    equ		3
 NUMBER_OF_TICKS_PER_FRAME	equ	    5;5;6;3;5;4
 SCROLL_SPEED			    equ		#0300;#0280
-PROTA_STAB_COUNTER_MAX      equ     1
+PROTA_STAB_COUNTER_MAX      equ     3;5
 EXTRA_SPEED_ENEMY_ACTOR     equ     #0080
 MAX_NUMBER_ACTORS           equ     11
 OFFSET_FLAMETHROWER_FROM_PROTA  equ 14-4
