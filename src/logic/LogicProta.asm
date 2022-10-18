@@ -161,7 +161,12 @@ ProtaStatusIdle:
 
 1:
         ld              a,[ControlStatus]       ;1s2TRLDU
+
+        cp              00011010b        ;right stab and down
+        jr.             z,ProtaActionDown.nostairs
+        cp              00010110b        ;left stab and down ;PROTA_STATUS_STABBING_DUCKING
         
+        jr.             z,ProtaActionDown.nostairs          
         bit             4,a
         jr.             nz,ProtaActionStab
         bit             5,a
@@ -250,6 +255,9 @@ ProtaActionDown:
         ld              [ix+ACTOR.Status],PROTA_STATUS_STABBING_DUCKING
         ld              a,PROTA_STAB_COUNTER_MAX
         ld              [ProtaStabCounter],a  ;set stab counter 
+
+        ld              de,#0000
+        call            SetActorSpeedX
         ;scene
         ld              a,[ix+ACTOR.Direction]
         ld              b,SCENE_PLAYER_DUCKING_SLASHING_RIGHT_0
@@ -260,8 +268,8 @@ ProtaActionDown:
 
 .dontstartstabbing:        
         ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
-        ld              de,#0000
-        call            SetActorSpeedX
+;        ld              de,#0000
+;        call            SetActorSpeedX
         ld              a,[ix+ACTOR.Direction]
         or              a
         ld		a,[bazooka_sprite_offset]
@@ -304,7 +312,9 @@ ProtaActionRight:
 
 ProtaActionLeftDown:
         ld      [ix+ACTOR.Status],PROTA_STATUS_DUCKING
-        ret
+        ld      de,#0000
+        jp      SetActorSpeedX
+
 
 ProtaActionRightUp:
         ld      a,RIGHT_DIRECTION
@@ -326,8 +336,10 @@ ProtaActionLeftUp:
 
 
 ProtaActionRightDown:
-        ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
-        ret
+        ld      [ix+ACTOR.Status],PROTA_STATUS_DUCKING
+        ld      de,#0000
+        jp      SetActorSpeedX
+
 
 ProtaActionStab:
                 
@@ -473,6 +485,11 @@ ProtaStatusWalking:
         jr.             nc,ProtaStatusIdle.setfallingstate        
         ;so we are already walking ... let's see if this is changing or continuing
         ld              a,[ControlStatus]       ;1s2TRLDU
+
+        cp              00011010b        ;right stab and down
+        jr.             z,ProtaActionDown.nostairs
+        cp              00010110b        ;left stab and down ;PROTA_STATUS_STABBING_DUCKING
+        jr.             z,ProtaActionDown.nostairs        
 
         bit             4,a
         jr.             nz,ProtaActionStab
