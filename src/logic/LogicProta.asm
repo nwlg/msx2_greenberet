@@ -268,8 +268,21 @@ ProtaActionDown:
 
 .dontstartstabbing:        
         ld              [ix+ACTOR.Status],PROTA_STATUS_DUCKING
-;        ld              de,#0000
-;        call            SetActorSpeedX
+        ld              de,#0000
+        call            SetActorSpeedX
+
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             2,a
+        jr.             nz,.ducking_to_face_left
+        bit             3,a
+        jr.             z,2f
+        ld              a,RIGHT_DIRECTION
+        jr              1f
+.ducking_to_face_left:
+        ld              a,LEFT_DIRECTION
+1:
+        ld              [ix+ACTOR.Direction],a
+2:
         ld              a,[ix+ACTOR.Direction]
         or              a
         ld		a,[bazooka_sprite_offset]
@@ -282,6 +295,10 @@ ProtaActionDown:
         ld              [ix+ACTOR.SpriteId],a
         ret
         
+
+
+
+
 ProtaActionLeft:
                 ld              a,LEFT_DIRECTION
                 ld              b,SCENE_PLAYER_LEFT_0
