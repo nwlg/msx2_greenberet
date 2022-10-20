@@ -48,13 +48,7 @@ InitProta:
         ld              [ProtaStabCounter],a
         ld              [ProtaStabCounterWentDown],a
  
-        ;correct Y coord because of stairs
-        /*ld              a,[ix+ACTOR.Y]
-        dec             a                  ;go down one 
-        and             11111000b          ;and multiple of 8
-        ld              [ix+ACTOR.Y],a
-*/
-
+        call            ProtaUpdateDirectionIfPressed
 
         call            SetActorLevel
         call            ProtaResetSpriteIdByDirection       
@@ -271,18 +265,8 @@ ProtaActionDown:
         ld              de,#0000
         call            SetActorSpeedX
 
-        ld              a,[ControlStatus]       ;1s2TRLDU
-        bit             2,a
-        jr.             nz,.ducking_to_face_left
-        bit             3,a
-        jr.             z,2f
-        ld              a,RIGHT_DIRECTION
-        jr              1f
-.ducking_to_face_left:
-        ld              a,LEFT_DIRECTION
-1:
-        ld              [ix+ACTOR.Direction],a
-2:
+        call            ProtaUpdateDirectionIfPressed
+
         ld              a,[ix+ACTOR.Direction]
         or              a
         ld		a,[bazooka_sprite_offset]
@@ -295,6 +279,20 @@ ProtaActionDown:
         ld              [ix+ACTOR.SpriteId],a
         ret
         
+
+ProtaUpdateDirectionIfPressed:
+        ld              a,[ControlStatus]       ;1s2TRLDU
+        bit             2,a
+        jr.             nz,.ducking_to_face_left
+        bit             3,a
+        ret             z
+        ld              a,RIGHT_DIRECTION
+        jr              1f
+.ducking_to_face_left:
+        ld              a,LEFT_DIRECTION
+1:
+        ld              [ix+ACTOR.Direction],a
+        ret
 
 
 

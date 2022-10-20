@@ -1,0 +1,44 @@
+origen: rectangulo en el bitmap, 
+destino: rectangulo en cuadro de 64x64 (serían coordenadas relativas según se ponga en pantalla)
+
+cutscene 1
+resolucion: 64x64
+escena completa rectángulo en bitmap: 0,0 - 63,63
+recortes:
+01	duracion: 400ms : 20 frames resolucion 40x28 origen 14,21 - 53,48 destino 14,21 - 53, 48
+02  duracion: 200ms : 10 frames resolucion 40x28 origen 64,0 - 103,27 destino 14,21 - 53, 48
+03  duracion: 600ms : 30 frames resolucion 40x28 origen 64,28 - 103,55 destino 14,21 - 53, 48
+
+secuencia de animacion 01,20 02,10 03,30
+(num recorte, frames de duración hasta el siguiente cambio)
+
+cutscene 2
+resolucion: 64x64
+escena completa rectángulo en bitmap: 104,0 - 167,63
+recortes:
+01 prota duracion: 400ms : 20 frames resolucion 32x24 origen 120,30 - 151,54 destino 16,30 - 47,53
+02 fuego duracion: 200ms : 10 frames resolucion 16x16 origen 152,42 - 167,57 destino 48,42 - 63,57
+03 fuego duracion: 200ms : 10 frames resolucion 16x16 origen 200,0 - 215,15 destino 48,42 - 63,57
+04 prota duracion: 200ms : 10 frames resolucion 32x24 origen 168,0 - 199,23 destino 16,30 - 47,53
+05 fuego duracion: 200ms : 10 frames resolucion 16x16 origen 216,0 - 231,15 destino 48,42 - 63,57
+06 prota duracion: 400ms : 20 frames resolucion 32x24 origen 168,24 - 199,47 destino 16,30 - 47,53
+07 fuego duracion: 200ms : 10 frames resolucion 16x16 origen 232,0 - 247,15 destino 48,42 - 63,57
+08 fuego duracion: 200ms : 10 frames resolucion 16x16 origen 200,16 - 215,31 destino 48,42 - 63,57
+09 prota duracion: 200ms : 10 frames resolucion 32x24 origen 168,0 - 199,23 destino 16,30 - 47,53
+10 fuego duracion: 200ms : 10 frames resolucion 16x16 origen 216,16 - 231,31 destino 48,42 - 63,57
+
+secuencia de animacion 01,1 02,9 03,10 04,1 05,9 06,1 07,9 08,10 09,1 10,9
+(num recorte, frames de duración hasta el siguiente cambio)
+
+cutscene 3
+resolucion: 64x64
+escena completa rectángulo en bitmap: 0,64 - 63,127
+recortes:
+01 duracion 400ms : 20 frames resolucion 64x48 origen 0,80 - 63,127 destino 0,16 - 63,63
+02 duracion 200ms : 10 frames resolucion 64x48 origen 64,64 - 127,111 destino 0,16 - 63,63
+03 duracion 200ms : 10 frames resolucion 64x48 origen 128,64 - 191,111 destino 0,16 - 63,63
+04 duracion 200ms : 10 frames resolucion 64x48 origen 192,64 - 255,111 destino 0,16 - 63,63
+05 duracion 200ms : 10 frames resolucion 64x48 origen 64,112 - 127,159 destino 0,16 - 63,63
+
+secuencia de animacion 01,20 02,10 03,10 04,10 05,10
+(num recorte, frames de duración hasta el siguiente cambio)
