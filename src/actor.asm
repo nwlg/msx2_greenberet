@@ -476,6 +476,9 @@ UpdateProtaScene:
 				cp				PROTA_STATUS_STAIRS
 				jr.				z, UpdateProtaSceneStairs
 UpdateGeneralActorScene:
+				ld				a,[ProtaJustFinishUpStair]
+				or				a
+				ret				nz
                 ld              a,(ix+ACTOR.Moving)
                 or              a
                 ret             z

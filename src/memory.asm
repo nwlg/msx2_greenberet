@@ -103,6 +103,7 @@ actors						ds ACTOR*MAX_NUMBER_ACTORS	;actors list + end token
 
 ProtaStabCounter			db  0	;countdown ,0->no stabbing
 ProtaStabCounterWentDown	db	0	;0-> it wasn't , 1-> wait 1 loop frame to allow stabbing
+ProtaJustFinishUpStair		db	0   ;0-> not at all, 1-> yes
 requests					db	0	;bit0 ->1 scroll request
 current_number_of_actors:	db	0
 TempData					dw	0

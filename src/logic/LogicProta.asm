@@ -43,6 +43,8 @@ PROTA_STATUS_STAIRS
 
 InitProta:        
         ld              [ix+ACTOR.Direction],RIGHT_DIRECTION
+        xor             a
+        ld              [ProtaJustFinishUpStair],a
 .common:        
         xor             a
         ld              [ProtaStabCounter],a
@@ -194,10 +196,11 @@ ProtaActionIdle:
                 xor             a
                 ld              (ix+ACTOR.Moving),a
                 ld              (requests),a
+                ld              [ProtaJustFinishUpStair],a
                 ld              de,00
                 jp              SetActorSpeedX
 
-ProtaActionUp:
+ProtaActionUp:        
         ;ix already set
         call            ProtaCheckStairsPointA
         jr              nz,.nostairs
@@ -211,6 +214,9 @@ ProtaActionUp:
         jp		SetActorSpeedY
 
 .nostairs:
+        ld              a,[ProtaJustFinishUpStair]
+        or              a
+        ret             nz
         ;starts jumping
         ld              [ix+ACTOR.Status],PROTA_STATUS_JUMPING
         ld		(ix+ACTOR.Counter), JUMPINGGUY_JUMP_MAX_STEP_COUNTER
@@ -594,9 +600,6 @@ ProtaFallingDown:
 
 ProtaStatusStairs:
         ;ix already set
-        ;;call            CheckActorStepOnAnyLadder
-        ;;jp		nz,InitProta.common
-
 ;still stairs
         ld              a,[ControlStatus]       ;1s2TRLDU
         bit             0,a
@@ -611,7 +614,7 @@ ProtaStatusStairs:
 
 .goingup:
         call            ProtaCheckStairsPointA
-        jp		nz,InitProta.common
+        jp		nz,.justfinishedgoingupstairs
         ld		de,-PROTA_UPDOWNSTAIRS_SPEED
         jp	        SetActorSpeedY
 .goingdown:
@@ -619,7 +622,10 @@ ProtaStatusStairs:
         jp		nz,InitProta.common
         ld		de,PROTA_UPDOWNSTAIRS_SPEED
         jp	        SetActorSpeedY
-        
+.justfinishedgoingupstairs:
+        ld              a,1
+        ld              [ProtaJustFinishUpStair],a
+        jp              InitProta.common       
 
 
 
