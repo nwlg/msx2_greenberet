@@ -303,6 +303,8 @@ ProtaUpdateDirectionIfPressed:
 
 
 ProtaActionLeft:
+                call            ProtaFixJumpJustAfterLadder
+
                 ld              a,LEFT_DIRECTION
                 ld              b,SCENE_PLAYER_LEFT_0
                 call            CheckIfDirectionChangedAndUpdateSpriteId
@@ -317,6 +319,7 @@ ProtaActionLeft:
                 ld              de,PROTA_LEFT_SPEED
                 jp              SetActorSpeedX
 ProtaActionRight:                  
+                call            ProtaFixJumpJustAfterLadder 
                 ld              a,RIGHT_DIRECTION
                 ld              b,SCENE_PLAYER_RIGHT_0
                 call            CheckIfDirectionChangedAndUpdateSpriteId
@@ -330,6 +333,15 @@ ProtaActionRight:
                 ld              de,PROTA_RIGHT_SPEED
                 jp              SetActorSpeedX
 
+ProtaFixJumpJustAfterLadder:
+        ld      hl,ControlStatus    ;;1s2TRLDU
+        bit     0,[hl]    
+        ret     nz
+        xor     a
+        ld      [ProtaJustFinishUpStair],a
+        ret
+
+
 ProtaActionLeftDown:
         ld      [ix+ACTOR.Status],PROTA_STATUS_DUCKING
         ld      de,#0000
@@ -338,11 +350,22 @@ ProtaActionLeftDown:
 
 ProtaActionRightUp:
         call    ProtaActionRight
-
+;        ld      hl,ControlStatus    ;;1s2TRLDU
+;        bit     0,[hl]    
+;        jr      nz,1f
+;        xor     a
+;        ld      [ProtaJustFinishUpStair],a
+;1:        
         jp      ProtaActionUp   ;will check if ProtaJustFinishUpStair ... if still true, no jump
         
 ProtaActionLeftUp:
         call    ProtaActionLeft
+ ;       ld      hl,ControlStatus    ;;1s2TRLDU
+ ;       bit     0,[hl]    
+ ;       jr      nz,1f
+ ;       xor     a
+ ;       ld      [ProtaJustFinishUpStair],a
+;1:        
        
         jp      ProtaActionUp   ;will check if ProtaJustFinishUpStair ... if still true, no jump
 
