@@ -157,7 +157,6 @@ ProtaStatusIdle:
 
 1:
         ld              a,[ControlStatus]       ;1s2TRLDU
-
         cp              00011010b        ;right stab and down
         jr.             z,ProtaActionDown.nostairs
         cp              00010110b        ;left stab and down ;PROTA_STATUS_STABBING_DUCKING
@@ -338,20 +337,14 @@ ProtaActionLeftDown:
 
 
 ProtaActionRightUp:
-        ld      a,RIGHT_DIRECTION
-        ld      (ix+ACTOR.Direction),a
-        call    ProtaResetSpriteIdByDirection
-        ld      de,PROTA_RIGHT_SPEED
-        call    SetActorSpeedX        
-        jp      ProtaActionUp
+        call    ProtaActionRight
+
+        jp      ProtaActionUp   ;will check if ProtaJustFinishUpStair ... if still true, no jump
         
 ProtaActionLeftUp:
-        ld      a,LEFT_DIRECTION
-        ld      (ix+ACTOR.Direction),a
-        call    ProtaResetSpriteIdByDirection
-        ld      de,PROTA_LEFT_SPEED
-        call    SetActorSpeedX        
-        jp      ProtaActionUp
+        call    ProtaActionLeft
+       
+        jp      ProtaActionUp   ;will check if ProtaJustFinishUpStair ... if still true, no jump
 
 
 

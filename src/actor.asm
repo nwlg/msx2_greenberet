@@ -464,7 +464,7 @@ NoSceneChange:
 ;just for prota
 ;don't roll 4 scenes for certain statuses
 UpdateProtaScene:
-				ld				a,(ix+ACTOR.Status)
+				ld				a,(ix+ACTOR.Status)			
 				cp				PROTA_STATUS_DUCKING
 				ret				z
 				cp				PROTA_STATUS_STABBING_DUCKING
@@ -475,10 +475,13 @@ UpdateProtaScene:
 				ret				z
 				cp				PROTA_STATUS_STAIRS
 				jr.				z, UpdateProtaSceneStairs
+				cp				PROTA_STATUS_WALKING
+				jr.				z,UpdateGeneralActorScene.fourframesonthemove
 UpdateGeneralActorScene:
 				ld				a,[ProtaJustFinishUpStair]
 				or				a
 				ret				nz
+.fourframesonthemove
                 ld              a,(ix+ACTOR.Moving)
                 or              a
                 ret             z
