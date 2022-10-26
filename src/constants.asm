@@ -36,9 +36,9 @@ SNSMAT		    equ #0141
 
 
 ;------------------------------
-CHEAT_NO_HARM                   equ     0   ;1-on
+CHEAT_NO_HARM                   equ     1   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-CHEAT_START_STAGE               equ     0   ;0-3
+CHEAT_START_STAGE               equ     1   ;0-3
 ;------------------------------
 
 
@@ -53,7 +53,7 @@ NUMBER_OF_TICKS_PER_FRAME	equ	    5;5;6;3;5;4
 SCROLL_SPEED			    equ		#0300;#0280
 PROTA_STAB_COUNTER_MAX      equ     3;5
 EXTRA_SPEED_ENEMY_ACTOR     equ     #0080
-MAX_NUMBER_ACTORS           equ     11
+MAX_NUMBER_ACTORS           equ     16;11
 OFFSET_FLAMETHROWER_FROM_PROTA  equ 14-4
 ;OFFSET_BAZOOKABULLET_FROM_PROTA  equ 8
 Y_ACTOR_LIMIT               equ     24
@@ -80,8 +80,9 @@ LEFT_DIRECTION              equ     1
 ENEMY_RADIOUS_EXIT_SCREEN   equ     110
 ON_SCREEN_Y_FLOOR           equ     88+16
 ON_SCREEN_Y_FLOOR_2         equ     88+16-24-8
+ON_SCREEN_Y_FLOOR_3         equ     ON_SCREEN_Y_FLOOR_2-24-8
 ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
-ON_SCREEN_START_X_FROM_LEFT      equ     #00e8 + 4 + 2
+ON_SCREEN_START_X_FROM_LEFT      equ     #00e8 + 4 + 2 -1
 
 TOKEN_END                   equ     254
 TOKEN_LADDER_LEFT           equ     14;12;17

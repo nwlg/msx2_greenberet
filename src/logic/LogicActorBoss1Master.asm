@@ -39,8 +39,8 @@ LogicBoss1Master:
         dw      .status_first_wave
         dw      .status_delay_0 
         dw      .status_first_wave
-        dw      .status_delay_0
-        dw      LogicBoss2Master.status_raining_end
+        dw      .status_setlastdelay
+        dw      .wait_once_all_killed_and_exit
 
 .status_start_truck:
 ;C -  Actor ID
@@ -123,7 +123,24 @@ LogicBoss1Master:
         ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0/2
         ret        
         
+.status_setlastdelay:
+         ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0*2
+         inc     (ix+ACTOR.Status)
+         ret
+.wait_once_all_killed_and_exit:
+        ;do nothing at the moment
+        ld      a,[BossHelperGenericVar]
+        or      a        
+        ret     nz
+        
+        dec     (ix+ACTOR.Counter)
+        ret     nz  
 
+        call    MuteSound
+
+        xor      a
+        ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
+        jr.     nextSubStatus
       
 
 
