@@ -348,17 +348,17 @@ GameResetRoom:
 		ld	[bazooka_load],a
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
+		ld	[current_number_of_actors],a
     	
 		ld	[bazooka_type],a
 		
 		ld	[bazooka_load],a
 		
 		ld	[displaying_page],a
-        inc	a
-		
-		inc	a
-		
-		
+
+
+		ld	a,MAX_BEFORE_AUTOSPAWN_TIME
+		ld	[CurrentNotMovingBeforeAutoSpawningTime],a
 
 
 
@@ -1069,36 +1069,15 @@ MoveActor2:
 					
 					ld		a,h
                     cp		Y_ACTOR_LIMIT					;don't add Y if <Y_ACTOR_LIMIT
-					jp		c,1
+					jp		c,1f
 
 					ld      (ix+ACTOR.Ydec), l
                     ld      (ix+ACTOR.Y), h                 ; Update X or Y
 1:					
-					;bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
-					;jr		nz,1f
+
 					call	addSpeedXonWorldX
 .update_flag_and_X:					
-;					bit		6,(ix+ACTOR.VisualStatus)		; Scroll involved or not
-;					jr		nz,1f
-					call	fromXWorldToXScreen
-					;if C -> out of viewport
-					;if h >0 -> out of viewport
-;					jr		c,.outofviewport
-;					ld		a,h
-;					or		a
-;					jr		nz,.outofviewport
-;1:
-;					set		7,(ix+ACTOR.VisualStatus)		;visible
-					;calling clipping strategy
-;					ld		c,(ix+ACTOR.ClippingStrateyPtr+0)
-;					ld		b,(ix+ACTOR.ClippingStrateyPtr+1)
-;					push	bc
-;					pop		iy
-;					jp		(iy)
-
-;.outofviewport:
-;					res		7,(ix+ACTOR.VisualStatus)		;not visible
-                    ret		
+					jp		fromXWorldToXScreen
 
 
 
@@ -1586,7 +1565,8 @@ ChkActorExitRoom:
 ;######  #  ####  #    # #  ####   ####  #     #  ####    #    ####  #    #
 DismissActor:
 
-
+		ld		hl,current_number_of_actors
+		dec		(hl)					
 
 
 					;ld		a, BAZOOKA_FIRE_ID
@@ -1615,6 +1595,99 @@ DismissActor:
 
 
 
+;return 
+;	A - prota level 1,2 or 3
+ActorCurrentPlatformLevel:
+					ld		ix,prota
+					ld		a,(ix+ACTOR.Y)
+					cp		ON_SCREEN_Y_FLOOR_3+4
+					jr.     c,.level3
+					cp		ON_SCREEN_Y_FLOOR_2+4
+					jr.     c,.level2
+;.level1	
+					ld		a,1
+					ret
+.level3:
+					ld		a,3
+					ret
+.level2:
+					ld		a,2
+					ret
+
+
+
+
+
+AutoSpawnEnemyIfNotMoving:
+					ld		hl,[PreviousMap_step_counter]
+					ld		de,[map_step_counter+1]
+					xor		a
+					sbc		hl,de
+					ld		[PreviousMap_step_counter],de
+					jr.		nz,.ismoving		;ret 
+					ld		hl,CurrentNotMovingBeforeAutoSpawningTime
+					dec		[hl]
+					ret		nz
+.spawn:				
+					ld		a,[current_number_of_actors]
+					cp		NUM_ACTOR_MAX_AUTOSPAWN
+					ret		nc
+
+
+					ld		l,MAX_BEFORE_AUTOSPAWN_TIME - (MAX_BEFORE_AUTOSPAWN_TIME/2)
+/*
+4 
+6 
+7
+100
+110
+111
+*/
+					ld		a,r
+					and		#03		;2 bits
+					cp		1			
+					jr		nz,1f
+					ld		a,ENEMY_JUMPINGGUY_ID
+					jr		2f
+1:					
+					set		2,a			
+
+2:					
+					ld		c,a		;C -  Actor ID
+					ld		a,l
+					ld		[CurrentNotMovingBeforeAutoSpawningTime],a
+					call    ActorCurrentPlatformLevel
+					;A - prota level 1,2 or 3
+		;spawn
+
+		;B -  Parameter
+		;DE - WorldX
+		;H  - Y
+		; return
+		;   [new_actor_ptr] - ptr actor str
+			
+
+       		ld      hl,(map_step_counter+1)
+            ld      de,240
+            add     hl,de                       ;X right edge of the screen 
+			ex		de,hl						;de XWorld coords
+
+		;Y coord	
+		ld		b,a
+		ld		a,ON_SCREEN_Y_FLOOR+24+8
+.loop:
+		sub		24+8
+		djnz	.loop
+
+		ld		h,a
+		ld		b,LEFT_DIRECTION
+					jp		AddEnemy
+
+.ismoving:
+					ld		a,MAX_BEFORE_AUTOSPAWN_TIME
+					ld		[CurrentNotMovingBeforeAutoSpawningTime],a
+					ret
+
 
 ;   #                                #####                                            
 ;  # #    ####  #####  ####  #####  #     # #####    ##   #    # #    # ###### #####  
@@ -1624,6 +1697,9 @@ DismissActor:
 ;#     # #    #   #   #    # #   #  #     # #      #    # ##  ## #   ## #      #   #  
 ;#     #  ####    #    ####  #    #  #####  #      #    # #    # #    # ###### #    # 
 ActorSpawner:
+				
+				call	AutoSpawnEnemyIfNotMoving
+				
 				ld		a,[actor_spawner_stop]
 				or		a
 				ret		nz

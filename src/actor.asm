@@ -90,6 +90,9 @@ AddFixedActor:
 		ld		[iy + ACTOR.Y],h
 		ld		[new_actor_ptr],iy			;save return value
 
+		ld		hl,current_number_of_actors
+		inc		(hl)
+
 		;calculate actual X
 		ex		de,hl
         ld      de,(map_step_counter+1)
