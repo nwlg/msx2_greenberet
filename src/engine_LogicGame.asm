@@ -117,6 +117,13 @@ GameInit:
 
 GameNewRoom:	;load new stage resources
 
+		;set bazooka/special weapon type per stage
+		ld		a,(CurrentStage)
+		ld		hl,BazookaSpecialWeaponTypePerStageList
+		call	GET_BYTE_TABLE	
+		ld		[bazooka_type],a
+
+
 		ld		a,(CurrentStage)
 		ld		hl,StageMaxXWorld
 [2]     rlca	;x4
@@ -160,6 +167,13 @@ GameNewRoom:	;load new stage resources
         ld		[#9000],a
         inc		a
         ld		[#B000],a
+
+		;Set init map
+		ld		a,(CurrentStage)
+		ld		hl,MapActorsPerStageList
+		call	getPointerHL2A		
+		ld		[actor_spawner_ptr],hl
+
 
         ;
 		;load tileset patterns and colors        
@@ -327,8 +341,7 @@ GameResetRoom:
         ;init vars
         ld	hl,#8000;map				;always fixed
         ld	[topleft_map_pivote],hl
-		ld	hl,MapActors
-		ld	[actor_spawner_ptr],hl
+
         ld	hl,0
         ld	[map_step_counter],hl
         ld	[actor_spawner_next],hl		; 0 read first command
@@ -349,13 +362,8 @@ GameResetRoom:
 		ld	[bazooka_sprite_offset],a
 		ld	[bazooka_bullet_in_action],a
 		ld	[current_number_of_actors],a
-    	
-		ld	[bazooka_type],a
-		
 		ld	[bazooka_load],a
-		
 		ld	[displaying_page],a
-
 
 		ld	a,MAX_BEFORE_AUTOSPAWN_TIME
 		ld	[CurrentNotMovingBeforeAutoSpawningTime],a
@@ -1774,8 +1782,17 @@ ActorSpawner:
 
 
 
+BazookaSpecialWeaponTypePerStageList:
+		db	0,1,0,2
 
-MapActors:
+
+
+MapActorsPerStageList:
+			dw	MapActors.stage1
+			dw	MapActors.stage2
+			dw	MapActors.stage3
+			dw	MapActors.stage4
+
 	;1 byte - 
 	;	commands parameters
 	;		(2 bytes)	#00 delta, #nn number of steps to read next command. 			
@@ -1785,8 +1802,7 @@ MapActors:
 	;		(2 bytes)	#04-play music, #ii music id
 	;		(1 byte)	#05-end, stop reading this
 
-
-
+MapActors.stage1:
 	IF CHEAT_NO_REGULAR_ENEMIES==1
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	db	#05
@@ -1875,8 +1891,21 @@ MapActors:
 	ENEMY_R0 ENEMY_GUNGUY_ID,16
 
 	ENEMY_L0 ENEMY_REGULARGUY_ID,32
+	db	#05
 
+MapActors.stage2:
+MapActors.stage3:
+MapActors.stage4:
 
+	ENEMY_L2 ENEMY_GUY0_ID,16
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,16*15
+	db	#00,64,		#01,ENEMY_PARACHUTE_PRE_ID,#00, 224, 24
+	db				#01,ENEMY_PARACHUTE_GUY_ID,#00, 224+8, 32+4
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,32
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,32
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,32	
+
+	db	#05
 
 /*
 	db	#00,32,		#01,ENEMY_REGULARGUY_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
@@ -1962,7 +1991,7 @@ MapActors:
 	db	#00,32,		#01,ENEMY_GUNGUY_ID,LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 */
 
-	db	#05
+
 
 
 
