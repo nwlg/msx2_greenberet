@@ -3,7 +3,7 @@
 
 BOSS3GYRO_SPEED_X           equ         #0500
 BOSS3GYRO_SPEED_Y           equ         #0300
-BOSS3GYRO_SHOTTING_RATIO    equ         #5
+BOSS3GYRO_SHOTTING_RATIO    equ         #4
 
 
 InitBoss3Gyrocopter:
@@ -21,7 +21,7 @@ InitBoss3Gyrocopter:
 LogicBoss3Gyrocopter:
         dec     (ix+ACTOR.Counter)
         ret     nz
-        jp      Boss3GyrocopterConsumeMovementTable
+        ;jp      Boss3GyrocopterConsumeMovementTable
  
 
 
@@ -46,8 +46,13 @@ Boss3GyrocopterConsumeMovementTable:
         and     00000001b
         jr      nz,1f
 
-        inc     (hl)
+        ld      a,[current_number_of_actors]
+        cp      9               ;never lot of bombs
+        ret     nc
 
+        ;inc     (hl)
+        
+        ;release bomb!
         ld      c,ENEMY_BOSS_3_FALLING_SHELL
         ld	e,(ix+ACTOR.XWorld+0)
         ld	d,(ix+ACTOR.XWorld+1)            

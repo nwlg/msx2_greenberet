@@ -168,11 +168,7 @@ GameNewRoom:	;load new stage resources
         inc		a
         ld		[#B000],a
 
-		;Set init map
-		ld		a,(CurrentStage)
-		ld		hl,MapActorsPerStageList
-		call	getPointerHL2A		
-		ld		[actor_spawner_ptr],hl
+
 
 
         ;
@@ -312,6 +308,12 @@ sprites_initial_attribs:
 
 
 GameResetRoom:
+
+		;Set init map
+		ld		a,(CurrentStage)
+		ld		hl,MapActorsPerStageList
+		call	getPointerHL2A		
+		ld		[actor_spawner_ptr],hl
 
         ;default set adjust
         ;a already 0
@@ -1899,11 +1901,11 @@ MapActors.stage4:
 
 	ENEMY_L2 ENEMY_GUY0_ID,16
 	ENEMY_L0 ENEMY_ARTILLERY_GUY,16*15
-	db	#00,64,		#01,ENEMY_PARACHUTE_PRE_ID,#00, 224, 24
+	db	#00,64*3,		#01,ENEMY_PARACHUTE_PRE_ID,#00, 224, 24
 	db				#01,ENEMY_PARACHUTE_GUY_ID,#00, 224+8, 32+4
-	ENEMY_L0 ENEMY_ARTILLERY_GUY,32
-	ENEMY_L0 ENEMY_ARTILLERY_GUY,32
-	ENEMY_L0 ENEMY_ARTILLERY_GUY,32	
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,32*6
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,32*6
+	ENEMY_L0 ENEMY_ARTILLERY_GUY,32	*6
 
 	db	#05
 

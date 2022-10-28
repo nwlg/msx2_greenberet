@@ -14,6 +14,8 @@ LogicParachutePre:
         ;;;ld      (ix+ACTOR.Life),0
         ;ret
 
+        ld      hl,current_number_of_actors
+        dec     (hl)
 
         ;we don't spawn another actor... we convert this in in jumping guy
         ;current ix is iy
