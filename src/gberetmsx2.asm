@@ -1,4 +1,4 @@
-    output  gberetmsx2.rom
+    output  sak.rom
 
 
 
