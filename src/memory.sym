@@ -18,7 +18,7 @@ EXPTBL: equ 0000FCC1h
 RG1SAV: equ 0000F3E0h
 RG9SAV: equ 0000FFE8h
 SNSMAT: equ 00000141h
-CHEAT_NO_HARM: equ 00000000h
+CHEAT_NO_HARM: equ 00000001h
 CHEAT_NO_REGULAR_ENEMIES: equ 00000000h
 CHEAT_START_STAGE: equ 00000002h
 HINT: equ 0000FD9Fh
@@ -175,5 +175,6 @@ bazooka_sprite_offset: equ 0000C7E4h
 bazooka_bullet_in_action: equ 0000C7E5h
 bazooka_type: equ 0000C7E6h
 sprites_attribs_buffer: equ 0000C7E7h
-mem_end: equ 0000C81Fh
-record_0000: equ 0000C81Fh
+enemies_spawn_location_current_stage: equ 0000C82Fh
+mem_end: equ 0000CC2Fh
+record_0000: equ 0000CC2Fh

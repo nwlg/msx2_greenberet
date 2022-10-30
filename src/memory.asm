@@ -121,7 +121,9 @@ bazooka_bullet_in_action	db	0
 bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
 
 
-sprites_attribs_buffer		ds	14*4
+sprites_attribs_buffer		ds	18*4		;edge black sprites
+enemies_spawn_location_current_stage		ds	1024, 5
+
 mem_end:
 
 record_0000:          	ds 4

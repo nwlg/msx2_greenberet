@@ -732,6 +732,8 @@ branding_pal:
                 incbin  "../resources/branding.pal"
 branding_pal_end:
 
+                include  "EnemiesSpawnLocation.asm"
+
         ds  #C000-$
 ;megarom page 4,5 END
 

@@ -1,0 +1,493 @@
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.10.30 - 09:18:40]
+
+memory.asm
+Errors: 0
+
+       1   00:C000                      ;#     # ####### #     # ####### ######  #     # 
+       2   00:C000                      ;##   ## #       ##   ## #     # #     #  #   #  
+       3   00:C000                      ;# # # # #       # # # # #     # #     #   # #   
+       4   00:C000                      ;#  #  # #####   #  #  # #     # ######     #    
+       5   00:C000                      ;#     # #       #     # #     # #   #      #    
+       6   00:C000                      ;#     # #       #     # #     # #    #     #    
+       7   00:C000                      ;#     # ####### #     # ####### #     #    # 
+       8   00:C000                      
+       9   00:C000                      
+      10   00:C000                      
+      11   00:C000                      	include		"constants.asm"
+       1.  00:C000                      ; #####  ####### #     #  #####  #######    #    #     # #######  #####  
+       2.  00:C000                      ;#     # #     # ##    # #     #    #      # #   ##    #    #    #     # 
+       3.  00:C000                      ;#       #     # # #   # #          #     #   #  # #   #    #    #       
+       4.  00:C000                      ;#       #     # #  #  #  #####     #    #     # #  #  #    #     #####  
+       5.  00:C000                      ;#       #     # #   # #       #    #    ####### #   # #    #          # 
+       6.  00:C000                      ;#     # #     # #    ## #     #    #    #     # #    ##    #    #     # 
+       7.  00:C000                      ; #####  ####### #     #  #####     #    #     # #     #    #     ##### 
+       8.  00:C000                      
+       9.  00:C000                      
+      10.  00:C000  (00:FFFE)           ROMSLOT                     equ     #FFFE
+      11.  00:C000  (00:FFFD)           RAMSLOT                     equ     #FFFD
+      12.  00:C000  (00:FFFC)           THISSLT                     equ     #FFFC
+      13.  00:C000  (00:FFFB)           TMP                         equ     #FFFB
+      14.  00:C000                      
+      15.  00:C000                      
+      16.  00:C000  (00:FFE0)           STACK_POINTER               equ     #FFE0
+      17.  00:C000  (00:C000)           MEM_START:                  equ     #C000
+      18.  00:C000  (00:FC00)           MEM_END:                    equ     #FC00
+      19.  00:C000                      
+      20.  00:C000  (00:0099)           VDP_ADDR equ 0x99
+      21.  00:C000  (00:0098)           VDP_DATA equ 0x98		
+      22.  00:C000                      
+      23.  00:C000  (00:00A0)           PSG_A	equ	0a0h	;reg address
+      24.  00:C000  (00:00A1)           PSG_W	equ	0a1h	;reg data WR
+      25.  00:C000  (00:00A2)           PSG_R	equ	0a2h	;reg data
+      26.  00:C000                      
+      27.  00:C000                      
+      28.  00:C000  (00:0024)           ENASLT:   		equ 024h
+      29.  00:C000  (00:0138)           RSLREG: 		equ 0138h
+      30.  00:C000  (00:F3DB)           CLIKSW:			equ 0xF3DB
+      31.  00:C000  (00:000C)           RDSLT:			equ	#000C
+      32.  00:C000  (00:FCC1)           EXPTBL:         equ #FCC1
+      33.  00:C000  (00:F3E0)           RG1SAV			equ	#F3E0
+      34.  00:C000  (00:FFE8)           RG9SAV			equ	#FFE8
+      35.  00:C000  (00:0141)           SNSMAT		    equ #0141
+      36.  00:C000                      
+      37.  00:C000                      
+      38.  00:C000                      ;------------------------------
+      39.  00:C000  (00:0001)           CHEAT_NO_HARM                   equ     1   ;1-on
+      40.  00:C000  (00:0000)           CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
+      41.  00:C000  (00:0002)           CHEAT_START_STAGE               equ     2   ;0-3
+      42.  00:C000                      ;------------------------------
+      43.  00:C000                      
+      44.  00:C000                      
+      45.  00:C000                      
+      46.  00:C000  (00:FD9F)           HINT:   		            EQU     #FD9F
+      47.  00:C000                      
+      48.  00:C000  (00:001F)           CACHE_COLUMNS			    equ		31;27
+      49.  00:C000  (00:0010)           CACHE_ROWS				    equ		16
+      50.  00:C000                      
+      51.  00:C000  (00:0003)           SCENE_CHANGE_COUNTER	    equ		3
+      52.  00:C000  (00:0005)           NUMBER_OF_TICKS_PER_FRAME	equ	    5;5;6;3;5;4
+      53.  00:C000  (00:0300)           SCROLL_SPEED			    equ		#0300;#0280
+      54.  00:C000  (00:0003)           PROTA_STAB_COUNTER_MAX      equ     3;5
+      55.  00:C000  (00:0080)           EXTRA_SPEED_ENEMY_ACTOR     equ     #0080
+      56.  00:C000  (00:0010)           MAX_NUMBER_ACTORS           equ     16;11
+      57.  00:C000  (00:000A)           OFFSET_FLAMETHROWER_FROM_PROTA  equ 14-4
+      58.  00:C000                      ;OFFSET_BAZOOKABULLET_FROM_PROTA  equ 8
+      59.  00:C000  (00:0018)           Y_ACTOR_LIMIT               equ     24
+      60.  00:C000  (00:000C)           PROTA_X_CLOSE_SCREEN_EDGE_RADIO equ 12
+      61.  00:C000  (00:0014)           COUNTER_PREBOSS_TIME        equ     20
+      62.  00:C000  (00:000A)           PROTA_STABBING_EXTRA_RADIO  equ     10
+      63.  00:C000                      
+      64.  00:C000  (00:000C)           PLAYER_SCENES_BAZOOKA_OFFSET    equ 12
+      65.  00:C000  (00:0064)           MAX_BEFORE_AUTOSPAWN_TIME   equ     100
+      66.  00:C000  (00:0004)           NUM_ACTOR_MAX_AUTOSPAWN     equ     4
+      67.  00:C000                      
+      68.  00:C000                      ;GYROCOPTER_MAX_BOMBS        equ     4
+      69.  00:C000                      
+      70.  00:C000  (00:0012)           INITIALSATION_ACTOR_BLOCK_SIZE  equ 18
+      71.  00:C000                      
+      72.  00:C000  (00:0000)           ISO_SPRITES_X_BASE_0        equ     0
+      73.  00:C000  (00:0300)           ISO_SPRITES_Y_BASE_0        equ     768
+      74.  00:C000                      
+      75.  00:C000  (00:0100)           INTERMISSION_BITMAP_Y_BASE  equ     256
+      76.  00:C000  (00:0064)           INTERMISSION_BITMAP_ON_SCREEN_X_BASE    equ     100  
+      77.  00:C000  (00:0043)           INTERMISSION_BITMAP_ON_SCREEN_Y_BASE    equ     83-16
+      78.  00:C000                      
+      79.  00:C000  (00:0000)           RIGHT_DIRECTION             equ     0
+      80.  00:C000  (00:0001)           LEFT_DIRECTION              equ     1
+      81.  00:C000                      
+      82.  00:C000  (00:006E)           ENEMY_RADIOUS_EXIT_SCREEN   equ     110
+      83.  00:C000  (00:0068)           ON_SCREEN_Y_FLOOR           equ     88+16
+      84.  00:C000  (00:0048)           ON_SCREEN_Y_FLOOR_2         equ     88+16-24-8
+      85.  00:C000  (00:0028)           ON_SCREEN_Y_FLOOR_3         equ     ON_SCREEN_Y_FLOOR_2-24-8
+      86.  00:C000  (00:0012)           ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
+      87.  00:C000  (00:00ED)           ON_SCREEN_START_X_FROM_LEFT      equ     #00e8 + 4 + 2 -1
+      88.  00:C000                      
+      89.  00:C000  (00:00FE)           TOKEN_END                   equ     254
+      90.  00:C000  (00:000E)           TOKEN_LADDER_LEFT           equ     14;12;17
+      91.  00:C000  (00:000F)           TOKEN_LADDER_RIGHT           equ    15;13;18
+      92.  00:C000  (00:000F)           MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT
+      93.  00:C000                      
+      94.  00:C000  (00:0400)           ACTOR_FALLING_SPEED         equ     #0400
+      95.  00:C000                      
+      96.  00:C000  (00:0040)           SCORE_LAST_DIGIT_DST_X            equ  64
+      97.  00:C000  (00:0092)           SCORE_LAST_DIGIT_DST_Y            equ  146
+      98.  00:C000  (00:00B0)           NUMBERS_FIRST_DIGIT_SRC_X         equ  ISO_SPRITES_X_BASE_0+176
+      99.  00:C000  (00:03A0)           NUMBERS_FIRST_DIGIT_SRC_Y         equ  ISO_SPRITES_Y_BASE_0+160
+      12   00:C000                      	include		"structs.asm"
+       1.  00:C000                      ; #####  ####### ######  #     #  #####  #######  #####  
+       2.  00:C000                      ;#     #    #    #     # #     # #     #    #    #     # 
+       3.  00:C000                      ;#          #    #     # #     # #          #    #       
+       4.  00:C000                      ; #####     #    ######  #     # #          #     #####  
+       5.  00:C000                      ;      #    #    #   #   #     # #          #          # 
+       6.  00:C000                      ;#     #    #    #    #  #     # #     #    #    #     # 
+       7.  00:C000                      ; #####     #    #     #  #####   #####     #     ##### 
+       8.  00:C000                      
+       9.  00:C000                      
+      10.  00:C000                      	STRUCT	ACTOR
+      11.  00:C000                    < Id		    		BYTE				    
+      12.  00:C000                    < Status		    	BYTE
+      13.  00:C000                    < Ydec		    	BYTE
+      14.  00:C000                    < Y		    		BYTE
+      15.  00:C000                    < Xdec		    	BYTE
+      16.  00:C000                    < X		    		BYTE
+      17.  00:C000                    < SpeedYdec	    	BYTE
+      18.  00:C000                    < SpeedY		    	BYTE
+      19.  00:C000                    < SpeedXdec	    	BYTE
+      20.  00:C000                    < SpeedX		    	BYTE
+      21.  00:C000                    < XWorlddec			BYTE
+      22.  00:C000                    < XWorld				WORD
+      23.  00:C000                    < VisualStatus		BYTE				;READONLY ;Bit 7 - 0 no visible, 1 visible
+      24.  00:C000                    < 
+      25.  00:C000                    < 
+      26.  00:C000                    < ;-----
+      27.  00:C000                    < Moving									byte	; 0 not moving
+      28.  00:C000                    < Life									byte
+      29.  00:C000                    < ControlFlags							byte		;b7 =  
+      30.  00:C000                    < 													;b6 = Collidable for killing by another actor (skeleton is not, item bazooka jumping is not)
+      31.  00:C000                    < 													;b5 = It's shot. Basically if kills prota but cannot be stabbed
+      32.  00:C000                    < 													;b4 = 1->don't draw sprite
+      33.  00:C000                    < 													;b3 = Collidable with enemies (firethrower fire, granade explosion, bazooka bullet)
+      34.  00:C000                    < 													;b2 = Pickable. Prota may pick this actor up
+      35.  00:C000                    < 													;b1 = Stabbable by prota if 1
+      36.  00:C000                    < 													;b0 = Use callback routine when this actor is killed exiting screen or by prota
+      37.  00:C000                    < 										;ControlFlags
+      38.  00:C000                    < SpriteId								byte		;from 0 to N
+      39.  00:C000                    < LogicUpdatePtr							word
+      40.  00:C000                    < KillLogicPtr							word		;called when life is 0 (at UpdateAllActors)
+      41.  00:C000                    < CallbackIfKillOutScreenOrByProtaPtr 	word		;this is mainly for child final bosses
+      42.  00:C000                    < ShapeInfoPtr							word
+      43.  00:C000                    < UpdateScenesPtr							word
+      44.  00:C000                    < RestoringBackgrounStrategyPtr			word
+      45.  00:C000                    < XCenterOffset							byte		;drawing offsets
+      46.  00:C000                    < YCenterOffset							byte
+      47.  00:C000                    < ;------		INITIALSATION_ACTOR_BLOCK_SIZE bytes 
+      48.  00:C000                    < 
+      49.  00:C000                    < 
+      50.  00:C000                    < 
+      51.  00:C000                    < 
+      52.  00:C000                    < 
+      53.  00:C000                    < YLevel				byte	
+      54.  00:C000                    < Counter				BYTE	
+      55.  00:C000                    < 		
+      56.  00:C000                    < 
+      57.  00:C000                    < 
+      58.  00:C000                    < ANIM_CNT			BYTE
+      59.  00:C000                    < CollisionCfg		BYTE
+      60.  00:C000                    < 
+      61.  00:C000                    < Parameter			BYTE
+      62.  00:C000                    < 
+      63.  00:C000                    < Direction		 	BYTE	;0right1left
+      64.  00:C000                    < firstSpriteId   	BYTE
+      65.  00:C000                    < 
+      66.  00:C000                    < 	ENDS
+      67.  00:C000                      
+      13   00:C000                      
+      14   00:C000                      
+      15   00:C000                          org     #c000
+      16   00:C000                      mem_start:    
+      17   00:C000                      
+      18   00:C000                      ;slotvar                 db  0
+      19   00:C000  00                  GameTickFlag                db  0
+      20   00:C001  00                  TickCounter					db	0
+      21   00:C002  00                  ControlStatus               db  0	;1s2TRLDU
+      22   00:C003  00                  GameStatus                  db	0
+      23   00:C004  00                  SubStatus                   db	0
+      24   00:C005                      
+      25   00:C005  00                  PreviousControlStatus		db	0
+      26   00:C006                      
+      27   00:C006  00                  GameEngineStarted			db	0
+      28   00:C007  00                  VerticalRetrace				db	0
+      29   00:C008                      ;----------------------
+      30   00:C008  00                  CurrentStage				db	0		;0-3
+      31   00:C009  00                  Lives						db	0		;0-3
+      32   00:C00A  00                  CurrentStageMapMegaromPage	db	0
+      33   00:C00B  00                  CurrentMaxWalkingTileIdLadderLeft		db	0
+      34   00:C00C  00                  CurrentMaxWalkingTileIdLadderRight		db	0
+      35   00:C00D  00                  CurrentMaxWalkingTileId		db	0
+      36   00:C00E  00 00               CurrentStageMaxXWorld		dw	0
+      37   00:C010  00                  vblank_flag					db	0
+      38   00:C011  00                  ticks						db	0
+      39   00:C012  00                  hline						db	0
+      40   00:C013  00                  hline_map_step_counter		db	0
+      41   00:C014  00                  hline_displaying_page		db	0
+      42   00:C015                      
+      43   00:C015  00                  replayer_flags				db	0		;b7 - 1 on , 0 off
+      44   00:C016  00 00               replayer_current_index		dw	0
+      45   00:C018  00                  music_current_page			db	0
+      46   00:C019  00                  music_loop					db	0
+      47   00:C01A  00                  music_current_song			db	0
+      48   00:C01B  00                  frame_over					db	0
+      49   00:C01C  00 00               replayer_sfx_current_index	dw	0
+      50   00:C01E  00                  sfx_current_page			db	0
+      51   00:C01F  00                  sfx_current_sfx				db	0
+      52   00:C020  00 (4)              score_0000					ds	4
+      53   00:C024  00 (4)              prev_score_0000				ds	4
+      54   00:C028                      
+      55   00:C028  00                  SCCSLOT					db	0
+      56   00:C029  00 (15)             PSG_REGS					ds 15
+      57   00:C038  00 (16)             SCC_REGS					ds 16
+      58   00:C048  00 (2)              current_music_made_of_chunks_pattern_list_ptr		ds 2
+      59   00:C04A  00 (2)              first_current_music_made_of_chunks_pattern_list_ptr	ds 2
+      60   00:C04C  00                  current_song_made_of_chunks							db 0
+      61   00:C04D                      
+      62   00:C04D                      
+      63   00:C04D  00 00               actor_spawner_next			dw	0	;next map_step_counter
+      64   00:C04F  00 00               actor_spawner_ptr			dw	0
+      65   00:C051  00                  actor_spawner_stop			db	0	;0 false 1 true
+      66   00:C052  00 00               topleft_map_pivote			dw	0
+      67   00:C054  00 (3)              map_step_counter			ds  3			;[map_step_counter+0] is fixed point fractional bit
+      68   00:C057                      									;[map_step_counter+1] lower byte integer bit
+      69   00:C057                      									;[map_step_counter+2] higher byte integer bit
+      70   00:C057  00                  current_offset				db	0	;0-7
+      71   00:C058  00                  drawing_page				db	0
+      72   00:C059  00                  displaying_page				db	0
+      73   00:C05A  00                  last_offset_buffer_0		db	0			;0 or 1
+      74   00:C05B  00                  last_offset_buffer_1		db	0			;0 or 1
+      75   00:C05C  00                  framePainted				db	0			;0 no , 1 yes
+      76   00:C05D                      
+      77   00:C05D                      
+      78   00:C05D                      
+      79   00:C05D  00 00               current_cache_ptr			dw	0
+      80   00:C05F  00 (32)             							ds	16*2	;TODO remove
+      81   00:C07F                      						;## 16
+      82   00:C07F  00 (496)            cache0						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
+      83   00:C26F  00 (32)             							ds	16*2	;TODO remove
+      84   00:C28F                      						;## 16	
+      85   00:C28F  00 (496)            cache1						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
+      86   00:C47F  00 (32)             							ds	16*2
+      87   00:C49F                      						;## 16
+      88   00:C49F  00 (15)             hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
+      89   00:C4AE  00 (15)             hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
+      90   00:C4BD  00 (15)             lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
+      91   00:C4CC  00 (11)             short_copy_str				ds 11
+      92   00:C4D7  00 (15)             hmmm_bazooka_str			ds 15
+      93   00:C4E6  00 (15)             hmmm_lives_str				ds 15
+      94   00:C4F5  00 (15)             hmmm_stage_str				ds 15
+      95   00:C504  00 (15)             hmmm_score_str				ds 15
+      96   00:C513                      
+      97   00:C513                      
+      98   00:C513  00 (39)             prota						ds ACTOR
+      99   00:C53A  00 (39)             bazookaBullet				ds ACTOR
+     100   00:C561  00 (624)            actors						ds ACTOR*MAX_NUMBER_ACTORS	;actors list + end token
+     101   00:C7D1  FF                  							db #ff		;this is the end of the list
+     102   00:C7D2                      
+     103   00:C7D2                      
+     104   00:C7D2  00                  ProtaStabCounter			db  0	;countdown ,0->no stabbing
+     105   00:C7D3  00                  ProtaStabCounterWentDown	db	0	;0-> it wasn't , 1-> wait 1 loop frame to allow stabbing
+     106   00:C7D4  00                  ProtaJustFinishUpStair		db	0   ;0-> not at all, 1-> yes
+     107   00:C7D5  00                  requests					db	0	;bit0 ->1 scroll request
+     108   00:C7D6  00                  ProtaCurrentPlatform		db	0
+     109   00:C7D7  00 00               PreviousMap_step_counter	dw	0
+     110   00:C7D9  00                  CurrentNotMovingBeforeAutoSpawningTime	db	0
+     111   00:C7DA  00                  current_number_of_actors:	db	0
+     112   00:C7DB  00 00               TempData					dw	0
+     113   00:C7DD  00 00               TempData2					dw	0
+     114   00:C7DF  00                  MainLogicCounter			db	0
+     115   00:C7E0  00                  BossHelperGenericVar		db	0
+     116   00:C7E1  00 00               new_actor_ptr				dw	0
+     117   00:C7E3                      
+     118   00:C7E3  00                  bazooka_load				db	0
+     119   00:C7E4  00                  bazooka_sprite_offset		db	0
+     120   00:C7E5  00                  bazooka_bullet_in_action	db	0
+     121   00:C7E6  00                  bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
+     122   00:C7E7                      
+     123   00:C7E7                      
+     124   00:C7E7  00 (72)             sprites_attribs_buffer		ds	18*4		;edge black sprites
+     125   00:C82F  05 (1024)           enemies_spawn_location_current_stage		ds	1024, 5
+     126   00:CC2F                      
+     127   00:CC2F                      mem_end:
+     128   00:CC2F                      
+     129   00:CC2F  00 (4)              record_0000:          	ds 4
+
+    LABELS
+-------------------------------------------------
+00:0000FFFE X ROMSLOT
+00:0000FFFD X RAMSLOT
+00:0000FFFC X THISSLT
+00:0000FFFB X TMP
+00:0000FFE0 X STACK_POINTER
+00:0000C000 X MEM_START
+00:0000FC00 X MEM_END
+00:00000099 X VDP_ADDR
+00:00000098 X VDP_DATA
+00:000000A0 X PSG_A
+00:000000A1 X PSG_W
+00:000000A2 X PSG_R
+00:00000024 X ENASLT
+00:00000138 X RSLREG
+00:0000F3DB X CLIKSW
+00:0000000C X RDSLT
+00:0000FCC1 X EXPTBL
+00:0000F3E0 X RG1SAV
+00:0000FFE8 X RG9SAV
+00:00000141 X SNSMAT
+00:00000001 X CHEAT_NO_HARM
+00:00000000 X CHEAT_NO_REGULAR_ENEMIES
+00:00000002 X CHEAT_START_STAGE
+00:0000FD9F X HINT
+00:0000001F   CACHE_COLUMNS
+00:00000010   CACHE_ROWS
+00:00000003 X SCENE_CHANGE_COUNTER
+00:00000005 X NUMBER_OF_TICKS_PER_FRAME
+00:00000300 X SCROLL_SPEED
+00:00000003 X PROTA_STAB_COUNTER_MAX
+00:00000080 X EXTRA_SPEED_ENEMY_ACTOR
+00:00000010   MAX_NUMBER_ACTORS
+00:0000000A X OFFSET_FLAMETHROWER_FROM_PROTA
+00:00000018 X Y_ACTOR_LIMIT
+00:0000000C X PROTA_X_CLOSE_SCREEN_EDGE_RADIO
+00:00000014 X COUNTER_PREBOSS_TIME
+00:0000000A X PROTA_STABBING_EXTRA_RADIO
+00:0000000C X PLAYER_SCENES_BAZOOKA_OFFSET
+00:00000064 X MAX_BEFORE_AUTOSPAWN_TIME
+00:00000004 X NUM_ACTOR_MAX_AUTOSPAWN
+00:00000012 X INITIALSATION_ACTOR_BLOCK_SIZE
+00:00000000   ISO_SPRITES_X_BASE_0
+00:00000300   ISO_SPRITES_Y_BASE_0
+00:00000100 X INTERMISSION_BITMAP_Y_BASE
+00:00000064 X INTERMISSION_BITMAP_ON_SCREEN_X_BASE
+00:00000043 X INTERMISSION_BITMAP_ON_SCREEN_Y_BASE
+00:00000000 X RIGHT_DIRECTION
+00:00000001 X LEFT_DIRECTION
+00:0000006E X ENEMY_RADIOUS_EXIT_SCREEN
+00:00000068 X ON_SCREEN_Y_FLOOR
+00:00000048   ON_SCREEN_Y_FLOOR_2
+00:00000028 X ON_SCREEN_Y_FLOOR_3
+00:00000012 X ON_SCREEN_START_X_FROM_RIGHT
+00:000000ED X ON_SCREEN_START_X_FROM_LEFT
+00:000000FE X TOKEN_END
+00:0000000E X TOKEN_LADDER_LEFT
+00:0000000F   TOKEN_LADDER_RIGHT
+00:0000000F X MAX_FLOOR_ID
+00:00000400 X ACTOR_FALLING_SPEED
+00:00000040 X SCORE_LAST_DIGIT_DST_X
+00:00000092 X SCORE_LAST_DIGIT_DST_Y
+00:000000B0 X NUMBERS_FIRST_DIGIT_SRC_X
+00:000003A0 X NUMBERS_FIRST_DIGIT_SRC_Y
+00:00000000 X ACTOR.Id
+00:00000001 X ACTOR.Status
+00:00000002 X ACTOR.Ydec
+00:00000003 X ACTOR.Y
+00:00000004 X ACTOR.Xdec
+00:00000005 X ACTOR.X
+00:00000006 X ACTOR.SpeedYdec
+00:00000007 X ACTOR.SpeedY
+00:00000008 X ACTOR.SpeedXdec
+00:00000009 X ACTOR.SpeedX
+00:0000000A X ACTOR.XWorlddec
+00:0000000B X ACTOR.XWorld
+00:0000000D X ACTOR.VisualStatus
+00:0000000E X ACTOR.Moving
+00:0000000F X ACTOR.Life
+00:00000010 X ACTOR.ControlFlags
+00:00000011 X ACTOR.SpriteId
+00:00000012 X ACTOR.LogicUpdatePtr
+00:00000014 X ACTOR.KillLogicPtr
+00:00000016 X ACTOR.CallbackIfKillOutScreenOrByProtaPtr
+00:00000018 X ACTOR.ShapeInfoPtr
+00:0000001A X ACTOR.UpdateScenesPtr
+00:0000001C X ACTOR.RestoringBackgrounStrategyPtr
+00:0000001E X ACTOR.XCenterOffset
+00:0000001F X ACTOR.YCenterOffset
+00:00000020 X ACTOR.YLevel
+00:00000021 X ACTOR.Counter
+00:00000022 X ACTOR.ANIM_CNT
+00:00000023 X ACTOR.CollisionCfg
+00:00000024 X ACTOR.Parameter
+00:00000025 X ACTOR.Direction
+00:00000026 X ACTOR.firstSpriteId
+00:00000027   ACTOR
+00:0000C000 X mem_start
+00:0000C000 X GameTickFlag
+00:0000C001 X TickCounter
+00:0000C002 X ControlStatus
+00:0000C003 X GameStatus
+00:0000C004 X SubStatus
+00:0000C005 X PreviousControlStatus
+00:0000C006 X GameEngineStarted
+00:0000C007 X VerticalRetrace
+00:0000C008 X CurrentStage
+00:0000C009 X Lives
+00:0000C00A X CurrentStageMapMegaromPage
+00:0000C00B X CurrentMaxWalkingTileIdLadderLeft
+00:0000C00C X CurrentMaxWalkingTileIdLadderRight
+00:0000C00D X CurrentMaxWalkingTileId
+00:0000C00E X CurrentStageMaxXWorld
+00:0000C010 X vblank_flag
+00:0000C011 X ticks
+00:0000C012 X hline
+00:0000C013 X hline_map_step_counter
+00:0000C014 X hline_displaying_page
+00:0000C015 X replayer_flags
+00:0000C016 X replayer_current_index
+00:0000C018 X music_current_page
+00:0000C019 X music_loop
+00:0000C01A X music_current_song
+00:0000C01B X frame_over
+00:0000C01C X replayer_sfx_current_index
+00:0000C01E X sfx_current_page
+00:0000C01F X sfx_current_sfx
+00:0000C020 X score_0000
+00:0000C024 X prev_score_0000
+00:0000C028 X SCCSLOT
+00:0000C029 X PSG_REGS
+00:0000C038 X SCC_REGS
+00:0000C048 X current_music_made_of_chunks_pattern_list_ptr
+00:0000C04A X first_current_music_made_of_chunks_pattern_list_ptr
+00:0000C04C X current_song_made_of_chunks
+00:0000C04D X actor_spawner_next
+00:0000C04F X actor_spawner_ptr
+00:0000C051 X actor_spawner_stop
+00:0000C052 X topleft_map_pivote
+00:0000C054 X map_step_counter
+00:0000C057 X current_offset
+00:0000C058 X drawing_page
+00:0000C059 X displaying_page
+00:0000C05A X last_offset_buffer_0
+00:0000C05B X last_offset_buffer_1
+00:0000C05C X framePainted
+00:0000C05D X current_cache_ptr
+00:0000C07F X cache0
+00:0000C28F X cache1
+00:0000C49F X hmmm_str
+00:0000C4AE X hmmm_small_str
+00:0000C4BD X lmmm_str
+00:0000C4CC X short_copy_str
+00:0000C4D7 X hmmm_bazooka_str
+00:0000C4E6 X hmmm_lives_str
+00:0000C4F5 X hmmm_stage_str
+00:0000C504 X hmmm_score_str
+00:0000C513 X prota
+00:0000C53A X bazookaBullet
+00:0000C561 X actors
+00:0000C7D2 X ProtaStabCounter
+00:0000C7D3 X ProtaStabCounterWentDown
+00:0000C7D4 X ProtaJustFinishUpStair
+00:0000C7D5 X requests
+00:0000C7D6 X ProtaCurrentPlatform
+00:0000C7D7 X PreviousMap_step_counter
+00:0000C7D9 X CurrentNotMovingBeforeAutoSpawningTime
+00:0000C7DA X current_number_of_actors
+00:0000C7DB X TempData
+00:0000C7DD X TempData2
+00:0000C7DF X MainLogicCounter
+00:0000C7E0 X BossHelperGenericVar
+00:0000C7E1 X new_actor_ptr
+00:0000C7E3 X bazooka_load
+00:0000C7E4 X bazooka_sprite_offset
+00:0000C7E5 X bazooka_bullet_in_action
+00:0000C7E6 X bazooka_type
+00:0000C7E7 X sprites_attribs_buffer
+00:0000C82F X enemies_spawn_location_current_stage
+00:0000CC2F X mem_end
+00:0000CC2F X record_0000
+
+
+ Output: memory.out
+-------------------------------------------------
+
+ Page: 00
+  Org: 0000C000  Size: *  Used: 00000C33
+
+   Address   Length Align   Label
+   0000C000    3123         mem_start
