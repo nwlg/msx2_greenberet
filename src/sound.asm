@@ -295,12 +295,11 @@ play_frame:
 
 ;;;; now SFXs
 .play_sfx:
-		ld		a,[sfx_current_sfx]
+		ld		a,[sfx_current_sfx]		;sfx 255 means there is not sfx
 		inc		a
 		ret		z
-
-		ld		a,[sfx_current_page]
-		ld		[#77FF],a
+		
+		SetK5Bank34 SFX_PAGE
 
 		xor		a
 		ld		[frame_over],a
@@ -312,29 +311,52 @@ play_frame:
 		
 		ld		hl,[replayer_sfx_current_index]
 		ld		a,[hl]
-		
 		inc		hl
 		ld		[replayer_sfx_current_index],hl
-		
-		cp		#40					;command if >#40
-		jr		nc,.command_sfx
-		;no command, just port/value pair
-		
-		out		[#a0],a
-		ld		a,[hl]			
-		out		[#a1],a			;pair sent
-		inc		hl
-		ld		[replayer_sfx_current_index],hl		
-		jp		.loop_sfx
-		
-.command_sfx:
+;;;;
+
+		bit		7,a		;1 command, 0 no command
+		jr.		z,.nocommand_sfx
+;command
 		inc		a		;#ff? wait next frame
-		jp		z,command_wait_frame_sfx
+		jp		z,.done
 		inc		a		;#fe ? means end
-		jp		z,command_end_sfx
-		inc		a		;;fd? new block
-		jp		z,command_new_block_sfx
-		jp		command_no_implemented
+		jp		nz,command_no_implemented
+.command_end_sfx:
+		ld		a,#ff
+		ld		[sfx_current_sfx],a
+		ld		a,10111111b
+		ld		[PSG_REGS+7],a
+		jr.     .done
+		
+.nocommand_sfx:
+		;bit		6,a
+		;jr.		z,.sfx_C						;no PSG info-> done for this frame		;TODO:optimize... this shouldn't ever happen!!
+		;consume control/psg byte
+		;BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel B Volumen, MIXER channel B, NOISE freq, PSG Channel B Freq bit1 high byte, PSG Channel B  Freq bit0 lowbyte
+		ld		de,PSG_REGS				;starts at psg channel A| freq lowbyte		
+		rrca		;PSG Channel A freq low byte?
+		SETMUSICREGVAL
+		inc		de
+		
+		rrca		;PSG Channel A freq high byte?
+		SETMUSICREGVAL
+		
+		ld		de,PSG_REGS+6				;noise freq	
+		rrca	
+		SETMUSICREGVAL
+		inc		de
+		
+		rrca									;Channel A mixer
+		call	c,psg_set_mixer				
+		
+		ld		de,PSG_REGS+8				;Channel A vol
+		rrca										
+		SETMUSICREGVAL
+		;No SCC Data for sure
+		
+		ld		[replayer_sfx_current_index],hl	
+;;;;
 
 
 .done:
@@ -348,9 +370,9 @@ play_frame:
 
 psg_set_mixer:
 		push	af
-		ld		b,(hl)				;7
-		ld		a,(de)
-		and		11110110b
+		;ld		b,(hl)				;7
+		ld		b,10110110b
+		ld		a,(hl)
 		or		b
 		ex		de,hl				;4
 		ld		(hl),a
@@ -395,7 +417,7 @@ command_end_sfx:
 
 
 
-
+command_new_block_sfx:
 command_no_implemented:
 			jp		$
 
@@ -410,16 +432,35 @@ command_new_block:
 			ld		[music_current_page],a
 			ld		[#B000],a			
 			jp		play_frame.loop
-command_new_block_sfx:
-			;para megarom
-			ld		hl,#A000
-			ld		[replayer_sfx_current_index],hl
-			ld		a,[sfx_current_page]
-			inc		a
-			ld		[sfx_current_page],a
-			ld		[#B000],a			
-			jp		play_frame.loop_sfx
 
+;we must not find this command
+; command_new_block_sfx:
+; 			;para megarom
+; 			ld		hl,#A000
+; 			ld		[replayer_sfx_current_index],hl
+; 			ld		a,[sfx_current_page]
+; 			inc		a
+; 			ld		[sfx_current_page],a
+; 			ld		[#B000],a			
+; 			jp		play_frame.loop_sfx
+
+
+
+
+
+
+; a - music number
+play_sfx_number:
+	ld		[sfx_current_sfx],a
+	ld		hl,tabla_sfx
+	add		a,a
+	call	ADD_A_HL
+	ld		a,[hl]
+	ld		[replayer_sfx_current_index+0],a
+	inc		hl
+	ld		a,[hl]
+	ld		[replayer_sfx_current_index+1],a	
+	ret
 
 
 
@@ -703,6 +744,21 @@ songs_list:     dw      SONG0
 				dw      SONG3
 				dw      SONG4
     
+
+
+
+SFX0_START_OFFSET  equ    #8000 
+SFX1_START_OFFSET  equ    #8000 + #43
+SFX2_START_OFFSET  equ    #8000 + #74
+
+;All sfx in the same PSG channel (A)
+
+tabla_sfx:
+		dw	SFX0_START_OFFSET
+		dw	SFX1_START_OFFSET
+		dw	SFX2_START_OFFSET
+
+
 TABLA_SCC_WAVES:
 	dw	WAVES_PACK_0 
 	dw	WAVES_PACK_0

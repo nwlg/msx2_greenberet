@@ -710,6 +710,9 @@ intermission_bitmap_0_end:
 ;megarom page 4,5
         org #8000
         ;db  "PAGE 4 5"
+sfx_data:
+                incbin  "../resources/sfx_data.dat"
+sfx_data_end:
 memory_initial_values:
 	incbin		"memory.out"
 memory_initial_values_end:

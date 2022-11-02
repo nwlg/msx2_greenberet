@@ -389,6 +389,10 @@ ProtaActionStab:
                 or              a
                 ret             nz
 
+                ;SFX
+		ld              a,2
+		call	        play_sfx_number
+
                 ld              a,1
                 ld              [ProtaStabCounterWentDown],a    ;flag set
 

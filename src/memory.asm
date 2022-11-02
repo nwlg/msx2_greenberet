@@ -47,7 +47,6 @@ music_loop					db	0
 music_current_song			db	0
 frame_over					db	0
 replayer_sfx_current_index	dw	0
-sfx_current_page			db	0
 sfx_current_sfx				db	0
 score_0000					ds	4
 prev_score_0000				ds	4
