@@ -51,6 +51,8 @@ MuteSound:
 		ld		[music_current_song],a
 		ld		hl,replayer_flags
 		res		7,(hl)
+		ld		a,10111111b			;PSG mixer disable everything
+		ld		[PSG_REGS+7],a
 		call	cleanSCCandPSGregs
 		;jp	new_out
 

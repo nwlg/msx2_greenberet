@@ -1459,7 +1459,7 @@ RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,14,0,9
 BulletEnemyShape:
 		;db		0,4,0,2
-		db		0,8,0,10 ;0,6,0,6
+		db		0,8,0,14 ;0,6,0,6
 JumpingGuyEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
 		db		0,22,0,4
 BazookaFireShape:

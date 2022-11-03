@@ -638,6 +638,9 @@ GameNextStage:
 				dw		.nextStage
 
 .start:
+				ld		a,#ff
+				ld		[sfx_current_sfx],a		;no sfx
+
 		;end of game?
 				xor		a
         		ld      [GameEngineStarted],a
@@ -2029,23 +2032,23 @@ dashboard_hmmc_str:
 
 dashboard_weapons_clean_1_hmmv_str:
 			DW  156	,162                					;dx,dy
-			DW  18	,7 										;nx,ny
+			DW  18	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_2_hmmv_str:
 			DW  132	,162                					;dx,dy
-			DW  18	,7 										;nx,ny
+			DW  18	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_3_hmmv_str:
 			DW  108	,162                					;dx,dy
-			DW  18	,7 										;nx,ny
+			DW  18	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_4_hmmv_str:
 			DW  84	,162                					;dx,dy
-			DW  18/*90*/	,7 										;nx,ny
+			DW  18/*90*/	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_ALL_hmmv_str:
 			DW  84	,162                 					;dx,dy
-			DW  90	,7 										;nx,ny
+			DW  90	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 
 dashboard_weapons_flamethrower_vram_location:
