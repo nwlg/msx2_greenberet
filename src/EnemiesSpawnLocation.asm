@@ -9,6 +9,11 @@
 	;		(1 byte)	#05-end, stop reading this
 
 MapActors.stage1:
+
+	;ENEMY_R0 ENEMY_GUNGUY_ID,32
+
+	;db	5
+
 	IF CHEAT_NO_REGULAR_ENEMIES==1
 	db	#00,16,		#01,ENEMY_GUY0_ID, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 	db	#05

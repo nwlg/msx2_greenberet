@@ -1,3 +1,45 @@
+enemy_scores_by_id_table:
+;PROTA_ID	                equ     1
+    db  3;ENEMY_GUY0_ID               equ     2
+    db  0;ACTOR_DYING_ID				equ		3
+    db  1;ENEMY_GUNGUY_ID				equ		4
+    db  0;ENEMY_BULLET_ID				equ		5
+    db  1;ENEMY_REGULARGUY_ID			equ		6
+    db  2;ENEMY_JUMPINGGUY_ID			equ		7
+    db  4;ITEM_BAZOOKA_ID				equ		8
+    db  0;BAZOOKA_FIRE_ID				equ		9
+    db  0;BAZOOKA_BULLET_ID			equ		10
+    db  0;PROTA_GRANADE_LAUNCHED		equ		11
+    db  0;PROTA_GRANADE_EXPLOSION		equ		12
+    db  2;ENEMY_LANDMINE				equ		13
+    db  0;HARMLESS_EXPLOSION			equ		14
+    db  3;ENEMY_ARTILLERY_GUY			equ		15
+    db  0;ENEMY_ARTILLERY_SHELL		equ		16
+    db  0;ENEMY_ARTILLERY_SHELL_EXPLOSION			equ		17
+    db  0;ENEMY_PARACHUTE_PRE_ID		equ		18
+    db  0;ENEMY_PARACHUTE_ID			equ		19
+    db  3;ENEMY_PARACHUTE_GUY_ID		equ		20
+    db  0;ENEMY_BOSS_1_MASTER_ID		equ		21
+    db  0;ENEMY_BOSS_1_TRUCK_ID		equ		22
+    db  0;ENEMY_BOSS_2_MASTER_ID		equ		23
+    db  2;ENEMY_BOSS_2_DOG_ID			equ		24
+    db  0;ACTOR_DOG_DYING_ID			equ		25
+    db  0;ENEMY_BOSS_3_MASTER_ID		equ		26
+    db  4;ENEMY_BOSS_3_GYROCOPTER_ID	equ		27
+    db  0;ENEMY_BOSS_4_MASTER_ID		equ		28
+    db  4;ENEMY_BOSS_4_BURNER_ID		equ		29
+    db  0;ENEMY_BOSS_3_FALLING_SHELL	equ		30
+    db  0;ENEMY_BOSS_4_BAZOOKA_FIRE_ID	equ		31
+
+
+
+;a - actor Id
+add_score_automatic_enemy:
+    sub     2   ;prota is not in the table
+    ld      hl,enemy_scores_by_id_table
+    call    ADD_HL_A
+    ld      b,[hl]
+    ld      c,3
 
 
 ;b- value to add

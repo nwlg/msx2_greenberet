@@ -1304,8 +1304,8 @@ CheckProtaStabbing:
 
 .killActorIY:
 					ld		(iy+ACTOR.Life),0
-					ld		bc,#0103
-					call	add_score
+					ld		a,(iy)
+					call	add_score_automatic_enemy
 					call	paint_score
 					jr.		.next
 					
@@ -1405,6 +1405,9 @@ CheckBazookaBulletCollision:
 					call	ChkIXCenterHitByIYShape
 					jr.		nc,.next
 					ld		(ix+ACTOR.Life),0	;xxxxxxxxxxxxxxxxxxxxxxxxxxx
+					ld		a,(ix)
+					call	add_score_automatic_enemy
+					call	paint_score
 					;call	EnemyRegularKill 
 
 .next:

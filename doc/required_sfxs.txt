@@ -1,0 +1,9 @@
+- stabbing (done) (2 types?)
+- getting special weapon
+- prota shooting special weapon (three types: fire, bullet, granade)
+- artillery throwing granades could have same sfx as prota shooting special weapon granade
+- general explosion (granades (prota, artillery & helicopters))
+- death
+- gun guys shooting
+- bosses coming out same sfx: dogs, flamethrower guys
+- helicopters (done)
