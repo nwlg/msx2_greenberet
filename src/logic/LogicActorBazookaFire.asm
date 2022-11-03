@@ -13,6 +13,10 @@ InitBazookaFire:
             ld      a,(prota+ACTOR.Direction)
 .common:            
             ld      (ix+ACTOR.Direction), a
+            ex      af,af'            
+		ld              a,SFX_FLAME
+		call	        play_sfx_number	
+            ex      af,af'
 
 			call	jumpIndex
 			dw		.init_right

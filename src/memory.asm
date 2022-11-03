@@ -36,6 +36,7 @@ CurrentMaxWalkingTileId		db	0
 CurrentStageMaxXWorld		dw	0
 vblank_flag					db	0
 ticks						db	0
+number_of_vblanks			db	0
 hline						db	0
 hline_map_step_counter		db	0
 hline_displaying_page		db	0

@@ -779,14 +779,22 @@ songs_list:     dw      SONG0
 
 SFX0_START_OFFSET  equ    #8000 
 SFX1_START_OFFSET  equ    #8000 + #43
-SFX2_START_OFFSET  equ    #8000 + #74
+SFX2_START_OFFSET  equ    #8000 + #e6
+SFX3_START_OFFSET  equ    #8000 + #16b
 
 ;All sfx in the same PSG channel (A)
 
+
+SFX_STABBING		equ			0
+SFX_FLAME			equ			1
+SFX_EXPLOSION		equ			2
+SFX_GYROCOPTER		equ			3
+
 tabla_sfx:
-		dw	SFX0_START_OFFSET
-		dw	SFX1_START_OFFSET
-		dw	SFX2_START_OFFSET
+		dw	SFX0_START_OFFSET	;stabbing
+		dw	SFX1_START_OFFSET	;flame
+		dw	SFX2_START_OFFSET	;bomb
+		dw	SFX3_START_OFFSET	;helicopter
 
 
 TABLA_SCC_WAVES:

@@ -8,7 +8,10 @@ GRENADE_EXPLOSION_STATUS_WAITING_1    equ         1
 InitGranadeExplosion:
             ld      (ix+ACTOR.Status), GRENADE_EXPLOSION_STATUS_WAITING_0
             ld      (ix+ACTOR.Counter), GRENADE_EXPLOSION_COUNTER
-            ret
+            
+            ld      a,SFX_EXPLOSION
+		    jp      play_sfx_number
+            
 
 LogicGranadeExplosion:
             dec     (ix+ACTOR.Counter)

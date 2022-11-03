@@ -390,7 +390,7 @@ ProtaActionStab:
                 ret             nz
 
                 ;SFX
-		ld              a,2
+		ld              a,SFX_STABBING
 		call	        play_sfx_number
 
                 ld              a,1

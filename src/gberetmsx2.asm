@@ -550,7 +550,10 @@ isr:
 ;   #    ####### #     #    #    ###  #####  #     # #######         #     # #######    #    #     # #     #  #####  ####### 
 vertical_retrace:
 
- 
+        
+		ld		hl,number_of_vblanks
+		inc		[hl]
+
         ;play music/sfx
         ld              hl,replayer_flags
         bit             7,(hl)

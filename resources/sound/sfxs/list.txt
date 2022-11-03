@@ -1,0 +1,5 @@
+knife4_n.csv,0
+flame1_n.csv,0
+bomb_n.csv,0
+helicopter_n.csv,0
+

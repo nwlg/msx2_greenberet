@@ -15,6 +15,15 @@ InitBoss3Master:
         ret
 
 LogicBoss3Master:
+
+        ld      a,[number_of_vblanks]
+        and     00000111b
+        jr      nz,1f
+
+        ld              a,SFX_GYROCOPTER
+	call	        play_sfx_number	
+1:
+
         ld      a,[ix+ACTOR.Status]
         or      a
         jr.     nz,LogicBoss2Master.status_raining_end
@@ -22,12 +31,18 @@ LogicBoss3Master:
         dec     (ix+ACTOR.Counter)
         ret     nz
 
+
+		;ld              a,SFX_GYROCOPTER
+		;call	        play_sfx_number	
+
+
         ld      (ix+ACTOR.Counter),BOSS3MASTER_DELAY_BETWEEN_COPTERS
 
         ld      a,(ix+ACTOR.YLevel)
         dec     a
         jp      z,.next
         ld      (ix+ACTOR.YLevel),a
+
 
         
 ;C -  Actor ID

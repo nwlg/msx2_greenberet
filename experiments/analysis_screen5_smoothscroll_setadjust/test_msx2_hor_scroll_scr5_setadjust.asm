@@ -244,6 +244,8 @@ main_loop:
 ;[2]		halt
 
 		di
+
+
 		xor 	a
 		ei
 		ld 		(vblank_flag),a
@@ -268,7 +270,7 @@ main_loop:
 		ld 		(vblank_flag),a
 		ld 		(ticks),a
 	
-	
+		
 		call	read_controller
 		ld		bc,14
 		cp		3
