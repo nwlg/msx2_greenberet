@@ -35,6 +35,21 @@ macro	SETMUSICREGVAL
 endmacro
 
 
+macro	SCC_FIX_VOL
+;hl - 	SCC_REG 
+;a - bits header
+;b - vol factor
+		ex		af,af'
+		ld		a,(hl)
+		sub		b
+		jr		nc,1f
+		xor		a
+1:
+		ld		(hl),a
+		ex		af,af'
+endmacro
+
+
 		MACRO	ENEMY_L0 type, timeNext
 			db	#00,timeNext,		#01,type, LEFT_DIRECTION,ON_SCREEN_START_X_FROM_LEFT,ON_SCREEN_Y_FLOOR
 		ENDM

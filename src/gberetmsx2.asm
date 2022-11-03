@@ -359,6 +359,9 @@ BEGIN:
         ld		bc,#0009			;vdp 60hz & 192 lines
         call	#0047		;WRTVDP
 
+        xor     a
+        ld      [scc_volumen_factor],a
+
 
         ld	a,6
         call	SNSMAT		;is F1 pressed?
@@ -377,7 +380,34 @@ ENATURBO:
 ;;;;;;;;;;;;End TurboR
 
 no_r800:
-       
+
+        xor     a               ;row zero -> numbers!
+        call	SNSMAT		;is F1 pressed?
+        bit	1,a
+        jr.	z,.reduce1
+        bit     2,a
+        jr.	z,.reduce2        
+        bit     3,a
+        jr.	z,.reduce3        
+        bit     4,a
+        jr.	z,.reduce4        
+        jr      2f
+
+.reduce1:
+        ld      a,1
+        jr      1f
+.reduce2:
+        ld      a,2
+        jr      1f
+.reduce3:
+        ld      a,3
+        jr      1f
+.reduce4:
+        ld      a,4
+1:        
+        ld      [scc_volumen_factor],a
+
+2:    
         di
 
         call    figure_where_rom_is             ;populates ROMSLOT

@@ -270,8 +270,27 @@ play_frame:
 		rrca					;next bit
 		;call	c,scc_set_value
 		SETMUSICREGVAL
-		
+		push	hl
+
+		ld		hl,SCC_REGS+#E		;vol channel 5
+		ex		af,af'
+		ld		a,[scc_volumen_factor]
+		ld		b,a
+		ex		af,af'
 		;ends with hl pointing at next frame
+		;fix volumen
+		;	a for second byte header initially is like this
+		;		X54321FF , X we don't care , F freq channel 5, 54321 are channel volume bits
+		;  after last rrca a= 54321FFX
+		;  let's do the other way round
+		;  rlca
+		repeat 5		
+		rlca	
+		SCC_FIX_VOL
+		dec		hl
+		endrepeat
+
+		pop		hl
 
 .frame_end:
 		ld		[replayer_current_index],hl		
@@ -382,9 +401,19 @@ psg_set_mixer:
 		ret							;10
 
 		
-	
-
-
+; ;hl - 	SCC_REG 
+; ;a - bits header
+; ;b - vol factor
+; scc_fix_vol:
+; 		ex		af,af'
+; 		ld		a,(hl)
+; 		sub		b
+; 		jr		nc,1f
+; 		xor		a
+; 1:
+; 		ld		(hl),a
+; 		ex		af,af'
+; 		ret
 
 
 

@@ -392,8 +392,6 @@ GameResetRoom:
 		ld	a,MAX_BEFORE_AUTOSPAWN_TIME
 		ld	[CurrentNotMovingBeforeAutoSpawningTime],a
 
-
-
 		ld		de,hmmm_bazooka_str
 		ld		a,[bazooka_type]
 		ld		hl,weapon_icon_vram_src_table

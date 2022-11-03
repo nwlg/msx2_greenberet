@@ -178,3 +178,4 @@ sprites_attribs_buffer: equ 0000C7E6h
 enemies_spawn_location_current_stage: equ 0000C82Eh
 mem_end: equ 0000CC2Eh
 record_0000: equ 0000CC2Eh
+scc_volumen_factor: equ 0000CC32h

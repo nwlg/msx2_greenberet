@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.02 - 18:26:57]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.03 - 11:26:18]
 
 memory.asm
 Errors: 0
@@ -299,6 +299,7 @@ Errors: 0
      126   00:CC2E                      mem_end:
      127   00:CC2E                      
      128   00:CC2E  00 (4)              record_0000:          	ds 4
+     129   00:CC32  00                  scc_volumen_factor			db	0		;positive number to substract
 
     LABELS
 -------------------------------------------------
@@ -482,13 +483,14 @@ Errors: 0
 00:0000C82E X enemies_spawn_location_current_stage
 00:0000CC2E X mem_end
 00:0000CC2E X record_0000
+00:0000CC32 X scc_volumen_factor
 
 
  Output: memory.out
 -------------------------------------------------
 
  Page: 00
-  Org: 0000C000  Size: *  Used: 00000C32
+  Org: 0000C000  Size: *  Used: 00000C33
 
    Address   Length Align   Label
-   0000C000    3122         mem_start
+   0000C000    3123         mem_start

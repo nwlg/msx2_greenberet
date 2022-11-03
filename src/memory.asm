@@ -126,3 +126,4 @@ enemies_spawn_location_current_stage		ds	1024, 5
 mem_end:
 
 record_0000:          	ds 4
+scc_volumen_factor			db	0		;positive number to substract
