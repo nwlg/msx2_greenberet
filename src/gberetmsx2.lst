@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.03 - 11:26:18]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.03 - 13:43:52]
 
 gberetmsx2.asm
 Errors: 0
@@ -47,16 +47,16 @@ Errors: 0
       37.  00:4000                      
       38.  00:4000                      macro	SCC_FIX_VOL
       39.  00:4000                    < ;hl - 	SCC_REG 
-      40.  00:4000                    < ;a - bits header
+      40.  00:4000                    < ;c - bits header
       41.  00:4000                    < ;b - vol factor
-      42.  00:4000                    < 		ex		af,af'
+      42.  00:4000                    < 		;ex		af,af'
       43.  00:4000                    < 		ld		a,(hl)
       44.  00:4000                    < 		sub		b
       45.  00:4000                    < 		jr		nc,1f
       46.  00:4000                    < 		xor		a
       47.  00:4000                    < 1:
       48.  00:4000                    < 		ld		(hl),a
-      49.  00:4000                    < 		ex		af,af'
+      49.  00:4000                    < 		;ex		af,af'
       50.  00:4000                    < endmacro
       51.  00:4000                      
       52.  00:4000                      
@@ -2053,7 +2053,7 @@ Errors: 0
      627:  00:46D2  FB                  		ei
      628:  00:46D3                      		;enable scroll
      629:  00:46D3  3E 04                           ld      a,4
-     630:  00:46D5  CD 14 74                        call    play_song
+     630:  00:46D5  CD 0E 74                        call    play_song
      631:  00:46D8  CD A4 71                        call    UnMuteSound
      632:  00:46DB                      
      633:  00:46DB  CD 0D 45            		call	EnableScreen
@@ -2379,7 +2379,7 @@ Errors: 0
       42:  00:4889  CD 31 44                        call    setpage
       43:  00:488C                                  
       44:  00:488C  3E 04                           ld      a,4
-      45:  00:488E  CD 14 74                        call    play_song
+      45:  00:488E  CD 0E 74                        call    play_song
       46:  00:4891  CD A4 71                        call    UnMuteSound
       47:  00:4894  CD 0D 45                        call    EnableScreen
       48:  00:4897  C3 F0 45                        jp      nextStatus
@@ -2458,7 +2458,7 @@ Errors: 0
       28:  00:48E1  35                  		dec		(hl)
       29:  00:48E2  C0                  		ret		nz
       30:  00:48E3  3E 02               		ld		a,2
-      31:  00:48E5  CD 14 74            		call	play_song
+      31:  00:48E5  CD 0E 74            		call	play_song
       32:  00:48E8  CD A4 71            		call	UnMuteSound
       33:  00:48EB                      
       34:  00:48EB                      		;spawn boss manager by stage
@@ -2555,7 +2555,7 @@ Errors: 0
      125:  00:494D                      
      126:  00:494D                      
      127:  00:494D  3A 08 C0            		ld		a,(CurrentStage)
-     128:  00:4950  21 E2 79            		ld		hl,StageMaxXWorld
+     128:  00:4950  21 DC 79            		ld		hl,StageMaxXWorld
      129:  00:4953  07 07               [2]     rlca	;x4
      130:  00:4955                      		ADD_HL_A        
      130:  00:4955  85                >   add a,l
@@ -2576,7 +2576,7 @@ Errors: 0
      141:  00:496C  26 00               		ld		h,0
      142:  00:496E  29                  		add		hl,hl
      143:  00:496F  29                  		add		hl,hl
-     144:  00:4970  11 D2 79            		ld		de,StageResources
+     144:  00:4970  11 CC 79            		ld		de,StageResources
      145:  00:4973  19                  		add		hl,de
      146:  00:4974  7E                  		ld		a,(hl)
      147:  00:4975  32 0A C0            		ld		(CurrentStageMapMegaromPage),a
@@ -3003,7 +3003,7 @@ Errors: 0
      530:  00:4C5A                      
      531:  00:4C5A  3A 08 C0                    ld      a,(CurrentStage)
      532:  00:4C5D  E6 01               		and		#01
-     533:  00:4C5F  CD 14 74            		call	play_song
+     533:  00:4C5F  CD 0E 74            		call	play_song
      534:  00:4C62  21 15 C0            		ld		hl,replayer_flags			;replayer ON
      535:  00:4C65  CB FE               		set		7,(hl)
      536:  00:4C67                      	
@@ -3401,7 +3401,7 @@ Errors: 0
      927:  00:4E0C  6F                  		ld		l,a
      928:  00:4E0D  29                  		add		hl,hl		;x2
      929:  00:4E0E  29                  		add		hl,hl		;x4
-     930:  00:4E0F  11 D2 75            		ld		de,tiles2copycoordsTable	
+     930:  00:4E0F  11 CC 75            		ld		de,tiles2copycoordsTable	
      931:  00:4E12  19                  		add		hl,de
      932:  00:4E13  C9                  		ret
      933:  00:4E14                      
@@ -4628,7 +4628,7 @@ Errors: 0
     2141:  00:53DF                      
     2142:  00:53DF  CD A4 71            			call	UnMuteSound
     2143:  00:53E2  3E 03               			ld		a,3
-    2144:  00:53E4  CD 14 74            			call	play_song
+    2144:  00:53E4  CD 0E 74            			call	play_song
     2145:  00:53E7                      
     2146:  00:53E7                      
     2147:  00:53E7  AF                              xor     a
@@ -7671,7 +7671,7 @@ Errors: 0
      391:  00:65B0                      
      392:  00:65B0                                      ;SFX
      393:  00:65B0  3E 02               		ld              a,2
-     394:  00:65B2  CD 00 74            		call	        play_sfx_number
+     394:  00:65B2  CD FA 73            		call	        play_sfx_number
      395:  00:65B5                      
      396:  00:65B5  3E 01                               ld              a,1
      397:  00:65B7  32 D2 C7                            ld              [ProtaStabCounterWentDown],a    ;flag set
@@ -9896,9 +9896,9 @@ Errors: 0
        9.  00:717F                      
       10.  00:717F                      
       11.  00:717F                      init_sound_system:
-      12.  00:717F  CD A1 74            		call	KDETECTSCC
+      12.  00:717F  CD 9B 74            		call	KDETECTSCC
       13.  00:7182                      		;scc megarom page is already selected and stored at SCCSLOT
-      14.  00:7182  CD 07 75            		call	UNMUTE_SCC
+      14.  00:7182  CD 01 75            		call	UNMUTE_SCC
       15.  00:7185                      
       16.  00:7185                      		;jp	    cleanSCCandPSGregs
       17.  00:7185                      
@@ -9999,7 +9999,7 @@ Errors: 0
      112.  00:71FE                      play_frame:
      113.  00:71FE  3A 4B C0            		ld		a,[current_song_made_of_chunks]
      114.  00:7201  3C                  		inc		a
-     115.  00:7202  CA 5A 73            		jp		z,.play_sfx
+     115.  00:7202  CA 54 73            		jp		z,.play_sfx
      116.  00:7205                      		;para megarom		
      117.  00:7205  3A 18 C0            		ld		a,[music_current_page]
      118.  00:7208  32 00 B0            		ld		[#b000],a
@@ -10010,7 +10010,7 @@ Errors: 0
      123.  00:720F                      .loop:
      124.  00:720F  3A 1B C0            		ld		a,[frame_over]
      125.  00:7212  B7                  		or		a
-     126.  00:7213  C2 5A 73            		jp		nz,.play_sfx
+     126.  00:7213  C2 54 73            		jp		nz,.play_sfx
      127.  00:7216                      		
      128.  00:7216  2A 16 C0            		ld		hl,[replayer_current_index]
      129.  00:7219  7E                  		ld		a,[hl]
@@ -10088,12 +10088,12 @@ Errors: 0
      201.  00:7220  28 0F               		jr.		z,.nocommand
      202.  00:7222                      ;command
      203.  00:7222  3C                  		inc		a		;#ff? wait next frame
-     204.  00:7223  CA D1 73            		jp		z,command_wait_frame
+     204.  00:7223  CA CB 73            		jp		z,command_wait_frame
      205.  00:7226  3C                  		inc		a		;#fe ? means end
-     206.  00:7227  CA E1 73            		jp		z,command_end
+     206.  00:7227  CA DB 73            		jp		z,command_end
      207.  00:722A  3C                  		inc		a		;;fd? new block
-     208.  00:722B  CA ED 73            		jp		z,command_new_block
-     209.  00:722E  C3 EA 73            		jp		command_no_implemented
+     208.  00:722B  CA E7 73            		jp		z,command_new_block
+     209.  00:722E  C3 E4 73            		jp		command_no_implemented
      210.  00:7231                      		
      211.  00:7231                      .nocommand:
      212.  00:7231  CB 77               		bit		6,a
@@ -10138,7 +10138,7 @@ Errors: 0
      230.  00:7254  13                  		inc		de
      231.  00:7255                      		
      232.  00:7255  0F                  		rrca								;Channel A mixer
-     233.  00:7256  DC C6 73            		call	c,psg_set_mixer				
+     233.  00:7256  DC C0 73            		call	c,psg_set_mixer				
      234.  00:7259  13                  		inc		de
      235.  00:725A                      		
      236.  00:725A  0F                  		rrca									;channel A vol
@@ -10154,7 +10154,7 @@ Errors: 0
      239.  00:7262                      		
      240.  00:7262                      		;PSG done
      241.  00:7262  0F                  		rrca				;SCC data?
-     242.  00:7263  D2 40 73            		jr.		nc,.frame_end
+     242.  00:7263  D2 3A 73            		jr.		nc,.frame_end
      243.  00:7266                      .scc:
      244.  00:7266  7E                  		ld		a,(hl)			;first SCC byte header (scc from 0-7)
      245.  00:7267  23                  		inc		hl				;skipping second scc header byte (previously pushed)
@@ -10202,617 +10202,617 @@ Errors: 0
      272.  00:7302  23                >   inc  hl
      272.  00:7303                    > 1:
      273.  00:7303  E5                  		push	hl
-     274.  00:7304                      
-     275.  00:7304  21 45 C0            		ld		hl,SCC_REGS+#E		;vol channel 5
-     276.  00:7307  08                  		ex		af,af'
-     277.  00:7308  3A 32 CC            		ld		a,[scc_volumen_factor]
-     278.  00:730B  47                  		ld		b,a
-     279.  00:730C  08                  		ex		af,af'
-     280.  00:730D                      		;ends with hl pointing at next frame
-     281.  00:730D                      		;fix volumen
-     282.  00:730D                      		;	a for second byte header initially is like this
-     283.  00:730D                      		;		X54321FF , X we don't care , F freq channel 5, 54321 are channel volume bits
-     284.  00:730D                      		;  after last rrca a= 54321FFX
-     285.  00:730D                      		;  let's do the other way round
-     286.  00:730D                      		;  rlca
-     287.  00:730D                      		repeat 5		
-     288.  00:730D                    < 		rlca	
-     289.  00:730D                    < 		SCC_FIX_VOL
-     290.  00:730D                    < 		dec		hl
-     291.  00:730D                    < 		endrepeat
-     291.  00:730D  07 08 7E 90 30 01 AF 77 08 2B 07 08 7E 90 30 01 
-     291.  00:731D  AF 77 08 2B 07 08 7E 90 30 01 AF 77 08 2B 07 08 
-     291.  00:732D  7E 90 30 01 AF 77 08 2B 07 08 7E 90 30 01 AF 77 
-     291.  00:733D  08 2B 
-     292.  00:733F                      
-     293.  00:733F  E1                  		pop		hl
-     294.  00:7340                      
-     295.  00:7340                      .frame_end:
-     296.  00:7340  22 16 C0            		ld		[replayer_current_index],hl		
-     297.  00:7343  3E 01               		ld		a,1
-     298.  00:7345  32 1B C0            		ld		(frame_over),a		
-     299.  00:7348  C3 0F 72            		jp		.loop
-     300.  00:734B                      		
-     301.  00:734B                      		
-     302.  00:734B                      		
-     303.  00:734B                      .command:
-     304.  00:734B  3C                  		inc		a		;#ff? wait next frame
-     305.  00:734C  CA D1 73            		jp		z,command_wait_frame
-     306.  00:734F  3C                  		inc		a		;#fe ? means end
-     307.  00:7350  CA E1 73            		jp		z,command_end
-     308.  00:7353  3C                  		inc		a		;;fd? new block
-     309.  00:7354  CA ED 73            		jp		z,command_new_block
-     310.  00:7357  C3 EA 73            		jp		command_no_implemented
-     311.  00:735A                      
-     312.  00:735A                      
-     313.  00:735A                      
-     314.  00:735A                      
-     315.  00:735A                      ;;;; now SFXs
-     316.  00:735A                      .play_sfx:
-     317.  00:735A  3A 1E C0            		ld		a,[sfx_current_sfx]		;sfx 255 means there is not sfx
-     318.  00:735D  3C                  		inc		a
-     319.  00:735E  C8                  		ret		z
-     320.  00:735F                      		
-     321.  00:735F                      		SetK5Bank34 SFX_PAGE
-     321.  00:735F                    > 
-     321.  00:735F                    > 
-     321.  00:735F  3E 04             >   LD A,megaromPage
-     321.  00:7361  32 00 90          >   ld (#9000), A
-     321.  00:7364  3C                >   inc a
-     321.  00:7365  32 00 B0          >   ld (#B000), A
-     322.  00:7368                      
-     323.  00:7368  AF                  		xor		a
-     324.  00:7369  32 1B C0            		ld		[frame_over],a
-     325.  00:736C                      
-     326.  00:736C                      .loop_sfx:
-     327.  00:736C  3A 1B C0            		ld		a,[frame_over]
-     328.  00:736F  B7                  		or		a
-     329.  00:7370  C2 C5 73            		jp		nz,.done
-     330.  00:7373                      		
-     331.  00:7373  2A 1C C0            		ld		hl,[replayer_sfx_current_index]
-     332.  00:7376  7E                  		ld		a,[hl]
-     333.  00:7377  23                  		inc		hl
-     334.  00:7378  22 1C C0            		ld		[replayer_sfx_current_index],hl
-     335.  00:737B                      ;;;;
-     336.  00:737B                      
-     337.  00:737B  CB 7F               		bit		7,a		;1 command, 0 no command
-     338.  00:737D  28 14               		jr.		z,.nocommand_sfx
-     339.  00:737F                      ;command
-     340.  00:737F  3C                  		inc		a		;#ff? wait next frame
-     341.  00:7380  CA C5 73            		jp		z,.done
-     342.  00:7383  3C                  		inc		a		;#fe ? means end
-     343.  00:7384  C2 EA 73            		jp		nz,command_no_implemented
-     344.  00:7387                      .command_end_sfx:
-     345.  00:7387  3E FF               		ld		a,#ff
-     346.  00:7389  32 1E C0            		ld		[sfx_current_sfx],a
-     347.  00:738C  3E BF               		ld		a,10111111b
-     348.  00:738E  32 2F C0            		ld		[PSG_REGS+7],a
-     349.  00:7391  18 32               		jr.     .done
-     350.  00:7393                      		
-     351.  00:7393                      .nocommand_sfx:
-     352.  00:7393                      		;bit		6,a
-     353.  00:7393                      		;jr.		z,.sfx_C						;no PSG info-> done for this frame		;TODO:optimize... this shouldn't ever happen!!
-     354.  00:7393                      		;consume control/psg byte
-     355.  00:7393                      		;BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel B Volumen, MIXER channel B, NOISE freq, PSG Channel B Freq bit1 high byte, PSG Channel B  Freq bit0 lowbyte
-     356.  00:7393  11 28 C0            		ld		de,PSG_REGS				;starts at psg channel A| freq lowbyte		
-     357.  00:7396  0F                  		rrca		;PSG Channel A freq low byte?
-     358.  00:7397                      		SETMUSICREGVAL
-     358.  00:7397  30 05             >   jr  nc,1f
-     358.  00:7399  46                >   ld  b,(hl)
-     358.  00:739A  EB                >   ex  de,hl
-     358.  00:739B  70                >   ld  (hl),b
-     358.  00:739C  EB                >   ex  de,hl
-     358.  00:739D  23                >   inc  hl
-     358.  00:739E                    > 1:
-     359.  00:739E  13                  		inc		de
-     360.  00:739F                      		
-     361.  00:739F  0F                  		rrca		;PSG Channel A freq high byte?
-     362.  00:73A0                      		SETMUSICREGVAL
-     362.  00:73A0  30 05             >   jr  nc,1f
-     362.  00:73A2  46                >   ld  b,(hl)
-     362.  00:73A3  EB                >   ex  de,hl
-     362.  00:73A4  70                >   ld  (hl),b
-     362.  00:73A5  EB                >   ex  de,hl
-     362.  00:73A6  23                >   inc  hl
-     362.  00:73A7                    > 1:
-     363.  00:73A7                      		
-     364.  00:73A7  11 2E C0            		ld		de,PSG_REGS+6				;noise freq	
-     365.  00:73AA  0F                  		rrca	
-     366.  00:73AB                      		SETMUSICREGVAL
-     366.  00:73AB  30 05             >   jr  nc,1f
-     366.  00:73AD  46                >   ld  b,(hl)
-     366.  00:73AE  EB                >   ex  de,hl
-     366.  00:73AF  70                >   ld  (hl),b
-     366.  00:73B0  EB                >   ex  de,hl
-     366.  00:73B1  23                >   inc  hl
-     366.  00:73B2                    > 1:
-     367.  00:73B2  13                  		inc		de
-     368.  00:73B3                      		
-     369.  00:73B3  0F                  		rrca									;Channel A mixer
-     370.  00:73B4  DC C6 73            		call	c,psg_set_mixer				
-     371.  00:73B7                      		
-     372.  00:73B7  11 30 C0            		ld		de,PSG_REGS+8				;Channel A vol
-     373.  00:73BA  0F                  		rrca										
-     374.  00:73BB                      		SETMUSICREGVAL
-     374.  00:73BB  30 05             >   jr  nc,1f
-     374.  00:73BD  46                >   ld  b,(hl)
-     374.  00:73BE  EB                >   ex  de,hl
-     374.  00:73BF  70                >   ld  (hl),b
-     374.  00:73C0  EB                >   ex  de,hl
-     374.  00:73C1  23                >   inc  hl
-     374.  00:73C2                    > 1:
-     375.  00:73C2                      		;No SCC Data for sure
-     376.  00:73C2                      		
-     377.  00:73C2  22 1C C0            		ld		[replayer_sfx_current_index],hl	
-     378.  00:73C5                      ;;;;
-     379.  00:73C5                      
-     380.  00:73C5                      
-     381.  00:73C5                      .done:
-     382.  00:73C5                      		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
-     383.  00:73C5                      		;ld		a,1
-     384.  00:73C5                      		;ld		[#77FF],a		
-     385.  00:73C5                      
-     386.  00:73C5                      
-     387.  00:73C5  C9                  		ret
-     388.  00:73C6                      
-     389.  00:73C6                      
-     390.  00:73C6                      psg_set_mixer:
-     391.  00:73C6  F5                  		push	af
-     392.  00:73C7                      		;ld		b,(hl)				;7
-     393.  00:73C7  06 B6               		ld		b,10110110b
-     394.  00:73C9  7E                  		ld		a,(hl)
-     395.  00:73CA  B0                  		or		b
-     396.  00:73CB  EB                  		ex		de,hl				;4
-     397.  00:73CC  77                  		ld		(hl),a
-     398.  00:73CD  EB                  		ex		de,hl				;4
-     399.  00:73CE  23                  		inc		hl					;6
-     400.  00:73CF  F1                  		pop		af
-     401.  00:73D0  C9                  		ret							;10
-     402.  00:73D1                      
-     403.  00:73D1                      		
-     404.  00:73D1                      ; ;hl - 	SCC_REG 
-     405.  00:73D1                      ; ;a - bits header
-     406.  00:73D1                      ; ;b - vol factor
-     407.  00:73D1                      ; scc_fix_vol:
-     408.  00:73D1                      ; 		ex		af,af'
-     409.  00:73D1                      ; 		ld		a,(hl)
-     410.  00:73D1                      ; 		sub		b
-     411.  00:73D1                      ; 		jr		nc,1f
-     412.  00:73D1                      ; 		xor		a
-     413.  00:73D1                      ; 1:
-     414.  00:73D1                      ; 		ld		(hl),a
-     415.  00:73D1                      ; 		ex		af,af'
-     416.  00:73D1                      ; 		ret
-     417.  00:73D1                      
-     418.  00:73D1                      
-     419.  00:73D1                      
-     420.  00:73D1                      command_wait_frame:
-     421.  00:73D1  3E 01               			ld		a,1
-     422.  00:73D3  32 1B C0            			ld		[frame_over],a		;!=0
-     423.  00:73D6  C3 0F 72            			jp		play_frame.loop
-     424.  00:73D9                      
-     425.  00:73D9                      
-     426.  00:73D9                      command_wait_frame_sfx:
-     427.  00:73D9  3E 01               			ld		a,1
-     428.  00:73DB  32 1B C0            			ld		[frame_over],a		;!=0
-     429.  00:73DE  C3 6C 73            			jp		play_frame.loop_sfx
-     430.  00:73E1                      
-     431.  00:73E1                      
-     432.  00:73E1                      
-     433.  00:73E1                      
-     434.  00:73E1                      
-     435.  00:73E1                      command_end:
-     436.  00:73E1                      			;call	cleanSCCandPSGregs
-     437.  00:73E1  C3 78 74            			jp		play_next_chunk
-     438.  00:73E4                      
-     439.  00:73E4                      
-     440.  00:73E4                      
-     441.  00:73E4                      command_end_sfx:
-     442.  00:73E4  3E FF               			ld		a,255
-     443.  00:73E6  32 1E C0            			ld		[sfx_current_sfx],a		
-     444.  00:73E9  C9                  			ret
-     445.  00:73EA                      
-     446.  00:73EA                      
-     447.  00:73EA                      
-     448.  00:73EA                      
-     449.  00:73EA                      command_new_block_sfx:
-     450.  00:73EA                      command_no_implemented:
-     451.  00:73EA  C3 EA 73            			jp		$
-     452.  00:73ED                      
-     453.  00:73ED                      
-     454.  00:73ED                      
-     455.  00:73ED                      command_new_block:
-     456.  00:73ED                      			;para megarom
-     457.  00:73ED  21 00 A0            			ld		hl,#A000
-     458.  00:73F0  22 16 C0            			ld		[replayer_current_index],hl
-     459.  00:73F3  3A 18 C0            			ld		a,[music_current_page]
-     460.  00:73F6  3C                  			inc		a
-     461.  00:73F7  32 18 C0            			ld		[music_current_page],a
-     462.  00:73FA  32 00 B0            			ld		[#B000],a			
-     463.  00:73FD  C3 0F 72            			jp		play_frame.loop
-     464.  00:7400                      
-     465.  00:7400                      ;we must not find this command
-     466.  00:7400                      ; command_new_block_sfx:
-     467.  00:7400                      ; 			;para megarom
-     468.  00:7400                      ; 			ld		hl,#A000
-     469.  00:7400                      ; 			ld		[replayer_sfx_current_index],hl
-     470.  00:7400                      ; 			ld		a,[sfx_current_page]
-     471.  00:7400                      ; 			inc		a
-     472.  00:7400                      ; 			ld		[sfx_current_page],a
-     473.  00:7400                      ; 			ld		[#B000],a			
-     474.  00:7400                      ; 			jp		play_frame.loop_sfx
-     475.  00:7400                      
-     476.  00:7400                      
-     477.  00:7400                      
-     478.  00:7400                      
-     479.  00:7400                      
-     480.  00:7400                      
-     481.  00:7400                      ; a - music number
-     482.  00:7400                      play_sfx_number:
-     483.  00:7400  32 1E C0            	ld		[sfx_current_sfx],a
-     484.  00:7403  21 42 75            	ld		hl,tabla_sfx
-     485.  00:7406  87                  	add		a,a
-     486.  00:7407  CD B8 45            	call	ADD_A_HL
-     487.  00:740A  7E                  	ld		a,[hl]
-     488.  00:740B  32 1C C0            	ld		[replayer_sfx_current_index+0],a
-     489.  00:740E  23                  	inc		hl
-     490.  00:740F  7E                  	ld		a,[hl]
-     491.  00:7410  32 1D C0            	ld		[replayer_sfx_current_index+1],a	
-     492.  00:7413  C9                  	ret
-     493.  00:7414                      
-     494.  00:7414                      
-     495.  00:7414                      
-     496.  00:7414                      
-     497.  00:7414                      ; a - music number		
-     498.  00:7414                      play_song:	
-     499.  00:7414  32 4B C0                    ld              [current_song_made_of_chunks],a
-     500.  00:7417  11 38 75                    ld              de,songs_list
-     501.  00:741A  26 00                       ld              h,0
-     502.  00:741C  6F                          ld              l,a
-     503.  00:741D  29                          add             hl,hl   ;x2
-     504.  00:741E  19                          add             hl,de
-     505.  00:741F  5E                          ld              e,[hl]
-     506.  00:7420  23                          inc             hl
-     507.  00:7421  56                          ld              d,[hl]       
-     508.  00:7422  ED 53 49 C0                 ld              [first_current_music_made_of_chunks_pattern_list_ptr],de
-     509.  00:7426  D5                          push			de
-     510.  00:7427  CD 36 74                    call            .init_sound_vars
-     511.  00:742A  D1                          pop				de
-     512.  00:742B                      .restart_from_offset:
-     513.  00:742B  ED 53 47 C0                 ld              [current_music_made_of_chunks_pattern_list_ptr],de
-     514.  00:742F  1A                          ld              a,[de]                          ;chunk number
-     515.  00:7430  CD 5E 74                    call           	setup_new_chunk
-     516.  00:7433  C3 FE 71            		jp				play_frame
-     517.  00:7436                      
-     518.  00:7436                      
-     519.  00:7436                      .init_sound_vars:	
-     520.  00:7436                      	;load SCC waves
-     521.  00:7436  3A 4B C0            	ld		a,[current_song_made_of_chunks]
-     522.  00:7439  07                  	rlca						;x2
-     523.  00:743A  5F                  	ld		e,a
-     524.  00:743B  16 00               	ld		d,0
-     525.  00:743D  DD 21 48 75         	ld		ix,TABLA_SCC_WAVES
-     526.  00:7441  DD 19               	add		ix,de
-     527.  00:7443  DD 6E 00            	ld		l,[ix+0]
-     528.  00:7446  DD 66 01            	ld		h,[ix+1]
-     529.  00:7449                      	
-     530.  00:7449                      	;ld		a,55				;sfxs & waves
-     531.  00:7449                      	;ld		[#B000],a			;they start at #A000
-     532.  00:7449                      	
-     533.  00:7449                      	
-     534.  00:7449  3E 3F               	ld		a,#3f
-     535.  00:744B  32 00 90            	ld		[#9000],a
-     536.  00:744E                      
-     537.  00:744E                      	;unmute 5 scc channels			
-     538.  00:744E  3E 1F               	ld		a,#1f
-     539.  00:7450  32 8F 98            	LD		[SCC_SWITCH],A		;activates all channels on SCC			
-     540.  00:7453                      
-     541.  00:7453                      	;hl set
-     542.  00:7453  11 00 98            	LD      DE,SCC_WAV_MEM
-     543.  00:7456  01 80 00            	LD      BC,$20*4
-     544.  00:7459  ED B0               	LDIR			
-     545.  00:745B                      	
-     546.  00:745B                      	
-     547.  00:745B  C3 85 71            	jp		cleanSCCandPSGregs
-     548.  00:745E                      
-     549.  00:745E                      
-     550.  00:745E                      
-     551.  00:745E                      ;a - chunk number
-     552.  00:745E                      setup_new_chunk:       
-     553.  00:745E  11 0D 75                    ld              de,music_chunks_offsets_table
-     554.  00:7461  26 00                       ld              h,0
-     555.  00:7463  6F                          ld              l,a
-     556.  00:7464  29                          add             hl,hl
-     557.  00:7465  19                          add             hl,de
-     558.  00:7466  5E                          ld              e,[hl]
-     559.  00:7467  23                          inc             hl
-     560.  00:7468  56                          ld              d,[hl]
-     561.  00:7469  ED 53 16 C0                 ld		[replayer_current_index],de
-     562.  00:746D                      
-     563.  00:746D  21 1F 75                    ld              hl,music_chunks_rompage_table
-     564.  00:7470  CD B8 45                    call            ADD_A_HL
-     565.  00:7473  7E                          ld              a,[hl]
-     566.  00:7474  32 18 C0                    ld		[music_current_page],a
-     567.  00:7477  C9                          ret
-     568.  00:7478                      
-     569.  00:7478                      
-     570.  00:7478                      play_next_chunk:
-     571.  00:7478  2A 47 C0                    ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
-     572.  00:747B  23                          inc             hl
-     573.  00:747C  7E                          ld              a,[hl]
-     574.  00:747D  3C                  		inc				a		;255?	REPEAT_TOKEN
-     575.  00:747E  28 18               		jr              z,.restart_song_from_begining
-     576.  00:7480  3C                  		inc				a		;254?	STOP_TOKEN
-     577.  00:7481  28 1B               		jr              z,.stop_song
-     578.  00:7483                      		
-     579.  00:7483  22 47 C0            		ld              [current_music_made_of_chunks_pattern_list_ptr],hl		
-     580.  00:7486  D6 02               		sub				2
-     581.  00:7488  FE 80               		cp				128
-     582.  00:748A  38 D2               		jr.				c,setup_new_chunk
-     583.  00:748C  D6 80               		sub				128 ;chunk position on SONGX chunks list 128=0,129=1,...
-     584.  00:748E                      		            
-     585.  00:748E  ED 5B 49 C0                 ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
-     586.  00:7492  CD BD 45                    call            ADD_DE_A
-     587.  00:7495  C3 2B 74                    jp              play_song.restart_from_offset
-     588.  00:7498                      
-     589.  00:7498                      
-     590.  00:7498                      .restart_song_from_begining:
-     591.  00:7498  3A 4B C0                    ld              a,[current_song_made_of_chunks]
-     592.  00:749B  C3 14 74                    jp              play_song
-     593.  00:749E                      
-     594.  00:749E                      .stop_song:
-     595.  00:749E  C3 AA 71            		jp				MuteSound			
-     596.  00:74A1                      
-     597.  00:74A1                      
-     598.  00:74A1                      
-     599.  00:74A1                      
-     600.  00:74A1                      
-     601.  00:74A1                      
-     602.  00:74A1                      
-     603.  00:74A1                      ;DETECCION DEL SCC - KONAMI
-     604.  00:74A1                      
-     605.  00:74A1  01 00 04            KDETECTSCC:     LD     	BC,$0400
-     606.  00:74A4  21 C1 FC                            LD     	HL,$FCC1
-     607.  00:74A7  C5                  JC3B8:          PUSH   	BC
-     608.  00:74A8  E5                                  PUSH   	HL
-     609.  00:74A9  7E                                  LD     	A,[HL]
-     610.  00:74AA  CB 7F                               BIT    	7,A
-     611.  00:74AC  20 06                               JR     	NZ,JC3C5
-     612.  00:74AE  79                                  LD     	A,C
-     613.  00:74AF  CD D4 74                            CALL   	JC3E5
-     614.  00:74B2  18 03                               JR     	JC3C8
-     615.  00:74B4  CD C4 74            JC3C5:          CALL   	JC3D5
-     616.  00:74B7  E1                  JC3C8:          POP    	 HL
-     617.  00:74B8  C1                                  POP    	 BC
-     618.  00:74B9                      
-     619.  00:74B9  D8                                  RET    	 C
-     620.  00:74BA  23                                  INC    	 HL
-     621.  00:74BB  0C                                  INC    	 C
-     622.  00:74BC  10 E9                               DJNZ   	 JC3B8
-     623.  00:74BE  3E FF                               LD     	 A,$FF
-     624.  00:74C0  32 27 C0                            LD     	 [SCCSLOT],A
-     625.  00:74C3  C9                                  RET
-     626.  00:74C4  E6 80               JC3D5:          AND    	 $80
-     627.  00:74C6  B1                                  OR     	 C
-     628.  00:74C7                      
-     629.  00:74C7  06 04                               LD     	 B,04
-     630.  00:74C9  C5                  JC3DA:          PUSH   	 BC
-     631.  00:74CA  CD D4 74                            CALL   	 JC3E5
-     632.  00:74CD  C1                                  POP    	 BC
-     633.  00:74CE  D8                                  RET    	 C
-     634.  00:74CF  C6 04                               ADD    	 A,$04
-     635.  00:74D1  10 F6                               DJNZ   	 JC3DA
-     636.  00:74D3  C9                                  RET
-     637.  00:74D4                      
-     638.  00:74D4  32 27 C0            JC3E5:          LD     	 [SCCSLOT],A
-     639.  00:74D7  CD E6 74                            CALL   	 JC401
-     640.  00:74DA                                      ;PUSH  	  AF
-     641.  00:74DA                                      ;LD    	  A,[$F342]
-     642.  00:74DA                                      ;LD    	  H,$80
-     643.  00:74DA                                      ;CALL  	  $0024
-     644.  00:74DA                                      ;POP   	  AF
-     645.  00:74DA  30 05                               JR     	 NC,JC3FC
-     646.  00:74DC  3A 27 C0                            LD     	 A,[SCCSLOT]
-     647.  00:74DF  37                                  SCF
-     648.  00:74E0  C9                                  RET
-     649.  00:74E1                      
-     650.  00:74E1  3A 27 C0            JC3FC:          LD     	 A,[SCCSLOT]
-     651.  00:74E4  A7                                  AND    	 A
-     652.  00:74E5  C9                                  RET
-     653.  00:74E6                      
-     654.  00:74E6  26 80               JC401:          LD     	 H,$80
-     655.  00:74E8  CD 24 00                            CALL   	 $0024 ; enaslt_mio
-     656.  00:74EB  3E 02                               LD     	 A,02
-     657.  00:74ED  32 00 90                            LD     	 [$9000],A
-     658.  00:74F0  CD FA 74                            CALL   	 JC415
-     659.  00:74F3  38 10                               JR     	 C,JC420
-     660.  00:74F5  3E 3F                               LD     	 A,$3F
-     661.  00:74F7  32 00 90                            LD     	 [$9000],A
-     662.  00:74FA                      
-     663.  00:74FA  21 00 98            JC415:          LD     	 HL,$9800
-     664.  00:74FD  7E                                  LD      A,[HL]
-     665.  00:74FE  2F                                  CPL
-     666.  00:74FF  77                                  LD      [HL],A
-     667.  00:7500  BE                                  CP      [HL]
-     668.  00:7501  20 02                               JR      NZ,JC420
-     669.  00:7503  37                                  SCF
-     670.  00:7504  C9                                  RET
-     671.  00:7505  B7                  JC420:          OR      A
-     672.  00:7506  C9                                  RET
-     673.  00:7507                      
-     674.  00:7507                      
-     675.  00:7507                      
-     676.  00:7507  3E 1F               UNMUTE_SCC:		LD	A,00011111B
-     677.  00:7509  32 8F 98            				LD	[SCC_SWITCH],A
-     678.  00:750C  C9                  				RET
-     679.  00:750D                      
-     680.  00:750D                      
-     681.  00:750D                      
-     682.  00:750D                      
-     683.  00:750D                      
-     684.  00:750D                      
-     685.  00:750D                      
-     686.  00:750D                      
-     687.  00:750D                      
-     688.  00:750D                      
-     689.  00:750D                      
-     690.  00:750D                      
-     691.  00:750D                      
-     692.  00:750D                      
-     693.  00:750D                      
-     694.  00:750D                      ;alarm
-     695.  00:750D  (00:0018)           CHUNK0_START_PAGE    equ    2+22
-     696.  00:750D  (00:A000)           CHUNK0_START_OFFSET  equ    #A000 
-     697.  00:750D                      
-     698.  00:750D                      ;intermission
-     699.  00:750D  (00:0018)           CHUNK1_START_PAGE    equ    2+22
-     700.  00:750D  (00:ACD1)           CHUNK1_START_OFFSET  equ    #ACD1 
-     701.  00:750D                      
-     702.  00:750D                      ;menu
-     703.  00:750D  (00:0019)           CHUNK2_START_PAGE    equ    3+22
-     704.  00:750D  (00:B2C8)           CHUNK2_START_OFFSET  equ    #B2C8 
-     705.  00:750D                      
-     706.  00:750D                      ;tune0_chunk0
-     707.  00:750D  (00:001B)           CHUNK3_START_PAGE    equ    5+22
-     708.  00:750D  (00:A2C7)           CHUNK3_START_OFFSET  equ    #A2C7 
-     709.  00:750D                      
-     710.  00:750D                      ;tune0_chunk1
-     711.  00:750D  (00:001C)           CHUNK4_START_PAGE    equ    6+22
-     712.  00:750D  (00:A9A7)           CHUNK4_START_OFFSET  equ    #A9A7 
-     713.  00:750D                      
-     714.  00:750D                      ;tune1_chunk0
-     715.  00:750D  (00:0023)           CHUNK5_START_PAGE    equ    13+22
-     716.  00:750D  (00:A302)           CHUNK5_START_OFFSET  equ    #A302 
-     717.  00:750D                      
-     718.  00:750D                      ;tune1_chunk1
-     719.  00:750D  (00:0024)           CHUNK6_START_PAGE    equ    14+22
-     720.  00:750D  (00:AAB1)           CHUNK6_START_OFFSET  equ    #AAB1 
-     721.  00:750D                      
-     722.  00:750D                      ;tune2_chunk0
-     723.  00:750D  (00:002E)           CHUNK7_START_PAGE    equ    24+22
-     724.  00:750D  (00:AB50)           CHUNK7_START_OFFSET  equ    #AB50 
-     725.  00:750D                      
-     726.  00:750D                      ;tune2_chunk1
-     727.  00:750D  (00:002E)           CHUNK8_START_PAGE    equ    24+22
-     728.  00:750D  (00:BBE5)           CHUNK8_START_OFFSET  equ    #BBE5  
-     729.  00:750D                      
-     730.  00:750D                      
-     731.  00:750D                      
-     732.  00:750D                      
-     733.  00:750D                      
-     734.  00:750D                      
-     735.  00:750D                      music_chunks_offsets_table:
-     736.  00:750D  00 A0                       dw      CHUNK0_START_OFFSET
-     737.  00:750F  D1 AC                       dw      CHUNK1_START_OFFSET
-     738.  00:7511  C8 B2                       dw      CHUNK2_START_OFFSET
-     739.  00:7513  C7 A2                       dw      CHUNK3_START_OFFSET
-     740.  00:7515  A7 A9                       dw      CHUNK4_START_OFFSET        
-     741.  00:7517  02 A3               		dw      CHUNK5_START_OFFSET
-     742.  00:7519  B1 AA               		dw      CHUNK6_START_OFFSET
-     743.  00:751B  50 AB               		dw      CHUNK7_START_OFFSET
-     744.  00:751D  E5 BB               		dw      CHUNK8_START_OFFSET
-     745.  00:751F                      
-     746.  00:751F                      music_chunks_rompage_table:
-     747.  00:751F  18                          db      CHUNK0_START_PAGE
-     748.  00:7520  18                          db      CHUNK1_START_PAGE
-     749.  00:7521  19                          db      CHUNK2_START_PAGE
-     750.  00:7522  1B                          db      CHUNK3_START_PAGE
-     751.  00:7523  1C                          db      CHUNK4_START_PAGE                        
-     752.  00:7524  23                  		db      CHUNK5_START_PAGE                        
-     753.  00:7525  24                  		db      CHUNK6_START_PAGE                        
-     754.  00:7526  2E                  		db      CHUNK7_START_PAGE
-     755.  00:7527  2E                  		db      CHUNK8_START_PAGE
-     756.  00:7528                      
-     757.  00:7528  (00:00FF)           REPEAT_TOKEN                    equ     255
-     758.  00:7528  (00:00FE)           STOP_TOKEN						equ		254		;mutes and stops replayer
-     759.  00:7528  (00:0081)           REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
-     760.  00:7528  (00:0082)           REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
-     761.  00:7528  (00:0083)           REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
-     762.  00:7528                      
-     763.  00:7528                      
-     764.  00:7528  00 03 04 82         SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
-     765.  00:752C  00 05 06 82         SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
-     766.  00:7530  00 07 08 82         SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
-     767.  00:7534  01 FE               SONG3:   db      1, STOP_TOKEN
-     768.  00:7536  02 FF               SONG4:   db      2, REPEAT_TOKEN
-     769.  00:7538                      
-     770.  00:7538  28 75               songs_list:     dw      SONG0
-     771.  00:753A  2C 75                               dw      SONG1
-     772.  00:753C  30 75                               dw      SONG2
-     773.  00:753E  34 75               				dw      SONG3
-     774.  00:7540  36 75               				dw      SONG4
-     775.  00:7542                          
-     776.  00:7542                      
-     777.  00:7542                      
-     778.  00:7542                      
-     779.  00:7542  (00:8000)           SFX0_START_OFFSET  equ    #8000 
-     780.  00:7542  (00:8043)           SFX1_START_OFFSET  equ    #8000 + #43
-     781.  00:7542  (00:8074)           SFX2_START_OFFSET  equ    #8000 + #74
-     782.  00:7542                      
-     783.  00:7542                      ;All sfx in the same PSG channel (A)
-     784.  00:7542                      
-     785.  00:7542                      tabla_sfx:
-     786.  00:7542  00 80               		dw	SFX0_START_OFFSET
-     787.  00:7544  43 80               		dw	SFX1_START_OFFSET
-     788.  00:7546  74 80               		dw	SFX2_START_OFFSET
-     789.  00:7548                      
-     790.  00:7548                      
-     791.  00:7548                      TABLA_SCC_WAVES:
-     792.  00:7548  52 75               	dw	WAVES_PACK_0 
-     793.  00:754A  52 75               	dw	WAVES_PACK_0
-     794.  00:754C  52 75               	dw	WAVES_PACK_0
-     795.  00:754E  52 75               	dw	WAVES_PACK_0
-     796.  00:7550  52 75               	dw	WAVES_PACK_0
-     797.  00:7552                      
-     798.  00:7552                      WAVES_PACK_0:
-     799.  00:7552  (0080)              				incbin	"../resources/waves.dat"
-     800.  00:75D2                      
-     801.  00:75D2                      
-     683   00:75D2                      
-     684   00:75D2                      
-     685   00:75D2                      
-     686   00:75D2                      
-     687   00:75D2                      
-     688   00:75D2                      
-     689   00:75D2                      
-     690   00:75D2                      tiles2copycoordsTable:
-     691   00:75D2  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
-     692   00:79D2                      StageResources:
-     693   00:79D2                              ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
-     694   00:79D2                              ;word   pointer at tileset bitmap
-     695   00:79D2                              ; be aware stage map always starts at #8000
-     696   00:79D2                              ;Stage 1
-     697   00:79D2  0A 0C                       db      10,12
-     698   00:79D4  00 8E                       dw      bitmap_tileset_map_0
-     699   00:79D6                              ;Stage 2
-     700   00:79D6  0C 07                       db      12,7
-     701   00:79D8  50 96                       dw      bitmap_tileset_map_1
-     702   00:79DA                              ;Stage 3
-     703   00:79DA  0E 07                       db      14,7
-     704   00:79DC  D0 92                       dw      bitmap_tileset_map_2
-     705   00:79DE                              ;Stage 4
-     706   00:79DE  10 0E                       db      16,14
-     707   00:79E0  30 97                       dw      bitmap_tileset_map_3
-     708   00:79E2                      
-     709   00:79E2                      
-     710   00:79E2                      StageMaxXWorld:
-     711   00:79E2                                      ;word max  map_step_counter
-     712   00:79E2                                      ;bytes upper rect color, lower rect color
-     713   00:79E2  16 07                       dw      1815+1-2
-     714   00:79E4  EE EE                       db      #ee,#ee; 14,14
-     715   00:79E6                              
-     716   00:79E6  D5 0B                       dw      3030+1-2
-     717   00:79E8  EE EE                       db      #ee,#ee; 14,14
-     718   00:79EA                              
-     719   00:79EA  D4 09                       dw      2520+1-2-3
-     720   00:79EC  FF EE                       db      #ff,#ee; 15,14
-     721   00:79EE                              
-     722   00:79EE  56 0C                       dw      3159+1-2
-     723   00:79F0  77 88                       db      #77,#88; 7,8
-     724   00:79F2                      
-     725   00:79F2                      
-     726   00:79F2                      
-     727   00:79F2  00 (1550)                   ds  #8000-$
+     274.  00:7304                      		;ends with hl pointing at next frame
+     275.  00:7304                      
+     276.  00:7304  4F                  		ld		c,a
+     277.  00:7305  21 45 C0            		ld		hl,SCC_REGS+#E		;vol channel 5
+     278.  00:7308  3A 32 CC            		ld		a,[scc_volumen_factor]
+     279.  00:730B  47                  		ld		b,a
+     280.  00:730C                      
+     281.  00:730C                      		;fix volumen
+     282.  00:730C                      		;	a for second byte header initially is like this
+     283.  00:730C                      		;		X54321FF , X we don't care , F freq channel 5, 54321 are channel volume bits
+     284.  00:730C                      		;  after last rrca a= 54321FFX
+     285.  00:730C                      		;  let's do the other way round
+     286.  00:730C                      		; c = a
+     287.  00:730C                      		;  rlc c
+     288.  00:730C                      		repeat 5		
+     289.  00:730C                    < 		rlc c	
+     290.  00:730C                    < 		SCC_FIX_VOL
+     291.  00:730C                    < 		dec		hl
+     292.  00:730C                    < 		endrepeat
+     292.  00:730C  CB 01 7E 90 30 01 AF 77 2B CB 01 7E 90 30 01 AF 
+     292.  00:731C  77 2B CB 01 7E 90 30 01 AF 77 2B CB 01 7E 90 30 
+     292.  00:732C  01 AF 77 2B CB 01 7E 90 30 01 AF 77 2B 
+     293.  00:7339                      
+     294.  00:7339  E1                  		pop		hl
+     295.  00:733A                      
+     296.  00:733A                      .frame_end:
+     297.  00:733A  22 16 C0            		ld		[replayer_current_index],hl		
+     298.  00:733D  3E 01               		ld		a,1
+     299.  00:733F  32 1B C0            		ld		(frame_over),a		
+     300.  00:7342  C3 0F 72            		jp		.loop
+     301.  00:7345                      		
+     302.  00:7345                      		
+     303.  00:7345                      		
+     304.  00:7345                      .command:
+     305.  00:7345  3C                  		inc		a		;#ff? wait next frame
+     306.  00:7346  CA CB 73            		jp		z,command_wait_frame
+     307.  00:7349  3C                  		inc		a		;#fe ? means end
+     308.  00:734A  CA DB 73            		jp		z,command_end
+     309.  00:734D  3C                  		inc		a		;;fd? new block
+     310.  00:734E  CA E7 73            		jp		z,command_new_block
+     311.  00:7351  C3 E4 73            		jp		command_no_implemented
+     312.  00:7354                      
+     313.  00:7354                      
+     314.  00:7354                      
+     315.  00:7354                      
+     316.  00:7354                      ;;;; now SFXs
+     317.  00:7354                      .play_sfx:
+     318.  00:7354  3A 1E C0            		ld		a,[sfx_current_sfx]		;sfx 255 means there is not sfx
+     319.  00:7357  3C                  		inc		a
+     320.  00:7358  C8                  		ret		z
+     321.  00:7359                      		
+     322.  00:7359                      		SetK5Bank34 SFX_PAGE
+     322.  00:7359                    > 
+     322.  00:7359                    > 
+     322.  00:7359  3E 04             >   LD A,megaromPage
+     322.  00:735B  32 00 90          >   ld (#9000), A
+     322.  00:735E  3C                >   inc a
+     322.  00:735F  32 00 B0          >   ld (#B000), A
+     323.  00:7362                      
+     324.  00:7362  AF                  		xor		a
+     325.  00:7363  32 1B C0            		ld		[frame_over],a
+     326.  00:7366                      
+     327.  00:7366                      .loop_sfx:
+     328.  00:7366  3A 1B C0            		ld		a,[frame_over]
+     329.  00:7369  B7                  		or		a
+     330.  00:736A  C2 BF 73            		jp		nz,.done
+     331.  00:736D                      		
+     332.  00:736D  2A 1C C0            		ld		hl,[replayer_sfx_current_index]
+     333.  00:7370  7E                  		ld		a,[hl]
+     334.  00:7371  23                  		inc		hl
+     335.  00:7372  22 1C C0            		ld		[replayer_sfx_current_index],hl
+     336.  00:7375                      ;;;;
+     337.  00:7375                      
+     338.  00:7375  CB 7F               		bit		7,a		;1 command, 0 no command
+     339.  00:7377  28 14               		jr.		z,.nocommand_sfx
+     340.  00:7379                      ;command
+     341.  00:7379  3C                  		inc		a		;#ff? wait next frame
+     342.  00:737A  CA BF 73            		jp		z,.done
+     343.  00:737D  3C                  		inc		a		;#fe ? means end
+     344.  00:737E  C2 E4 73            		jp		nz,command_no_implemented
+     345.  00:7381                      .command_end_sfx:
+     346.  00:7381  3E FF               		ld		a,#ff
+     347.  00:7383  32 1E C0            		ld		[sfx_current_sfx],a
+     348.  00:7386  3E BF               		ld		a,10111111b
+     349.  00:7388  32 2F C0            		ld		[PSG_REGS+7],a
+     350.  00:738B  18 32               		jr.     .done
+     351.  00:738D                      		
+     352.  00:738D                      .nocommand_sfx:
+     353.  00:738D                      		;bit		6,a
+     354.  00:738D                      		;jr.		z,.sfx_C						;no PSG info-> done for this frame		;TODO:optimize... this shouldn't ever happen!!
+     355.  00:738D                      		;consume control/psg byte
+     356.  00:738D                      		;BYTE    COMMAND bit1, COMMAND bit0/PSG, SCC, PSG Channel B Volumen, MIXER channel B, NOISE freq, PSG Channel B Freq bit1 high byte, PSG Channel B  Freq bit0 lowbyte
+     357.  00:738D  11 28 C0            		ld		de,PSG_REGS				;starts at psg channel A| freq lowbyte		
+     358.  00:7390  0F                  		rrca		;PSG Channel A freq low byte?
+     359.  00:7391                      		SETMUSICREGVAL
+     359.  00:7391  30 05             >   jr  nc,1f
+     359.  00:7393  46                >   ld  b,(hl)
+     359.  00:7394  EB                >   ex  de,hl
+     359.  00:7395  70                >   ld  (hl),b
+     359.  00:7396  EB                >   ex  de,hl
+     359.  00:7397  23                >   inc  hl
+     359.  00:7398                    > 1:
+     360.  00:7398  13                  		inc		de
+     361.  00:7399                      		
+     362.  00:7399  0F                  		rrca		;PSG Channel A freq high byte?
+     363.  00:739A                      		SETMUSICREGVAL
+     363.  00:739A  30 05             >   jr  nc,1f
+     363.  00:739C  46                >   ld  b,(hl)
+     363.  00:739D  EB                >   ex  de,hl
+     363.  00:739E  70                >   ld  (hl),b
+     363.  00:739F  EB                >   ex  de,hl
+     363.  00:73A0  23                >   inc  hl
+     363.  00:73A1                    > 1:
+     364.  00:73A1                      		
+     365.  00:73A1  11 2E C0            		ld		de,PSG_REGS+6				;noise freq	
+     366.  00:73A4  0F                  		rrca	
+     367.  00:73A5                      		SETMUSICREGVAL
+     367.  00:73A5  30 05             >   jr  nc,1f
+     367.  00:73A7  46                >   ld  b,(hl)
+     367.  00:73A8  EB                >   ex  de,hl
+     367.  00:73A9  70                >   ld  (hl),b
+     367.  00:73AA  EB                >   ex  de,hl
+     367.  00:73AB  23                >   inc  hl
+     367.  00:73AC                    > 1:
+     368.  00:73AC  13                  		inc		de
+     369.  00:73AD                      		
+     370.  00:73AD  0F                  		rrca									;Channel A mixer
+     371.  00:73AE  DC C0 73            		call	c,psg_set_mixer				
+     372.  00:73B1                      		
+     373.  00:73B1  11 30 C0            		ld		de,PSG_REGS+8				;Channel A vol
+     374.  00:73B4  0F                  		rrca										
+     375.  00:73B5                      		SETMUSICREGVAL
+     375.  00:73B5  30 05             >   jr  nc,1f
+     375.  00:73B7  46                >   ld  b,(hl)
+     375.  00:73B8  EB                >   ex  de,hl
+     375.  00:73B9  70                >   ld  (hl),b
+     375.  00:73BA  EB                >   ex  de,hl
+     375.  00:73BB  23                >   inc  hl
+     375.  00:73BC                    > 1:
+     376.  00:73BC                      		;No SCC Data for sure
+     377.  00:73BC                      		
+     378.  00:73BC  22 1C C0            		ld		[replayer_sfx_current_index],hl	
+     379.  00:73BF                      ;;;;
+     380.  00:73BF                      
+     381.  00:73BF                      
+     382.  00:73BF                      .done:
+     383.  00:73BF                      		;para megarom - como no tendremos que reestablecer cambio de datos <-> musica, no hace falta
+     384.  00:73BF                      		;ld		a,1
+     385.  00:73BF                      		;ld		[#77FF],a		
+     386.  00:73BF                      
+     387.  00:73BF                      
+     388.  00:73BF  C9                  		ret
+     389.  00:73C0                      
+     390.  00:73C0                      
+     391.  00:73C0                      psg_set_mixer:
+     392.  00:73C0  F5                  		push	af
+     393.  00:73C1                      		;ld		b,(hl)				;7
+     394.  00:73C1  06 B6               		ld		b,10110110b
+     395.  00:73C3  7E                  		ld		a,(hl)
+     396.  00:73C4  B0                  		or		b
+     397.  00:73C5  EB                  		ex		de,hl				;4
+     398.  00:73C6  77                  		ld		(hl),a
+     399.  00:73C7  EB                  		ex		de,hl				;4
+     400.  00:73C8  23                  		inc		hl					;6
+     401.  00:73C9  F1                  		pop		af
+     402.  00:73CA  C9                  		ret							;10
+     403.  00:73CB                      
+     404.  00:73CB                      		
+     405.  00:73CB                      ; ;hl - 	SCC_REG 
+     406.  00:73CB                      ; ;a - bits header
+     407.  00:73CB                      ; ;b - vol factor
+     408.  00:73CB                      ; scc_fix_vol:
+     409.  00:73CB                      ; 		ex		af,af'
+     410.  00:73CB                      ; 		ld		a,(hl)
+     411.  00:73CB                      ; 		sub		b
+     412.  00:73CB                      ; 		jr		nc,1f
+     413.  00:73CB                      ; 		xor		a
+     414.  00:73CB                      ; 1:
+     415.  00:73CB                      ; 		ld		(hl),a
+     416.  00:73CB                      ; 		ex		af,af'
+     417.  00:73CB                      ; 		ret
+     418.  00:73CB                      
+     419.  00:73CB                      
+     420.  00:73CB                      
+     421.  00:73CB                      command_wait_frame:
+     422.  00:73CB  3E 01               			ld		a,1
+     423.  00:73CD  32 1B C0            			ld		[frame_over],a		;!=0
+     424.  00:73D0  C3 0F 72            			jp		play_frame.loop
+     425.  00:73D3                      
+     426.  00:73D3                      
+     427.  00:73D3                      command_wait_frame_sfx:
+     428.  00:73D3  3E 01               			ld		a,1
+     429.  00:73D5  32 1B C0            			ld		[frame_over],a		;!=0
+     430.  00:73D8  C3 66 73            			jp		play_frame.loop_sfx
+     431.  00:73DB                      
+     432.  00:73DB                      
+     433.  00:73DB                      
+     434.  00:73DB                      
+     435.  00:73DB                      
+     436.  00:73DB                      command_end:
+     437.  00:73DB                      			;call	cleanSCCandPSGregs
+     438.  00:73DB  C3 72 74            			jp		play_next_chunk
+     439.  00:73DE                      
+     440.  00:73DE                      
+     441.  00:73DE                      
+     442.  00:73DE                      command_end_sfx:
+     443.  00:73DE  3E FF               			ld		a,255
+     444.  00:73E0  32 1E C0            			ld		[sfx_current_sfx],a		
+     445.  00:73E3  C9                  			ret
+     446.  00:73E4                      
+     447.  00:73E4                      
+     448.  00:73E4                      
+     449.  00:73E4                      
+     450.  00:73E4                      command_new_block_sfx:
+     451.  00:73E4                      command_no_implemented:
+     452.  00:73E4  C3 E4 73            			jp		$
+     453.  00:73E7                      
+     454.  00:73E7                      
+     455.  00:73E7                      
+     456.  00:73E7                      command_new_block:
+     457.  00:73E7                      			;para megarom
+     458.  00:73E7  21 00 A0            			ld		hl,#A000
+     459.  00:73EA  22 16 C0            			ld		[replayer_current_index],hl
+     460.  00:73ED  3A 18 C0            			ld		a,[music_current_page]
+     461.  00:73F0  3C                  			inc		a
+     462.  00:73F1  32 18 C0            			ld		[music_current_page],a
+     463.  00:73F4  32 00 B0            			ld		[#B000],a			
+     464.  00:73F7  C3 0F 72            			jp		play_frame.loop
+     465.  00:73FA                      
+     466.  00:73FA                      ;we must not find this command
+     467.  00:73FA                      ; command_new_block_sfx:
+     468.  00:73FA                      ; 			;para megarom
+     469.  00:73FA                      ; 			ld		hl,#A000
+     470.  00:73FA                      ; 			ld		[replayer_sfx_current_index],hl
+     471.  00:73FA                      ; 			ld		a,[sfx_current_page]
+     472.  00:73FA                      ; 			inc		a
+     473.  00:73FA                      ; 			ld		[sfx_current_page],a
+     474.  00:73FA                      ; 			ld		[#B000],a			
+     475.  00:73FA                      ; 			jp		play_frame.loop_sfx
+     476.  00:73FA                      
+     477.  00:73FA                      
+     478.  00:73FA                      
+     479.  00:73FA                      
+     480.  00:73FA                      
+     481.  00:73FA                      
+     482.  00:73FA                      ; a - music number
+     483.  00:73FA                      play_sfx_number:
+     484.  00:73FA  32 1E C0            	ld		[sfx_current_sfx],a
+     485.  00:73FD  21 3C 75            	ld		hl,tabla_sfx
+     486.  00:7400  87                  	add		a,a
+     487.  00:7401  CD B8 45            	call	ADD_A_HL
+     488.  00:7404  7E                  	ld		a,[hl]
+     489.  00:7405  32 1C C0            	ld		[replayer_sfx_current_index+0],a
+     490.  00:7408  23                  	inc		hl
+     491.  00:7409  7E                  	ld		a,[hl]
+     492.  00:740A  32 1D C0            	ld		[replayer_sfx_current_index+1],a	
+     493.  00:740D  C9                  	ret
+     494.  00:740E                      
+     495.  00:740E                      
+     496.  00:740E                      
+     497.  00:740E                      
+     498.  00:740E                      ; a - music number		
+     499.  00:740E                      play_song:	
+     500.  00:740E  32 4B C0                    ld              [current_song_made_of_chunks],a
+     501.  00:7411  11 32 75                    ld              de,songs_list
+     502.  00:7414  26 00                       ld              h,0
+     503.  00:7416  6F                          ld              l,a
+     504.  00:7417  29                          add             hl,hl   ;x2
+     505.  00:7418  19                          add             hl,de
+     506.  00:7419  5E                          ld              e,[hl]
+     507.  00:741A  23                          inc             hl
+     508.  00:741B  56                          ld              d,[hl]       
+     509.  00:741C  ED 53 49 C0                 ld              [first_current_music_made_of_chunks_pattern_list_ptr],de
+     510.  00:7420  D5                          push			de
+     511.  00:7421  CD 30 74                    call            .init_sound_vars
+     512.  00:7424  D1                          pop				de
+     513.  00:7425                      .restart_from_offset:
+     514.  00:7425  ED 53 47 C0                 ld              [current_music_made_of_chunks_pattern_list_ptr],de
+     515.  00:7429  1A                          ld              a,[de]                          ;chunk number
+     516.  00:742A  CD 58 74                    call           	setup_new_chunk
+     517.  00:742D  C3 FE 71            		jp				play_frame
+     518.  00:7430                      
+     519.  00:7430                      
+     520.  00:7430                      .init_sound_vars:	
+     521.  00:7430                      	;load SCC waves
+     522.  00:7430  3A 4B C0            	ld		a,[current_song_made_of_chunks]
+     523.  00:7433  07                  	rlca						;x2
+     524.  00:7434  5F                  	ld		e,a
+     525.  00:7435  16 00               	ld		d,0
+     526.  00:7437  DD 21 42 75         	ld		ix,TABLA_SCC_WAVES
+     527.  00:743B  DD 19               	add		ix,de
+     528.  00:743D  DD 6E 00            	ld		l,[ix+0]
+     529.  00:7440  DD 66 01            	ld		h,[ix+1]
+     530.  00:7443                      	
+     531.  00:7443                      	;ld		a,55				;sfxs & waves
+     532.  00:7443                      	;ld		[#B000],a			;they start at #A000
+     533.  00:7443                      	
+     534.  00:7443                      	
+     535.  00:7443  3E 3F               	ld		a,#3f
+     536.  00:7445  32 00 90            	ld		[#9000],a
+     537.  00:7448                      
+     538.  00:7448                      	;unmute 5 scc channels			
+     539.  00:7448  3E 1F               	ld		a,#1f
+     540.  00:744A  32 8F 98            	LD		[SCC_SWITCH],A		;activates all channels on SCC			
+     541.  00:744D                      
+     542.  00:744D                      	;hl set
+     543.  00:744D  11 00 98            	LD      DE,SCC_WAV_MEM
+     544.  00:7450  01 80 00            	LD      BC,$20*4
+     545.  00:7453  ED B0               	LDIR			
+     546.  00:7455                      	
+     547.  00:7455                      	
+     548.  00:7455  C3 85 71            	jp		cleanSCCandPSGregs
+     549.  00:7458                      
+     550.  00:7458                      
+     551.  00:7458                      
+     552.  00:7458                      ;a - chunk number
+     553.  00:7458                      setup_new_chunk:       
+     554.  00:7458  11 07 75                    ld              de,music_chunks_offsets_table
+     555.  00:745B  26 00                       ld              h,0
+     556.  00:745D  6F                          ld              l,a
+     557.  00:745E  29                          add             hl,hl
+     558.  00:745F  19                          add             hl,de
+     559.  00:7460  5E                          ld              e,[hl]
+     560.  00:7461  23                          inc             hl
+     561.  00:7462  56                          ld              d,[hl]
+     562.  00:7463  ED 53 16 C0                 ld		[replayer_current_index],de
+     563.  00:7467                      
+     564.  00:7467  21 19 75                    ld              hl,music_chunks_rompage_table
+     565.  00:746A  CD B8 45                    call            ADD_A_HL
+     566.  00:746D  7E                          ld              a,[hl]
+     567.  00:746E  32 18 C0                    ld		[music_current_page],a
+     568.  00:7471  C9                          ret
+     569.  00:7472                      
+     570.  00:7472                      
+     571.  00:7472                      play_next_chunk:
+     572.  00:7472  2A 47 C0                    ld              hl,[current_music_made_of_chunks_pattern_list_ptr]
+     573.  00:7475  23                          inc             hl
+     574.  00:7476  7E                          ld              a,[hl]
+     575.  00:7477  3C                  		inc				a		;255?	REPEAT_TOKEN
+     576.  00:7478  28 18               		jr              z,.restart_song_from_begining
+     577.  00:747A  3C                  		inc				a		;254?	STOP_TOKEN
+     578.  00:747B  28 1B               		jr              z,.stop_song
+     579.  00:747D                      		
+     580.  00:747D  22 47 C0            		ld              [current_music_made_of_chunks_pattern_list_ptr],hl		
+     581.  00:7480  D6 02               		sub				2
+     582.  00:7482  FE 80               		cp				128
+     583.  00:7484  38 D2               		jr.				c,setup_new_chunk
+     584.  00:7486  D6 80               		sub				128 ;chunk position on SONGX chunks list 128=0,129=1,...
+     585.  00:7488                      		            
+     586.  00:7488  ED 5B 49 C0                 ld              de,[first_current_music_made_of_chunks_pattern_list_ptr]
+     587.  00:748C  CD BD 45                    call            ADD_DE_A
+     588.  00:748F  C3 25 74                    jp              play_song.restart_from_offset
+     589.  00:7492                      
+     590.  00:7492                      
+     591.  00:7492                      .restart_song_from_begining:
+     592.  00:7492  3A 4B C0                    ld              a,[current_song_made_of_chunks]
+     593.  00:7495  C3 0E 74                    jp              play_song
+     594.  00:7498                      
+     595.  00:7498                      .stop_song:
+     596.  00:7498  C3 AA 71            		jp				MuteSound			
+     597.  00:749B                      
+     598.  00:749B                      
+     599.  00:749B                      
+     600.  00:749B                      
+     601.  00:749B                      
+     602.  00:749B                      
+     603.  00:749B                      
+     604.  00:749B                      ;DETECCION DEL SCC - KONAMI
+     605.  00:749B                      
+     606.  00:749B  01 00 04            KDETECTSCC:     LD     	BC,$0400
+     607.  00:749E  21 C1 FC                            LD     	HL,$FCC1
+     608.  00:74A1  C5                  JC3B8:          PUSH   	BC
+     609.  00:74A2  E5                                  PUSH   	HL
+     610.  00:74A3  7E                                  LD     	A,[HL]
+     611.  00:74A4  CB 7F                               BIT    	7,A
+     612.  00:74A6  20 06                               JR     	NZ,JC3C5
+     613.  00:74A8  79                                  LD     	A,C
+     614.  00:74A9  CD CE 74                            CALL   	JC3E5
+     615.  00:74AC  18 03                               JR     	JC3C8
+     616.  00:74AE  CD BE 74            JC3C5:          CALL   	JC3D5
+     617.  00:74B1  E1                  JC3C8:          POP    	 HL
+     618.  00:74B2  C1                                  POP    	 BC
+     619.  00:74B3                      
+     620.  00:74B3  D8                                  RET    	 C
+     621.  00:74B4  23                                  INC    	 HL
+     622.  00:74B5  0C                                  INC    	 C
+     623.  00:74B6  10 E9                               DJNZ   	 JC3B8
+     624.  00:74B8  3E FF                               LD     	 A,$FF
+     625.  00:74BA  32 27 C0                            LD     	 [SCCSLOT],A
+     626.  00:74BD  C9                                  RET
+     627.  00:74BE  E6 80               JC3D5:          AND    	 $80
+     628.  00:74C0  B1                                  OR     	 C
+     629.  00:74C1                      
+     630.  00:74C1  06 04                               LD     	 B,04
+     631.  00:74C3  C5                  JC3DA:          PUSH   	 BC
+     632.  00:74C4  CD CE 74                            CALL   	 JC3E5
+     633.  00:74C7  C1                                  POP    	 BC
+     634.  00:74C8  D8                                  RET    	 C
+     635.  00:74C9  C6 04                               ADD    	 A,$04
+     636.  00:74CB  10 F6                               DJNZ   	 JC3DA
+     637.  00:74CD  C9                                  RET
+     638.  00:74CE                      
+     639.  00:74CE  32 27 C0            JC3E5:          LD     	 [SCCSLOT],A
+     640.  00:74D1  CD E0 74                            CALL   	 JC401
+     641.  00:74D4                                      ;PUSH  	  AF
+     642.  00:74D4                                      ;LD    	  A,[$F342]
+     643.  00:74D4                                      ;LD    	  H,$80
+     644.  00:74D4                                      ;CALL  	  $0024
+     645.  00:74D4                                      ;POP   	  AF
+     646.  00:74D4  30 05                               JR     	 NC,JC3FC
+     647.  00:74D6  3A 27 C0                            LD     	 A,[SCCSLOT]
+     648.  00:74D9  37                                  SCF
+     649.  00:74DA  C9                                  RET
+     650.  00:74DB                      
+     651.  00:74DB  3A 27 C0            JC3FC:          LD     	 A,[SCCSLOT]
+     652.  00:74DE  A7                                  AND    	 A
+     653.  00:74DF  C9                                  RET
+     654.  00:74E0                      
+     655.  00:74E0  26 80               JC401:          LD     	 H,$80
+     656.  00:74E2  CD 24 00                            CALL   	 $0024 ; enaslt_mio
+     657.  00:74E5  3E 02                               LD     	 A,02
+     658.  00:74E7  32 00 90                            LD     	 [$9000],A
+     659.  00:74EA  CD F4 74                            CALL   	 JC415
+     660.  00:74ED  38 10                               JR     	 C,JC420
+     661.  00:74EF  3E 3F                               LD     	 A,$3F
+     662.  00:74F1  32 00 90                            LD     	 [$9000],A
+     663.  00:74F4                      
+     664.  00:74F4  21 00 98            JC415:          LD     	 HL,$9800
+     665.  00:74F7  7E                                  LD      A,[HL]
+     666.  00:74F8  2F                                  CPL
+     667.  00:74F9  77                                  LD      [HL],A
+     668.  00:74FA  BE                                  CP      [HL]
+     669.  00:74FB  20 02                               JR      NZ,JC420
+     670.  00:74FD  37                                  SCF
+     671.  00:74FE  C9                                  RET
+     672.  00:74FF  B7                  JC420:          OR      A
+     673.  00:7500  C9                                  RET
+     674.  00:7501                      
+     675.  00:7501                      
+     676.  00:7501                      
+     677.  00:7501  3E 1F               UNMUTE_SCC:		LD	A,00011111B
+     678.  00:7503  32 8F 98            				LD	[SCC_SWITCH],A
+     679.  00:7506  C9                  				RET
+     680.  00:7507                      
+     681.  00:7507                      
+     682.  00:7507                      
+     683.  00:7507                      
+     684.  00:7507                      
+     685.  00:7507                      
+     686.  00:7507                      
+     687.  00:7507                      
+     688.  00:7507                      
+     689.  00:7507                      
+     690.  00:7507                      
+     691.  00:7507                      
+     692.  00:7507                      
+     693.  00:7507                      
+     694.  00:7507                      
+     695.  00:7507                      ;alarm
+     696.  00:7507  (00:0018)           CHUNK0_START_PAGE    equ    2+22
+     697.  00:7507  (00:A000)           CHUNK0_START_OFFSET  equ    #A000 
+     698.  00:7507                      
+     699.  00:7507                      ;intermission
+     700.  00:7507  (00:0018)           CHUNK1_START_PAGE    equ    2+22
+     701.  00:7507  (00:ACD1)           CHUNK1_START_OFFSET  equ    #ACD1 
+     702.  00:7507                      
+     703.  00:7507                      ;menu
+     704.  00:7507  (00:0019)           CHUNK2_START_PAGE    equ    3+22
+     705.  00:7507  (00:B2C8)           CHUNK2_START_OFFSET  equ    #B2C8 
+     706.  00:7507                      
+     707.  00:7507                      ;tune0_chunk0
+     708.  00:7507  (00:001B)           CHUNK3_START_PAGE    equ    5+22
+     709.  00:7507  (00:A2C7)           CHUNK3_START_OFFSET  equ    #A2C7 
+     710.  00:7507                      
+     711.  00:7507                      ;tune0_chunk1
+     712.  00:7507  (00:001C)           CHUNK4_START_PAGE    equ    6+22
+     713.  00:7507  (00:A9A7)           CHUNK4_START_OFFSET  equ    #A9A7 
+     714.  00:7507                      
+     715.  00:7507                      ;tune1_chunk0
+     716.  00:7507  (00:0023)           CHUNK5_START_PAGE    equ    13+22
+     717.  00:7507  (00:A302)           CHUNK5_START_OFFSET  equ    #A302 
+     718.  00:7507                      
+     719.  00:7507                      ;tune1_chunk1
+     720.  00:7507  (00:0024)           CHUNK6_START_PAGE    equ    14+22
+     721.  00:7507  (00:AAB1)           CHUNK6_START_OFFSET  equ    #AAB1 
+     722.  00:7507                      
+     723.  00:7507                      ;tune2_chunk0
+     724.  00:7507  (00:002E)           CHUNK7_START_PAGE    equ    24+22
+     725.  00:7507  (00:AB50)           CHUNK7_START_OFFSET  equ    #AB50 
+     726.  00:7507                      
+     727.  00:7507                      ;tune2_chunk1
+     728.  00:7507  (00:002E)           CHUNK8_START_PAGE    equ    24+22
+     729.  00:7507  (00:BBE5)           CHUNK8_START_OFFSET  equ    #BBE5  
+     730.  00:7507                      
+     731.  00:7507                      
+     732.  00:7507                      
+     733.  00:7507                      
+     734.  00:7507                      
+     735.  00:7507                      
+     736.  00:7507                      music_chunks_offsets_table:
+     737.  00:7507  00 A0                       dw      CHUNK0_START_OFFSET
+     738.  00:7509  D1 AC                       dw      CHUNK1_START_OFFSET
+     739.  00:750B  C8 B2                       dw      CHUNK2_START_OFFSET
+     740.  00:750D  C7 A2                       dw      CHUNK3_START_OFFSET
+     741.  00:750F  A7 A9                       dw      CHUNK4_START_OFFSET        
+     742.  00:7511  02 A3               		dw      CHUNK5_START_OFFSET
+     743.  00:7513  B1 AA               		dw      CHUNK6_START_OFFSET
+     744.  00:7515  50 AB               		dw      CHUNK7_START_OFFSET
+     745.  00:7517  E5 BB               		dw      CHUNK8_START_OFFSET
+     746.  00:7519                      
+     747.  00:7519                      music_chunks_rompage_table:
+     748.  00:7519  18                          db      CHUNK0_START_PAGE
+     749.  00:751A  18                          db      CHUNK1_START_PAGE
+     750.  00:751B  19                          db      CHUNK2_START_PAGE
+     751.  00:751C  1B                          db      CHUNK3_START_PAGE
+     752.  00:751D  1C                          db      CHUNK4_START_PAGE                        
+     753.  00:751E  23                  		db      CHUNK5_START_PAGE                        
+     754.  00:751F  24                  		db      CHUNK6_START_PAGE                        
+     755.  00:7520  2E                  		db      CHUNK7_START_PAGE
+     756.  00:7521  2E                  		db      CHUNK8_START_PAGE
+     757.  00:7522                      
+     758.  00:7522  (00:00FF)           REPEAT_TOKEN                    equ     255
+     759.  00:7522  (00:00FE)           STOP_TOKEN						equ		254		;mutes and stops replayer
+     760.  00:7522  (00:0081)           REPEAT_FROM_CHUNK_SLOT_1        equ     128+1
+     761.  00:7522  (00:0082)           REPEAT_FROM_CHUNK_SLOT_2        equ     128+2
+     762.  00:7522  (00:0083)           REPEAT_FROM_CHUNK_SLOT_3        equ     128+3
+     763.  00:7522                      
+     764.  00:7522                      
+     765.  00:7522  00 03 04 82         SONG0:   db      0, 3, 4, REPEAT_FROM_CHUNK_SLOT_2
+     766.  00:7526  00 05 06 82         SONG1:   db      0, 5, 6, REPEAT_FROM_CHUNK_SLOT_2
+     767.  00:752A  00 07 08 82         SONG2:   db      0, 7, 8, REPEAT_FROM_CHUNK_SLOT_2
+     768.  00:752E  01 FE               SONG3:   db      1, STOP_TOKEN
+     769.  00:7530  02 FF               SONG4:   db      2, REPEAT_TOKEN
+     770.  00:7532                      
+     771.  00:7532  22 75               songs_list:     dw      SONG0
+     772.  00:7534  26 75                               dw      SONG1
+     773.  00:7536  2A 75                               dw      SONG2
+     774.  00:7538  2E 75               				dw      SONG3
+     775.  00:753A  30 75               				dw      SONG4
+     776.  00:753C                          
+     777.  00:753C                      
+     778.  00:753C                      
+     779.  00:753C                      
+     780.  00:753C  (00:8000)           SFX0_START_OFFSET  equ    #8000 
+     781.  00:753C  (00:8043)           SFX1_START_OFFSET  equ    #8000 + #43
+     782.  00:753C  (00:8074)           SFX2_START_OFFSET  equ    #8000 + #74
+     783.  00:753C                      
+     784.  00:753C                      ;All sfx in the same PSG channel (A)
+     785.  00:753C                      
+     786.  00:753C                      tabla_sfx:
+     787.  00:753C  00 80               		dw	SFX0_START_OFFSET
+     788.  00:753E  43 80               		dw	SFX1_START_OFFSET
+     789.  00:7540  74 80               		dw	SFX2_START_OFFSET
+     790.  00:7542                      
+     791.  00:7542                      
+     792.  00:7542                      TABLA_SCC_WAVES:
+     793.  00:7542  4C 75               	dw	WAVES_PACK_0 
+     794.  00:7544  4C 75               	dw	WAVES_PACK_0
+     795.  00:7546  4C 75               	dw	WAVES_PACK_0
+     796.  00:7548  4C 75               	dw	WAVES_PACK_0
+     797.  00:754A  4C 75               	dw	WAVES_PACK_0
+     798.  00:754C                      
+     799.  00:754C                      WAVES_PACK_0:
+     800.  00:754C  (0080)              				incbin	"../resources/waves.dat"
+     801.  00:75CC                      
+     802.  00:75CC                      
+     683   00:75CC                      
+     684   00:75CC                      
+     685   00:75CC                      
+     686   00:75CC                      
+     687   00:75CC                      
+     688   00:75CC                      
+     689   00:75CC                      
+     690   00:75CC                      tiles2copycoordsTable:
+     691   00:75CC  (0400)              		incbin	"../resources/maplookuptable8x8.dat"
+     692   00:79CC                      StageResources:
+     693   00:79CC                              ;byte   K5 megarom start page, bits 7-4 not in use bits 3-0 floor tiles max
+     694   00:79CC                              ;word   pointer at tileset bitmap
+     695   00:79CC                              ; be aware stage map always starts at #8000
+     696   00:79CC                              ;Stage 1
+     697   00:79CC  0A 0C                       db      10,12
+     698   00:79CE  00 8E                       dw      bitmap_tileset_map_0
+     699   00:79D0                              ;Stage 2
+     700   00:79D0  0C 07                       db      12,7
+     701   00:79D2  50 96                       dw      bitmap_tileset_map_1
+     702   00:79D4                              ;Stage 3
+     703   00:79D4  0E 07                       db      14,7
+     704   00:79D6  D0 92                       dw      bitmap_tileset_map_2
+     705   00:79D8                              ;Stage 4
+     706   00:79D8  10 0E                       db      16,14
+     707   00:79DA  30 97                       dw      bitmap_tileset_map_3
+     708   00:79DC                      
+     709   00:79DC                      
+     710   00:79DC                      StageMaxXWorld:
+     711   00:79DC                                      ;word max  map_step_counter
+     712   00:79DC                                      ;bytes upper rect color, lower rect color
+     713   00:79DC  16 07                       dw      1815+1-2
+     714   00:79DE  EE EE                       db      #ee,#ee; 14,14
+     715   00:79E0                              
+     716   00:79E0  D5 0B                       dw      3030+1-2
+     717   00:79E2  EE EE                       db      #ee,#ee; 14,14
+     718   00:79E4                              
+     719   00:79E4  D4 09                       dw      2520+1-2-3
+     720   00:79E6  FF EE                       db      #ff,#ee; 15,14
+     721   00:79E8                              
+     722   00:79E8  56 0C                       dw      3159+1-2
+     723   00:79EA  77 88                       db      #77,#88; 7,8
+     724   00:79EC                      
+     725   00:79EC                      
+     726   00:79EC                      
+     727   00:79EC  00 (1556)                   ds  #8000-$
      728   00:8000                      ;megarom page 0,1 END
      729   00:8000                      
      730   00:8000                      
@@ -13146,41 +13146,41 @@ Errors: 0
 00:0000720F   play_frame.loop
 00:00007231   play_frame.nocommand
 00:00007266   play_frame.scc
-00:00007340   play_frame.frame_end
-00:0000734B X play_frame.command
-00:0000735A   play_frame.play_sfx
-00:0000736C   play_frame.loop_sfx
-00:00007387 X play_frame.command_end_sfx
-00:00007393   play_frame.nocommand_sfx
-00:000073C5   play_frame.done
-00:000073C6   psg_set_mixer
-00:000073D1   command_wait_frame
-00:000073D9 X command_wait_frame_sfx
-00:000073E1   command_end
-00:000073E4 X command_end_sfx
-00:000073EA X command_new_block_sfx
-00:000073EA   command_no_implemented
-00:000073ED   command_new_block
-00:00007400   play_sfx_number
-00:00007414   play_song
-00:0000742B   play_song.restart_from_offset
-00:00007436   play_song.init_sound_vars
-00:0000745E   setup_new_chunk
-00:00007478   play_next_chunk
-00:00007498   play_next_chunk.restart_song_from_begining
-00:0000749E   play_next_chunk.stop_song
-00:000074A1   KDETECTSCC
-00:000074A7   JC3B8
-00:000074B4   JC3C5
-00:000074B7   JC3C8
-00:000074C4   JC3D5
-00:000074C9   JC3DA
-00:000074D4   JC3E5
-00:000074E1   JC3FC
-00:000074E6   JC401
-00:000074FA   JC415
-00:00007505   JC420
-00:00007507   UNMUTE_SCC
+00:0000733A   play_frame.frame_end
+00:00007345 X play_frame.command
+00:00007354   play_frame.play_sfx
+00:00007366   play_frame.loop_sfx
+00:00007381 X play_frame.command_end_sfx
+00:0000738D   play_frame.nocommand_sfx
+00:000073BF   play_frame.done
+00:000073C0   psg_set_mixer
+00:000073CB   command_wait_frame
+00:000073D3 X command_wait_frame_sfx
+00:000073DB   command_end
+00:000073DE X command_end_sfx
+00:000073E4 X command_new_block_sfx
+00:000073E4   command_no_implemented
+00:000073E7   command_new_block
+00:000073FA   play_sfx_number
+00:0000740E   play_song
+00:00007425   play_song.restart_from_offset
+00:00007430   play_song.init_sound_vars
+00:00007458   setup_new_chunk
+00:00007472   play_next_chunk
+00:00007492   play_next_chunk.restart_song_from_begining
+00:00007498   play_next_chunk.stop_song
+00:0000749B   KDETECTSCC
+00:000074A1   JC3B8
+00:000074AE   JC3C5
+00:000074B1   JC3C8
+00:000074BE   JC3D5
+00:000074C3   JC3DA
+00:000074CE   JC3E5
+00:000074DB   JC3FC
+00:000074E0   JC401
+00:000074F4   JC415
+00:000074FF   JC420
+00:00007501   UNMUTE_SCC
 00:00000018   CHUNK0_START_PAGE
 00:0000A000   CHUNK0_START_OFFSET
 00:00000018   CHUNK1_START_PAGE
@@ -13199,28 +13199,28 @@ Errors: 0
 00:0000AB50   CHUNK7_START_OFFSET
 00:0000002E   CHUNK8_START_PAGE
 00:0000BBE5   CHUNK8_START_OFFSET
-00:0000750D   music_chunks_offsets_table
-00:0000751F   music_chunks_rompage_table
+00:00007507   music_chunks_offsets_table
+00:00007519   music_chunks_rompage_table
 00:000000FF   REPEAT_TOKEN
 00:000000FE   STOP_TOKEN
 00:00000081 X REPEAT_FROM_CHUNK_SLOT_1
 00:00000082   REPEAT_FROM_CHUNK_SLOT_2
 00:00000083 X REPEAT_FROM_CHUNK_SLOT_3
-00:00007528   SONG0
-00:0000752C   SONG1
-00:00007530   SONG2
-00:00007534   SONG3
-00:00007536   SONG4
-00:00007538   songs_list
+00:00007522   SONG0
+00:00007526   SONG1
+00:0000752A   SONG2
+00:0000752E   SONG3
+00:00007530   SONG4
+00:00007532   songs_list
 00:00008000   SFX0_START_OFFSET
 00:00008043   SFX1_START_OFFSET
 00:00008074   SFX2_START_OFFSET
-00:00007542   tabla_sfx
-00:00007548   TABLA_SCC_WAVES
-00:00007552   WAVES_PACK_0
-00:000075D2   tiles2copycoordsTable
-00:000079D2   StageResources
-00:000079E2   StageMaxXWorld
+00:0000753C   tabla_sfx
+00:00007542   TABLA_SCC_WAVES
+00:0000754C   WAVES_PACK_0
+00:000075CC   tiles2copycoordsTable
+00:000079CC   StageResources
+00:000079DC   StageMaxXWorld
 00:00008000   intermission_bitmap_0
 00:0000C000 X intermission_bitmap_0_end
 00:00008000 X sfx_data

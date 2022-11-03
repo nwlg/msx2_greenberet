@@ -37,16 +37,16 @@ endmacro
 
 macro	SCC_FIX_VOL
 ;hl - 	SCC_REG 
-;a - bits header
+;c - bits header
 ;b - vol factor
-		ex		af,af'
+		;ex		af,af'
 		ld		a,(hl)
 		sub		b
 		jr		nc,1f
 		xor		a
 1:
 		ld		(hl),a
-		ex		af,af'
+		;ex		af,af'
 endmacro
 
 
