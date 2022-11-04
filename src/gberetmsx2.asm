@@ -794,7 +794,7 @@ branding_bitmap_1_end:
 
         ds  #C000-$
 ;megarom page 8,9 END
-
+                ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; FREE 
 ;megarom page 10,11
         org #8000
 map_0:		
