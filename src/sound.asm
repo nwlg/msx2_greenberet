@@ -779,24 +779,50 @@ songs_list:     dw      SONG0
 
 
 
-SFX0_START_OFFSET  equ    #8000 
-SFX1_START_OFFSET  equ    #8000 + #43
-SFX2_START_OFFSET  equ    #8000 + #e6
-SFX3_START_OFFSET  equ    #8000 + #16b
+SFXS_BASE_OFFSET  equ    #8000 
+
+
+sfx0_offset        equ 0x0000 + SFXS_BASE_OFFSET   			;knife4_n
+sfx1_offset        equ 0x0043 + SFXS_BASE_OFFSET			;knife3_n
+sfx2_offset        equ 0x007a + SFXS_BASE_OFFSET			;w_pick_n
+sfx3_offset        equ 0x0111 + SFXS_BASE_OFFSET			;flame1_n
+sfx4_offset        equ 0x01b4 + SFXS_BASE_OFFSET			;rocket_n
+sfx5_offset        equ 0x026f + SFXS_BASE_OFFSET			;granade_n
+sfx6_offset        equ 0x0318 + SFXS_BASE_OFFSET			;bomb_n
+sfx7_offset        equ 0x039d + SFXS_BASE_OFFSET			;helicopter_n
+sfx8_offset        equ 0x0566 + SFXS_BASE_OFFSET			;death2_n
+sfx9_offset        equ 0x06e7 + SFXS_BASE_OFFSET			;gun_n
+sfx10_offset       equ 0x0724 + SFXS_BASE_OFFSET			;bosses_n
+
+
+
 
 ;All sfx in the same PSG channel (A)
-
-
 SFX_STABBING		equ			0
-SFX_FLAME			equ			1
-SFX_EXPLOSION		equ			2
-SFX_GYROCOPTER		equ			3
+SFX_STABBING2		equ			1
+SFX_PICK			equ			2
+SFX_FLAME			equ			3
+SFX_ROCKET			equ			4
+SFX_GRANADE			equ			5
+SFX_BOMB			equ			6
+SFX_GYROCOPTER		equ			7
+SFX_DEATH			equ			8
+SFX_GUN				equ			9
+SFX_BOSSES			equ			10
+
 
 tabla_sfx:
-		dw	SFX0_START_OFFSET	;stabbing
-		dw	SFX1_START_OFFSET	;flame
-		dw	SFX2_START_OFFSET	;bomb
-		dw	SFX3_START_OFFSET	;helicopter
+	dw	sfx0_offset	;knife4_n
+	dw	sfx1_offset ;knife3_n
+	dw	sfx2_offset ;w_pick_n
+	dw	sfx3_offset ;flame1_n
+	dw	sfx4_offset ;rocket_n
+	dw	sfx5_offset ;granade_n
+	dw	sfx6_offset ;bomb_n
+	dw	sfx7_offset ;helicopter_n
+	dw	sfx8_offset ;death2_n
+	dw	sfx9_offset ;gun_n
+	dw	sfx10_offset ;bosses_n
 
 
 TABLA_SCC_WAVES:

@@ -1,6 +1,11 @@
 BULLET_SPEED            equ              #0800
 
 InitBullet:
+
+                ;SFX
+		ld              a,SFX_GUN
+		call	        play_sfx_number
+
 			ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a
 			call	jumpIndex

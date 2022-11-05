@@ -1,0 +1,11 @@
+knife4_n.csv,0
+knife3_n.csv,0
+w_pick_n.csv,0
+flame1_n.csv,0
+rocket_n.csv,0
+granade_n.csv,0
+bomb_n.csv,0
+helicopter_n.csv,0
+death2_n.csv,0
+gun_n.csv,0
+bosses_n.csv,0

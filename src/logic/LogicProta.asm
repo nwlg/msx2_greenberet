@@ -96,7 +96,6 @@ LogicProta:
                 
 1:                
                 
-                
                 dec             (hl)                    ;pulsado->dec counter
 
 
@@ -252,6 +251,13 @@ ProtaActionDown:
 
         ;start ducking stabbing 
         ld              [ix+ACTOR.Status],PROTA_STATUS_STABBING_DUCKING
+        ;ld              a,[ProtaStabCounter]
+        ;or              a
+        ;jr              nz,.knifealreadyout2
+		ld              a,SFX_STABBING2
+		call	        play_sfx_number
+;.knifealreadyout2:
+
         ld              a,PROTA_STAB_COUNTER_MAX
         ld              [ProtaStabCounter],a  ;set stab counter 
 
@@ -583,6 +589,13 @@ ProtaStatusJumping:
         bit             4,a        
         jr              z,1f
         ;request stabbing when jumping
+                ld              a,[ProtaStabCounter]
+                or              a
+                jr              nz,.knifealreadyout
+                ld              a,SFX_STABBING2
+                call	        play_sfx_number
+
+.knifealreadyout:
         ld              a,PROTA_STAB_COUNTER_MAX        ;recharge counter... we don't care about countdown
         ld              [ProtaStabCounter],a        
         call            ProtaActionStab.common          ;sets stabbing scene

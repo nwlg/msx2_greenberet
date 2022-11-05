@@ -1221,18 +1221,22 @@ CheckActorCollision:
 
 
 KillProta:
+
+		ld              a,SFX_DEATH
+		call	        play_sfx_number
+.knifealreadyout2:
 ;advance 1 frame more
 		call	WaitCopyToFinish
 		call	flip_drawing_displaying_pages
 		ld		a,1
 		ld		(framePainted),a
-		call	MuteSound
+
 
 
 
 ;;regular operation
 					xor		a
-					ld		b,40
+					ld		b,150
 .loop:
 					push	bc
 					ld		b,7
@@ -1259,6 +1263,10 @@ KillProta:
 					ld		(MainLogicCounter),a
 					ld		hl,replayer_flags
 					res		7,(hl)
+
+
+		call	MuteSound
+
 					ret
 
 

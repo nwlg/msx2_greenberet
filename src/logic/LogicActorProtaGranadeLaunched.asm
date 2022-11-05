@@ -9,6 +9,11 @@ PROTAGRANADELAUNCHED_JUMP_STEP				        equ		(PROTAGRANADELAUNCHED_JUMP_INITAL
 
 
 InitProtaGranadeLaunched:
+
+                ;SFX
+		ld              a,SFX_GRANADE
+		call	        play_sfx_number
+
             ld      a,1
             ld      [bazooka_bullet_in_action],a
 

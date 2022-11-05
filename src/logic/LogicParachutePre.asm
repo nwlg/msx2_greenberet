@@ -3,6 +3,10 @@ PARACHUTE_PRE_STAY_TIME     equ     1;4 ;actually removing this first step!
 
 
 InitParachutePre:
+                ;SFX
+		ld              a,SFX_BOSSES
+		call	        play_sfx_number
+
         ld      (ix+ACTOR.Counter),PARACHUTE_PRE_STAY_TIME
         ret
 

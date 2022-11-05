@@ -11,6 +11,10 @@ BOSS4_DUCKING                           equ     1
 
 
 InitBoss4Burner:
+                ;SFX
+		ld              a,SFX_BOSSES
+		call	        play_sfx_number
+
             ld		(ix+ACTOR.Status),BOSS4_STATUS_WALKING
             ld      (ix+ACTOR.Counter),BOSS4_WALKING_COUNTER
             ld      [ix+ACTOR.YLevel],BOSS4_STANDING_UP

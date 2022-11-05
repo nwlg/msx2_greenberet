@@ -1,5 +1,10 @@
 
 InitBazookaBullet:
+
+                ;SFX
+		ld              a,SFX_ROCKET
+		call	        play_sfx_number
+
 			ld		a,[prota+ACTOR.Direction]
 			call	jumpIndex
 			dw		.init_right

@@ -9,7 +9,7 @@ InitGranadeExplosion:
             ld      (ix+ACTOR.Status), GRENADE_EXPLOSION_STATUS_WAITING_0
             ld      (ix+ACTOR.Counter), GRENADE_EXPLOSION_COUNTER
             
-            ld      a,SFX_EXPLOSION
+            ld      a,SFX_BOMB
 		    jp      play_sfx_number
             
 

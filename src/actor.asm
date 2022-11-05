@@ -226,6 +226,10 @@ GetItemBazookaActorKilled:
 		adc		3
 		ld		(bazooka_load),a
 		
+
+		ld              a,SFX_PICK
+		call	        play_sfx_number
+
 		ld		a,ITEM_BAZOOKA_ID
 		call	add_score_automatic_enemy
 		call	paint_score

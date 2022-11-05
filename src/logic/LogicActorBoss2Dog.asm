@@ -3,6 +3,10 @@ BOSS2DOG_OFFSET_LEFT_X      equ     16
 BOSS2DOG_OFFSET_RIGHT_X     equ     240
 
 InitBoss2Dog:
+                ;SFX
+		ld              a,SFX_BOSSES
+		call	        play_sfx_number
+
     		ld		a,[ix+ACTOR.Parameter]
 			ld		[ix+ACTOR.Direction],a  ;it's needed for dying scene
             or      a

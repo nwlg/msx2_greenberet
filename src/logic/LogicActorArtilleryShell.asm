@@ -2,6 +2,11 @@
 
 
 InitArtilleryShell:
+
+                ;SFX
+		ld              a,SFX_GRANADE
+		call	        play_sfx_number
+
 			call	SetActorLevel
 
             ld      (ix+ACTOR.Status), STATE_ITEM_BAZOOKA_JUMPING

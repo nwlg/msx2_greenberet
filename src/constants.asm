@@ -37,9 +37,9 @@ SNSMAT		    equ #0141
 
 
 ;------------------------------
-CHEAT_NO_HARM                   equ     1   ;1-on
+CHEAT_NO_HARM                   equ     0   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-CHEAT_START_STAGE               equ     3   ;0-3
+CHEAT_START_STAGE               equ     2   ;0-3
 ;------------------------------
 
 
