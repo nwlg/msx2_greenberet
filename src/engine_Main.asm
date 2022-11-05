@@ -588,8 +588,8 @@ display_credits:
 		call	SetVdp_Write
 
 
-		;credits bitmappage 52-62
-		ld		a,52		
+		;credits bitmappage 64-72
+		ld		a,64
 .loopload:		
 		di
 		SetK5Bank34 a
@@ -603,7 +603,7 @@ display_credits:
 		call	myldirvm
 		pop		af
 		inc		a		;advance two 8KB pages
-		cp		#3e
+		cp		#4c
 		jr		nz,.loopload
 		SetK5Bank34 a
 		ld		hl,#8000

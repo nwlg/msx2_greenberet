@@ -19,6 +19,7 @@ MEM_END:                    equ     #FC00
 
 VDP_ADDR equ 0x99
 VDP_DATA equ 0x98		
+RG8SAV: equ 0000FFE7h 
 
 PSG_A	equ	0a0h	;reg address
 PSG_W	equ	0a1h	;reg data WR
@@ -38,7 +39,7 @@ SNSMAT		    equ #0141
 ;------------------------------
 CHEAT_NO_HARM                   equ     1   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-CHEAT_START_STAGE               equ     0   ;0-3
+CHEAT_START_STAGE               equ     3   ;0-3
 ;------------------------------
 
 

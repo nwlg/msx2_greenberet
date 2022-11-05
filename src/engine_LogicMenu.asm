@@ -27,7 +27,7 @@ LogicMenu:
             call	myldirvm
 
             ;di
-            ld      a,22
+            ld      a,20
             SetK5Bank34 a            
             ld      (CurrentStageMapMegaromPage),a
             xor     a

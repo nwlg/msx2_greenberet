@@ -24,6 +24,96 @@ LogicOpening1:
             call	SetPalet
 
             di
+        ;interlaced
+		ld	a,#8C
+		out	(#99),a
+		ld	A,9+128
+		out	(#99),a			;set interlaced & alternate pages (for intelaced mode!!!) **********
+
+		ld	a,#3F
+		out	(#99),a
+		ld	A,2+128
+		out	(#99),a			;base pattern name table set (at #10000) ... if not , this doens't work!
+
+		ld	a,#28
+		out	(#99),a
+		ld	A,8+128
+		out	(#99),a			;TP bit set (color 0)
+
+
+		xor	a
+		out	(#99),a
+		ld	A,7+128
+		out	(#99),a			;back drop color to 0
+
+
+    ;;;;;first half
+            ld      a,52-2
+            SetK5Bank34 a
+            ld      (CurrentStageMapMegaromPage),a
+        xor     a
+		ld		hl,#0000
+		call	SetVdp_Write
+		ld		hl,#8000
+		ld		de,#4000
+		call	myldirvm	
+		
+            ld      a,54-2
+            SetK5Bank34 a
+		    ld      (CurrentStageMapMegaromPage),a            
+		ld		hl,#8000		
+		ld		de,#4000
+		call	myldirvm	
+		
+            ld      a,56-2
+            SetK5Bank34 a
+		    ld      (CurrentStageMapMegaromPage),a            
+		ld		hl,#8000		
+		ld		de,#4000
+		call	myldirvm	
+
+            ld      a,58-2
+            SetK5Bank34 a
+		    ld      (CurrentStageMapMegaromPage),a    		
+		ld		hl,#8000
+		ld		de,#1400;;;;;;;;;;;;;		;rest of the pic
+		call	myldirvm	
+
+
+    ;;;;;second half
+            ld      a,59-2
+            SetK5Bank34 a
+            ld      (CurrentStageMapMegaromPage),a
+        ld      a,1
+		ld		hl,#0000
+		call	SetVdp_Write
+		ld		hl,#8000
+		ld		de,#4000
+		call	myldirvm	
+		
+            ld      a,61-2
+            SetK5Bank34 a
+		    ld      (CurrentStageMapMegaromPage),a            
+		ld		hl,#8000		
+		ld		de,#4000
+		call	myldirvm	
+		
+            ld      a,63-2
+            SetK5Bank34 a
+		    ld      (CurrentStageMapMegaromPage),a            
+		ld		hl,#8000		
+		ld		de,#4000
+		call	myldirvm	
+
+            ld      a,65-2
+            SetK5Bank34 a
+		    ld      (CurrentStageMapMegaromPage),a    		
+		ld		hl,#8000
+		ld		de,#1400;;;;;;;;;;;;;		;rest of the pic
+		call	myldirvm	
+
+
+/*
             ld      a,20
             SetK5Bank34 a
             ld      (CurrentStageMapMegaromPage),a          
@@ -46,6 +136,7 @@ LogicOpening1:
             ld      hl,opening_second_half
             di
             call	myldirvm
+            */
             call    EnableScreen
             jp      nextSubStatus
 
@@ -53,24 +144,36 @@ LogicOpening1:
 LogicOpening2:
 			;clean page 0, load bitmap on page 1
             call    DisableScreen
+            ;restore screen 5
+            
+        ld      a,5
+        call    #5f
+
+        ld		bc,#0a08			;disable hw sprites
+        call	#0047		;WRTVDP
+        
+        ld		bc,#0107			;border color 1
+        call	#0047		;WRTVDP
+
+        ld		bc,#0009			;vdp 60hz & 192 lines
+        call	#0047		;WRTVDP
+
 
 			;Clean VRAM
 			ld		hl,hmmv_clean_page0
 			call	DoCopy_plain_short
 			call	WaitCopyToFinish
 
-
             call    disable_line_interrupt
-
 
 			;
 			;intermission
 			;
             di
-            ld      a,50            
+            ld      a,48
 			;SetK5Bank34 a
             ld      (CurrentStageMapMegaromPage),a          
-            SetK5Bank34 50
+            SetK5Bank34 a
 
 			ld		hl,intermission_bitmap_0_hmmc_str
 			ld		de,hmmm_small_str

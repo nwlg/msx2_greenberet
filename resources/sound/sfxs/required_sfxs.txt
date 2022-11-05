@@ -1,0 +1,14 @@
+- stabbing:
+	- Regular: knife4_n
+	- Duck and jump: knife3_n
+- getting special weapon: w_pick_n
+- prota shooting special weapon:
+	- fire: flame1_n
+	- rocket/missile: rocket_n
+	- granade: granade_n
+- artillery throwing granades: granade_n
+- general explosion: bomb_n
+- death: death2_n
+- gun guys shooting: gun_n
+- bosses coming out same sfx: bosses_n
+- helicopters: helicopter_n

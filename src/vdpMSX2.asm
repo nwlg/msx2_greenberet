@@ -356,3 +356,28 @@ EnableScreen:
 	ld		b,1
 	;a - Value, b - Reg
 	jp		VDPWriteReg
+
+
+;
+;		set screen mode
+;		
+;		a=screen mode		
+;		
+set_screen_mode_5:
+
+		ld	a,#06
+		out	(#99),a
+		ld	A,0+128
+		out	(#99),a			
+        
+		ld	a,#0a
+		out	(#99),a
+		ld	A,8+128
+		out	(#99),a	
+
+		xor	a
+		out	(#99),a
+		ld	A,9+128
+		out	(#99),a	
+
+		ret		

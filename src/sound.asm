@@ -695,39 +695,39 @@ UNMUTE_SCC:		LD	A,00011111B
 
 
 ;alarm
-CHUNK0_START_PAGE    equ    2+22
+CHUNK0_START_PAGE    equ    2+20
 CHUNK0_START_OFFSET  equ    #A000 
 
 ;intermission
-CHUNK1_START_PAGE    equ    2+22
+CHUNK1_START_PAGE    equ    2+20
 CHUNK1_START_OFFSET  equ    #ACD1 
 
 ;menu
-CHUNK2_START_PAGE    equ    3+22
+CHUNK2_START_PAGE    equ    3+20
 CHUNK2_START_OFFSET  equ    #B2C8 
 
 ;tune0_chunk0
-CHUNK3_START_PAGE    equ    5+22
+CHUNK3_START_PAGE    equ    5+20
 CHUNK3_START_OFFSET  equ    #A2C7 
 
 ;tune0_chunk1
-CHUNK4_START_PAGE    equ    6+22
+CHUNK4_START_PAGE    equ    6+20
 CHUNK4_START_OFFSET  equ    #A9A7 
 
 ;tune1_chunk0
-CHUNK5_START_PAGE    equ    13+22
+CHUNK5_START_PAGE    equ    13+20
 CHUNK5_START_OFFSET  equ    #A302 
 
 ;tune1_chunk1
-CHUNK6_START_PAGE    equ    14+22
+CHUNK6_START_PAGE    equ    14+20
 CHUNK6_START_OFFSET  equ    #AAB1 
 
 ;tune2_chunk0
-CHUNK7_START_PAGE    equ    24+22
+CHUNK7_START_PAGE    equ    24+20
 CHUNK7_START_OFFSET  equ    #AB50 
 
 ;tune2_chunk1
-CHUNK8_START_PAGE    equ    24+22
+CHUNK8_START_PAGE    equ    24+20
 CHUNK8_START_OFFSET  equ    #BBE5  
 
 

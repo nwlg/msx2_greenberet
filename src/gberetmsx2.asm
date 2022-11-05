@@ -345,8 +345,8 @@ BEGIN:
         xor     a
         ld      (CLIKSW),a          ;keyboard click sound off
 
-		;screen 5
-        ld      a,5
+		;screen 7 for opening
+        ld      a,7
         call    #5f
 
 
@@ -388,9 +388,7 @@ no_r800:
         bit     2,a
         jr.	z,.reduce2        
         bit     3,a
-        jr.	z,.reduce3        
-        bit     4,a
-        jr.	z,.reduce4        
+        jr.	z,.reduce3            
         jr      2f
 
 .reduce1:
@@ -401,9 +399,6 @@ no_r800:
         jr      1f
 .reduce3:
         ld      a,3
-        jr      1f
-.reduce4:
-        ld      a,4
 1:        
         ld      [scc_volumen_factor],a
 
@@ -433,10 +428,10 @@ no_r800:
         ld      bc,myEnaslt_after_phase - myEnaslt_before_phase
         ldir
 
-        ;set pag0 to RAM
-        ld      hl,#0000
-        ld      a,(RAMSLOT)
-        call    myEnaslt
+        ;set pag0 to RAM                        ??????????????????????????????????????????????????????????????????????????????????????? BEWARE OF THIS !!!!
+        ;ld      hl,#0000
+        ;ld      a,(RAMSLOT)
+        ;call    myEnaslt
 
         ;BIOS is not needed from here!!!!!
 
@@ -752,7 +747,7 @@ memory_initial_values_end:
 bitmap_GBeretMenu_pal:
                 incbin	"../resources/GBeretMenu.pal"
 bitmap_GBeretOpening_pal:
-                incbin	"../resources/GBeretOpening.pal"
+                incbin	"../resources/Opening/SAK.pi7",7
 bitmap_tileset_pal:
 		incbin	"../resources/palette.pal"
 dashboard:
@@ -790,11 +785,8 @@ sprites2_end:
 branding_bitmap_1:
                 incbin	"../resources/branding_256x156.raw_1"
 branding_bitmap_1_end:
-
-
         ds  #C000-$
 ;megarom page 8,9 END
-                ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; FREE 
 ;megarom page 10,11
         org #8000
 map_0:		
@@ -835,54 +827,69 @@ bitmap_tileset_map_3:
 ;megarom page 18,19 END
 ;megarom page 20,21
         org #8000
-                incbin	"../resources/GBeretOpening_256x192.raw_0"
+;;;;;;;;;;;;;;;                incbin	"../resources/GBeretOpening_256x192.raw_0"
+                incbin	"../resources/GBeretMenu_256x192.raw_1"
         ds  #C000-$
 ;megarom page 20,21 END
+
 ;megarom page 22,23
-        org #8000
-                incbin	"../resources/GBeretMenu_256x192.raw_1"
-opening_second_half:                
-                incbin	"../resources/GBeretOpening_256x192.raw_1"
-        ds  #C000-$
+        ;org #8000
+;;;;;;;;;opening_second_half:                
+                ;;;;;;;;incbin	"../resources/GBeretOpening_256x192.raw_1"
+        ;ds  #C000-$
 ;megarom page 22,23 END
 
-;megarom page 24 ...
-	block 	0			;page 24
-	block 	1			;page 25
-	block 	2			;page 26
-	block 	3			;page 27
-	block 	4			;page 28
-	block 	5			;page 29
-	block 	6			;page 30
-	block 	7			;page 31
-	block 	8			;page 32
-	block 	9			;page 33
-	block 	10			;page 34
-	block 	11			;page 35
-	block 	12			;page 36
-	block 	13			;page 37
-	block 	14			;page 38
-	block 	15			;page 39
-	block 	16			;page 40
-	block 	17			;page 41
-	block 	18			;page 42	
-        block 	19			;page 43
-	block 	20			;page 44
-	block 	21			;page 45
-	block 	22			;page 46
-	block 	23			;page 47
-	block 	24			;page 48
-	block 	25			;page 49
+;megarom page 22 ...
+	block 	0			;page 22
+	block 	1			;page 23
+	block 	2			;page 24
+	block 	3			;page 25
+	block 	4			;page 26
+	block 	5			;page 27
+	block 	6			;page 28
+	block 	7			;page 29
+	block 	8			;page 30
+	block 	9			;page 31
+	block 	10			;page 32
+	block 	11			;page 33
+	block 	12			;page 34
+	block 	13			;page 35
+	block 	14			;page 36
+	block 	15			;page 37
+	block 	16			;page 38
+	block 	17			;page 39
+	block 	18			;page 40	
+        block 	19			;page 41
+	block 	20			;page 42
+	block 	21			;page 43
+	block 	22			;page 44
+	block 	23			;page 45
+	block 	24			;page 46
+	block 	25			;page 47
 
-;megarom page 50,51
+;megarom page 48,49
         org #8000
 branding_bitmap_0:        
                 incbin	"../resources/branding_256x156.raw_0"       
         ds  #C000-$
-;megarom page 50,51 END
-;megarom page 52,53 - 62
+;megarom page 48,49 END
+
+;megarom page 50,51, 52,53, 54,55, 56
+        org #8000      
+                incbin	"../resources/Opening/SAK.si7",7
+        ds  #8000+(7*8*1024)-$                
+;megarom page 50,51, 52,53, 54,55, 56 END
+;megarom page 57,58, 59,60, 61,62, 63
+        org #8000      
+                incbin	"../resources/Opening/SAK.sj7",7
+        ds  #8000+(7*8*1024)-$                
+;megarom page 57,58, 59,60, 61,62, 63 END
+
+
+
+;megarom page 64,65 - 72
                 incbin	"../resources/credits_256x704.raw"       
-;megarom page 52,53 - 62 END
+;megarom page 64,65 - 72 END
 
 ;;;be careful ... SCC is here ... megarom page 63 !!!!
 
