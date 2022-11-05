@@ -143,11 +143,13 @@ LogicOpening1:
 
 LogicOpening2:
 			;clean page 0, load bitmap on page 1
-            call    DisableScreen
             ;restore screen 5
             
         ld      a,5
         call    #5f
+
+            call    DisableScreen
+
 
         ld		bc,#0a08			;disable hw sprites
         call	#0047		;WRTVDP
