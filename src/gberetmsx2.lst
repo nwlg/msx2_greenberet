@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.05 - 14:34:12]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.06 - 08:13:50]
 
 gberetmsx2.asm
 Errors: 0
@@ -180,7 +180,7 @@ Errors: 0
       21.  00:4000  (00:0141)           SNSMAT: equ 00000141h
       22.  00:4000  (00:0001)           CHEAT_NO_HARM: equ 00000001h
       23.  00:4000  (00:0000)           CHEAT_NO_REGULAR_ENEMIES: equ 00000000h
-      24.  00:4000  (00:0000)           CHEAT_START_STAGE: equ 00000000h
+      24.  00:4000  (00:0001)           CHEAT_START_STAGE: equ 00000001h
       25.  00:4000  (00:FD9F)           HINT: equ 0000FD9Fh
       26.  00:4000  (00:001F)           CACHE_COLUMNS: equ 0000001Fh
       27.  00:4000  (00:0010)           CACHE_ROWS: equ 00000010h
@@ -2538,7 +2538,7 @@ Errors: 0
        9:  00:4945                      LogicStartNewGame:
       10:  00:4945  CD F9 44                        call    DisableScreen
       11:  00:4948                                  ;xor     a
-      12:  00:4948  3E 00                           ld      a,CHEAT_START_STAGE
+      12:  00:4948  3E 01                           ld      a,CHEAT_START_STAGE
       13:  00:494A  32 08 C0                        ld      (CurrentStage),a
       14:  00:494D  3E 03                           ld      a,3
       15:  00:494F  32 09 C0                        ld      (Lives),a
@@ -12455,7 +12455,7 @@ Errors: 0
 00:00000141   SNSMAT
 00:00000001 X CHEAT_NO_HARM
 00:00000000 X CHEAT_NO_REGULAR_ENEMIES
-00:00000000   CHEAT_START_STAGE
+00:00000001   CHEAT_START_STAGE
 00:0000FD9F X HINT
 00:0000001F   CACHE_COLUMNS
 00:00000010   CACHE_ROWS
