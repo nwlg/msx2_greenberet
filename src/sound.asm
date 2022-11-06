@@ -785,14 +785,14 @@ SFXS_BASE_OFFSET  equ    #8000
 sfx0_offset        equ 0x0000 + SFXS_BASE_OFFSET   			;knife4_n
 sfx1_offset        equ 0x0043 + SFXS_BASE_OFFSET			;knife3_n
 sfx2_offset        equ 0x007a + SFXS_BASE_OFFSET			;w_pick_n
-sfx3_offset        equ 0x0111 + SFXS_BASE_OFFSET			;flame1_n
-sfx4_offset        equ 0x01b4 + SFXS_BASE_OFFSET			;rocket_n
-sfx5_offset        equ 0x026f + SFXS_BASE_OFFSET			;granade_n
-sfx6_offset        equ 0x0318 + SFXS_BASE_OFFSET			;bomb_n
-sfx7_offset        equ 0x039d + SFXS_BASE_OFFSET			;helicopter_n
-sfx8_offset        equ 0x0566 + SFXS_BASE_OFFSET			;death2_n
-sfx9_offset        equ 0x06e7 + SFXS_BASE_OFFSET			;gun_n
-sfx10_offset       equ 0x0724 + SFXS_BASE_OFFSET			;bosses_n
+sfx3_offset        equ 0x019b + SFXS_BASE_OFFSET			;flame1_n
+sfx4_offset        equ 0x023e + SFXS_BASE_OFFSET			;rocket_n
+sfx5_offset        equ 0x02f9 + SFXS_BASE_OFFSET			;granade_n
+sfx6_offset        equ 0x03a2 + SFXS_BASE_OFFSET			;bomb_n
+sfx7_offset        equ 0x0427 + SFXS_BASE_OFFSET			;helicopter_n
+sfx8_offset        equ 0x05f0 + SFXS_BASE_OFFSET			;death2_n
+sfx9_offset        equ 0x0771 + SFXS_BASE_OFFSET			;gun_n
+sfx10_offset       equ 0x07ea + SFXS_BASE_OFFSET			;bosses_n
 
 
 
