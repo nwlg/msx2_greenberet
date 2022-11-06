@@ -14,6 +14,9 @@ LogicMenu:
             ld		hl,bitmap_GBeretMenu_pal
             call	SetPalet
 
+        ld		bc,#0007			;border color 1
+        call	#0047		;WRTVDP
+
             di
             ld      a,18
             SetK5Bank34 a
