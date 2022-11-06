@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.06 - 12:07:25]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.06 - 17:24:16]
 
 memory.asm
 Errors: 0
@@ -55,7 +55,7 @@ Errors: 0
       39.  00:C000                      ;------------------------------
       40.  00:C000  (00:0001)           CHEAT_NO_HARM                   equ     1   ;1-on
       41.  00:C000  (00:0000)           CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-      42.  00:C000  (00:0003)           CHEAT_START_STAGE               equ     3   ;0-3
+      42.  00:C000  (00:0002)           CHEAT_START_STAGE               equ     2   ;0-3
       43.  00:C000                      ;------------------------------
       44.  00:C000                      
       45.  00:C000                      
@@ -328,7 +328,7 @@ Errors: 0
 00:00000141 X SNSMAT
 00:00000001 X CHEAT_NO_HARM
 00:00000000 X CHEAT_NO_REGULAR_ENEMIES
-00:00000003 X CHEAT_START_STAGE
+00:00000002 X CHEAT_START_STAGE
 00:0000FD9F X HINT
 00:0000001F   CACHE_COLUMNS
 00:00000010   CACHE_ROWS

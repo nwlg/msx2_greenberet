@@ -12,6 +12,7 @@ InitBoss3Master:
         ld      (ix+ACTOR.YLevel),BOSS3MASTER_NUMBER_COPTERS
         xor     a
         ld      [BossHelperGenericVar],a
+        ld      [ix+ACTOR.Parameter],a  ;it says if gyrocopter sfx must be played or not (not when all of them are dead)                
         ret
 
 LogicBoss3Master:
@@ -20,13 +21,16 @@ LogicBoss3Master:
         and     00000111b
         jr      nz,1f
 
+        ld      a,[ix+ACTOR.Parameter]
+        or      a
+        jr      nz,1f
         ld              a,SFX_GYROCOPTER
 	call	        play_sfx_number	
 1:
 
         ld      a,[ix+ACTOR.Status]
         or      a
-        jr.     nz,LogicBoss2Master.status_raining_end
+        jr.     nz,.before_status_raining_end
 
         dec     (ix+ACTOR.Counter)
         ret     nz
@@ -65,4 +69,30 @@ LogicBoss3Master:
 
 .next:
         inc     [ix+ACTOR.Status]
+        ld      [ix+ACTOR.Counter],BOSS4MASTER_DELAY_FINISHING        ;last delay
         ret
+
+
+.before_status_raining_end:
+
+        ;do nothing at the moment
+        ld      a,[BossHelperGenericVar]
+        or      a
+        ret     nz
+
+        ;ld      a,#ff
+        ;ld      [sfx_current_sfx],a             ;stop potential background heli sfx
+        ld      [ix+ACTOR.Parameter],1
+
+        ;all enemies killed
+        ;wait some time
+        dec     [ix+ACTOR.Counter]
+        ret     nz
+        ;time over
+        ;next !!!!
+        call    MuteSound
+
+        xor      a
+        ld       [new_actor_ptr],a              ;it's going to be the subsubstatus for GameNextStage
+        jr.     nextSubStatus
+      

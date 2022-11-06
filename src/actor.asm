@@ -254,6 +254,25 @@ GetItemBazookaActorKilled:
 
 
 
+
+
+GyrocopterKill:
+		ld		c,HARMLESS_EXPLOSION
+		;ld		b,(ix+ACTOR.Direction) ; we don't care
+		ld		e,(ix+ACTOR.XWorld+0)
+		ld		d,(ix+ACTOR.XWorld+1)
+		
+		ex		de,hl
+		ld		de,20
+		xor		a
+		sbc		hl,de
+		ex		de,hl
+
+		ld		a,(ix+ACTOR.Y)
+		sub		10
+		ld		h,a
+		call	AddEnemy
+
 LandmineKill:
 		;shows harmless explosion
 		;C -  Actor ID
@@ -1042,6 +1061,7 @@ ENEMY_BOSS_4_BURNER_ID		equ		29
 ENEMY_BOSS_3_FALLING_SHELL	equ		30
 ENEMY_BOSS_4_BAZOOKA_FIRE_ID	equ		31
 
+
 ;Moving									byte	; 0 not moving
 ;Life									byte
 ;ControlFlags							byte	;b7:	killing this actor, b6 player shoot sensitive
@@ -1367,7 +1387,7 @@ ActorSetupInfoTable:
 ;ENEMY_BOSS_3_GYROCOPTER_ID	
 	db	1, 10, 01000011b, SCENE_HELI_RIGHT_0  ;.... todo: bit6 helis me matan pero les puedo dar con bazoka
 	dw	LogicBoss3Gyrocopter
-	dw	DismissActor
+	dw	GyrocopterKill
 	dw	DecreaseBossHelperGenericVar
 	dw	RegularEnemyShape
 	dw	UpdateBoss2DogScene
@@ -1456,6 +1476,8 @@ InitEnemyByIdTable:
 		dw		InitBoss4Burner				;ENEMY_BOSS_4_BURNER_ID
 		dw		InitBoss3FallingShell		;ENEMY_BOSS_3_FALLING_SHELL
 		dw		InitBazookaFireBoss4		;ENEMY_BOSS_4_BAZOOKA_FIRE_ID
+
+
 
 ;Collision shapes
 RegularEnemyShape:	;byte offsetY, Y radius, offsetX, X radius
