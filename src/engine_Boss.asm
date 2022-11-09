@@ -9,12 +9,7 @@ BossEngine:
 		call	UpdateJustProtaBeforePaintingBackground		;pushes scroll too 
 		call	EngineMoveProta
 
-		;call	DecideIfWeNeedScrollRequest
-
-		;ld		hl,requests
-		;bit		0,(hl)
-		;call	nz,UpdateScrollIfRequest	
-		call	update_sprites_offsets
+		;call	update_sprites_offsets
 
 		ld		ix,prota
 		call	fromXWorldToXScreen

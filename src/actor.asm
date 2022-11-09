@@ -358,7 +358,7 @@ ChkIXCenterHitByIYShape:
 ;ix - ACTOR ptr
 ;de - offset en pixels
 ;	ret
-;		Z token found yes, NZ no found
+;		NC token found yes, C no found
 CheckActorStepOnTokenEnd:
 					ld		l,[ix+ACTOR.XWorld+0]
 					ld		h,[ix+ACTOR.XWorld+1]
@@ -367,7 +367,7 @@ CheckActorStepOnTokenEnd:
 					add		8+4
 					ld		c,a
 					call	getMapIdAtWorldXY
-					cp		TOKEN_END
+					cp		TOKEN_END-1
 					ret
 
 

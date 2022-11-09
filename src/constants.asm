@@ -37,9 +37,9 @@ SNSMAT		    equ #0141
 
 
 ;------------------------------
-CHEAT_NO_HARM                   equ     1   ;1-on
+CHEAT_NO_HARM                   equ     0   ;1-on
 CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-CHEAT_START_STAGE               equ     2   ;0-3
+CHEAT_START_STAGE               equ     0   ;0-3
 ;------------------------------
 
 
@@ -74,7 +74,7 @@ ISO_SPRITES_X_BASE_0        equ     0
 ISO_SPRITES_Y_BASE_0        equ     768
 
 INTERMISSION_BITMAP_Y_BASE  equ     256
-INTERMISSION_BITMAP_ON_SCREEN_X_BASE    equ     100  
+INTERMISSION_BITMAP_ON_SCREEN_X_BASE    equ     96;100  
 INTERMISSION_BITMAP_ON_SCREEN_Y_BASE    equ     83-16
 
 RIGHT_DIRECTION             equ     0
@@ -87,7 +87,7 @@ ON_SCREEN_Y_FLOOR_3         equ     ON_SCREEN_Y_FLOOR_2-24-8
 ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
 ON_SCREEN_START_X_FROM_LEFT      equ     #00e8 + 4 + 2 -1
 
-TOKEN_END                   equ     254
+TOKEN_END                   equ     253
 TOKEN_LADDER_LEFT           equ     14;12;17
 TOKEN_LADDER_RIGHT           equ    15;13;18
 MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT

@@ -110,13 +110,13 @@ LogicGunGuy:
 ;.left:						
 					ld		de,-9
 					call	CheckActorStepOnTokenEnd
-					ret		nz
+					ret		c
 					ld		[ix+ACTOR.Direction],RIGHT_DIRECTION
 					jr. 	InitGunGuy.init_right
 .right:
 					ld		de,8
 					call	CheckActorStepOnTokenEnd
-					ret		nz
+					ret		c
 					ld		[ix+ACTOR.Direction],LEFT_DIRECTION
 					jr. 	InitGunGuy.init_left
 

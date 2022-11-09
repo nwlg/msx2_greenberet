@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.06 - 18:03:39]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.09 - 12:30:17]
 
 memory.asm
 Errors: 0
@@ -53,9 +53,9 @@ Errors: 0
       37.  00:C000                      
       38.  00:C000                      
       39.  00:C000                      ;------------------------------
-      40.  00:C000  (00:0001)           CHEAT_NO_HARM                   equ     1   ;1-on
+      40.  00:C000  (00:0000)           CHEAT_NO_HARM                   equ     0   ;1-on
       41.  00:C000  (00:0000)           CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
-      42.  00:C000  (00:0002)           CHEAT_START_STAGE               equ     2   ;0-3
+      42.  00:C000  (00:0000)           CHEAT_START_STAGE               equ     0   ;0-3
       43.  00:C000                      ;------------------------------
       44.  00:C000                      
       45.  00:C000                      
@@ -90,7 +90,7 @@ Errors: 0
       74.  00:C000  (00:0300)           ISO_SPRITES_Y_BASE_0        equ     768
       75.  00:C000                      
       76.  00:C000  (00:0100)           INTERMISSION_BITMAP_Y_BASE  equ     256
-      77.  00:C000  (00:0064)           INTERMISSION_BITMAP_ON_SCREEN_X_BASE    equ     100  
+      77.  00:C000  (00:0060)           INTERMISSION_BITMAP_ON_SCREEN_X_BASE    equ     96;100  
       78.  00:C000  (00:0043)           INTERMISSION_BITMAP_ON_SCREEN_Y_BASE    equ     83-16
       79.  00:C000                      
       80.  00:C000  (00:0000)           RIGHT_DIRECTION             equ     0
@@ -103,7 +103,7 @@ Errors: 0
       87.  00:C000  (00:0012)           ON_SCREEN_START_X_FROM_RIGHT     equ     #00012
       88.  00:C000  (00:00ED)           ON_SCREEN_START_X_FROM_LEFT      equ     #00e8 + 4 + 2 -1
       89.  00:C000                      
-      90.  00:C000  (00:00FE)           TOKEN_END                   equ     254
+      90.  00:C000  (00:00FD)           TOKEN_END                   equ     253
       91.  00:C000  (00:000E)           TOKEN_LADDER_LEFT           equ     14;12;17
       92.  00:C000  (00:000F)           TOKEN_LADDER_RIGHT           equ    15;13;18
       93.  00:C000  (00:000F)           MAX_FLOOR_ID                equ     TOKEN_LADDER_RIGHT
@@ -326,9 +326,9 @@ Errors: 0
 00:0000F3E0 X RG1SAV
 00:0000FFE8 X RG9SAV
 00:00000141 X SNSMAT
-00:00000001 X CHEAT_NO_HARM
+00:00000000 X CHEAT_NO_HARM
 00:00000000 X CHEAT_NO_REGULAR_ENEMIES
-00:00000002 X CHEAT_START_STAGE
+00:00000000 X CHEAT_START_STAGE
 00:0000FD9F X HINT
 00:0000001F   CACHE_COLUMNS
 00:00000010   CACHE_ROWS
@@ -350,7 +350,7 @@ Errors: 0
 00:00000000   ISO_SPRITES_X_BASE_0
 00:00000300   ISO_SPRITES_Y_BASE_0
 00:00000100 X INTERMISSION_BITMAP_Y_BASE
-00:00000064 X INTERMISSION_BITMAP_ON_SCREEN_X_BASE
+00:00000060 X INTERMISSION_BITMAP_ON_SCREEN_X_BASE
 00:00000043 X INTERMISSION_BITMAP_ON_SCREEN_Y_BASE
 00:00000000 X RIGHT_DIRECTION
 00:00000001 X LEFT_DIRECTION
@@ -360,7 +360,7 @@ Errors: 0
 00:00000028 X ON_SCREEN_Y_FLOOR_3
 00:00000012 X ON_SCREEN_START_X_FROM_RIGHT
 00:000000ED X ON_SCREEN_START_X_FROM_LEFT
-00:000000FE X TOKEN_END
+00:000000FD X TOKEN_END
 00:0000000E X TOKEN_LADDER_LEFT
 00:0000000F   TOKEN_LADDER_RIGHT
 00:0000000F X MAX_FLOOR_ID

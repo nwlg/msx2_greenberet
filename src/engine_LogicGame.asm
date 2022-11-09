@@ -552,29 +552,8 @@ GameResetRoom:
 ; #####  #    # #    # ###### #     # #    # # #    #
 
 GameMain:
-;		di
-;		xor 	a
-;		ei
-;		ld 		(vblank_flag),a
-
-;.loop:
-		;ld 		a,(vblank_flag)
-		;or		a
-		;jr 		z, .loop
-
-		;xor 	a
-		;ld 		(vblank_flag),a
-
-		;ld		a,[ticks]
-		;cp		NUMBER_OF_TICKS_PER_FRAME
-		;jr 		c, .loop
-
 		xor 	a
-		;;;ld 		(vblank_flag),a
-		;ld 		(ticks),a
-        ;xor		a
         ld		(framePainted),a	
-
 ;;;update just prota
 		call	UpdateJustProtaBeforePaintingBackground		;pushes scroll too 
 		call	EngineMoveProta
@@ -622,7 +601,7 @@ GameMain:
 		call	flip_drawing_displaying_pages
 		ld	a,1
 		ld	(framePainted),a
-                ret
+        ret
 
 
 
@@ -2256,16 +2235,12 @@ INTERMISSION_SCENES_TABLE:
 
 			db		#ff
 
-.branding:
-			db		26,5, 27,5, 28,5, 29,5, 30,5, 31,5
-			db		26,5, 27,5, 28,5, 29,5, 30,5, 31,5
-			db		26,5, 27,5, 28,5, 29,5, 30,5, 31,5
-			
-			db		26,5, 20,5, 27,5, 28,5, 21,5, 29,5, 22,5, 30,5, 23,5, 24,5, 25,5
-
-			db		20,5, 21,5, 22,5, 23,5, 24,5, 25,5
-			db		20,5, 21,5, 22,5, 23,5, 24,5, 25,5
-			db		32,80, 33,5, 34,5, 35,5
+.branding:	;scenes 20-39
+			db		20,100, 21,5, 22,5, 23,5, 24,5
+			db		25,5, 26,5, 27,5, 28,5, 29,5
+			db		30,5, 31,5, 32,5, 33,5, 34,5
+			db		35,5, 36,10, 37,10, 38,10
+			db		37,10, 36,10, 39,200
 
 			db		#ff
 
@@ -2343,7 +2318,7 @@ INTERMISSION_BITMAPS_TABLE:
 
 ;text main			;16
 			dw		64,INTERMISSION_BITMAP_Y_BASE + 112 
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE -3*8 + 4, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 64 + 2*8
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE -28+4/*-3*8 + 4*/, INTERMISSION_BITMAP_ON_SCREEN_Y_BASE + 64 + 2*8
 			dw		112,15						
 ;text harbour		;17
 			dw		168,INTERMISSION_BITMAP_Y_BASE + 128 
@@ -2351,7 +2326,7 @@ INTERMISSION_BITMAPS_TABLE:
 			dw		56,7			
 ;text bridge		;18
 			dw		176,INTERMISSION_BITMAP_Y_BASE + 120
-			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE +8 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE +8+2 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  64 + 5*8
 			dw		48,7			
 ;text base			;19
 			dw		176,INTERMISSION_BITMAP_Y_BASE + 112
@@ -2361,66 +2336,84 @@ INTERMISSION_BITMAPS_TABLE:
 
 ;;;;branding stuff
 ;branding team l0	;20
-			dw		(56*1),INTERMISSION_BITMAP_Y_BASE + 0
+			dw		(50*0),INTERMISSION_BITMAP_Y_BASE + (36*0)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team l1	;21
-			dw		(56*2),INTERMISSION_BITMAP_Y_BASE + 0
+			dw		(50*1),INTERMISSION_BITMAP_Y_BASE + (36*0)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team l2	;22
-			dw		(56*3),INTERMISSION_BITMAP_Y_BASE + 0
+			dw		(50*2),INTERMISSION_BITMAP_Y_BASE + (36*0)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36		
 ;branding team l3	;23
-			dw		(56*0),INTERMISSION_BITMAP_Y_BASE + 39
+			dw		(50*3),INTERMISSION_BITMAP_Y_BASE + (36*0)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team l4	;24
-			dw		(56*1),INTERMISSION_BITMAP_Y_BASE + 39
+			dw		(50*4),INTERMISSION_BITMAP_Y_BASE + (36*0)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team l5	;25
-			dw		(56*2),INTERMISSION_BITMAP_Y_BASE + 39
+			dw		(50*0),INTERMISSION_BITMAP_Y_BASE + (36*1)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36		
 ;branding team r0	;26
-			dw		(56*3),INTERMISSION_BITMAP_Y_BASE + 39
+			dw		(50*1),INTERMISSION_BITMAP_Y_BASE + (36*1)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team r1	;27
-			dw		(56*0),INTERMISSION_BITMAP_Y_BASE + 39*2
+			dw		(50*2),INTERMISSION_BITMAP_Y_BASE + (36*1)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team r2	;28
-			dw		(56*1),INTERMISSION_BITMAP_Y_BASE + 39*2
+			dw		(50*3),INTERMISSION_BITMAP_Y_BASE + (36*1)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team r3	;29
-			dw		(56*2),INTERMISSION_BITMAP_Y_BASE + 39*2
+			dw		(50*4),INTERMISSION_BITMAP_Y_BASE + (36*1)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team r4	;30
-			dw		(56*3),INTERMISSION_BITMAP_Y_BASE + 39*2
+			dw		(50*0),INTERMISSION_BITMAP_Y_BASE + (36*2)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team r5	;31
-			dw		(56*0),INTERMISSION_BITMAP_Y_BASE + 39*3
+			dw		(50*1),INTERMISSION_BITMAP_Y_BASE + (36*2)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39			
+			dw		50,36			
 ;branding team normal	;32
-			dw		(56*0),INTERMISSION_BITMAP_Y_BASE + 0
+			dw		(50*2),INTERMISSION_BITMAP_Y_BASE + (36*2)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39	
+			dw		50,36	
 ;branding team f0	;33
-			dw		(56*1),INTERMISSION_BITMAP_Y_BASE + 39*3
+			dw		(50*3),INTERMISSION_BITMAP_Y_BASE + (36*2)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39	
+			dw		50,36	
 ;branding team f1	;34
-			dw		(56*2),INTERMISSION_BITMAP_Y_BASE + 39*3
+			dw		(50*4),INTERMISSION_BITMAP_Y_BASE + (36*2)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39	
+			dw		50,36	
 ;branding team f2	;35
-			dw		(56*3),INTERMISSION_BITMAP_Y_BASE + 39*3
+			dw		(50*0),INTERMISSION_BITMAP_Y_BASE + (36*3)
 			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
-			dw		56,39	
+			dw		50,36	
+
+;branding team f2	;36
+			dw		(50*1),INTERMISSION_BITMAP_Y_BASE + (36*3)
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
+			dw		50,36	
+;branding team f2	;37
+			dw		(50*2),INTERMISSION_BITMAP_Y_BASE + (36*3)
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
+			dw		50,36							
+
+;branding team f2	;37
+			dw		(50*3),INTERMISSION_BITMAP_Y_BASE + (36*3)
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
+			dw		50,36	
+;branding team f2	;38
+			dw		(50*4),INTERMISSION_BITMAP_Y_BASE + (36*3)
+			dw		INTERMISSION_BITMAP_ON_SCREEN_X_BASE + 0 , INTERMISSION_BITMAP_ON_SCREEN_Y_BASE +  0
+			dw		50,36				
