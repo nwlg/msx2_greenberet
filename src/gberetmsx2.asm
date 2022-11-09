@@ -479,12 +479,12 @@ isr:
         push	de
         push	bc
         push	af
-        exx
-        ex		af,af'
-        push	hl
-        push	de
-        push	bc
-        push	af
+        ;exx
+        ;ex		af,af'
+        ;push	hl
+        ;push	de
+        ;push	bc
+        ;push	af
         push	iy
         push	ix
 
@@ -495,7 +495,7 @@ isr:
 	out     (#99),a
 	in      a,(#99)
         bit     7,a
-        jr      z,line_interrupt
+        jr.     z,line_interrupt
 /*
 	;; if bit 0 of register S#1 is 1, this is a line interrupt
 	;; read S#1:
@@ -517,16 +517,16 @@ isr:
 
         pop ix
         pop iy
+        ;pop af
+        ;pop bc
+        ;pop de
+        ;pop	hl
+        ;ex	af,af'
+        ;exx
         pop af
         pop bc
         pop de
-        pop	hl
-        ex	af,af'
-        exx
-        pop af
-        pop bc
-        pop de
-        pop	hl        
+        pop hl        
 
         ei
         ret
@@ -550,10 +550,11 @@ vertical_retrace:
 		inc		[hl]
 
         ;play music/sfx
+       
         ld              hl,replayer_flags
         bit             7,(hl)
         call	        nz,play_soundsystem_frame
-
+       
         ld              a,[GameEngineStarted]
         or              a
         jr.             z,.end
@@ -561,7 +562,10 @@ vertical_retrace:
         xor             a
         ld	        [hline],a
         ld		a,134
-        call	        line_interrupt_Set_Line
+        ;call	        line_interrupt_Set_Line
+        	out 	(#99),a
+		ld 		a,19+128
+		out 	(#99),a
        
 
         ld		hl,vblank_flag
@@ -586,17 +590,72 @@ vertical_retrace:
 
         call            dump_sprites_attribs_on_vram
 
+
+/*******************/
+;       ; Set VDP R15 -> S2 (status register 2).
+;       ; Set VDP R17 -> R18 (indirect register access).
+;       ; C = #9B (VDP port 3).
+;       ; H = 32 (check HR bit).
+;       ; E = Value to write into VDP R18.
+
+; 	ld      a,2              ;VDP Reg Status #2
+; 	out     (#99),a
+; 	ld      a,128+15
+; 	out     (#99),a
+
+;     ld a,18      ; add +128 for no auto increment
+;     ;di
+;     out (#99),a
+;     ld a,17 + 128
+;     ;ei
+;     out (#99),a
+
+
+;         ld		a,[map_step_counter+1]
+;         ld              [hline_map_step_counter],a
+;         and		00000111b
+
+;         ld      e,a
+;         ld      c,#9B
+;         ld      h,32
+
+; .LOOP: IN   A,(#99)
+;       AND  H            ; Check HR bit.
+;       JP   Z,.LOOP
+
+;       INC  IX           ; 12 T-states (dummy delay).
+
+;       OUT  (C),E        ; 14 T-states.
+
+/****************
+*/
         ld		a,[map_step_counter+1]
         ld              [hline_map_step_counter],a
+        push            af
+	ld      a,2              ;VDP Reg Status #2
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+
+.LOOP: IN   A,(#99)
+      AND  32            ; Check HR bit.
+      JP   Z,.LOOP
+
+        pop             af
         and		00000111b
         out		(#99),a
         ld		A,18+128
         out		(#99),a			;set adjust
-
+;
         ld		a,[displaying_page]
         ld              [hline_displaying_page],a
         call	        setpage		
         
+	ld      a,0              ;VDP Reg Status #0
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+
 
 .end:
         
@@ -636,33 +695,169 @@ line_interrupt:
 ;so we are in 192
   
 
-  
+/*******************/
+;       ; Set VDP R15 -> S2 (status register 2).
+;       ; Set VDP R17 -> R18 (indirect register access).
+;       ; C = #9B (VDP port 3).
+;       ; H = 32 (check HR bit).
+;       ; E = Value to write into VDP R18.
+
+; 	ld      a,2              ;VDP Reg Status #2
+; 	out     (#99),a
+; 	ld      a,128+15
+; 	out     (#99),a
+
+;     ld a,18      ; add +128 for no auto increment
+;     ;di
+;     out (#99),a
+;     ld a,17 + 128
+;     ;ei
+;     out (#99),a
+
+
+;         ld              a,[hline_map_step_counter]
+;         and		00000111b
+
+;         ld      e,a
+;         ld      c,#9B
+;         ld      h,32
+
+; .LOOP: IN   A,(#99)
+;       AND  H            ; Check HR bit.
+;       JP   Z,.LOOP
+
+;       INC  IX           ; 12 T-states (dummy delay).
+
+;       OUT  (C),E        ; 14 T-states.        
+
+
+        /****************
+        */
         ;set adjust
         ld		a,[hline_map_step_counter]
+        push            af
+	ld      a,2              ;VDP Reg Status #2
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+
+.LOOP: IN   A,(#99)
+      AND  32            ; Check HR bit.
+      JP   Z,.LOOP
+
+        pop             af
+
         and		00000111b
         out		(#99),a
         ld		A,18+128
         out		(#99),a			;set adjust
 
+;        
         ld		a,[hline_displaying_page]
-        call	        setpage
+        ;call	        setpage
+            add a,a ;x32
+            add a,a
+            add a,a
+            add a,a
+            add a,a
+            add a,31
+            out (0x99),a
+            ld a,2+128
+            out (0x99),a
+
+
+
+	ld      a,0              ;VDP Reg Status #0
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+
 
         jp              isr.end
 .still_0:
         ;next line
         ld		a,180
         ld              [hline],a
-        call	        line_interrupt_Set_Line        
 
+		out 	(#99),a
+		ld 		a,19+128
+		out 	(#99),a
+
+        ;call	        line_interrupt_Set_Line        
+
+
+
+
+/*******************/
+;       ; Set VDP R15 -> S2 (status register 2).
+;       ; Set VDP R17 -> R18 (indirect register access).
+;       ; C = #9B (VDP port 3).
+;       ; H = 32 (check HR bit).
+;       ; E = Value to write into VDP R18.
+
+; 	ld      a,2              ;VDP Reg Status #2
+; 	out     (#99),a
+; 	ld      a,128+15
+; 	out     (#99),a
+
+;     ld a,18      ; add +128 for no auto increment
+;     ;di
+;     out (#99),a
+;     ld a,17 + 128
+;     ;ei
+;     out (#99),a
+
+
+;         ld      e,#0f
+;         ld      c,#9B
+;         ld      h,32
+
+; .LOOP2: IN   A,(#99)
+;       AND  H            ; Check HR bit.
+;       JP   Z,.LOOP2
+
+;       INC  IX           ; 12 T-states (dummy delay).
+
+;       OUT  (C),E        ; 14 T-states.
+
+        /****************
+        */
         ;set adjust
         ld              a,#0f
+ 
+        push            af
+	ld      a,2              ;VDP Reg Status #2
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+
+.LOOP2: IN   A,(#99)
+      AND  32            ; Check HR bit.
+      JP   Z,.LOOP2
+
+        pop             af
+
+ 
         out		(#99),a
         ld		A,18+128
         out		(#99),a			
+;        
 
 
-        xor             a               ;always show page 0, scoreboard is always here
-        call	        setpage	
+	ld      a,0              ;VDP Reg Status #0
+	out     (#99),a
+	ld      a,128+15
+	out     (#99),a
+
+
+
+        ;xor             a               ;always show page 0, scoreboard is always here
+        ;call	        setpage	
+            ld  a,31
+            out (0x99),a
+            ld a,2+128
+            out (0x99),a
+
         jp              isr.end
 
 
@@ -751,7 +946,7 @@ bitmap_GBeretOpening_pal:
 bitmap_tileset_pal:
 		incbin	"../resources/palette.pal"
 dashboard:
-                incbin  "../resources/dashboard_224x31.raw"
+                incbin  "../resources/dashboard_224x35.raw"
 dashboard_end:
 intermission_bitmap_1:
                 incbin  "../resources/intermissions_256x144.raw_1"

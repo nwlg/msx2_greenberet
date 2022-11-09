@@ -464,7 +464,10 @@ GameResetRoom:
 		di
 		call	enable_line_interrupt
 		ld		a,160-4
-		call	line_interrupt_Set_Line
+		;call	line_interrupt_Set_Line
+		out 	(#99),a
+		ld 		a,19+128
+		out 	(#99),a		
 
 
 
@@ -563,8 +566,9 @@ GameMain:
 		ld		hl,requests
 		bit		0,(hl)
 		call	nz,UpdateScrollIfRequest	
+		
 		call	update_sprites_offsets
-
+		
 		ld		ix,prota
 		call	fromXWorldToXScreen
 
@@ -2014,27 +2018,27 @@ lmmm_str_init:
 
 dashboard_hmmc_str:
 			DW	16,138
-			DW	224,31											;w,h
+			DW	224,35											;w,h
 			db	0,0,10110000b									;HMMC
 
 dashboard_weapons_clean_1_hmmv_str:
-			DW  156	,162                					;dx,dy
+			DW  156	,162+4                					;dx,dy
 			DW  18	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_2_hmmv_str:
-			DW  132	,162                					;dx,dy
+			DW  132	,162+4                					;dx,dy
 			DW  18	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_3_hmmv_str:
-			DW  108	,162                					;dx,dy
+			DW  108	,162+4                					;dx,dy
 			DW  18	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_4_hmmv_str:
-			DW  84	,162                					;dx,dy
+			DW  84	,162+4                					;dx,dy
 			DW  18/*90*/	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 dashboard_weapons_clean_ALL_hmmv_str:
-			DW  84	,162                 					;dx,dy
+			DW  84	,162+4                 					;dx,dy
 			DW  90	,8 										;nx,ny
 			DB  #11	,0	,#C0	
 
@@ -2053,14 +2057,14 @@ dashboard_weapons_granade_vram_location:
 dashboard_lives_dst_size_command_hmmm_init:
 			db	0							;upper src X byte always 0
 			dw	NUMBERS_FIRST_DIGIT_SRC_Y	;we've got the src Y
-			dw	64,162						;fixed dst
+			dw	64,162+4					;fixed dst
 			DW	8,8							;nx,ny
 			DB	0,0,#D0
 
 dashboard_stage_dst_size_command_hmmm_init:	
 			db	0							;upper src X byte always 0	
 			dw	NUMBERS_FIRST_DIGIT_SRC_Y	;we've got the src Y
-			dw	232,162						;fixed dst
+			dw	232,162+4						;fixed dst
 			DW	8,8							;nx,ny
 			DB	0,0,#D0
 

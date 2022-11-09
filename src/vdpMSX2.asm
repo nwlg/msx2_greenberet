@@ -194,10 +194,10 @@ setpage:
             add a,a
             add a,a
             add a,31
-            di
+            ;di
             out (0x99),a
             ld a,2+128
-            ei
+            ;ei
             out (0x99),a
             ret
 ;a - Value, b - Reg
@@ -335,7 +335,7 @@ disable_line_interrupt:
     ld 		a,0+128
     out 	(#99),a
 	ret		
-
+/*
 ;a - line number
 line_interrupt_Set_Line:
 		;ld		a,212			;line
@@ -343,7 +343,7 @@ line_interrupt_Set_Line:
 		ld 		a,19+128
 		out 	(#99),a
 		ret
-
+*/
 
 DisableScreen:
 	ld		a,#22

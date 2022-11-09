@@ -41,7 +41,7 @@ java -jar ../../tools/Csv2bin.jar ./tilesets/GB_map4.csv GB_map4.dat
 java -cp ../../tools/ UtilTransposeByteData GB_map4.dat 14
 
 
-cp dashboard_224x31.raw ../
+cp dashboard_224x35.raw ../
 
 cp credits_256x704.raw ../
 #cp credits_256x768.raw_0 ../

@@ -1256,7 +1256,7 @@ SetPalet:     xor     a             ;Set p#pointer to zero.
 
 WaitCopyToFinish:
 			ld	a,2
-			di
+			;di
 			out	(#99),a		;select s#2
 			ld	a,15+128
 			out	(#99),a
@@ -1265,7 +1265,7 @@ WaitCopyToFinish:
 			ld 	a,0		;back to s#0, enable ints
 			out	(#99),a
 			ld	a,15+128
-			ei
+			;ei
 			out	(#99),a		;loop if vdp not ready (CE)
 			jp	c,WaitCopyToFinish
 			ret
