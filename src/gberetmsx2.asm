@@ -591,6 +591,9 @@ vertical_retrace:
         call            dump_sprites_attribs_on_vram
 
 
+/** FOLLOWING
+; https://msx.org/forum/msx-talk/development/showing-horizontal-lines-with-set-adjust-vdp-register
+*/
 /*******************/
 ;       ; Set VDP R15 -> S2 (status register 2).
 ;       ; Set VDP R17 -> R18 (indirect register access).
@@ -639,7 +642,7 @@ vertical_retrace:
 
 .LOOP: IN   A,(#99)
       AND  32            ; Check HR bit.
-      JP   Z,.LOOP
+      JP   Z,.LOOP              ;so here we are waiting for finishing drawing horizontal line, so border starts to be drawn
 
         pop             af
         and		00000111b
@@ -694,7 +697,9 @@ line_interrupt:
         jr              z,.still_0
 ;so we are in 192
   
-
+/** FOLLOWING
+; https://msx.org/forum/msx-talk/development/showing-horizontal-lines-with-set-adjust-vdp-register
+*/
 /*******************/
 ;       ; Set VDP R15 -> S2 (status register 2).
 ;       ; Set VDP R17 -> R18 (indirect register access).
@@ -743,7 +748,7 @@ line_interrupt:
 
 .LOOP: IN   A,(#99)
       AND  32            ; Check HR bit.
-      JP   Z,.LOOP
+      JP   Z,.LOOP      ;so here we are waiting for finishing drawing horizontal line, so border starts to be drawn
 
         pop             af
 
@@ -787,7 +792,9 @@ line_interrupt:
 
 
 
-
+/** FOLLOWING
+; https://msx.org/forum/msx-talk/development/showing-horizontal-lines-with-set-adjust-vdp-register
+*/
 /*******************/
 ;       ; Set VDP R15 -> S2 (status register 2).
 ;       ; Set VDP R17 -> R18 (indirect register access).
@@ -833,7 +840,7 @@ line_interrupt:
 
 .LOOP2: IN   A,(#99)
       AND  32            ; Check HR bit.
-      JP   Z,.LOOP2
+      JP   Z,.LOOP2     ;so here we are waiting for finishing drawing horizontal line, so border starts to be drawn
 
         pop             af
 

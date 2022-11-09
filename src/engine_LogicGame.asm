@@ -1971,10 +1971,10 @@ weapon_icon_vram_src_table:
 		dw		dashboard_weapons_granade_vram_location
 
 weapon_icon_dst_table:
-		DW  84	,162	;1	
-		DW  108	,162 
-		DW  132	,162
-		DW  156	,162	;4
+		DW  84	,162+4	;1	
+		DW  108	,162+4 
+		DW  132	,162+4
+		DW  156	,162+4	;4
 
 weapon_icon_cleaning_table:
 											   ;bazooka_load
