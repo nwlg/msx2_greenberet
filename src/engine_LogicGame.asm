@@ -361,7 +361,13 @@ GameResetRoom:
         call	reset_cache_0
         call	reset_cache_1
         
-        
+        		
+        ;Clean VRAM game area
+        ld		hl,hmmv_clean_game_area_page0
+        call	DoCopy_plain_short
+        ld		hl,hmmv_clean_game_area_page1
+        call	DoCopy_plain_short
+
         ;init vars
         ld	hl,#8000;map				;always fixed
         ld	[topleft_map_pivote],hl
@@ -2002,6 +2008,14 @@ hmmv_clean_all:
 			DW  0	,255                					;dx,dy
 			DW  256	,256*4 									;nx,ny
 			DB  #11	,0	,#C0		
+hmmv_clean_game_area_page0:
+			DW  0	,0	                					;dx,dy
+			DW  256	,128 									;nx,ny
+			DB  #11	,0	,#C0	
+hmmv_clean_game_area_page1:
+			DW  0	,256                					;dx,dy
+			DW  256	,128 									;nx,ny
+			DB  #11	,0	,#C0	
 
 hmmv_clean_page0:				
 			DW  0	,0                					;dx,dy

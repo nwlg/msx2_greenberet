@@ -13,6 +13,9 @@ LogicStartNewGame:
             ld      (CurrentStage),a
             ld      a,3
             ld      (Lives),a
+            ld      hl,0
+            ld      [score_0000],hl
+            ld      [score_0000+2],hl
 
 
         ;init copy structures
@@ -32,12 +35,7 @@ LogicStartNewGame:
         
                 
 		;enable hardware sprites
-		ld	a,8					;value
-		di
-		out	(#99),a
-		ld	A,8+128				;port
-		ei
-		out	(#99),a
+        call    EnableSprites
 
 
         jp      nextStatus

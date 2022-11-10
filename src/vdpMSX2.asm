@@ -358,3 +358,14 @@ EnableScreen:
 	jp		VDPWriteReg
 
 
+DisableSprites:
+	;a - Value, b - Reg
+	ld		a,#0a
+	ld		b,8
+	jp		VDPWriteReg
+
+EnableSprites:
+	;a - Value, b - Reg
+	ld		a,#08
+	ld		b,8
+	jp		VDPWriteReg

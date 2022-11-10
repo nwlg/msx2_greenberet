@@ -9,6 +9,7 @@
 
 LogicMenu:
             call    DisableScreen
+            call    DisableSprites
             call    disable_line_interrupt
             SetK5Bank34 4
             ld		hl,bitmap_GBeretMenu_pal
