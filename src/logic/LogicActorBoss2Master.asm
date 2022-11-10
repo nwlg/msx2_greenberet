@@ -91,7 +91,8 @@ Boss2MasterEnemiesXWorldSpeedX:
 
         db      9,RIGHT_DIRECTION
         db      9,RIGHT_DIRECTION
-        db      9,RIGHT_DIRECTION
+        db      3,LEFT_DIRECTION        
+        db      9,RIGHT_DIRECTION        
         db      40,RIGHT_DIRECTION
 
         db      7,LEFT_DIRECTION

@@ -47,7 +47,7 @@ Boss3GyrocopterConsumeMovementTable:
         jr      nz,1f
 
         ld      a,[current_number_of_actors]
-        cp      9               ;never lot of bombs
+        cp      8               ;never lot of bombs
         ret     nc
 
         ;inc     (hl)
@@ -194,8 +194,19 @@ Boss3MovementTable:
         dw  #0000, BOSS3GYRO_SPEED_X        ;going right
 
 
+        db  8
+        dw  BOSS3GYRO_SPEED_Y, #0000        ;going right down
 
 
+        db  (7*3+1)+1;-8+4 ;-10-3;+2
+        dw  -BOSS3GYRO_SPEED_Y, #0000        ;going up
+
+        db  40-1-8-2
+        dw  #0000, -BOSS3GYRO_SPEED_X        ;going left
+
+;        db  10-3
+;        dw  -BOSS3GYRO_SPEED_Y, #0000        ;going up
+/*
         db  10-3
         dw  BOSS3GYRO_SPEED_Y, #0000        ;going down
 
@@ -204,5 +215,5 @@ Boss3MovementTable:
 
         db  7*3+1;+2
         dw  -BOSS3GYRO_SPEED_Y, #0000        ;going up
-
+*/
         db  #ff ;end

@@ -2103,6 +2103,8 @@ branding_bitmap_1_hmmc_str_partial
 
 ;========================== Intermission routines
 intermission_init:
+            call    disable_line_interrupt
+
 			;clean page 0, load bitmap on page 1
             call    DisableScreen
 
@@ -2112,7 +2114,7 @@ intermission_init:
 			call	WaitCopyToFinish
 
 
-            call    disable_line_interrupt
+
 
 
 			;

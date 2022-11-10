@@ -78,7 +78,7 @@ LogicBoss1Master:
         ret     nz        
         inc     (ix+ACTOR.Status)
         ld      (ix+ACTOR.Counter),BOSS1MASTER_DELAY_0/2
-        ld      (ix+ACTOR.Direction),3
+        ld      (ix+ACTOR.Direction),4
         ret
 
 .status_first_wave:
@@ -89,6 +89,7 @@ LogicBoss1Master:
         dw      .status_first_wave_end
         dw      .status_first_wave_ene_0
         dw      .status_first_wave_ene_1
+        dw      .status_first_wave_ene_2
         dw      .status_first_wave_ene_2
 .status_first_wave_end:
         jr.     .status_truck_stopped
@@ -154,6 +155,6 @@ LogicBoss1Master:
 
 
 Boss1MasterEnemies:
-        db      ENEMY_REGULARGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID
-        db      ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID, ENEMY_JUMPINGGUY_ID
-        db      ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID                
+        db      ENEMY_REGULARGUY_ID, ENEMY_REGULARGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID
+        db      ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_REGULARGUY_ID
+        db      ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID, ENEMY_JUMPINGGUY_ID                
