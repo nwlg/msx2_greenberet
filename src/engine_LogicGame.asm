@@ -81,8 +81,8 @@ GameDeathSubStatus:
 		ret		nz
 		ld		a,(Lives)
 		or		a
-		jr.		z,nextSubStatus
-		ld		a,2						;reset room
+		jr.		z,nextSubStatus			;substatus GameOver
+		ld		a,2						;substatus GameResetRoom
 		ld		(SubStatus),a
 		ret
 
@@ -90,6 +90,72 @@ GameDeathSubStatus:
 
 
 GameOver:
+
+		;clean screen
+		call    DisableScreen
+            call    DisableSprites
+            call    disable_line_interrupt
+			
+			ld	hl,hmmv_clean_page0
+			call	DoCopy_plain_short
+			call	WaitCopyToFinish
+			;show  gameover
+            di
+            ld      a,4
+            SetK5Bank34 a
+            ld      (CurrentStageMapMegaromPage),a          
+            xor     a
+            ld		hl,#3200		;x0 Y100 pag0
+            call	SetVdp_Write    ;ends EI
+            ld		de,gameover_bitmap_end-gameover_bitmap 
+            ld      hl,gameover_bitmap
+            di
+            call	myldirvm
+		call	WaitCopyToFinish
+
+
+				call    EnableScreen
+
+            xor     a
+            call    setpage
+
+		;ld              a,SFX_DEATH
+		;call	        play_sfx_number
+
+		;wait
+
+		ld		a,[scc_volumen_factor]
+		push	af
+
+			ld		hl,60*6
+.loop:
+			;push	hl
+			;call 	play_soundsystem_frame
+			;pop		hl
+			halt
+			
+			ld		a,l
+			and		000001111b
+			jr		nz,1f
+			ld		a,[scc_volumen_factor]
+			inc		a
+			ld		[scc_volumen_factor],a
+
+1:
+			dec		hl
+
+
+			ld		a,h
+			or		l
+			jr.		nz,.loop
+
+
+		;jump to menu status
+		pop		af
+		ld		[scc_volumen_factor],a
+
+		call	MuteSound
+
 		;xor		a
 		;ld		(GameEngineStarted),a
 		ld		hl,#0002		;SubStatus=0 and Status=LogicMenu
@@ -1251,10 +1317,10 @@ KillProta:
 					ld		a,10
 					ld		(MainLogicCounter),a
 					ld		hl,replayer_flags
-					res		7,(hl)
+					;res		7,(hl)
 
 
-		call	MuteSound
+		;call	MuteSound
 
 					ret
 

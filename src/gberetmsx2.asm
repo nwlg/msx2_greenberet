@@ -479,12 +479,12 @@ isr:
         push	de
         push	bc
         push	af
-        ;exx
-        ;ex		af,af'
-        ;push	hl
-        ;push	de
-        ;push	bc
-        ;push	af
+        exx
+        ex		af,af'
+        push	hl
+        push	de
+        push	bc
+        push	af
         push	iy
         push	ix
 
@@ -517,12 +517,12 @@ isr:
 
         pop ix
         pop iy
-        ;pop af
-        ;pop bc
-        ;pop de
-        ;pop	hl
-        ;ex	af,af'
-        ;exx
+        pop af
+        pop bc
+        pop de
+        pop	hl
+        ex	af,af'
+        exx
         pop af
         pop bc
         pop de
@@ -964,7 +964,9 @@ intermission_pal_end:
 branding_pal:
                 incbin  "../resources/branding.pal"
 branding_pal_end:
-
+gameover_bitmap:
+                incbin  "../resources/gameover_256x8.raw"
+gameover_bitmap_end:
                 include  "EnemiesSpawnLocation.asm"
 
         ds  #C000-$
@@ -1008,7 +1010,7 @@ bitmap_tileset_map_1:
 ;megarom page 14,15
         org #8000
 map_2:		
-		incbin	"../resources/GB_map3.dat_344X14_transposed.dat"
+		incbin	"../resources/GB_map3.dat_346X14_transposed.dat"
 bitmap_tileset_map_2:
 		incbin	"../resources/GB_tileset3_256x64.raw"        
         ds  #C000-$

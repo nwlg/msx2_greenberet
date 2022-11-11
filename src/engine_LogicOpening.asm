@@ -245,10 +245,45 @@ LogicOpening2BrandingBau:
 
 
 
-LogicWait:
-            call    LogicWaitCommon
+LogicAboutToStartGame:
+            ld      a,[TempData2]
+            call    jumpIndex
+
+            dw      .waiting
+            dw      .sfx
+            dw      .delay
+
+.waiting:
+            call    CheckIfFireIsPressed ;	Zflag-> not pressed, NZ-> pressed
             ret     z
-            jp      nextStatus
+            ;next internal status on TempData2
+            ld          a,1
+            ld          [TempData2],a
+            ret            
+
+.sfx:
+        ld          a,SFX_PICK
+		call	    play_sfx_number
+         ;next internal status on TempData2
+        ld          a,2
+        ld          [TempData2],a
+        ld          a,80
+        ld          [TempData2+1],a         ;delay to listen sfx
+        ret
+
+.delay:
+        ld          hl,TempData2+1
+        dec         [hl]
+        ret         nz
+            call    MuteSound
+            call     DisableScreen        
+        jp          nextStatus
+
+
+;LogicWait:
+;            call    LogicWaitCommon
+;            ret     z
+;            jp      nextStatus
 
 LogicWaitCommon:
             call    CheckIfFireIsPressed ;	Zflag-> not pressed, NZ-> pressed

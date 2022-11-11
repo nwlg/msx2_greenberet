@@ -2,13 +2,7 @@
 java -jar ../../tools/BMP16ToRaw.jar dashboard.bmp
 
 java -jar ../../tools/BMP16ToRaw.jar credits.bmp
-#dd if=credits_256x768.raw of=credits_256x768.raw_0 		   bs=1024 count=16
-#dd if=credits_256x768.raw of=credits_256x768.raw_1 skip=16 bs=1024 count=16
-#dd if=credits_256x768.raw of=credits_256x768.raw_2 skip=32 bs=1024 count=16
-#dd if=credits_256x768.raw of=credits_256x768.raw_3 skip=48 bs=1024 count=16
-#dd if=credits_256x768.raw of=credits_256x768.raw_4 skip=64 bs=1024 count=16
-#dd if=credits_256x768.raw of=credits_256x768.raw_5 skip=80 bs=1024 count=16
-
+java -jar ../../tools/BMP16ToRaw.jar gameover.bmp
 
 java -jar ../../tools/BMP16ToRaw.jar branding.bmp
 dd if=branding_256x156.raw of=branding_256x156.raw_0 bs=1024 count=16
@@ -44,12 +38,8 @@ java -cp ../../tools/ UtilTransposeByteData GB_map4.dat 14
 cp dashboard_224x35.raw ../
 
 cp credits_256x704.raw ../
-#cp credits_256x768.raw_0 ../
-#cp credits_256x768.raw_1 ../
-#cp credits_256x768.raw_2 ../
-#cp credits_256x768.raw_3 ../
-#cp credits_256x768.raw_4 ../
-#cp credits_256x768.raw_5 ../
+cp gameover_256x8.raw ../
+
 
 cp branding_256x156.raw_0 ../
 cp branding_256x156.raw_1 ../
@@ -69,7 +59,7 @@ cp GB_tileset2_256x64.raw ../
 cp GB_map2.dat_408X14_transposed.dat ../
 
 cp GB_tileset3_256x64.raw ../
-cp GB_map3.dat_344X14_transposed.dat ../
+cp GB_map3.dat_346X14_transposed.dat ../
 
 cp GB_tileset4_256x64.raw ../
 cp GB_map4.dat_424X14_transposed.dat ../

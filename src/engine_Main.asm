@@ -25,7 +25,7 @@ GameStatusLogic:
 		dw		LogicOpening
 		dw		nextStatus;LogicWait
         dw      LogicMenu
-		dw		LogicWait
+		dw		LogicAboutToStartGame
         dw      LogicStartNewGame
         dw      LogicGame			;main stuff
 		dw		LogicBeforeGameOver

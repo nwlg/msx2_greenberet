@@ -43,10 +43,15 @@ LogicMenu:
             call	myldirvm
 
             xor     a
+            ld      [TempData2],a   ;this is for LogicAboutToStartGame
             call    setpage
             
+
             ld      a,4
             call    play_song
             call    UnMuteSound
+
+
+
             call    EnableScreen
             jp      nextStatus

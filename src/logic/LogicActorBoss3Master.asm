@@ -64,6 +64,7 @@ LogicBoss3Master:
 
         ld      h,16+16
         ld      c,ENEMY_BOSS_3_GYROCOPTER_ID
+      
         jp   	AddEnemy        
 
 
