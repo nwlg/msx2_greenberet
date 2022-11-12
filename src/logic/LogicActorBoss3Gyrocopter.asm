@@ -3,7 +3,7 @@
 
 BOSS3GYRO_SPEED_X           equ         #0500
 BOSS3GYRO_SPEED_Y           equ         #0300
-BOSS3GYRO_SHOTTING_RATIO    equ         #4
+BOSS3GYRO_SHOTTING_RATIO    equ         #3
 
 
 InitBoss3Gyrocopter:
@@ -35,7 +35,7 @@ Boss3GyrocopterConsumeMovementTable:
         ;jr      nc,1f                   ;too many bombs
 
         ld      a,(ix+ACTOR.Y)
-        cp      60;80;100
+        cp      52;60;80;100
         jr      nc,1f           ;too low
 
         dec     (ix+ACTOR.firstSpriteId)
@@ -48,7 +48,7 @@ Boss3GyrocopterConsumeMovementTable:
 
         ld      a,[current_number_of_actors]
         cp      8               ;never lot of bombs
-        ret     nc
+        jr      nc,1f                   ;if not bomb, carry on with bau
 
         ;inc     (hl)
         
