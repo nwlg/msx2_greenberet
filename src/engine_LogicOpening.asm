@@ -154,7 +154,7 @@ LogicOpening2:
         ld		bc,#0a08			;disable hw sprites
         call	#0047		;WRTVDP
         
-        ld		bc,#0107			;border color 1
+        ld		bc,#0007			;border color 1
         call	#0047		;WRTVDP
 
         ld		bc,#0009			;vdp 60hz & 192 lines
@@ -162,7 +162,7 @@ LogicOpening2:
 
 
 			;Clean VRAM
-			ld		hl,hmmv_clean_page0
+			ld		hl,hmmv_clean_page0_fill0color
 			call	DoCopy_plain_short
 			call	WaitCopyToFinish
 

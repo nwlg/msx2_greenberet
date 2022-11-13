@@ -2088,6 +2088,12 @@ hmmv_clean_page0:
 			DW  256	,192 									;nx,ny
 			DB  #11	,0	,#C0		
 
+
+hmmv_clean_page0_fill0color:				
+			DW  0	,0                					;dx,dy
+			DW  256	,192 									;nx,ny
+			DB  #00	,0	,#C0		
+
 hmmm_str_init:	
 			DW	8,8							;nx,ny
 			DB	0,0,#D0
