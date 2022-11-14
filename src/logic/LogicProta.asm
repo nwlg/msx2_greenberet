@@ -107,21 +107,36 @@ LogicProta:
                 ret              nz
                 
                 ;if you are here it's because stabbing counter is over
+
+                ; ld              a,[ix+ACTOR.Status]
+                ; cp              PROTA_STATUS_IDLE
+                ; jp              z,InitProta.common
+                ; cp              PROTA_STATUS_STABBING_STANDINGUP                
+                ; jp              z,InitProta.common
+                ; cp              PROTA_STATUS_WALKING
+                ; jp              z,InitProta.common
                 ld              a,[ControlStatus]       ;1s2TRLDU
                 bit             1,a                     ;still ducking?
                 jr.             z,InitProta.common
+
+
+                ;ok so down control is pressed but
+                ;also check if there is ladder below
+                call            ProtaCheckStairsPointB  
+                jr.             nz,1f
+                ;ladder below                
+                xor             a
+                ld              [ProtaStabCounterWentDown],a
+                ld              (ix+ACTOR.Status),PROTA_STATUS_STAIRS
+                jp              ProtaActionDown
+
+1:              ;no ladder below... duck
+                ld              a,1
                 ld              [ProtaStabCounterWentDown],a
                 ld              (ix+ACTOR.Status),PROTA_STATUS_DUCKING
                 jr              .ProtaCheckStatus
 
 
-
-/*                ld              a,[ControlStatus]       ;1s2TRLDU
-                bit             1,a                     ;still ducking?
-                jr.             z,InitProta.common
-                ld              (ix+ACTOR.Status),PROTA_STATUS_DUCKING
-                jr              .ProtaCheckStatus
-*/
 
 .prevProtaCheckStatus:
                 ld              a,[ProtaStabCounterWentDown]

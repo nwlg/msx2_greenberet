@@ -1094,7 +1094,7 @@ ActorSetupInfoTable:
 	dw	EnemyGuy0Killed
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
-	dw	UpdateGeneralActorScene;UpdateGuy0Scene
+	dw	UpdateGeneralActorScene.fourframesonthemove
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
@@ -1119,7 +1119,7 @@ ActorSetupInfoTable:
 	dw	EnemyRegularKill
 	dw	EmptyClippingStrategy
 	dw	RegularEnemyShape
-	dw	UpdateGeneralActorScene
+	dw	UpdateGeneralActorScene.fourframesonthemove
 	dw	RestoringBackgrounStrategy2x3GunGuy	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
@@ -1143,7 +1143,7 @@ ActorSetupInfoTable:
 	dw	EnemyRegularKill
 	dw	DecreaseBossHelperGenericVar
 	dw	RegularEnemyShape
-	dw	UpdateGeneralActorScene
+	dw	UpdateGeneralActorScene.fourframesonthemove
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
@@ -1155,7 +1155,7 @@ ActorSetupInfoTable:
 	dw	EnemyRegularKill
 	dw	DecreaseBossHelperGenericVar
 	dw	JumpingGuyEnemyShape
-	dw	UpdateGeneralActorScene
+	dw	UpdateGeneralActorScene.fourframesonthemove
 	dw	RestoringBackgrounStrategy2x3JumpingGuy	;RestoringBackgrounStrategyPtr
 	db  -8								;XCenterOffset
 	db  -8								;YCenterOffset	
@@ -1412,7 +1412,7 @@ ActorSetupInfoTable:
 	dw	EnemyRegularKill
 	dw	DecreaseBossHelperGenericVar
 	dw	RegularEnemyShape
-	dw	UpdateGeneralActorScene
+	dw	UpdateGeneralActorScene.fourframesonthemove
 	dw	NoSceneChange	;RestoringBackgrounStrategyPtr
 	db  -12								;XCenterOffset
 	db  -8								;YCenterOffset	
