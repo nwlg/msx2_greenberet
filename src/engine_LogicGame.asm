@@ -583,7 +583,7 @@ GameResetRoom:
 
 ;invalidate old score
 		;first have same copy old and new
-		ld		de,#0000
+		ld		bc,#0000
 		call	add_score
 		ld		b,4		
 		ld		hl,prev_score_0000

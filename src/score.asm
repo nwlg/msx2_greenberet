@@ -33,6 +33,9 @@ enemy_scores_by_id_table:
 
 
 
+
+
+
 ;a - actor Id
 add_score_automatic_enemy:
     sub     2   ;prota is not in the table
@@ -40,6 +43,39 @@ add_score_automatic_enemy:
     call    ADD_HL_A
     ld      b,[hl]
     ld      c,3
+
+
+
+add_score_checking_extra_hiscore:
+    call    add_score
+
+    ;extra      prev_score_bin<EXTRA SCORE(40000)=<score_bin
+    ld      de,EXTRA
+    ld      hl,[prev_score_bin]
+    xor     a
+    sbc     hl,de       ;if C -> prev_score_bin<EXTRA, keep checking
+    ret     nc  ;nc means prev_score_bin==EXTRA or >EXTRA
+
+    ld      de,EXTRA
+    ld      hl,[score_bin]
+    xor     a
+    sbc     hl,de       ;if C -> prev_score_bin<EXTRA, keep checking
+    ret     c
+
+    ;ok, extra life
+    ld              a,SFX_PICK
+	call	        play_sfx_number
+
+    ;set lives anumber on screen
+    ld      hl,Lives
+    inc     (hl)
+    ld      a,(hl)
+    ld		hl,hmmm_lives_str
+    call	paint_one_number
+
+    ret
+
+
 
 
 ;b- value to add
@@ -51,6 +87,12 @@ add_score:
     ld      de,prev_score_0000
 [4] ldi     ;cp
     pop     bc
+
+    ld      hl,[score_bin]
+    ld      [prev_score_bin],hl
+    ld      a,b
+    call    ADD_A_HL
+    ld      [score_bin],hl
 
 	ld hl,score_0000 - 2560
 .common_code:

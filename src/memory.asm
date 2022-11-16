@@ -51,6 +51,8 @@ replayer_sfx_current_index	dw	0
 sfx_current_sfx				db	0
 score_0000					ds	4
 prev_score_0000				ds	4
+score_bin					dw	0
+prev_score_bin				dw	0
 
 SCCSLOT					db	0
 PSG_REGS					ds 15

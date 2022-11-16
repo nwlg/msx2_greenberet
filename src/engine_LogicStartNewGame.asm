@@ -16,6 +16,8 @@ LogicStartNewGame:
             ld      hl,0
             ld      [score_0000],hl
             ld      [score_0000+2],hl
+            ld      [score_bin],hl
+            ld      [prev_score_bin],hl
 
 
         ;init copy structures
