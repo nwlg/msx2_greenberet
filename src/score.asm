@@ -49,6 +49,22 @@ add_score_automatic_enemy:
 add_score_checking_extra_hiscore:
     call    add_score
 
+    ;check on hiscore
+    ld      de,[hiscore_bin]
+    ld      hl,[score_bin]
+    xor     a
+    sbc     hl,de
+    jr      c,1f        ; NC means new highscore
+    add     hl,de       ;restore
+    ld      [hiscore_bin],hl
+    ld      hl,score_0000
+    ld      de,record_0000
+[4] ldi     
+
+    call    paint_hiscore
+
+    
+1:
     ;extra      prev_score_bin<EXTRA SCORE(40000)=<score_bin
     ld      de,EXTRA
     ld      hl,[prev_score_bin]
@@ -131,7 +147,47 @@ paint_one_number:
 
 
 
+
+paint_hiscore:
+        ld      c,HISCORE_LAST_DIGIT_DST_X
+        ld      hl,prev_score_0000+3
+        ld      de,score_0000+3
+        ld      b,4        
+.loop:
+        ld      a,(de)
+        cp      (hl)
+        ret     z
+
+        ;we presume first left digit has changed at least
+        ;populate hmmm_score_str srcX and dstX
+        ;ld      a,(score_0000+3)            ;4 digits, so max 9999 00
+        ld      a,c
+        ld      (hmmm_hiscore_str+4),a    ;lo dstX  
+        sub     8
+        ld      c,a         ;save for later
+
+        push    hl
+        push    bc
+
+        ld      a,(de)
+        ld      hl,hmmm_hiscore_str
+        call    paint_one_number
+
+        pop     bc
+        pop     hl
+        
+        dec     hl
+        dec     de
+
+        djnz    .loop
+        ret
+
+
+
+
 paint_score:
+        ;call    paint_hiscore
+
         ld      c,SCORE_LAST_DIGIT_DST_X
         ld      hl,prev_score_0000+3
         ld      de,score_0000+3
@@ -146,7 +202,7 @@ paint_score:
         ;populate hmmm_score_str srcX and dstX
         ;ld      a,(score_0000+3)            ;4 digits, so max 9999 00
         ld      a,c
-        ld      (hmmm_score_str+4),a    ;lo dstX
+        ld      (hmmm_score_str+4),a    ;lo dstX  
         sub     8
         ld      c,a         ;save for later
 

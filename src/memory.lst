@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.16 - 13:51:01]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.11.16 - 15:53:21]
 
 memory.asm
 Errors: 0
@@ -53,7 +53,7 @@ Errors: 0
       37.  00:C000                      
       38.  00:C000                      
       39.  00:C000                      ;------------------------------
-      40.  00:C000  (00:0001)           CHEAT_NO_HARM                   equ     1   ;1-on
+      40.  00:C000  (00:0000)           CHEAT_NO_HARM                   equ     0   ;1-on
       41.  00:C000  (00:0000)           CHEAT_NO_REGULAR_ENEMIES        equ     0   ;1-on
       42.  00:C000  (00:0000)           CHEAT_START_STAGE               equ     0   ;0-3
       43.  00:C000                      ;------------------------------
@@ -112,10 +112,11 @@ Errors: 0
       96.  00:C000                      
       97.  00:C000  (00:0040)           SCORE_LAST_DIGIT_DST_X            equ  64
       98.  00:C000  (00:0096)           SCORE_LAST_DIGIT_DST_Y            equ  146+4
-      99.  00:C000  (00:00B0)           NUMBERS_FIRST_DIGIT_SRC_X         equ  ISO_SPRITES_X_BASE_0+176
-     100.  00:C000  (00:03A0)           NUMBERS_FIRST_DIGIT_SRC_Y         equ  ISO_SPRITES_Y_BASE_0+160
-     101.  00:C000                      
-     102.  00:C000  (00:0004)           SFX_PAGE                          equ 4
+      99.  00:C000  (00:00D8)           HISCORE_LAST_DIGIT_DST_X          equ  64+64+64+24
+     100.  00:C000  (00:00B0)           NUMBERS_FIRST_DIGIT_SRC_X         equ  ISO_SPRITES_X_BASE_0+176
+     101.  00:C000  (00:03A0)           NUMBERS_FIRST_DIGIT_SRC_Y         equ  ISO_SPRITES_Y_BASE_0+160
+     102.  00:C000                      
+     103.  00:C000  (00:0004)           SFX_PAGE                          equ 4
       12   00:C000                      	include		"structs.asm"
        1.  00:C000                      ; #####  ####### ######  #     #  #####  #######  #####  
        2.  00:C000                      ;#     #    #    #     # #     # #     #    #    #     # 
@@ -227,83 +228,84 @@ Errors: 0
       53   00:C024  00 (4)              prev_score_0000				ds	4
       54   00:C028  00 00               score_bin					dw	0
       55   00:C02A  00 00               prev_score_bin				dw	0
-      56   00:C02C                      
-      57   00:C02C  00                  SCCSLOT					db	0
-      58   00:C02D  00 (15)             PSG_REGS					ds 15
-      59   00:C03C  00 (16)             SCC_REGS					ds 16
-      60   00:C04C  00 (2)              current_music_made_of_chunks_pattern_list_ptr		ds 2
-      61   00:C04E  00 (2)              first_current_music_made_of_chunks_pattern_list_ptr	ds 2
-      62   00:C050  00                  current_song_made_of_chunks							db 0
-      63   00:C051                      
-      64   00:C051                      
-      65   00:C051  00 00               actor_spawner_next			dw	0	;next map_step_counter
-      66   00:C053  00 00               actor_spawner_ptr			dw	0
-      67   00:C055  00                  actor_spawner_stop			db	0	;0 false 1 true
-      68   00:C056  00 00               topleft_map_pivote			dw	0
-      69   00:C058  00 (3)              map_step_counter			ds  3			;[map_step_counter+0] is fixed point fractional bit
-      70   00:C05B                      									;[map_step_counter+1] lower byte integer bit
-      71   00:C05B                      									;[map_step_counter+2] higher byte integer bit
-      72   00:C05B  00                  current_offset				db	0	;0-7
-      73   00:C05C  00                  drawing_page				db	0
-      74   00:C05D  00                  displaying_page				db	0
-      75   00:C05E  00                  last_offset_buffer_0		db	0			;0 or 1
-      76   00:C05F  00                  last_offset_buffer_1		db	0			;0 or 1
-      77   00:C060  00                  framePainted				db	0			;0 no , 1 yes
-      78   00:C061                      
-      79   00:C061                      
-      80   00:C061                      
-      81   00:C061  00 00               current_cache_ptr			dw	0
-      82   00:C063  00 (32)             							ds	16*2	;TODO remove
-      83   00:C083                      						;## 16
-      84   00:C083  00 (496)            cache0						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
-      85   00:C273  00 (32)             							ds	16*2	;TODO remove
-      86   00:C293                      						;## 16	
-      87   00:C293  00 (496)            cache1						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
-      88   00:C483  00 (32)             							ds	16*2
-      89   00:C4A3                      						;## 16
-      90   00:C4A3  00 (15)             hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
-      91   00:C4B2  00 (15)             hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
-      92   00:C4C1  00 (15)             lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
-      93   00:C4D0  00 (11)             short_copy_str				ds 11
-      94   00:C4DB  00 (15)             hmmm_bazooka_str			ds 15
-      95   00:C4EA  00 (15)             hmmm_lives_str				ds 15
-      96   00:C4F9  00 (15)             hmmm_stage_str				ds 15
-      97   00:C508  00 (15)             hmmm_score_str				ds 15
-      98   00:C517                      
-      99   00:C517                      
-     100   00:C517  00 (39)             prota						ds ACTOR
-     101   00:C53E  00 (39)             bazookaBullet				ds ACTOR
-     102   00:C565  00 (624)            actors						ds ACTOR*MAX_NUMBER_ACTORS	;actors list + end token
-     103   00:C7D5  FF                  							db #ff		;this is the end of the list
-     104   00:C7D6                      
-     105   00:C7D6                      
-     106   00:C7D6  00                  ProtaStabCounter			db  0	;countdown ,0->no stabbing
-     107   00:C7D7  00                  ProtaStabCounterWentDown	db	0	;0-> it wasn't , 1-> wait 1 loop frame to allow stabbing
-     108   00:C7D8  00                  ProtaJustFinishUpStair		db	0   ;0-> not at all, 1-> yes
-     109   00:C7D9  00                  requests					db	0	;bit0 ->1 scroll request
-     110   00:C7DA  00                  ProtaCurrentPlatform		db	0
-     111   00:C7DB  00 00               PreviousMap_step_counter	dw	0
-     112   00:C7DD  00                  CurrentNotMovingBeforeAutoSpawningTime	db	0
-     113   00:C7DE  00                  current_number_of_actors:	db	0
-     114   00:C7DF  00 00               TempData					dw	0
-     115   00:C7E1  00 00               TempData2					dw	0
-     116   00:C7E3  00                  MainLogicCounter			db	0
-     117   00:C7E4  00                  BossHelperGenericVar		db	0
-     118   00:C7E5  00 00               new_actor_ptr				dw	0
-     119   00:C7E7                      
-     120   00:C7E7  00                  bazooka_load				db	0
-     121   00:C7E8  00                  bazooka_sprite_offset		db	0
-     122   00:C7E9  00                  bazooka_bullet_in_action	db	0
-     123   00:C7EA  00                  bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
-     124   00:C7EB                      
-     125   00:C7EB                      
-     126   00:C7EB  00 (72)             sprites_attribs_buffer		ds	18*4		;edge black sprites
-     127   00:C833  05 (1024)           enemies_spawn_location_current_stage		ds	1024, 5
-     128   00:CC33                      
-     129   00:CC33                      mem_end:
-     130   00:CC33                      
-     131   00:CC33  00 (4)              record_0000:          	ds 4
-     132   00:CC37  00                  scc_volumen_factor			db	0		;positive number to substract
+      56   00:C02C  00 00               hiscore_bin					dw	0
+      57   00:C02E                      
+      58   00:C02E  00                  SCCSLOT					db	0
+      59   00:C02F  00 (15)             PSG_REGS					ds 15
+      60   00:C03E  00 (16)             SCC_REGS					ds 16
+      61   00:C04E  00 (2)              current_music_made_of_chunks_pattern_list_ptr		ds 2
+      62   00:C050  00 (2)              first_current_music_made_of_chunks_pattern_list_ptr	ds 2
+      63   00:C052  00                  current_song_made_of_chunks							db 0
+      64   00:C053                      
+      65   00:C053                      
+      66   00:C053  00 00               actor_spawner_next			dw	0	;next map_step_counter
+      67   00:C055  00 00               actor_spawner_ptr			dw	0
+      68   00:C057  00                  actor_spawner_stop			db	0	;0 false 1 true
+      69   00:C058  00 00               topleft_map_pivote			dw	0
+      70   00:C05A  00 (3)              map_step_counter			ds  3			;[map_step_counter+0] is fixed point fractional bit
+      71   00:C05D                      									;[map_step_counter+1] lower byte integer bit
+      72   00:C05D                      									;[map_step_counter+2] higher byte integer bit
+      73   00:C05D  00                  current_offset				db	0	;0-7
+      74   00:C05E  00                  drawing_page				db	0
+      75   00:C05F  00                  displaying_page				db	0
+      76   00:C060  00                  last_offset_buffer_0		db	0			;0 or 1
+      77   00:C061  00                  last_offset_buffer_1		db	0			;0 or 1
+      78   00:C062  00                  framePainted				db	0			;0 no , 1 yes
+      79   00:C063                      
+      80   00:C063                      
+      81   00:C063                      
+      82   00:C063  00 00               current_cache_ptr			dw	0
+      83   00:C065  00 (32)             							ds	16*2	;TODO remove
+      84   00:C085                      						;## 16
+      85   00:C085  00 (496)            cache0						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
+      86   00:C275  00 (32)             							ds	16*2	;TODO remove
+      87   00:C295                      						;## 16	
+      88   00:C295  00 (496)            cache1						ds CACHE_ROWS*CACHE_COLUMNS		;it's transposed
+      89   00:C485  00 (32)             							ds	16*2
+      90   00:C4A5                      						;## 16
+      91   00:C4A5  00 (15)             hmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
+      92   00:C4B4  00 (15)             hmmm_small_str				ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#D0
+      93   00:C4C3  00 (15)             lmmm_str					ds 15			;sx,sy	;dx,dy ;nx,ny	0,0,#98
+      94   00:C4D2  00 (11)             short_copy_str				ds 11
+      95   00:C4DD  00 (15)             hmmm_bazooka_str			ds 15
+      96   00:C4EC  00 (15)             hmmm_lives_str				ds 15
+      97   00:C4FB  00 (15)             hmmm_stage_str				ds 15
+      98   00:C50A  00 (15)             hmmm_score_str				ds 15
+      99   00:C519  00 (15)             hmmm_hiscore_str			ds 15
+     100   00:C528                      
+     101   00:C528  00 (39)             prota						ds ACTOR
+     102   00:C54F  00 (39)             bazookaBullet				ds ACTOR
+     103   00:C576  00 (624)            actors						ds ACTOR*MAX_NUMBER_ACTORS	;actors list + end token
+     104   00:C7E6  FF                  							db #ff		;this is the end of the list
+     105   00:C7E7                      
+     106   00:C7E7                      
+     107   00:C7E7  00                  ProtaStabCounter			db  0	;countdown ,0->no stabbing
+     108   00:C7E8  00                  ProtaStabCounterWentDown	db	0	;0-> it wasn't , 1-> wait 1 loop frame to allow stabbing
+     109   00:C7E9  00                  ProtaJustFinishUpStair		db	0   ;0-> not at all, 1-> yes
+     110   00:C7EA  00                  requests					db	0	;bit0 ->1 scroll request
+     111   00:C7EB  00                  ProtaCurrentPlatform		db	0
+     112   00:C7EC  00 00               PreviousMap_step_counter	dw	0
+     113   00:C7EE  00                  CurrentNotMovingBeforeAutoSpawningTime	db	0
+     114   00:C7EF  00                  current_number_of_actors:	db	0
+     115   00:C7F0  00 00               TempData					dw	0
+     116   00:C7F2  00 00               TempData2					dw	0
+     117   00:C7F4  00                  MainLogicCounter			db	0
+     118   00:C7F5  00                  BossHelperGenericVar		db	0
+     119   00:C7F6  00 00               new_actor_ptr				dw	0
+     120   00:C7F8                      
+     121   00:C7F8  00                  bazooka_load				db	0
+     122   00:C7F9  00                  bazooka_sprite_offset		db	0
+     123   00:C7FA  00                  bazooka_bullet_in_action	db	0
+     124   00:C7FB  00                  bazooka_type				db	0	;0 fire, 1 bullet, 2 grenade
+     125   00:C7FC                      
+     126   00:C7FC                      
+     127   00:C7FC  00 (72)             sprites_attribs_buffer		ds	18*4		;edge black sprites
+     128   00:C844  05 (1024)           enemies_spawn_location_current_stage		ds	1024, 5
+     129   00:CC44                      
+     130   00:CC44                      mem_end:
+     131   00:CC44                      
+     132   00:CC44  00 (4)              record_0000:          		ds 4
+     133   00:CC48  00                  scc_volumen_factor			db 0		;positive number to substract
 
     LABELS
 -------------------------------------------------
@@ -328,7 +330,7 @@ Errors: 0
 00:0000F3E0 X RG1SAV
 00:0000FFE8 X RG9SAV
 00:00000141 X SNSMAT
-00:00000001 X CHEAT_NO_HARM
+00:00000000 X CHEAT_NO_HARM
 00:00000000 X CHEAT_NO_REGULAR_ENEMIES
 00:00000000 X CHEAT_START_STAGE
 00:0000015E X EXTRA
@@ -370,6 +372,7 @@ Errors: 0
 00:00000400 X ACTOR_FALLING_SPEED
 00:00000040 X SCORE_LAST_DIGIT_DST_X
 00:00000096 X SCORE_LAST_DIGIT_DST_Y
+00:000000D8 X HISCORE_LAST_DIGIT_DST_X
 00:000000B0 X NUMBERS_FIRST_DIGIT_SRC_X
 00:000003A0 X NUMBERS_FIRST_DIGIT_SRC_Y
 00:00000004 X SFX_PAGE
@@ -440,66 +443,68 @@ Errors: 0
 00:0000C024 X prev_score_0000
 00:0000C028 X score_bin
 00:0000C02A X prev_score_bin
-00:0000C02C X SCCSLOT
-00:0000C02D X PSG_REGS
-00:0000C03C X SCC_REGS
-00:0000C04C X current_music_made_of_chunks_pattern_list_ptr
-00:0000C04E X first_current_music_made_of_chunks_pattern_list_ptr
-00:0000C050 X current_song_made_of_chunks
-00:0000C051 X actor_spawner_next
-00:0000C053 X actor_spawner_ptr
-00:0000C055 X actor_spawner_stop
-00:0000C056 X topleft_map_pivote
-00:0000C058 X map_step_counter
-00:0000C05B X current_offset
-00:0000C05C X drawing_page
-00:0000C05D X displaying_page
-00:0000C05E X last_offset_buffer_0
-00:0000C05F X last_offset_buffer_1
-00:0000C060 X framePainted
-00:0000C061 X current_cache_ptr
-00:0000C083 X cache0
-00:0000C293 X cache1
-00:0000C4A3 X hmmm_str
-00:0000C4B2 X hmmm_small_str
-00:0000C4C1 X lmmm_str
-00:0000C4D0 X short_copy_str
-00:0000C4DB X hmmm_bazooka_str
-00:0000C4EA X hmmm_lives_str
-00:0000C4F9 X hmmm_stage_str
-00:0000C508 X hmmm_score_str
-00:0000C517 X prota
-00:0000C53E X bazookaBullet
-00:0000C565 X actors
-00:0000C7D6 X ProtaStabCounter
-00:0000C7D7 X ProtaStabCounterWentDown
-00:0000C7D8 X ProtaJustFinishUpStair
-00:0000C7D9 X requests
-00:0000C7DA X ProtaCurrentPlatform
-00:0000C7DB X PreviousMap_step_counter
-00:0000C7DD X CurrentNotMovingBeforeAutoSpawningTime
-00:0000C7DE X current_number_of_actors
-00:0000C7DF X TempData
-00:0000C7E1 X TempData2
-00:0000C7E3 X MainLogicCounter
-00:0000C7E4 X BossHelperGenericVar
-00:0000C7E5 X new_actor_ptr
-00:0000C7E7 X bazooka_load
-00:0000C7E8 X bazooka_sprite_offset
-00:0000C7E9 X bazooka_bullet_in_action
-00:0000C7EA X bazooka_type
-00:0000C7EB X sprites_attribs_buffer
-00:0000C833 X enemies_spawn_location_current_stage
-00:0000CC33 X mem_end
-00:0000CC33 X record_0000
-00:0000CC37 X scc_volumen_factor
+00:0000C02C X hiscore_bin
+00:0000C02E X SCCSLOT
+00:0000C02F X PSG_REGS
+00:0000C03E X SCC_REGS
+00:0000C04E X current_music_made_of_chunks_pattern_list_ptr
+00:0000C050 X first_current_music_made_of_chunks_pattern_list_ptr
+00:0000C052 X current_song_made_of_chunks
+00:0000C053 X actor_spawner_next
+00:0000C055 X actor_spawner_ptr
+00:0000C057 X actor_spawner_stop
+00:0000C058 X topleft_map_pivote
+00:0000C05A X map_step_counter
+00:0000C05D X current_offset
+00:0000C05E X drawing_page
+00:0000C05F X displaying_page
+00:0000C060 X last_offset_buffer_0
+00:0000C061 X last_offset_buffer_1
+00:0000C062 X framePainted
+00:0000C063 X current_cache_ptr
+00:0000C085 X cache0
+00:0000C295 X cache1
+00:0000C4A5 X hmmm_str
+00:0000C4B4 X hmmm_small_str
+00:0000C4C3 X lmmm_str
+00:0000C4D2 X short_copy_str
+00:0000C4DD X hmmm_bazooka_str
+00:0000C4EC X hmmm_lives_str
+00:0000C4FB X hmmm_stage_str
+00:0000C50A X hmmm_score_str
+00:0000C519 X hmmm_hiscore_str
+00:0000C528 X prota
+00:0000C54F X bazookaBullet
+00:0000C576 X actors
+00:0000C7E7 X ProtaStabCounter
+00:0000C7E8 X ProtaStabCounterWentDown
+00:0000C7E9 X ProtaJustFinishUpStair
+00:0000C7EA X requests
+00:0000C7EB X ProtaCurrentPlatform
+00:0000C7EC X PreviousMap_step_counter
+00:0000C7EE X CurrentNotMovingBeforeAutoSpawningTime
+00:0000C7EF X current_number_of_actors
+00:0000C7F0 X TempData
+00:0000C7F2 X TempData2
+00:0000C7F4 X MainLogicCounter
+00:0000C7F5 X BossHelperGenericVar
+00:0000C7F6 X new_actor_ptr
+00:0000C7F8 X bazooka_load
+00:0000C7F9 X bazooka_sprite_offset
+00:0000C7FA X bazooka_bullet_in_action
+00:0000C7FB X bazooka_type
+00:0000C7FC X sprites_attribs_buffer
+00:0000C844 X enemies_spawn_location_current_stage
+00:0000CC44 X mem_end
+00:0000CC44 X record_0000
+00:0000CC48 X scc_volumen_factor
 
 
  Output: memory.out
 -------------------------------------------------
 
  Page: 00
-  Org: 0000C000  Size: *  Used: 00000C38
+  Org: 0000C000  Size: *  Used: 00000C49
 
    Address   Length Align   Label
-   0000C000    3128         mem_start
+   0000C000    3145         mem_start

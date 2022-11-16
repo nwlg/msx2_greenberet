@@ -53,6 +53,7 @@ score_0000					ds	4
 prev_score_0000				ds	4
 score_bin					dw	0
 prev_score_bin				dw	0
+hiscore_bin					dw	0
 
 SCCSLOT					db	0
 PSG_REGS					ds 15
@@ -95,7 +96,7 @@ hmmm_bazooka_str			ds 15
 hmmm_lives_str				ds 15
 hmmm_stage_str				ds 15
 hmmm_score_str				ds 15
-
+hmmm_hiscore_str			ds 15
 
 prota						ds ACTOR
 bazookaBullet				ds ACTOR
@@ -128,5 +129,5 @@ enemies_spawn_location_current_stage		ds	1024, 5
 
 mem_end:
 
-record_0000:          	ds 4
-scc_volumen_factor			db	0		;positive number to substract
+record_0000:          		ds 4
+scc_volumen_factor			db 0		;positive number to substract

@@ -449,6 +449,11 @@ no_r800:
         ld      [music_current_song],a
         ld      [sfx_current_sfx],a
 
+        ld      hl,0
+        ld      [hiscore_bin],hl
+        ld      [record_0000+0],hl
+        ld      [record_0000+2],hl
+
         call    DisableScreen ; it's done above
         ei
 

@@ -460,6 +460,7 @@ GameResetRoom:
 		ld	[current_number_of_actors],a
 		ld	[bazooka_load],a
 		ld	[displaying_page],a
+		ld	[BossHelperGenericVar],a
 
 		ld	a,MAX_BEFORE_AUTOSPAWN_TIME
 		ld	[CurrentNotMovingBeforeAutoSpawningTime],a
@@ -496,15 +497,26 @@ GameResetRoom:
 		ld		de,hmmm_score_str+8
 		ld		bc,7
 		ldir
+		;hiscore str
+		ld		hl,dashboard_stage_dst_size_command_hmmm_init+7
+		ld		de,hmmm_hiscore_str+8
+		ld		bc,7
+		ldir
+		
 		;src Y is fixed
 		ld		hl,NUMBERS_FIRST_DIGIT_SRC_Y
 		ld		(hmmm_score_str+2),hl
+		ld		(hmmm_hiscore_str+2),hl
 		xor		a
 		ld		(hmmm_score_str+1),a	;hi srcX always 0
 		ld		(hmmm_score_str+5),a	;hi dstX always 0
+		ld		(hmmm_hiscore_str+1),a	;hi srcX always 0
+		ld		(hmmm_hiscore_str+5),a	;hi dstX always 0
 		;dst Y is fixed
 		ld		hl,SCORE_LAST_DIGIT_DST_Y
 		ld		(hmmm_score_str+6),hl
+		ld		(hmmm_hiscore_str+6),hl		
+
 
 
 
@@ -593,6 +605,39 @@ GameResetRoom:
 		djnz	.miniloop
 
 		call	paint_score
+
+
+;-------- paint hiscore first time per stage
+        ld      c,HISCORE_LAST_DIGIT_DST_X
+        ld      de,record_0000+3
+        ld      b,4        
+
+.loop_hiscore_firstime:	
+        ;we presume first left digit has changed at least
+        ;populate hmmm_score_str srcX and dstX
+        ;ld      a,(score_0000+3)            ;4 digits, so max 9999 00
+        ld      a,c
+        ld      (hmmm_hiscore_str+4),a    ;lo dstX  
+        sub     8
+        ld      c,a         ;save for later
+
+        push    hl
+        push    bc
+
+        ld      a,(de)
+        ld      hl,hmmm_hiscore_str
+        call    paint_one_number
+
+        pop     bc
+        pop     hl
+        
+        dec     hl
+        dec     de
+
+        djnz    .loop_hiscore_firstime
+;-------- paint hiscore first time per stage end       
+
+
 
 		call    EnableScreen
 
