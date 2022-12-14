@@ -120,22 +120,22 @@ update_controllers_status:
 		ld		a,b
 		and		00001000b ;we've got 0000R000
 		or		c
-		;finally		0000RLDU    
+		; A has got xxxxTRLDU
+		ld		c,a
+
+		ld		a,b
+		and		00010000b	;space
+		or		c
+		;finally		000TRLDU    
 		
 
 			
 		ld		b,a		;save for later
-		call	check_5th_keyboard_row			;check Z X and S
-				;1s2T -> f1SZXxxxx
-												;ZxXxxxxS
-		and		10100001b
-		rrca									;SZ0X0000		
-		ld		c,a
-		res		4,c								;SZ000000
-		rrc		c								;0SZ00000
-		and		00010000b						;000X0000
-		or		c								;0SZX0000
-		or		b								;0000RLDU || 0SZX0000 = 0SZXRLDU (just keys)
+		call	check_4th_keyboard_row			;check M
+												;xxxxxMxx
+		and		00000100b
+[3]		rlca									;xxMxxxxx
+		or		b
 		ld		b,a								;save for later
 		
 		call	read_joy_0
@@ -181,12 +181,12 @@ check_8th_keyboard_row:
 
 
 ;ret
-;	a -			ZxXxxxxS
-check_5th_keyboard_row:
+;	a -			xxxxxMxx
+check_4th_keyboard_row:
 		di
 		in		a,(#aa)
 		and		#f0
-		or		5
+		or		4
 		out		(#aa),a
 		in		a,(#a9)
 		ei
