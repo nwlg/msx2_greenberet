@@ -32,8 +32,6 @@ GameStatusLogic:
         dw      LogicGameOver
 
 
-
-
 ;hl - structure
 ;
 PaintRectangleByColor:
@@ -46,6 +44,12 @@ CheckIfFireIsPressed:
 		and		00110000b
 		ret
 
+; return
+;	Zflag-> not pressed, NZ-> pressed
+CheckIfPauseIsPressed:
+		ld		a,(ControlStatus)			;x12TRLDU
+		and		01000000b
+		ret
 
 /*
 c current
@@ -98,8 +102,8 @@ UpdateControls:
 
 ;depends on the next rountine
 ;	returns 
-;	a - 1s2TRLDU			-T joystick trigger 1 (key z), 2 joystick trigger 2 (key x), s key S, 1 is F1
-
+;	a - x12TRLDU			-T joystick trigger 1 (key z), 2 joystick trigger 2 (key x), 1 is F1
+;
 update_controllers_status:
 		call	check_8th_keyboard_row					;directions
 [4]		rrc		a
@@ -141,6 +145,12 @@ update_controllers_status:
 		call	read_joy_0
 		and		00111111b	;we want just 002TRLDU  from joystick		(2 is second trigger)
 		or		b			;added 0SZXRLDU from keyboard
+
+
+		call	check_6th_keyboard_row	;F1? xx1xxxx
+		and		00100000b
+		rlca
+		or		b
 		ret
 
 
@@ -195,6 +205,20 @@ check_4th_keyboard_row:
 		ret	
 	
 
+;ret
+;	a -			xx1xxxxx	1=F1
+check_6th_keyboard_row:
+		di
+		in		a,(#aa)
+		and		#f0
+		or		6
+		out		(#aa),a
+		in		a,(#a9)
+		ei
+		cpl
+		
+		ret	
+	
 
 
 

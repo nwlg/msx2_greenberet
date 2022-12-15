@@ -20,6 +20,15 @@ LogicGame:
         dw      GameNextStage
 		dw		GameDeathSubStatus
 		dw		GameOver
+		dw		GamePause
+
+
+GamePause:
+		call	CheckIfPauseIsPressed
+		ret		z
+		ld		a,3
+		ld		(GameStatus+1),a
+		ret
 
 
 GamePreBoss:		
@@ -662,7 +671,6 @@ GameResetRoom:
 
 
 
-
 ; #####                       #     #                 
 ;#     #   ##   #    # ###### ##   ##   ##   # #    # 
 ;#        #  #  ##  ## #      # # # #  #  #  # ##   # 
@@ -722,6 +730,11 @@ GameMain:
 		call	flip_drawing_displaying_pages
 		ld	a,1
 		ld	(framePainted),a
+
+		call	CheckIfPauseIsPressed
+		ret		z
+		ld		a,9
+		ld		[GameStatus+1],a
         ret
 
 

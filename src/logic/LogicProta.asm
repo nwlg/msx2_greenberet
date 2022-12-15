@@ -170,7 +170,7 @@ ProtaStatusIdle:
         jr.             nc,.setfallingstate
 
 1:
-        ld              a,[ControlStatus]       ;1s2TRLDU
+        ld              a,[ControlStatus]       ;012TRLDU
         cp              00011010b        ;right stab and down
         jr.             z,ProtaActionDown.nostairs
         cp              00010110b        ;left stab and down ;PROTA_STATUS_STABBING_DUCKING
@@ -180,7 +180,7 @@ ProtaStatusIdle:
         jr.             nz,ProtaActionStab
         bit             5,a
         jr.             nz,ProtaActionFireBazooka
-
+        and             00111111b
         call	        jumpIndex
         dw              ProtaActionIdle
         dw              ProtaActionUp
@@ -557,7 +557,7 @@ ProtaStatusWalking:
         jr.             nz,ProtaActionStab
         bit             5,a
         jr.             nz,ProtaActionFireBazooka
-
+        and             00111111b
         call	        jumpIndex
         dw              ProtaActionIdle
         dw              ProtaActionUp
