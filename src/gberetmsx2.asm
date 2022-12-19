@@ -317,7 +317,41 @@ init_mem:
 
 
 
-
+check_msx_version:
+		ld		a,[#002d]
+		or		a
+		ret		nz
+			
+		;a is 0
+		call	#005F			;screen 0
+		
+		ld		hl,#0508		;xy
+		call	#00C6			;locate
+		ld		hl,msx1_msg_0
+		call	print_msg
+		
+		ld		hl,#080a		;xy
+		call	#00C6			;locate
+		ld		hl,msx1_msg_1
+		call	print_msg
+		
+		jr		$
+		
+;hl - ptr to string (ends with 0)
+print_msg:
+		ld		a,[hl]
+		or		a
+		ret		z
+		call	#00A2		
+		inc		hl
+		jr.		print_msg
+		
+		
+msx1_msg_0:
+		db	"This game is designed to run",0
+msx1_msg_1:
+		db	"on MSX2/MSX2+/MSX TurboR",0
+		
 
 ;######  #######  #####  ### #     # 
 ;#     # #       #     #  #  ##    # 
@@ -334,6 +368,8 @@ BEGIN:
 
         ld      a,#c9
         ld      (#fd9f),a			;Sony HB-G900P BIOS is ...simply shit 
+
+        call    check_msx_version
 
 ;clean memory
 
