@@ -361,7 +361,7 @@ BEGIN:
 
         xor     a
         ld      [scc_volumen_factor],a
-
+        ld      [cheat_lives],a        
 
         ld	a,6
         call	SNSMAT		;is F1 pressed?
@@ -382,7 +382,7 @@ ENATURBO:
 no_r800:
 
         xor     a               ;row zero -> numbers!
-        call	SNSMAT		;is F1 pressed?
+        call	SNSMAT		;numbers 1,2 and 3
         bit	1,a
         jr.	z,.reduce1
         bit     2,a
@@ -403,6 +403,16 @@ no_r800:
         ld      [scc_volumen_factor],a
 
 2:    
+        ;booting pressing F1 -> cheat infinite lives!
+        ld      a,6               ;row zero -> numbers!
+        call	SNSMAT		;numbers 1,2 and 3
+        bit	5,a
+        jr.	nz,1f
+        ld      a,1
+        ld      [cheat_lives],a
+1:
+
+
         di
 
         call    figure_where_rom_is             ;populates ROMSLOT

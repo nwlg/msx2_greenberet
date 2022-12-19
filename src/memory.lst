@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.12.19 - 21:25:54]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.12.19 - 21:42:22]
 
 memory.asm
 Errors: 0
@@ -306,6 +306,7 @@ Errors: 0
      131   00:CC44                      
      132   00:CC44  00 (4)              record_0000:          		ds 4
      133   00:CC48  00                  scc_volumen_factor			db 0		;positive number to substract
+     134   00:CC49  00                  cheat_lives					db 0
 
     LABELS
 -------------------------------------------------
@@ -498,13 +499,14 @@ Errors: 0
 00:0000CC44 X mem_end
 00:0000CC44 X record_0000
 00:0000CC48 X scc_volumen_factor
+00:0000CC49 X cheat_lives
 
 
  Output: memory.out
 -------------------------------------------------
 
  Page: 00
-  Org: 0000C000  Size: *  Used: 00000C49
+  Org: 0000C000  Size: *  Used: 00000C4A
 
    Address   Length Align   Label
-   0000C000    3145         mem_start
+   0000C000    3146         mem_start

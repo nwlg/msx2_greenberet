@@ -131,3 +131,4 @@ mem_end:
 
 record_0000:          		ds 4
 scc_volumen_factor			db 0		;positive number to substract
+cheat_lives					db 0

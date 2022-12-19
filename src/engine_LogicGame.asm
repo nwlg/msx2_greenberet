@@ -1353,7 +1353,7 @@ CheckActorCollision:
 
 
 KillProta:
-
+		;ret 			;inmune cheat
 		ld              a,SFX_DEATH
 		call	        play_sfx_number
 .knifealreadyout2:
@@ -1388,7 +1388,11 @@ KillProta:
 					ld		[GameEngineStarted],a
 					call	DisableScreen
 					ld		hl,Lives
-					dec		(hl)
+					ld		a,[cheat_lives]
+					or		a
+					jr		nz,1f
+					dec		(hl)			;infinite lives
+1:					
 					ld		a,7 				;Death substatus	;TODO: create constants for those statuses 	
 					ld		(SubStatus),a
 					ld		a,10

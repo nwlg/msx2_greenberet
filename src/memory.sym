@@ -187,3 +187,4 @@ enemies_spawn_location_current_stage: equ 0000C844h
 mem_end: equ 0000CC44h
 record_0000: equ 0000CC44h
 scc_volumen_factor: equ 0000CC48h
+cheat_lives: equ 0000CC49h
