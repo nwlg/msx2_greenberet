@@ -21,14 +21,33 @@ LogicGame:
 		dw		GameDeathSubStatus
 		dw		GameOver
 		dw		GamePause
+		dw		GamePauseBoss
+
+
+GamePauseBoss:
+		call	GamePauseCommon
+		ld		a,5
+		ld		(GameStatus+1),a
+		ret
 
 
 GamePause:
-		call	CheckIfPauseIsPressed
-		ret		z
+		call	GamePauseCommon
 		ld		a,3
 		ld		(GameStatus+1),a
 		ret
+
+GamePauseCommon:
+		call	MuteSound
+		call	CheckIfPauseIsPressed
+		jr		z,.exit		;nz-> f1 pressed
+		call	UnMuteSound
+		ret
+.exit:
+		pop		af
+		ret
+		
+
 
 
 GamePreBoss:		

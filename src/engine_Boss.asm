@@ -54,6 +54,11 @@ BossEngine:
 		call	flip_drawing_displaying_pages
 		ld	    a,1
 		ld	    (framePainted),a
+
+		call	CheckIfPauseIsPressed
+		ret		z
+		ld		a,10
+		ld		[GameStatus+1],a		
         ret
 
 
