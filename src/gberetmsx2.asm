@@ -14,7 +14,7 @@ romheader:
 		word BEGIN
 		word 0,0,0,0,0,0
 
-
+        db      "GREEN BERET MSX2 ... OOPS! I MEAN SAK 2023"
 
 
 ;save current rom slot on ROMSLOT
