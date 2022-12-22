@@ -141,16 +141,17 @@ update_controllers_status:
 [3]		rlca									;xxMxxxxx
 		or		b
 		ld		b,a								;save for later
-		
-		call	read_joy_0
-		and		00111111b	;we want just 002TRLDU  from joystick		(2 is second trigger)
-		or		b			;added 0SZXRLDU from keyboard
-
 
 		call	check_6th_keyboard_row	;F1? xx1xxxx
 		and		00100000b
 		rlca
 		or		b
+		ld		b,a
+
+		call	read_joy_0
+		and		00111111b	;we want just 002TRLDU  from joystick		(2 is second trigger)
+		or		b			;added 0SZXRLDU from keyboard
+
 		ret
 
 
