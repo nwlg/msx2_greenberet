@@ -603,9 +603,11 @@ vertical_retrace:
         ;play music/sfx
        
         ld              hl,replayer_flags
+        di
         bit             7,(hl)
         call	        nz,play_soundsystem_frame
-       
+        ei
+        
         ld              a,[GameEngineStarted]
         or              a
         jr.             z,.end

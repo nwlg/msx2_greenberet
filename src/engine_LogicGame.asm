@@ -24,7 +24,19 @@ LogicGame:
 		dw		GamePauseBoss
 
 
+
+PauseCommon:
+		call	new_out
+		call	play_frame.play_sfx
+		call    play_soundsystem_frame.common
+		call	new_out
+		call	play_frame.play_sfx
+		jp	    play_soundsystem_frame.common
+
 GamePauseBoss:
+		;call	play_soundsystem_frame
+		call	PauseCommon
+		
 		call	GamePauseCommon
 		ld		a,5
 		ld		(GameStatus+1),a
@@ -32,17 +44,22 @@ GamePauseBoss:
 
 
 GamePause:
+;		call	play_soundsystem_frame
+		call	PauseCommon
+
 		call	GamePauseCommon
 		ld		a,3
 		ld		(GameStatus+1),a
 		ret
 
 GamePauseCommon:
-		call	MuteSound
 		call	CheckIfPauseIsPressed
 		jr		z,.exit		;nz-> f1 pressed
 		call	UnMuteSound
-		ret
+		ld		a,0xff
+		ld		[sfx_current_sfx],a
+		jp		cleanSCCandPSGregs
+		
 .exit:
 		pop		af
 		ret
@@ -752,6 +769,10 @@ GameMain:
 
 		call	CheckIfPauseIsPressed
 		ret		z
+
+		call	MuteSound
+		ld		a,SFX_PICK
+		call	play_sfx_number
 		ld		a,9
 		ld		[GameStatus+1],a
         ret

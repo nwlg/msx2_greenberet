@@ -32,7 +32,7 @@ cleanSCCandPSGregs:
 play_soundsystem_frame:
 		call	new_out
 		call  	play_frame
-
+.common:
 		ld		a,[CurrentStageMapMegaromPage]
 		ld		[#9000],a
 		inc		a
