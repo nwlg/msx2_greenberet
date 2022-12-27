@@ -218,6 +218,10 @@ DogRegularKill:
 
 
 GetItemBazookaActorKilled:
+		ld		a,[ProtaStabCounter]
+		or		a
+		ret		z
+		
 		ld		a,(bazooka_load)
 		ld		b,a
 		xor		a

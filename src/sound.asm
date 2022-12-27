@@ -451,7 +451,21 @@ command_end_sfx:
 
 command_new_block_sfx:
 command_no_implemented:
-			jp		$
+			;production code
+			push	hl
+			push	de
+			push	bc
+			ld		hl,PSG_REGS
+			ld		[hl],0
+			ld		de,PSG_REGS+1
+			ld		bc,14			;clean PSG 
+			ldir
+			pop		bc
+			pop		de
+			pop		hl
+			jp		command_end_sfx
+			;testing code
+			;jp		$
 
 
 
@@ -483,6 +497,12 @@ command_new_block:
 
 ; a - music number
 play_sfx_number:
+	;ld		b,a
+	;ld		a,[sfx_current_sfx]
+	;inc		a
+	;ret		nz		;don't play it if already in use
+.alwaysplay
+	;ld		a,b
 	ld		[sfx_current_sfx],a
 	ld		hl,tabla_sfx
 	add		a,a

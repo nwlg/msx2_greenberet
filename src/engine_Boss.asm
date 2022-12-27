@@ -57,6 +57,10 @@ BossEngine:
 
 		call	CheckIfPauseIsPressed
 		ret		z
+		call	MuteSound
+		ld		a,SFX_PICK
+		call	play_sfx_number.alwaysplay
+
 		ld		a,10
 		ld		[GameStatus+1],a		
         ret

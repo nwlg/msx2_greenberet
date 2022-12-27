@@ -772,7 +772,7 @@ GameMain:
 
 		call	MuteSound
 		ld		a,SFX_PICK
-		call	play_sfx_number
+		call	play_sfx_number.alwaysplay
 		ld		a,9
 		ld		[GameStatus+1],a
         ret
