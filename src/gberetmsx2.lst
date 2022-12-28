@@ -1,4 +1,4 @@
-Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.12.27 - 10:17:15]
+Sjasm Z80 Assembler v0.42c - www.xl2s.tk             [2022.12.27 - 17:14:10]
 
 gberetmsx2.asm
 Errors: 0
@@ -5986,7 +5986,7 @@ Errors: 0
      220:  00:5BD2                      GetItemBazookaActorKilled:
      221:  00:5BD2  3A E7 C7            		ld		a,[ProtaStabCounter]
      222:  00:5BD5  B7                  		or		a
-     223:  00:5BD6  C8                  		ret		z
+     223:  00:5BD6  C0                  		ret		nz
      224:  00:5BD7                      		
      225:  00:5BD7  3A F8 C7            		ld		a,(bazooka_load)
      226:  00:5BDA  47                  		ld		b,a
