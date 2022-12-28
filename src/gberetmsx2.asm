@@ -14,7 +14,7 @@ romheader:
 		word BEGIN
 		word 0,0,0,0,0,0
 
-        db      "GREEN BERET MSX2 ... OOPS! I MEAN SAK 2023"
+        db      "SAK_1.0_2023"
 
 
 ;save current rom slot on ROMSLOT
@@ -439,10 +439,10 @@ no_r800:
         ld      [scc_volumen_factor],a
 
 2:    
-        ;booting pressing F1 -> cheat infinite lives!
+        ;booting pressing F2 -> cheat infinite lives!
         ld      a,6               ;row zero -> numbers!
         call	SNSMAT		;numbers 1,2 and 3
-        bit	5,a
+        bit	6,a
         jr.	nz,1f
         ld      a,1
         ld      [cheat_lives],a
